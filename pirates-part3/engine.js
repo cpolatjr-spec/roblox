@@ -469,8 +469,14 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     let k = 0;
     for (const z of [-12, -4.2, 8, 16]) for (const s of [1, -1]) { house(parent, s * 6.9, z, 5.2, 5.6, 5.0 + (k % 3) * 0.6, walls[k % 8], roofs[k % 4], k + 3, windows); k++; }
     // laundry lines between houses across the aisle
-    for (const z of [-8.1, 12]) { rope(parent, [-4.3, 10.8, z], [4.3, 10.8, z], 0.03);
-      for (let i = 0; i < 5; i++) { const cl = mesh(new THREE.PlaneGeometry(0.9, 1.2), std(['#f2f2f2', '#2e86c1', '#e84393', '#ffd23f', '#229954'][i], { side: THREE.DoubleSide }), parent, -3.2 + i * 1.6, 10.1, z, false); } }
+    // clothes are real shapes (shirts and trousers) hung by pegs; flat rectangles read as stray squares on screen
+    const shirtS = new THREE.Shape([[-0.45, 0], [-0.75, -0.2], [-0.6, -0.45], [-0.32, -0.32], [-0.32, -1.05], [0.32, -1.05], [0.32, -0.32], [0.6, -0.45], [0.75, -0.2], [0.45, 0], [0.15, -0.1], [-0.15, -0.1]].map(([x, y]) => new THREE.Vector2(x, y)));
+    const pantsS = new THREE.Shape([[-0.36, 0], [0.36, 0], [0.4, -1.15], [0.1, -1.15], [0, -0.45], [-0.1, -1.15], [-0.4, -1.15]].map(([x, y]) => new THREE.Vector2(x, y)));
+    const shirtG = new THREE.ShapeGeometry(shirtS), pantsG = new THREE.ShapeGeometry(pantsS);
+    for (const z of [-8.1, 12]) { rope(parent, [-4.3, 10.8, z], [4.3, 10.8, z], 0.06);
+      for (let i = 0; i < 5; i++) { const x = -3.2 + i * 1.6, sag = 0.12 * (1 - ((x / 4.3) ** 2));
+        const cl = mesh(i % 2 ? pantsG : shirtG, std(['#f2f2f2', '#2e86c1', '#e84393', '#ffd23f', '#229954'][i], { side: THREE.DoubleSide, roughness: 0.9 }), parent, x, 10.78 - sag, z, false); cl.rotation.z = (i - 2) * 0.04;
+        for (const px of [-0.3, 0.3]) box(parent, 0.07, 0.22, 0.07, MAT.darkWood, x + px, 10.82 - sag, z); } }
     // the market at the bow: stalls with striped awnings, crates, barrels, apples
     const stripe = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 16; const g = c.getContext('2d');
       for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#f4efe4' : '#c0262c'; g.fillRect(i * 32, 0, 32, 16); }
@@ -1359,7 +1365,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
 
     // ---- the whirlpool ----
     const wk = ease.io(ramp(t, BT.whirl - 3, BT.whirl - 0.5)) * (1 - ramp(t, BT.shoot + 2.5, BT.shoot + 5));
-    whirlU.amt.value = wk; whirlU.time.value = t; whirl.visible = wk > 0.005; seaU.whirl.value = wk > 0.005 ? 1 : 0; seaU.whirlC.value.set(...W.whirl.c); seaU.whirlR.value = WOUT;
+    whirlU.amt.value = wk; whirlU.time.value = t; whirl.visible = wk > 0.005; gtao.enabled = !whirl.visible;   // GTAO's depth/normal pass ignores the funnel's shader displacement -> streaks and black wedges seaU.whirl.value = wk > 0.005 ? 1 : 0; seaU.whirlC.value.set(...W.whirl.c); seaU.whirlR.value = WOUT;
     for (const m of whirlMist) { const u = (t * 0.12 + m.userData.ph) % 1, a = m.userData.a - t * 0.35; m.visible = wk > 0.01;
       m.position.set(W.whirl.c[0] + Math.cos(a) * m.userData.r * (1 - u * 0.3), -20 + u * 40, W.whirl.c[1] + Math.sin(a) * m.userData.r * (1 - u * 0.3)); m.scale.setScalar(40 + u * 50); m.material.opacity = 0.35 * Math.sin(Math.PI * u) * wk; }
 
@@ -1425,7 +1431,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
       const close = ramp(t, BT.grabbed - 0.1, BT.grabbed + 0.15); for (const [k, f] of grabArm.userData.fingers.entries()) f.rotation.x = 1.4 * close + k * 0.05;
       if (t > BT.grabbed + 0.15) { const pull = Math.sin((t - BT.grabbed) * 6) * 0.04; grabArm.position.y += pull; } }
     const showHand = heroOn && set === 'island' && t > BT.grab;
-    if (showHand && heroHand.parent !== hero.bones.RightArm) { hero.bones.RightArm.add(heroHand); heroHand.position.set(0, -1.95, 0); }
+    if (showHand && heroHand.parent !== hero.bones.RightArm) { hero.bones.RightArm.add(heroHand); heroHand.position.set(0, -2.0, 0); heroHand.scale.setScalar(1.45); }   // palm as wide as the blocky arm, fingers below its end
     heroHand.visible = showHand;
     fingers.forEach((f, k) => { const tk = BT.fingers + 0.3 + k * (BT.lastFinger - BT.fingers - 0.3) / 5; const b = t > tk; f.skin.visible = !b; f.bone.visible = b;
       f.g.rotation.x = (shot.fist ? 1.2 : 0.15) + (t > tk - 0.15 && t < tk + 0.15 ? Math.sin((t - tk) * 60) * 0.25 : 0); });
@@ -1433,7 +1439,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     armLight.intensity = 0;
     for (const f of armFlames) { const show = showHand && f.userData.u < fireK * 1.05;
       if (show) { if (f.parent !== hero.bones.RightArm) hero.bones.RightArm.add(f); const u = f.userData.u, ph = (t * 2 + f.userData.ph) % 1;
-        f.position.set(Math.sin(u * 40 + t * 3) * 0.35, -2.0 + u * 2.1 + ph * 0.5, Math.cos(u * 33 + t * 2) * 0.35); f.scale.setScalar((0.6 - ph * 0.35) * (nightK > 0.5 ? 0.6 : 1)); f.material.opacity = (1 - ph) * 0.7; }
+        f.position.set(Math.sin(u * 40 + t * 3) * 0.6, -2.0 + u * 2.1 + ph * 0.6, Math.cos(u * 33 + t * 2) * 0.6); f.scale.setScalar((1.4 - ph * 0.7) * (nightK > 0.5 ? 0.5 : 1)); f.material.opacity = (1 - ph) * 0.95; }
       f.visible = show; }
     if (showHand && fireK > 0) { hero.bones.RightArm.localToWorld(armLight.position.set(0, -1.3, 0.5)); armLight.intensity = 5 * fireK; }
     // stone over the hero's feet

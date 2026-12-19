@@ -134,7 +134,8 @@ def boom(g=1.0, f0=70, f1=32, ln=1.8):
 
 def noise_burst(ln, f_hp, decay, g):
     n = int(ln * SR)
-    return (hp(rng.standard_normal(n), f_hp) * np.exp(-np.linspace(0, decay, n)) * g).astype(np.float32)
+    env = np.exp(-np.linspace(0, decay, n)) * np.minimum(1, np.arange(n) / (0.004 * SR))   # 4 ms attack: no hard click at the onset
+    return (lp(hp(rng.standard_normal(n), f_hp), 7500) * env * g).astype(np.float32)
 
 
 def tinkles(buf, t0, count, spread, g=1.0):

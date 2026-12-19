@@ -4,7 +4,7 @@ script.txt lines look like  SPEAKER|text . Speakers and their voices are set in 
   {"H": {"voice": "am_fenrir", "speed": 0.9, "lang": "en-us", "fx": "none"},
    "E": {"voice": "bm_lewis", "speed": 0.82, "lang": "en-gb", "fx": "evil"},
    "fixes": {"l\u02c8a\u026avz": "l\u02c8\u026avz"}}
-fx: none | evil (deeper, sub-octave growl, grit, throne-room echo) | room (light echo).
+fx: none | eerie (evil + ghostly whisper double, wobble, long echo) | evil (deeper, sub-octave growl, grit, throne-room echo) | room (light echo).
 "fixes" replaces phoneme strings before synthesis (pronunciation corrections).
 Usage: .venv/bin/python tools/narrate.py <film> [--phonemes]   (--phonemes only prints them for review)
 Writes films/<film>/voice/l<N>.wav and films/<film>/lines.json (durations).
@@ -32,6 +32,12 @@ TRIM = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremo
 EVIL = ("[0]aresample=48000,asplit=2[a][b];[a]rubberband=pitch=0.89:formant=shifted,bass=g=4:f=120[main];"
         "[b]rubberband=pitch=0.5:formant=shifted,lowpass=f=700,volume=0.35[growl];"
         "[main][growl]amix=inputs=2:normalize=0,asoftclip=type=tanh:param=1.2,aecho=0.8:0.6:70|140|260:0.28|0.18|0.1,apad=pad_dur=0.6," + TRIM)
+# eerie: the evil voice, plus a ghostly whisper double, a slow wobble and a long cave-like tail
+EERIE = ("[0]aresample=48000,asplit=3[a][b][c];[a]rubberband=pitch=0.86:formant=shifted,bass=g=4:f=110,vibrato=f=4.5:d=0.06[main];"
+         "[b]rubberband=pitch=0.5:formant=shifted,lowpass=f=650,volume=0.4[growl];"
+         "[c]highpass=f=2200,rubberband=pitch=1.12,adelay=35|35,volume=0.55,aecho=0.6:0.5:90|180:0.4|0.25[whisper];"
+         "[main][growl][whisper]amix=inputs=3:normalize=0,asoftclip=type=tanh:param=1.2,flanger=delay=4:depth=3:speed=0.25,"
+         "aecho=0.8:0.7:120|260|480|800:0.35|0.25|0.16|0.1,apad=pad_dur=1.0," + TRIM)
 meta = []
 for i, (sp, text) in enumerate(lines, 1):
     v = cfg[sp]
@@ -41,8 +47,8 @@ for i, (sp, text) in enumerate(lines, 1):
     audio, sr = k.create(ph, voice=v["voice"], speed=v["speed"], lang=v["lang"], is_phonemes=True)
     raw = f"{FD}/voice/raw{i}.wav"; out = f"{FD}/voice/l{i}.wav"
     sf.write(raw, audio, sr)
-    if v.get("fx") == "evil":
-        cmd = ["-filter_complex", EVIL]
+    if v.get("fx") in ("evil", "eerie"):
+        cmd = ["-filter_complex", EVIL if v["fx"] == "evil" else EERIE]
     else:
         cmd = ["-af", ("aecho=0.8:0.5:60:0.15," if v.get("fx") == "room" else "") + TRIM]
     subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", raw, *cmd, "-ar", "48000", out], check=True)

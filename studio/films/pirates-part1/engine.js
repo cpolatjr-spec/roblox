@@ -628,9 +628,14 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
       g.fillStyle = '#f4c4b8'; g.beginPath(); g.arc(x, yy, 10, 0, 7); g.fill(); g.fillStyle = '#b86a6a'; g.beginPath(); g.arc(x, yy, 5, 0, 7); g.fill(); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t; })();
   const kMat = new THREE.MeshPhysicalMaterial({ map: kTex, roughness: 0.4, clearcoat: 1, clearcoatRoughness: 0.12, emissive: '#3a0818', emissiveIntensity: 0.6 });
+  // suckers: real 3D cups in two staggered rows along the pale underside of every tentacle
+  const suckGeo = new THREE.LatheGeometry([[0, 0.12], [0.5, 0.16], [0.78, 0.02], [0.98, 0.18], [1.0, 0.34], [0.86, 0.42], [0.62, 0.3], [0.3, 0.2], [0, 0.18]].map(([x, y]) => new THREE.Vector2(x, y)), 20);
+  const suckMat = new THREE.MeshPhysicalMaterial({ color: '#f4bcae', roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.15, emissive: '#3a1010', emissiveIntensity: 0.4 });
+  const SUCK_N = 46, UP = new THREE.Vector3(0, 1, 0);
   class Tentacle {
-    constructor(r0, segs = 90, rad = 14) {
-      this.r0 = r0; this.segs = segs; this.rad = rad;
+    constructor(r0, suck, segs = 90, rad = 18) {
+      this.r0 = r0 * 1.45; this.segs = segs; this.rad = rad;
+      this.suck = new THREE.Vector3(...(suck || [-1, -0.6, 0])).normalize();
       const g = new THREE.BufferGeometry(), n = (segs + 1) * (rad + 1);
       g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
       g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
@@ -638,25 +643,47 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
       g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
       const idx = []; for (let i = 0; i < segs; i++) for (let j = 0; j < rad; j++) { const a = i * (rad + 1) + j, b = a + rad + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
       g.setIndex(idx); this.mesh = new THREE.Mesh(g, kMat); this.mesh.castShadow = true; this.mesh.receiveShadow = true; this.mesh.frustumCulled = false;
+      this.suckers = new THREE.InstancedMesh(suckGeo, suckMat, SUCK_N * 2); this.suckers.frustumCulled = false; this.suckers.castShadow = true;
+      this.mesh.add(this.suckers);
       this.curve = new THREE.CatmullRomCurve3([v3(0, 0, 0), v3(0, 1, 0)], false, 'centripetal');
+      this.S = []; this.B = []; this.C = []; this.R = [];
+      for (let i = 0; i <= segs; i++) { this.S.push(new THREE.Vector3()); this.B.push(new THREE.Vector3()); this.C.push(new THREE.Vector3()); this.R.push(0); }
     }
+    radius(u) { return this.r0 * (1 - u * 0.8) * (u > 0.97 ? Math.sqrt((1 - u) / 0.03) * 0.6 + 0.4 : 1); }
     set(points) {
       this.curve.points = points;
       const { segs, rad } = this, P = this.mesh.geometry.attributes.position, Nn = this.mesh.geometry.attributes.normal;
-      const fr = this.curve.computeFrenetFrames(segs, false), c = new THREE.Vector3(), nn = new THREE.Vector3();
+      const fr = this.curve.computeFrenetFrames(segs, false), nn = new THREE.Vector3(), AC = 0.75 * Math.PI * 2;
       for (let i = 0; i <= segs; i++) {
-        const u = i / segs; this.curve.getPointAt(u, c);
-        const r = this.r0 * (1 - u * 0.88) * (u > 0.97 ? Math.sqrt((1 - u) / 0.03) * 0.6 + 0.4 : 1);
+        const u = i / segs, c = this.C[i]; this.curve.getPointAt(u, c);
+        const T = fr.tangents[i], s = this.S[i], b = this.B[i];
+        // the pale sucker side faces this.suck (projected off the tangent); fall back to the frame normal
+        s.copy(this.suck).addScaledVector(T, -this.suck.dot(T));
+        if (s.lengthSq() < 0.04) s.copy(fr.normals[i]); else s.normalize();
+        if (i > 0) { s.lerp(this.S[i - 1], 0.6).addScaledVector(T, -s.dot(T)).normalize(); }
+        b.crossVectors(T, s).normalize();
+        const r = this.radius(u); this.R[i] = r;
         for (let j = 0; j <= rad; j++) {
-          const a = j / rad * Math.PI * 2;
-          nn.copy(fr.normals[i]).multiplyScalar(Math.cos(a)).addScaledVector(fr.binormals[i], Math.sin(a));
+          const a = j / rad * Math.PI * 2 - AC;
+          nn.copy(s).multiplyScalar(Math.cos(a)).addScaledVector(b, Math.sin(a));
           const k = i * (rad + 1) + j; P.setXYZ(k, c.x + nn.x * r, c.y + nn.y * r, c.z + nn.z * r); Nn.setXYZ(k, nn.x, nn.y, nn.z);
         }
       }
       P.needsUpdate = true; Nn.needsUpdate = true; this.mesh.geometry.computeBoundingSphere();
+      const m = new THREE.Matrix4(), q = new THREE.Quaternion(), d = new THREE.Vector3(), pp = new THREE.Vector3(), sc = new THREE.Vector3();
+      let n = 0;
+      for (let k = 0; k < SUCK_N; k++) for (const side of [-1, 1]) {
+        const u = 0.03 + (k + (side > 0 ? 0.5 : 0)) / SUCK_N * 0.92, i = Math.round(u * segs), r = this.R[i];
+        const ang = side * 0.36;
+        d.copy(this.S[i]).multiplyScalar(Math.cos(ang)).addScaledVector(this.B[i], Math.sin(ang));
+        pp.copy(this.C[i]).addScaledVector(d, r * 0.93);
+        q.setFromUnitVectors(UP, d); const z = r * 0.36; sc.set(z, z * 1.1, z);
+        m.compose(pp, q, sc); this.suckers.setMatrixAt(n++, m);
+      }
+      this.suckers.instanceMatrix.needsUpdate = true;
     }
   }
-  const tents = STORY.KRAKEN.tentacles.map(d => { const tt = new Tentacle(d.r || 1.9); ship.add(tt.mesh); return tt; });
+  const tents = STORY.KRAKEN.tentacles.map(d => { const tt = new Tentacle(d.r || 1.9, d.suck); ship.add(tt.mesh); return tt; });
   // the head: a huge wet mantle with one eye facing the ship
   const head = new THREE.Group(); ship.add(head);
   const mantle = mesh(new THREE.SphereGeometry(12, 48, 32), kMat, head); mantle.scale.set(1, 1.25, 1.05);

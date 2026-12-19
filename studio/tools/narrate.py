@@ -32,12 +32,14 @@ TRIM = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremo
 EVIL = ("[0]aresample=48000,asplit=2[a][b];[a]rubberband=pitch=0.89:formant=shifted,bass=g=4:f=120[main];"
         "[b]rubberband=pitch=0.5:formant=shifted,lowpass=f=700,volume=0.35[growl];"
         "[main][growl]amix=inputs=2:normalize=0,asoftclip=type=tanh:param=1.2,aecho=0.8:0.6:70|140|260:0.28|0.18|0.1,apad=pad_dur=0.6," + TRIM)
-# eerie: the evil voice, plus a ghostly whisper double, a slow wobble and a long cave-like tail
-EERIE = ("[0]aresample=48000,asplit=3[a][b][c];[a]rubberband=pitch=0.86:formant=shifted,bass=g=4:f=110,vibrato=f=4.5:d=0.06[main];"
-         "[b]rubberband=pitch=0.5:formant=shifted,lowpass=f=650,volume=0.4[growl];"
-         "[c]highpass=f=2200,rubberband=pitch=1.12,adelay=35|35,volume=0.55,aecho=0.6:0.5:90|180:0.4|0.25[whisper];"
-         "[main][growl][whisper]amix=inputs=3:normalize=0,asoftclip=type=tanh:param=1.2,flanger=delay=4:depth=3:speed=0.25,"
-         "aecho=0.8:0.7:120|260|480|800:0.35|0.25|0.16|0.1,apad=pad_dur=1.0," + TRIM)
+# eerie (v3, user: v2 not clear enough): a deep, clear main voice in front, a soft low growl under it,
+# a faint ghost double, and a short cave echo that stays out of the way of the words
+EERIE = ("[0]aresample=48000,asplit=3[a][b][c];[a]rubberband=pitch=0.82:formant=shifted,bass=g=3:f=110,"
+         "equalizer=f=2800:t=q:w=1:g=5[main];"
+         "[b]rubberband=pitch=0.5:formant=shifted,lowpass=f=500,volume=0.25[growl];"
+         "[c]highpass=f=1500,adelay=22|22,volume=0.12[ghost];"
+         "[main][growl][ghost]amix=inputs=3:normalize=0,asoftclip=type=tanh:param=1.1,"
+         "aecho=0.9:0.5:180|420:0.18|0.09,volume=11dB,alimiter=limit=0.95:level=false,apad=pad_dur=0.8," + TRIM)
 meta = []
 for i, (sp, text) in enumerate(lines, 1):
     v = cfg[sp]

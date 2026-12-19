@@ -17,8 +17,8 @@ const pad = (pts, n) => { const o = pts.slice(); while (o.length < n) o.push(o[o
 const T0_SLAM = [[30, -10, 34], [22, 2, 34], [14, 8.8, 34], [6, 7.4, 33.6], [-2, 7.0, 33]];
 const HELIX = []; for (let k = 0; k < 6; k++) { const a = k * 1.9; HELIX.push([1.9 * Math.cos(a), 22 + k * 3.2, 2 + 1.9 * Math.sin(a), 'm']); }
 const T1_UP = [[-28, -10, 4], [-22, 4, 3.5], [-14, 14, 3], [-6, 20, 2.6]];
-const PIP_CURL = [[30, -10, 26], [26, 4, 27], [3, -1.2, 0, 'p'], [1.3, 0, 0.2, 'p'], [0, 0.15, 1.25, 'p'], [-1.25, 0.3, 0, 'p'], [0, 0.45, -1.25, 'p'], [1.0, 0.6, -0.3, 'p']];
-const BRIDGE = [[27, 0, 23], [20, 9.6, 22], [13, 9.4, 21], [7, 7.0, 20.5], [2, 6.8, 20]];
+const PIP_CURL = [[36, -10, 37], [29, 9, 35], [3, -1.2, 0, 'p'], [1.3, 0, 0.2, 'p'], [0, 0.15, 1.25, 'p'], [-1.25, 0.3, 0, 'p'], [0, 0.45, -1.25, 'p'], [1.0, 0.6, -0.3, 'p']];
+const BRIDGE = [[27, 0, 28], [21, 9.6, 27.5], [13, 9.4, 24], [7, 7.0, 21], [2, 6.8, 20]];   // passes beside the eye, never in front of it
 const SINK = 2.6;
 export const KRAKEN = {
   head: { pos: [34, 0, 21], y0: -30, y1: 4 },
@@ -31,11 +31,11 @@ export const KRAKEN = {
     { ph: 1.3, r: 1.9, keys: [{ t: B('wrap') - 1.2, pts: [...UNDER(-28, 4, 2), ...Array(5).fill([-24, -9, 4])], wig: 0.3 }, { t: B('wrap') - 0.2, pts: [...T1_UP, [-2, 22, 2.4], [0, 24, 2.2], ...Array(4).fill([2, 26, 2])], wig: 0.8 },
       { t: B('wrap') + 1.3, pts: [...T1_UP, ...HELIX], wig: 0.15 }, { t: B('sink'), pts: [...T1_UP, ...HELIX], wig: 0.15 },
       { t: B('sink') + SINK, pts: [...UNDER(-28, 4, 2), ...Array(5).fill([-24, -9, 4])], wig: 0.2 }] },
-    { ph: 2.1, r: 1.6, keys: [{ t: B('pip') - 3.0, pts: pad(UNDER(30, 26), 8), wig: 0.4 }, { t: B('pip') - 1.6, pts: PIP_CURL, wig: 0.5 }, { t: B('drop'), pts: PIP_CURL, wig: 0.5 },
-      { t: B('drop') + 0.8, pts: [[30, -10, 26], [26, 6, 27], [22, 16, 28], [19, 24, 29], [18, 30, 30], [19, 33, 30], [21, 34, 30], [23, 33, 30]], wig: 1.5 },
-      { t: B('sink'), pts: [[30, -10, 26], [27, 6, 27], [25, 14, 28], [23, 20, 29], [22, 24, 30], [22, 26, 30], [23, 27, 30], [24, 27, 30]], wig: 1.2 },
-      { t: B('sink') + SINK, pts: pad(UNDER(30, 26), 8), wig: 0.3 }] },
-    { ph: 3.3, r: 2.3, keys: [{ t: B('head') - 0.2, pts: UNDER(28, 23), wig: 0.3 }, { t: B('head') + 1.6, pts: [[27, 0, 23], [23, 14, 22], [16, 21, 21], [10, 19, 20.5], [5, 15, 20]], wig: 0.6, e: 'out' },
+    { ph: 2.1, r: 1.6, keys: [{ t: B('pip') - 3.0, pts: pad(UNDER(36, 37), 8), wig: 0.4 }, { t: B('pip') - 1.6, pts: PIP_CURL, wig: 0.5 }, { t: B('drop'), pts: PIP_CURL, wig: 0.5 },
+      { t: B('drop') + 0.8, pts: [[36, -10, 37], [29, 8, 35], [23, 16, 31], [19, 24, 29], [18, 30, 30], [19, 33, 30], [21, 34, 30], [23, 33, 30]], wig: 1.5 },
+      { t: B('sink'), pts: [[36, -10, 37], [29, 8, 35], [25, 14, 31], [23, 20, 29], [22, 24, 30], [22, 26, 30], [23, 27, 30], [24, 27, 30]], wig: 1.2 },
+      { t: B('sink') + SINK, pts: pad(UNDER(36, 37), 8), wig: 0.3 }] },
+    { ph: 3.3, r: 2.3, keys: [{ t: B('head') - 0.2, pts: UNDER(28, 23), wig: 0.3 }, { t: B('head') + 1.6, pts: [[27, 0, 28], [23, 14, 28], [16, 21, 26], [10, 19, 22], [5, 15, 20]], wig: 0.6, e: 'out' },
       { t: B('head') + 2.3, pts: BRIDGE, wig: 0.05, e: 'in' }, { t: B('sink'), pts: BRIDGE, wig: 0.05 }, { t: B('sink') + SINK, pts: UNDER(28, 23), wig: 0.3 }] },
     { ph: 4.2, r: 2.0, keys: [{ t: B('slam') - 0.8, pts: UNDER(34, -6), wig: 0.3 }, { t: B('slam') + 2.0, pts: [[34, -10, -6], [31, 6, -6], [30, 20, -5], [28, 32, -4], [25, 40, -3]], wig: 1.6, e: 'out' },
       { t: B('sink'), pts: [[34, -10, -6], [31, 6, -6], [30, 20, -5], [28, 32, -4], [25, 40, -3]], wig: 2.0 }, { t: B('sink') + SINK, pts: UNDER(34, -6), wig: 0.3 }] },
@@ -206,21 +206,21 @@ shot(L(19), { cam: [{ t: 0, pos: [11, 10, -21], look: [3.4, 8.2, -29], fov: 44 }
     keys: [{ t: 0, ...idle }, { t: 0.55, ...idle }, { t: B('grab') - L(19), RightArm: [-2.3, 0, 0.1], LeftArm: [-2.0, 0, -0.1] }, { t: B('grab') - L(19) + 0.5, RightArm: [-1.1, 0, -0.1], LeftArm: [-1.0, 0, 0.2], rotY: 0 },
       { t: 2.2, RightArm: [-1.1, 0, -0.1], LeftArm: [-1.0, 0, 0.2], rotY: PI }] } } });
 // up the tentacle
-const RUN0 = [3, 7.7, 20.3], PATH = [[0, 0], [5, 0.6], [10, 2.6], [14, 3.1], [16, 3.0]];
-const runKeys = from => PATH.map(([dz, dy], i) => ({ t: B('run') + i * 0.85 - from, z: dz, y: dy, Torso: [0.25, 0, 0], RightArm: [-1.4, 0, -0.1], LeftArm: [-0.8, 0, 0.6 + (i % 2) * 0.6], rotZ: i === 2 ? 0.15 : i === 3 ? -0.12 : 0, e: 'lin' }));
+const RUN0 = [3, 7.7, 20.3], PATH = [[0, 0, 0], [5, 0.9, -1.2], [10, 3.2, -3.7], [14, 3.7, -5.5], [16, 3.6, -6.4]];
+const runKeys = from => PATH.map(([dz, dy, dx], i) => ({ t: B('run') + i * 0.85 - from, z: dz, y: dy, x: dx, Torso: [0.25, 0, 0], RightArm: [-1.4, 0, -0.1], LeftArm: [-0.8, 0, 0.6 + (i % 2) * 0.6], rotZ: i === 2 ? 0.15 : i === 3 ? -0.12 : 0, e: 'lin' }));
 const runDef = from => ({ pos: RUN0, rotY: PI / 2, walk: { speed: 0, until: B('run') + 3.4 - from, cadence: 12, swing: 0.9 }, faces: [[0, 'fierce'], [B('run') + 1.7 - from, 'scared'], [B('run') + 2.2 - from, 'fierce']],
   keys: [{ t: -5, Torso: [0.25, 0, 0], RightArm: [-1.4, 0, -0.1] }, ...runKeys(from)] });
-shot(L(20), { cam: [{ t: 0, pos: [-4, 11.5, 25.5], look: [14, 10, 21.3], fov: 50 }, { t: 1.9, pos: [2, 12.5, 25.5], look: [18, 11, 21.3], fov: 50 }], actors: { hero: runDef(L(20)) } });
-shot(L(20) + 1.9, { aperture: 0, cam: [{ t: 0, pos: [12, 15, 6], look: [17, 10, 21], fov: 52 }, { t: 1.6, pos: [13, 15, 7], look: [18, 10, 21], fov: 52 }], actors: { hero: runDef(L(20) + 1.9) } });
+shot(L(20), { cam: [{ t: 0, pos: [-6, 13, 16], look: [12, 10, 23.5], fov: 50 }, { t: 1.9, pos: [0, 14, 16.5], look: [17, 11, 25.5], fov: 50 }], actors: { hero: runDef(L(20)) } });
+shot(L(20) + 1.9, { aperture: 0, cam: [{ t: 0, pos: [9, 16, 11], look: [16, 10.5, 25], fov: 52 }, { t: 1.6, pos: [10, 16, 12], look: [18, 10.5, 25.5], fov: 52 }], actors: { hero: runDef(L(20) + 1.9) } });
 // the stab
-const TOP = [19, 10.7, 21.3];
-shot(L(21), { aperture: 0, cam: [{ t: 0, pos: [13.5, 8.6, 14], look: [20, 10.5, 21.3], fov: 46 }, { t: B('stab') - L(21), pos: [14.5, 8.8, 15], look: [20.5, 10, 21.3], fov: 44 }],
+const TOP = [19, 11.3, 26.7], STAB_ROT = 2.48;   // standing on the tentacle beside the eye, facing it
+shot(L(21), { aperture: 0, cam: [{ t: 0, pos: [12, 11.5, 8.5], look: [22.3, 10.2, 25], fov: 54 }, { t: B('stab') - L(21), pos: [12.6, 11.3, 9.3], look: [22.3, 10, 24.6], fov: 52 }],
   shake: [{ t: B('stab') - L(21), dur: 0.5, amp: 0.15 }],
-  actors: { hero: { pos: TOP, rotY: PI / 2, faces: [[0, 'fierce']], keys: [{ t: 0, Torso: [0.1, 0, 0], RightArm: [-1.3, 0, -0.1], LeftArm: [-0.6, 0, 0.5] },
+  actors: { hero: { pos: TOP, rotY: STAB_ROT, faces: [[0, 'fierce']], keys: [{ t: 0, Torso: [0.1, 0, 0], RightArm: [-1.3, 0, -0.1], LeftArm: [-0.6, 0, 0.5] },
     { t: 1.1, Torso: [-0.15, 0, 0], RightArm: [-3.0, 0, 0.2], LeftArm: [-2.4, 0, -0.3], Head: [-0.15, 0, 0] },
     { t: B('stab') - L(21), Torso: [0.45, 0, 0], RightArm: [-1.1, 0, 0.1], LeftArm: [-1.2, 0, -0.2], Head: [0.1, 0, 0], z: 0.8, y: -0.3, e: 'in' }] } } });
-shot(B('stab') + 0.3, { aperture: 0, shake: [{ t: 0, dur: 0.8, amp: 0.25 }], cam: [{ t: 0, pos: [15, 12.5, 14], look: [22, 7.8, 21], fov: 44 }, { t: 1.4, pos: [14.5, 13, 13.5], look: [22, 7.8, 21], fov: 46 }],
-  actors: { hero: { pos: TOP, rotY: PI / 2, faces: [[0, 'fierce']], keys: [{ t: 0, Torso: [0.3, 0, 0], RightArm: [-1.2, 0, 0.1], LeftArm: [-1.2, 0, -0.2], z: 0.8, y: -0.3 }, { t: 0.8, Torso: [0.1, 0, 0], RightArm: [-0.4, 0, -0.3], LeftArm: [-0.4, 0, 0.3], z: -0.6, y: -0.3 }] } } });
+shot(B('stab') + 0.3, { aperture: 0, shake: [{ t: 0, dur: 0.8, amp: 0.25 }], cam: [{ t: 0, pos: [9, 14, 15], look: [22, 8.5, 23], fov: 50 }, { t: 1.4, pos: [8.5, 14.5, 14.5], look: [22, 8.5, 23], fov: 52 }],
+  actors: { hero: { pos: TOP, rotY: STAB_ROT, faces: [[0, 'fierce']], keys: [{ t: 0, Torso: [0.3, 0, 0], RightArm: [-1.2, 0, 0.1], LeftArm: [-1.2, 0, -0.2], z: 0.8, y: -0.3 }, { t: 0.8, Torso: [0.1, 0, 0], RightArm: [-0.4, 0, -0.3], LeftArm: [-0.4, 0, 0.3], z: -0.6, y: -0.3 }] } } });
 
 // ================= 7. THE SCREAM =================
 shot(L(22), { aperture: 0, wide: true, shake: [{ t: 0.1, dur: 2.0, amp: 0.6 }], cam: [{ t: 0, pos: [-30, 30, -22], look: [24, 8, 21], fov: 50 }, { t: 1.9, pos: [-28, 28, -18], look: [24, 8, 21], fov: 50 }],

@@ -26,3 +26,5 @@ finished 1080x1920 60 fps video is rendered on the Mac's GPU through the Claude 
 7. `bash finish.sh <new> <saved.mp4> <final.mp4>`
 
 Default voices: hero `am_fenrir` (speed 0.9, no pitch change). Villain `bm_lewis` (speed 0.82) with the `evil` effect.
+
+ElevenLabs: a speaker in `voices.json` can use `"engine": "elevenlabs"` with a `voice_id` (see `tools/narrate.py`). The key is never in the repo: in cloud sessions it is a Network secret for `api.elevenlabs.io` (header `xi-api-key`); elsewhere set `ELEVENLABS_API_KEY`. Results are cached per line in `films/<film>/voice/el_cache/`. Pick voices with `python3 tools/voice_samples.py --list` and `tools/voice_samples.py <dir> "line" Name1 Name2`.

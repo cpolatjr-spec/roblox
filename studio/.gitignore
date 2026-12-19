@@ -6,3 +6,5 @@ dist/
 out/
 films/*/voice/
 films/*/audio.wav
+blender/__pycache__/
+package-lock.json

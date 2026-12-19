@@ -1,0 +1,79 @@
+[
+ {
+  "i": 1,
+  "speaker": "H",
+  "text": "In my town, the sky is made of glass.",
+  "phonemes": "\u026an ma\u026a t\u02c8a\u028an, \u00f0\u0259 sk\u02c8a\u026a \u026az m\u02cce\u026ad \u028cv \u0261l\u02c8\u00e6s.",
+  "dur": 1.965
+ },
+ {
+  "i": 2,
+  "speaker": "H",
+  "text": "The evil Emperor sealed us in before I was born.",
+  "phonemes": "\u00f0\u026a \u02c8i\u02d0v\u0259l \u02c8\u025bmp\u025a\u0279\u025a s\u02c8i\u02d0ld \u02cc\u028cs \u026an b\u1d7bf\u02cc\u0254\u02d0\u0279 a\u026a w\u028cz b\u02c8\u0254\u02d0\u0279n.",
+  "dur": 2.882
+ },
+ {
+  "i": 3,
+  "speaker": "H",
+  "text": "Everyone told me to hide my glowing hand.",
+  "phonemes": "\u02c8\u025bv\u0279\u026aw\u02cc\u028cn t\u02c8o\u028ald m\u02cci\u02d0 t\u0259 h\u02c8a\u026ad ma\u026a \u0261l\u02c8o\u028a\u026a\u014b h\u02c8\u00e6nd.",
+  "dur": 2.372
+ },
+ {
+  "i": 4,
+  "speaker": "H",
+  "text": "Then one night, I touched the dome...",
+  "phonemes": "\u00f0\u02c8\u025bn w\u02c8\u028cn n\u02c8a\u026at, a\u026a t\u02c8\u028ct\u0283t \u00f0\u0259 d\u02c8o\u028am...",
+  "dur": 1.726
+ },
+ {
+  "i": 5,
+  "speaker": "H",
+  "text": "and the glass broke.",
+  "phonemes": "\u00e6nd \u00f0\u0259 \u0261l\u02c8\u00e6s b\u0279\u02c8o\u028ak.",
+  "dur": 0.97
+ },
+ {
+  "i": 6,
+  "speaker": "H",
+  "text": "By morning, his Dome Guards had found me.",
+  "phonemes": "ba\u026a m\u02c8\u0254\u02d0\u0279n\u026a\u014b, h\u026az d\u02c8o\u028am \u0261\u02c8\u0251\u02d0\u0279dz h\u00e6d f\u02c8a\u028and m\u02cci\u02d0.",
+  "dur": 2.19
+ },
+ {
+  "i": 7,
+  "speaker": "H",
+  "text": "One flash, and I was trapped in a bubble.",
+  "phonemes": "w\u02c8\u028cn fl\u02c8\u00e6\u0283, \u00e6nd a\u026a w\u028cz t\u0279\u02c8\u00e6pt \u026an \u0250 b\u02c8\u028cb\u0259l.",
+  "dur": 1.942
+ },
+ {
+  "i": 8,
+  "speaker": "H",
+  "text": "Which, for me... is just a door.",
+  "phonemes": "w\u02c8\u026at\u0283, f\u0254\u02d0\u0279 m\u02cci\u02d0... \u026az d\u0292\u02c8\u028cst \u0250 d\u02c8\u0254\u02d0\u0279.",
+  "dur": 1.701
+ },
+ {
+  "i": 9,
+  "speaker": "E",
+  "text": "Run all you like, little spark.",
+  "phonemes": "\u0279\u02c8\u028cn \u02c8\u0254\u02d0l ju\u02d0 l\u02c8a\u026ak, l\u02c8\u026at\u0259l sp\u02c8\u0251\u02d0k.",
+  "dur": 2.308
+ },
+ {
+  "i": 10,
+  "speaker": "E",
+  "text": "Every dome you break leads you straight to me.",
+  "phonemes": "\u02c8\u025bv\u0279\u026a d\u02c8\u0259\u028am ju\u02d0 b\u0279\u02c8e\u026ak l\u02c8i\u02d0dz ju\u02d0 st\u0279\u02c8e\u026at t\u0259 m\u02cci\u02d0.",
+  "dur": 2.909
+ },
+ {
+  "i": 11,
+  "speaker": "H",
+  "text": "Good. Because I'm coming for his.",
+  "phonemes": "\u0261\u02c8\u028ad. b\u026ak\u02c8\u028cz a\u026am k\u02c8\u028cm\u026a\u014b f\u0254\u02d0\u0279 h\u02c8\u026az.",
+  "dur": 1.666
+ }
+]

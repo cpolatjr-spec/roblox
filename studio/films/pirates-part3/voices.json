@@ -1,0 +1,42 @@
+{
+ "H": {
+  "voice": "am_fenrir",
+  "speed": 0.9,
+  "lang": "en-us",
+  "fx": "none"
+ },
+ "E": {
+  "voice": "bm_lewis",
+  "speed": 0.7,
+  "lang": "en-gb",
+  "fx": "eerie"
+ },
+ "fixes": {
+  "lˈaɪvz": "lˈɪvz",
+  "jˈuːzd tə": "jˈuːst tə",
+  "stˈɜːn": "stˈɜːɹn",
+  " wɜː ": " wɜːɹ ",
+  "sˈɜːfɪs": "sˈɜːɹfɪs",
+  "wˈɒn kˈaptɪn": "wˈʌn kˈaptɪn",
+  "wˈɜːld": "wˈɜːɹld",
+  "fˈɜːst": "fˈɜːɹst",
+  "sˈɜːpənt": "sˈɜːɹpənt",
+  "tˈɜːnd": "tˈɜːɹnd",
+  "wˈɜːd": "wˈɜːɹd",
+  "wˈɜːlpuːl": "wˈɜːɹlpuːl",
+  "bˈɜːnɪŋ": "bˈɜːɹnɪŋ",
+  "tˈɜːn ": "tˈɜːɹn ",
+  "sˈɔltboʊn": "sˈɔːltbˌoʊn"
+ },
+ "X": {
+  "voice": "am_fenrir",
+  "speed": 0.62,
+  "lang": "en-us",
+  "fx": "emperor",
+  "double": {
+   "voice": "bm_lewis",
+   "lang": "en-gb",
+   "speed": 0.62
+  }
+ }
+}

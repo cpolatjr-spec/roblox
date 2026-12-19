@@ -1,0 +1,18 @@
+{
+ "H": {
+  "voice": "am_fenrir",
+  "speed": 0.9,
+  "lang": "en-us",
+  "fx": "none"
+ },
+ "E": {
+  "voice": "bm_lewis",
+  "speed": 0.82,
+  "lang": "en-gb",
+  "fx": "evil"
+ },
+ "fixes": {
+  "lˈaɪvz": "lˈɪvz",
+  "jˈuːzd tə": "jˈuːst tə"
+ }
+}

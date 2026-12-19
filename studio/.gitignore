@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+models/
+assets/
+dist/
+out/
+films/*/voice/
+films/*/audio.wav

@@ -256,8 +256,12 @@ def hiss(buf, t0, ln, g=0.1):
 
 def fire(buf, t0, ln, g=0.2):
     n = int(ln * SR); tt = np.linspace(0, 1, n)
-    x = lp(rng.standard_normal(n), 800) * 0.6 + hp(rng.standard_normal(n), 2000) * (rng.random(n) > 0.995) * 3
+    x = lp(rng.standard_normal(n), 700) * 0.6                                                 # soft roar of the flames
     place(buf, x * np.clip(tt * 8, 0, 1) * np.clip((1 - tt) * 6, 0, 1) * g, t0)
+    tk = t0 + 0.3                                                                           # gentle wood pops, a few per second
+    while tk < t0 + ln - 0.5:
+        place(buf, bp(rng.standard_normal(int(0.012 * SR)), 600, 2500) * np.hanning(int(0.012 * SR)) * g * rng.uniform(0.15, 0.4), tk)
+        tk += rng.exponential(0.35)
 
 
 def zap(buf, t0, g=0.08):

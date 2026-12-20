@@ -1,0 +1,394 @@
+[
+ {
+  "i": 1,
+  "speaker": "H",
+  "text": "This morning I was normal size. By lunch, a garden ant was taller than me.",
+  "dur": 3.747,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 2,
+  "speaker": "H",
+  "text": "It started with my neighbour, Mr. Grubbs. Weird guy. Always smiling. Always spraying his roses with a shiny green bottle.",
+  "dur": 5.543,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 3,
+  "speaker": "H",
+  "text": "That morning, he leaned over the fence and said, \"Want to try my miracle plant spray?\"",
+  "dur": 3.337,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 4,
+  "speaker": "H",
+  "text": "Before I could answer... psssht. Right in my face.",
+  "dur": 2.195,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 5,
+  "speaker": "H",
+  "text": "The world exploded upward.",
+  "dur": 1.325,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 6,
+  "speaker": "H",
+  "text": "The fence shot into the sky. The grass grew into a forest. My own house turned into a mountain.",
+  "dur": 4.159,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 7,
+  "speaker": "H",
+  "text": "I was the size of a grape seed. Standing in my own backyard.",
+  "dur": 2.778,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 8,
+  "speaker": "H",
+  "text": "And above me, Mr. Grubbs leaned down, his giant face blocking out the sun.",
+  "dur": 3.546,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 9,
+  "speaker": "E",
+  "text": "Oh dear. Looks like you've gotten a little... small.",
+  "phonemes": "\u02c8\u0259\u028a d\u02c8i\u0259. l\u02c8\u028aks l\u02c8a\u026ak ju\u02d0v \u0261\u02c8\u0252t\u0259n \u0250 l\u02c8\u026at\u0259l... sm\u02c8\u0254\u02d0l.",
+  "dur": 3.339
+ },
+ {
+  "i": 10,
+  "speaker": "H",
+  "text": "He laughed, and walked away, clicking the nozzle on his bottle.",
+  "dur": 2.707,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 11,
+  "speaker": "H",
+  "text": "I had to get home. My house was only twenty steps away. For a grape seed, that's two miles.",
+  "dur": 4.011,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 12,
+  "speaker": "H",
+  "text": "The grass was a jungle of green towers, swaying and creaking in the wind.",
+  "dur": 3.478,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 13,
+  "speaker": "H",
+  "text": "Dew drops hung from every blade, big as boulders, each one shining with a tiny rainbow inside.",
+  "dur": 4.619,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 14,
+  "speaker": "H",
+  "text": "A ladybug the size of a car crawled past me. A grasshopper launched over my head like a jet.",
+  "dur": 3.975,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 15,
+  "speaker": "H",
+  "text": "I almost walked into a spider web, shining like a silver trampoline. And in the middle, eight black eyes were watching me.",
+  "dur": 5.059,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 16,
+  "speaker": "H",
+  "text": "I backed away very, very slowly.",
+  "dur": 1.997,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 17,
+  "speaker": "H",
+  "text": "Then the ground started to shake. Boom. Boom. Boom.",
+  "dur": 3.155,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 18,
+  "speaker": "H",
+  "text": "An ant army. Hundreds of them, marching in a line, carrying crumbs bigger than cars.",
+  "dur": 4.191,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 19,
+  "speaker": "H",
+  "text": "One ant stopped. Turned. And looked right at me.",
+  "dur": 2.188,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 20,
+  "speaker": "H",
+  "text": "I froze. It sniffed my shoe... then lifted me up and put me on top of its crumb, like I was part of the lunch.",
+  "dur": 4.439,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 21,
+  "speaker": "H",
+  "text": "I rode the ant highway halfway across the lawn, then jumped off before the anthill swallowed me.",
+  "dur": 3.868,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 22,
+  "speaker": "H",
+  "text": "Then I heard a hiss. Click. Ch-ch-ch-ch.",
+  "dur": 1.848,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 23,
+  "speaker": "H",
+  "text": "The sprinklers.",
+  "dur": 0.854,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 24,
+  "speaker": "H",
+  "text": "Water came down like a waterfall, flooding the grass into a roaring river.",
+  "dur": 3.129,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 25,
+  "speaker": "H",
+  "text": "I grabbed a falling leaf, jumped on it, and rode the flood like a surfboard.",
+  "dur": 3.173,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 26,
+  "speaker": "H",
+  "text": "Past giant pebbles. Under dragonflies buzzing over the water like helicopters. Past a drowning beetle that I pulled onto my leaf.",
+  "dur": 5.269,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 27,
+  "speaker": "H",
+  "text": "Then a frog rose out of the water in front of us, mouth wide open, tongue flying straight at me.",
+  "dur": 4.336,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 28,
+  "speaker": "H",
+  "text": "The beetle buzzed its wings and lifted us both into the air, and the tongue slapped the empty leaf.",
+  "dur": 3.752,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 29,
+  "speaker": "H",
+  "text": "We landed on the patio. Soaking wet. Alive.",
+  "dur": 2.336,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 30,
+  "speaker": "H",
+  "text": "And that's when I saw the cat.",
+  "dur": 1.298,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 31,
+  "speaker": "H",
+  "text": "Mr. Whiskers. My family's cat. Usually he's fluffy and lazy.",
+  "dur": 2.946,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 32,
+  "speaker": "H",
+  "text": "But from down here, he was a striped monster with eyes like two green moons.",
+  "dur": 3.226,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 33,
+  "speaker": "H",
+  "text": "He lowered his head. His tail twitched. His butt wiggled.",
+  "dur": 2.569,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 34,
+  "speaker": "H",
+  "text": "I ran. The beetle flew. And a giant paw slammed down right behind me.",
+  "dur": 3.344,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 35,
+  "speaker": "H",
+  "text": "I dove into a crack in the patio stones, and his claws scraped the stone an inch from my face.",
+  "dur": 4.211,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 36,
+  "speaker": "H",
+  "text": "Then I saw it, through the crack in the stones. Mr. Grubbs's garage door. Open.",
+  "dur": 3.894,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 37,
+  "speaker": "H",
+  "text": "Inside, there were jars. Rows and rows of glass jars.",
+  "dur": 3.274,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 38,
+  "speaker": "H",
+  "text": "And inside every jar was a tiny person. My neighbours. The mailman. The ice cream lady.",
+  "dur": 4.191,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 39,
+  "speaker": "H",
+  "text": "The whole street. Shrunk.",
+  "dur": 1.603,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 40,
+  "speaker": "H",
+  "text": "On the wall was a map of our neighbourhood, and every house had a big red X on it.",
+  "dur": 3.737,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 41,
+  "speaker": "H",
+  "text": "Mine was the last one without an X.",
+  "dur": 1.801,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 42,
+  "speaker": "E",
+  "text": "Every house on this street will be mine. And you, my little friend, are the last one.",
+  "phonemes": "\u02c8\u025bv\u0279\u026a h\u02c8a\u028as \u02cc\u0252n \u00f0\u026as st\u0279\u02c8i\u02d0t w\u026al bi\u02d0 m\u02c8a\u026an. and ju\u02d0, ma\u026a l\u02c8\u026at\u0259l f\u0279\u02c8\u025bnd, \u0251\u02d0 \u00f0\u0259 l\u02c8ast w\u02cc\u0252n.",
+  "dur": 6.015
+ },
+ {
+  "i": 43,
+  "speaker": "H",
+  "text": "He picked up his spray bottle. And I saw a tiny switch on the nozzle. Shrink... and Grow.",
+  "dur": 4.02,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 44,
+  "speaker": "H",
+  "text": "He reached for me with giant fingers. I ran up his sleeve, all the way to his shoulder.",
+  "dur": 3.501,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 45,
+  "speaker": "H",
+  "text": "He spun around, slapping at his neck, knocking jars off the shelves.",
+  "dur": 3.115,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 46,
+  "speaker": "H",
+  "text": "I jumped onto the bottle, wrapped both arms around the nozzle switch... and pushed it with everything I had.",
+  "dur": 4.249,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 47,
+  "speaker": "H",
+  "text": "Click. Grow.",
+  "dur": 1.095,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 48,
+  "speaker": "H",
+  "text": "Mr. Grubbs squeezed the trigger. And the spray hit me, full blast.",
+  "dur": 3.084,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 49,
+  "speaker": "H",
+  "text": "I shot up like a rocket. Bigger. Bigger. Normal size.",
+  "dur": 2.998,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 50,
+  "speaker": "H",
+  "text": "I grabbed the bottle out of his hands, flipped it back to Shrink, and gave him one spray.",
+  "dur": 3.537,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 51,
+  "speaker": "H",
+  "text": "Psssht.",
+  "dur": 0.664,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 52,
+  "speaker": "H",
+  "text": "Now Mr. Grubbs was the size of a grape seed, shouting in a voice like a mosquito.",
+  "dur": 3.546,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 53,
+  "speaker": "H",
+  "text": "I sprayed Grow on every jar, and one by one, the whole street popped back to normal, cheering.",
+  "dur": 3.991,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 54,
+  "speaker": "H",
+  "text": "And Mr. Grubbs? He lives in a jar on my shelf now.",
+  "dur": 2.818,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 55,
+  "speaker": "H",
+  "text": "Mr. Whiskers watches him every single day.",
+  "dur": 2.087,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 56,
+  "speaker": "H",
+  "text": "And the beetle that saved me? He lives in my garden now. Biggest rose in the yard. All his.",
+  "dur": 4.082,
+  "voice": "elevenlabs-adam"
+ }
+]

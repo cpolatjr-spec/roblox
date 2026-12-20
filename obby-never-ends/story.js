@@ -122,7 +122,7 @@ shot(L(10), { frame: { on: 'pip', yaw: 0.9, pad: 1.0, fov: 36 }, aperture: 0.002
 const HB = [0.4, BR1.y, 17.5], PB = [-0.6, BR1.y, 15.5];
 shot(L(11), { frame: { on: ['hero', 'pip'], side: false, yaw: PI + 0.45, pitch: 0.3, pad: 5, fov: 50, bias: 0.3 }, aperture: 0, wide: true, bloom: 0.7, camEase: 'sin', cam: cam(B('void') - L(11), [[-15, 74, 4], [0, 67, 38]], [[-12, 73, 8], [0, 67, 42]], 50, 48),
   actors: { hero: A(HB, 0, idle, [[0, 'determined']]), pip: A(PB, 0.2, idle, [[0, 'worried']]) } });
-shot(B('void'), { aperture: 0, bloom: 0.7, camEase: 'sin', cam: cam(L(12) - B('void'), [[6, 72, 30], [0, 52, 50]], [[5, 71, 32], [0, 46, 52]], 52, 56), actors: {} });
+shot(B('void'), { aperture: 0, bloom: 0.7, camEase: 'sin', cam: cam(L(12) - B('void'), [[3, 75, 38], [0.5, 52, 60]], [[2.6, 74, 40], [0.5, 48, 62]], 55, 55), actors: {} });
 
 // ================= 12. JUMP. DUCK. JUMP. =================
 { const t0 = L(12), j1 = B('j1') - t0, du = B('duck') - t0, j2 = B('j2') - t0;
@@ -215,7 +215,7 @@ shot(L(27), { frame: { on: ['hero', 'pip'], yawW: -1.9, side: false, pitch: 0.2,
   actors: { hero: A(HS, 0, [{ t: 0, ...idle }, { t: B('smash') - L(27) + 0.1, ...SCARED }], [[0, 'determined'], [B('smash') - L(27), 'shocked']], { track: [[0, ...HS], [B('smash') - L(27), HS[0], HS[1], 174], [B('smash') - L(27) + 0.5, HS[0], HS[1], 172.5]] }),
     pip: A(PS, 0, [{ t: 0, ...idle }, { t: B('smash') - L(27) + 0.1, ...SCARED }], [[0, 'worried'], [B('smash') - L(27), 'scared']]) } });
 const H3 = [0.3, PATH3.y, 181.5];
-shot(L(28), { frame: { on: 'hero', yaw: -0.5, pad: 1.2, fov: 36 }, set: 'storm', aperture: 0.0018, focus: 'hero', bloom: 0.6, camEase: 'sin', cam: cam(B('go') - L(28), [[-2.6, 104.6, 183.6], [0.3, 104.4, 181.5]], [[-2.2, 104.5, 183.2], [0.3, 104.5, 181.5]], 36, 30),
+shot(L(28), { frame: { on: 'hero', yaw: 0.5, pitch: 0.15, pad: 1.4, fov: 38 }, bloomT: 4, set: 'storm', aperture: 0.0018, focus: 'hero', bloom: 0.6, camEase: 'sin', cam: cam(B('go') - L(28), [[-2.6, 104.6, 183.6], [0.3, 104.4, 181.5]], [[-2.2, 104.5, 183.2], [0.3, 104.5, 181.5]], 36, 30),
   actors: { hero: A(H3, 0, [{ t: 0, ...CROUCH, Head: [-0.4, 0, 0] }], [[0, 'determined']], { extra(t, p) { p.Head[1] = Math.sin(t * 1.9 * 1) * 0.3; } }), pip: A([-0.6, PATH3.y, 179.5], 0, CROUCH, [[0, 'scared']]) } });
 { const t0 = B('go'), ts = B('slid') - t0, tj = B('jumped') - t0, tm = B('missed') - t0;
   const tr = [[0, ...H3], [ts - 0.2, 0.3, PATH3.y, 184], [ts + 0.4, 0.3, PATH3.y, 189], [tj - 0.25, 0.3, PATH3.y, 197], [tj + 0.35, 0.3, PATH3.y, 203, 4.6], [tm, 0.3, PATH3.y, 214], [L(30) - t0, 0.3, PATH3.y, 220], [L(31) - t0, 0.3, PATH3.y, 228]];
@@ -299,8 +299,8 @@ const TOP = [TOWER.x, TOWER.top, TOWER.z], POLE = [TOWER.x - 0.9, TOWER.top, TOW
   const heroTop2 = { ...heroTop, rotY: PI, prop: 'mflag', propFrom: tp + 0.12, propArm: 'RightArm', propRot: [0, 0, 0] };
   shot(t0, { frame: { on: 'hero', yawW: 2.4, pitch: 0.35, pad: 4, fov: 48 }, bloomT: 4, aperture: 0, bloom: 1.1, camEase: 'sin', cam: cam(tw - 0.2, [[TOWER.x + 16, TOWER.top + 5, TOWER.z - 18], [TOWER.x, TOWER.top + 4, TOWER.z]], [[TOWER.x + 13, TOWER.top + 6, TOWER.z - 15], [TOWER.x, TOWER.top + 5, TOWER.z]], 50, 48),
     actors: { hero: { ...heroTop, rotY: (lt) => lt < tj ? yaw(s0, POLE) : PI } } });
-  shot(t0 + tw - 0.2, { frame: { on: 'hero', yaw: 0.6, pitch: 0.5, pad: 1.6, fov: 40 }, bloomT: 4, aperture: 0.0016, focus: 'hero', bloom: 1.2, camEase: 'sin', cam: cam(tp - tw + 0.2, [[POLE[0] + 1.8, POLE[1] + 4.6, POLE[2] - 3.8], [POLE[0], POLE[1] + 4.6, POLE[2] + 1]], [[POLE[0] + 1.6, POLE[1] + 4.2, POLE[2] - 3.4], [POLE[0], POLE[1] + 4.4, POLE[2] + 1]], 40, 36),
-    actors: { hero: { ...heroTop, rotY: PI } } });
+  shot(t0 + tw - 0.2, { frame: { on: 'hero', yaw: 0.6, pitch: 0.35, pad: 1.8, fov: 42 }, bloomT: 4, aperture: 0.0016, focus: 'hero', bloom: 1.2, camEase: 'sin', cam: cam(tp - tw + 0.2, [[POLE[0] + 1.8, POLE[1] + 4.6, POLE[2] - 3.8], [POLE[0], POLE[1] + 4.6, POLE[2] + 1]], [[POLE[0] + 1.6, POLE[1] + 4.2, POLE[2] - 3.4], [POLE[0], POLE[1] + 4.4, POLE[2] + 1]], 40, 36),
+    actors: { hero: { ...heroTop, rotY: PI, keys: heroTop.keys.map(k => ({ ...k, t: k.t - tw + 0.2 })), faces: heroTop.faces.map(([t, f]) => [t - tw + 0.2, f]), track: heroTop.track.map(([t, ...r]) => [t - tw + 0.2, ...r]) } } });
   shot(t0 + tp, { aperture: 0, bloom: 1.4, camEase: 'sin', shakeAmp: 0.6, cam: cam(L(43) - t0 - tp, [[POLE[0] + 3.5, POLE[1] + 1.2, POLE[2] - 7.5], [POLE[0], POLE[1] + 6, POLE[2] + 1.6]], [[POLE[0] + 4, POLE[1] + 0.8, POLE[2] - 8.5], [POLE[0], POLE[1] + 7, POLE[2] + 1.6]], 50, 52),
     actors: { hero: { ...heroTop2, keys: heroTop.keys.map(k => ({ ...k, t: k.t - tp })), faces: [[0, 'fierce'], [0.3, 'cheer']], propFrom: 0.12, track: [[0, POLE[0], POLE[1], POLE[2] + 1.6]] } } });
   const heroHold = { ...heroTop2, track: [[0, POLE[0], POLE[1], POLE[2] + 1.6]], keys: [{ t: 0, ...idle, LeftArm: [-3.0, 0, -0.2], RightArm: [-3.0, 0, 0.2], Torso: [-0.2, 0, 0], Head: [-0.3, 0, 0] }], faces: [[0, 'cheer']], propFrom: 0, extra: cheerX };
@@ -345,9 +345,9 @@ const BED = R(-7, 3.1, 3);
   shot(L(50), { set: 'room', tilesBack: true, screen: 'victory', screenT0: Wd(49, 'one'), aperture: 0, bloom: 1.0, camEase: 'sin', cam: cam(L(51) - L(50), [R(2, 7.0, 2.4), R(2, 7.0, 9.8)], [R(2, 7.0, 3.2), R(2, 7.0, 9.8)], 46, 46), actors: {} });
   shot(L(51), { set: 'room', tilesBack: true, screen: 'victory', screenT0: Wd(49, 'one'), aperture: 0.0016, focus: R(2, 7, 9.6), camEase: 'sin', cam: cam(B('goneI') - L(51), [R(4.4, 10.0, 0.5), R(2, 7.0, 9.6)], [R(3.8, 9.4, 2.0), R(2, 7.0, 9.6)], 40, 38),
     actors: { hero: A(CHAIR, 0, [{ t: 0, ...SIT, LeftArm: [-0.4, 0, 0.3], RightArm: [-0.4, 0, -0.3] }], [[0, 'happy']]), pip: A(R(-0.8, 0, 3.5), 0.4, idle, [[0, 'happy']], { pale: 0 }) } });
-  shot(B('goneI'), { frame: { on: ['hero', 'pip'], pad: 2, fov: 50, pitch: 0.15 }, exposure: 1.5, set: 'room', tilesBack: true, screen: 'gone', aperture: 0.0012, focus: 'hero', camEase: 'sin', cam: cam(DURATION - B('goneI'), [R(-1.0, 8.0, 12.5 - 4.5), R(1.0, 5.6, 4.0)], [R(-3.5, 10.5, 9.0 - 2), R(0.6, 5.0, 3.2)], 50, 56),
-    actors: { hero: A([CHAIR[0] - 0.6, CHAIR[1], CHAIR[2] - 1.2], PI + 0.4, [{ t: 0, ...idle }, { t: 0.6, ...idle, RightArm: [-2.6, 0, -0.6] }, { t: 0.9, ...idle, RightArm: [-2.2, 0.6, -0.2] }, { t: 1.4, ...CHEER }], [[0, 'happy'], [0.9, 'cheer']], { extra: (t, p, i) => { if (t > 1.4) cheerX(t, p, i); } }),
-      pip: A(R(-0.9, 0, 2.3), PI - 0.7, [{ t: 0, ...idle }, { t: 0.6, ...idle, LeftArm: [-2.6, 0, 0.6] }, { t: 0.9, ...idle, LeftArm: [-2.2, -0.6, 0.2] }, { t: 1.4, ...CHEER }], [[0, 'happy'], [0.9, 'laughcry']], { pale: 0, extra: (t, p, i) => { if (t > 1.4) cheerX(t, p, i + 1); } }) } }); }
+  shot(B('goneI'), { frame: { on: ['hero', 'pip'], yawW: PI, side: false, pad: 1.8, fov: 48, pitch: 0.12 }, exposure: 1.5, set: 'room', tilesBack: true, screen: 'gone', aperture: 0.0012, focus: 'hero', camEase: 'sin', cam: cam(DURATION - B('goneI'), [R(-1.0, 8.0, 12.5 - 4.5), R(1.0, 5.6, 4.0)], [R(-3.5, 10.5, 9.0 - 2), R(0.6, 5.0, 3.2)], 50, 56),
+    actors: { hero: A(R(4.4, 0, 1.6), PI + 0.25, [{ t: 0, ...idle }, { t: 0.6, ...idle, RightArm: [-2.6, 0, -0.6] }, { t: 0.9, ...idle, RightArm: [-2.2, 0.6, -0.2] }, { t: 1.4, ...CHEER }], [[0, 'happy'], [0.9, 'cheer']], { extra: (t, p, i) => { if (t > 1.4) cheerX(t, p, i); } }),
+      pip: A(R(-0.6, 0, 1.6), PI - 0.25, [{ t: 0, ...idle }, { t: 0.6, ...idle, LeftArm: [-2.6, 0, 0.6] }, { t: 0.9, ...idle, LeftArm: [-2.2, -0.6, 0.2] }, { t: 1.4, ...CHEER }], [[0, 'happy'], [0.9, 'laughcry']], { pale: 0, extra: (t, p, i) => { if (t > 1.4) cheerX(t, p, i + 1); } }) } }); }
 
 // ---------------- timing for the world and effects ----------------
 export function palePip(t) {

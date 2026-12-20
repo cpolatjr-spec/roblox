@@ -175,13 +175,23 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
   // ---------------- post ----------------
   const target = new THREE.WebGLRenderTarget(width, height, { type: THREE.HalfFloatType, samples: 4 });
   const composer = new EffectComposer(renderer, target);
+  const sanitize = () => new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
+      bool bad(vec3 c) { return c.r != c.r || c.g != c.g || c.b != c.b || max(c.r, max(c.g, c.b)) > 6e4; }
+      void main() { vec3 c = texture2D(tDiffuse, vUv).rgb;
+        if (bad(c)) { vec2 tx = 1.0 / vec2(textureSize(tDiffuse, 0)); vec3 sum = vec3(0.0); float n = 0.0;
+          for (int i = 1; i <= 4; i++) { float r = float(i * i); vec3 a = texture2D(tDiffuse, vUv + vec2(r, 0.0) * tx).rgb, b = texture2D(tDiffuse, vUv - vec2(r, 0.0) * tx).rgb, e = texture2D(tDiffuse, vUv + vec2(0.0, r) * tx).rgb, f = texture2D(tDiffuse, vUv - vec2(0.0, r) * tx).rgb;
+            if (!bad(a)) { sum += min(a, vec3(64.0)); n += 1.0; } if (!bad(b)) { sum += min(b, vec3(64.0)); n += 1.0; } if (!bad(e)) { sum += min(e, vec3(64.0)); n += 1.0; } if (!bad(f)) { sum += min(f, vec3(64.0)); n += 1.0; } }
+          c = n > 0.0 ? sum / n : vec3(8.0); }
+        gl_FragColor = vec4(min(c, vec3(64.0)), 1.0); }` });
   composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(sanitize());
   const gtao = new GTAOPass(scene, camera, width, height);
   gtao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.5, thickness: 1.5, scale: 1.2, samples: 16 });
   gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 3, rings: 2, samples: 16 });
   gtao.blendIntensity = 0.6; composer.addPass(gtao);
   { const r0 = gtao.render.bind(gtao); gtao.render = (...a) => { const hid = []; scene.traverse(o => { if (o.visible && (o.isSprite || o.isPoints || o.isLine || (o.isMesh && o.material && (o.material.depthWrite === false || o.material.isShaderMaterial)))) { o.visible = false; hid.push(o); } }); r0(...a); for (const o of hid) o.visible = true; }; }
-  const bokeh = new BokehPass(scene, camera, { focus: 14, aperture: 0.0008, maxblur: 0.0035 }); composer.addPass(bokeh);
+  const bokeh = new BokehPass(scene, camera, { focus: 14, aperture: 0.0008, maxblur: 0.0035 }); composer.addPass(bokeh); composer.addPass(sanitize());
   const bloom = new UnrealBloomPass(new THREE.Vector2(width, height), 0.4, 0.45, 0.9); composer.addPass(bloom);
   composer.addPass(new OutputPass());
   const grade = new ShaderPass({
@@ -196,7 +206,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
         c.rgb *= mix(1.0 - amount, 1.0, smoothstep(0.95, 0.25, length(d)));
         c.rgb = mix(vec3(dot(c.rgb, vec3(0.299,0.587,0.114))), c.rgb, sat) * tint;
         c.rgb = mix(c.rgb, flashCol, flash); c.rgb *= 1.0 - fade;
-        gl_FragColor = c; }`,
+        gl_FragColor = vec4(c.rgb, 1.0); }`,
   });
   composer.addPass(grade);
 
@@ -398,9 +408,18 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     grade.uniforms.amount.value = S.vig;
 
     composer.render();
-    out.drawImage(glCanvas, 0, 0, outCanvas.width, outCanvas.height);
+    // wait for the GPU, copy, check the copy is not empty, retry (frozen/black frames on the Mac GPU)
+    const gl = renderer.getContext(); gl.finish();
+    for (let k = 0; k < 4; k++) {
+      out.globalAlpha = 1; out.fillStyle = '#000'; out.fillRect(0, 0, outCanvas.width, outCanvas.height); out.drawImage(glCanvas, 0, 0, outCanvas.width, outCanvas.height);
+      const W = outCanvas.width, H = outCanvas.height; let sum = 0;
+      for (const [fx, fy] of [[0.5, 0.2], [0.2, 0.8], [0.8, 0.5], [0.5, 0.95]]) { const p = out.getImageData(Math.floor(W * fx), Math.floor(H * fy), 1, 1).data; sum += p[0] + p[1] + p[2]; }
+      if (sum > 0 || t < 0.9 || t > BT.end) break;
+      gl.finish(); composer.render(); gl.finish();
+    }
     if (captions) drawCaption(t);
     drawCard(t);
+    out.getImageData(0, 0, 1, 1);   // sync point before the recorder takes the frame
   }
 
   return { renderAt, setSize, duration: STORY.DURATION, renderer, dbg: { STORY, scene, camera, world, fx, actors, bloom, bokeh, gtao, renderer, grade, THREE } };

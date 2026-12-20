@@ -152,6 +152,8 @@ export function buildFx({ scene, world, tm, std, glowTex, softTex }) {
     for (const s of [-1, 1]) { const E = grp(up, s * 8.5, 7, 4); mesh(new THREE.SphereGeometry(4.6, 24, 18), fm, E); eye(E, 0, 1.2, 1.6, 3.6, '#101010', '#e8b830').rotation.y = s * 0.35; }
     const jaw = grp(B, 0, 15.5, 6); const lj = mesh(new THREE.SphereGeometry(1, 32, 18, 0, 2 * PI, PI / 2, PI / 2), belly, jaw, 0, 0, 2); lj.scale.set(14.5, 6, 13.5);
     mesh(new THREE.CircleGeometry(1, 28).rotateX(-PI / 2), std('#a83040', { side: THREE.DoubleSide }), jaw, 0, 0.1, 2).scale.set(13.5, 1, 12.5);
+    // dark mouth cavity between the jaws (else the green body shows through the open mouth)
+    mesh(new THREE.SphereGeometry(1, 28, 18), std('#4a0c18', { roughness: 0.7 }), B, 0, 15.6, 7).scale.set(12.5, 5.5, 11);
     // tongue: a pink tube from the mouth to a target, with a sticky tip
     const tongueM = new THREE.MeshPhysicalMaterial({ color: '#f06a8a', roughness: 0.25, clearcoat: 1 });
     const tongue = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 2.6, 1, 14, 1).translate(0, 0.5, 0).rotateX(PI / 2), tongueM); tongue.castShadow = true; FX.add(tongue);

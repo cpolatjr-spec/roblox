@@ -338,7 +338,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     if (shk > 0) { tmp.x += Math.sin(t * 61) * shk; tmp.y += Math.cos(t * 53) * shk * 0.7; look.x += Math.sin(t * 47) * shk * 0.6; look.y += Math.cos(t * 41) * shk * 0.5; }
     camera.position.copy(tmp); camera.up.set(0, 1, 0); camera.lookAt(look);
     if (shot.roll) camera.rotateZ(typeof shot.roll === 'number' ? shot.roll : lerp(shot.roll[0], shot.roll[1], ramp(lt, 0, shot.to - shot.from)));
-    camera.fov = cam.fov; camera.near = shot.near ?? 0.15; camera.far = shot.far ?? 12000;
+    camera.fov = cam.fov; camera.near = shot.near ?? Math.min(1, Math.max(0.15, tmp.distanceTo(look) * 0.04)); /* far looks: more depth precision, no z-fighting on far windows */ camera.far = shot.far ?? 12000;
     { const co = typeof window !== 'undefined' && window.__camOverride; if (co) { camera.position.set(...co.pos); camera.lookAt(...co.look); camera.fov = co.fov || camera.fov; } }
     camera.updateProjectionMatrix();
     world.U.proj.value = height / (2 * Math.tan(camera.fov * PI / 360));

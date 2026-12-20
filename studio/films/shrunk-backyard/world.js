@@ -205,8 +205,8 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
     // windows with frames, sills, curtains; a back door with steps
     const glassM = new THREE.MeshStandardMaterial({ color: '#2a3c52', roughness: 0.05, metalness: 0.6, envMapIntensity: 1.5 });
     const frameM = std('#ffffff', { roughness: 0.5 }), curtM = tm('canvas', '#e8b04a');
-    const win = (x, y, ww, hh) => { mesh(new THREE.BoxGeometry(ww + 12, hh + 12, 6), frameM, HSE, x, y, HOUSE.z - 3); mesh(new THREE.BoxGeometry(ww, hh, 4), glassM, HSE, x, y, HOUSE.z - 5.5);
-      mesh(new THREE.BoxGeometry(4, hh, 5), frameM, HSE, x, y, HOUSE.z - 7); mesh(new THREE.BoxGeometry(ww, 4, 5), frameM, HSE, x, y, HOUSE.z - 7);
+    const win = (x, y, ww, hh) => { mesh(new THREE.BoxGeometry(ww + 12, hh + 12, 6), frameM, HSE, x, y, HOUSE.z - 3); mesh(new THREE.BoxGeometry(ww, hh, 4), glassM, HSE, x, y, HOUSE.z - 7);
+      mesh(new THREE.BoxGeometry(4, hh, 4), frameM, HSE, x, y, HOUSE.z - 11); mesh(new THREE.BoxGeometry(ww, 4, 4), frameM, HSE, x, y, HOUSE.z - 11.5);
       mesh(new THREE.BoxGeometry(ww + 24, 6, 14), frameM, HSE, x, y - hh / 2 - 8, HOUSE.z - 7);
       for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(ww * 0.22, hh * 0.9, 2), curtM, HSE, x + s * ww * 0.36, y + 2, HOUSE.z - 3.5); };
     win(-40, 190, 90, 110); win(380, 190, 110, 110); win(80, 340, 80, 80); win(260, 340, 80, 80); win(450, 340, 80, 80);

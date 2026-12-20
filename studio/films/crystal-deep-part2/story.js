@@ -82,9 +82,9 @@ shot(0, { ...balc, aperture: 0.0009, focus: 'baron', camEase: 'sin', cam: cam(B(
 
 // ================= 2. THREE DAYS IN THE TUNNELS =================
 const tunRun = (x, z0, z1, dur, i, extra = {}) => ({ pos: [x, 0, z0], rotY: 0, ...MOOD.run, path: { p: [x, 0, z1], from: 0, to: dur, e: 'lin' }, idx: i, ...extra });
-shot(L(2), { set: 'tunnel', aperture: 0, cam: cam(3.2, [[TX + 0.5, 3.4, 16], [TX, 3, -10]], [[TX + 0.3, 3.6, 18], [TX, 3, -6]], 50, 50),
+shot(L(2), { set: 'tunnel', aperture: 0, cam: cam(2.4, [[TX + 0.5, 3.4, 16], [TX, 3, -10]], [[TX + 0.3, 3.6, 18], [TX, 3, -6]], 50, 50),
   actors: { hero: tunRun(TX - 1.1, -26, 4, 3.2, 0, { faces: [[0, 'determined']] }), nib: tunRun(TX + 1.3, -30, 0, 3.2, 1, { faces: [[0, 'worried']] }) } });
-shot(L(2) + 3.2, { set: 'tunnel', aperture: 0.0012, focus: 'hero', cam: cam(B('heavier') - L(2) - 3.2 + 0.4, [[TX + 1.6, 4.2, 1], [TX - 1, 3, -8]], [[TX + 1.4, 4.0, -2], [TX - 1, 2.8, -12]], 46, 44),
+shot(L(2) + 2.4, { set: 'tunnel', aperture: 0.0012, focus: 'hero', cam: cam(B('heavier') - L(2) - 2.4 + 0.4, [[TX + 1.6, 4.2, 1], [TX - 1, 3, -8]], [[TX + 1.4, 4.0, -2], [TX - 1, 2.8, -12]], 46, 44),
   actors: { hero: { pos: [TX - 1, 0, -6], rotY: 0.15, faces: [[0, 'worried']], keys: [{ t: 0, Torso: [0.3, 0, 0], RightArm: [-0.5, 0, 0.6], LeftArm: [-0.3, 0, 0.2], Head: [0.3, -0.4, 0] }],
       path: { p: [TX - 1, 0, -10], from: 0, to: 2.6, e: 'lin' }, walk: { speed: 0, until: 9, cadence: 6, swing: 0.5 }, breath: 8, breathAmp: 0.06 },
     nib: { pos: [TX + 1.6, 0, -12], rotY: PI - 0.3, ...MOOD.look, keys: [{ t: 0, Head: [0.2, 0, 0], LeftArm: [-0.6, 0, 0.2], RightArm: [-0.2, 0, -0.1] }] } } });

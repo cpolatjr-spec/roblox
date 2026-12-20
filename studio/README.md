@@ -1,28 +1,27 @@
 # Roblox-style shorts studio
 
-Blender builds the models, Three.js animates and renders them, Kokoro speaks the narration, and the
-finished 1080x1920 60 fps video is rendered on the Mac's GPU through the Claude app's built-in browser.
+Blender builds the models, Three.js animates and renders them, ElevenLabs Adam narrates (villains: Kokoro with
+effects), and the finished 1080x1920 60 fps video, with its soundtrack, is rendered on the Mac's GPU by a web page.
 
 ## Layout
-- `blender/`: model builders (`r6lib.py` helpers; characters, the street/village, palace, throne hall + cart).
-- `tools/`: shared tools: textures, glTF conversion, film build, offline stills (`render_frames.mjs`), narration (`narrate.py`).
-- `films/<name>/`: one folder per film:
-  - `script.txt`: narration, one line per `SPEAKER|text`.
-  - `voices.json`: voice per speaker, plus pronunciation fixes.
-  - `sound.py`: timeline (pauses, beats), score, effects and caption colours.
-  - `story.js`: shots, cameras, poses and expressions.
-  - `engine.js`: world and effects, plus the shared modules (`dome.js`, `faces.js`, `scenery.js`, `textures.js`, `recorder.js`, `index.html`).
-- `setup.sh`: one-time setup. `publish.sh`: build the film and push it for GPU rendering. `finish.sh`: add the soundtrack to the rendered video.
+- `blender/`: model builders (`r6lib.py` helpers; characters, sets, `build_pirates.py`, `build_crystal.py`).
+- `shared/`: the render page code every build gets (`render.js`, `recorder.js`).
+- `tools/`: `make.py` (the one production command), `narrate.py` (Kokoro), `eleven_voice/` (Adam narrator),
+  `pron_check.py`, `build_film.mjs`, `render_frames.mjs` (contact sheets, stills), `final_check.sh` (runs on the Mac).
+- `pronunciation/`: `checked.txt` (words already checked), `common.txt` (common English), `heteronyms.txt`.
+- `films/<name>/`: one folder per film: `script.txt` (`SPEAKER|text`), `voices.json`, `sound.py` (timeline, score,
+  effects, caption colours), `story.js` (shots), `engine.js`/`world.js`/`fx.js` (sets and effects), `adam/`
+  (narration.txt, raw.mp3 and transcript of the one ElevenLabs take), `gain.txt`, `models.txt`.
+  Template: `films/crystal-deep-part3`.
 
 ## Making a film
-1. `bash setup.sh`
-2. Copy the newest film folder to `films/<new>`, then write its `script.txt` and `voices.json`.
-3. `.venv/bin/python tools/narrate.py <new> --phonemes`: check every word's pronunciation and add fixes.
-4. `.venv/bin/python tools/narrate.py <new>`, then `python3 films/<new>/sound.py [gain]`. This writes `timeline.js` and `audio.wav`.
-5. Edit `story.js` (and `engine.js` for new sets), then check stills:
-   `node tools/build_film.mjs <new> <models>` and
-   `node tools/render_frames.mjs dist/<new>/local out/stills --times 2,10 --size 360x640`
-6. `bash publish.sh <new> <models>`, then open the printed URL in the built-in browser. It renders and encodes on the GPU; click Save.
-7. `bash finish.sh <new> <saved.mp4> <final.mp4>`
-
-Default voices: hero `am_fenrir` (speed 0.9, no pitch change). Villain `bm_lewis` (speed 0.82) with the `evil` effect.
+1. `bash setup.sh` (plus `.venv/bin/python blender/build_crystal.py` etc. for the sets the film uses).
+2. Copy the template to `films/<new>`, write `script.txt`, keep `voices.json` (H = Adam, E = Kokoro villain).
+3. `python3 tools/pron_check.py <new>`: shows only words not checked before, heteronyms and say.json spellings.
+   Fix, then `--accept`.
+4. `python3 tools/make.py <new> --models a,b,c`: Kokoro lines, Adam lines (asks for the one ElevenLabs take the first
+   time), the sound mix tuned to -14 to -15 LUFS, the build and ONE contact sheet (`out/<new>/sheet.jpg`).
+5. `bash publish.sh <new> <models>` prints `RENDER_URL`. The user opens it on the Mac; the MP4 (with sound) downloads
+   itself as `<new>-<date>-<time>.mp4`.
+6. On the Mac: `bash ~/mnt/Movies/roblox-anim/tools/final_check.sh <new>`: streams, loudness, clipping/dropouts,
+   one contact sheet, and a copy to `Movies/roblox-anim/finished/<new>-final.mp4`.

@@ -2,10 +2,17 @@
 // Coordinates are ship-local: the deck is at y = 6 (quarterdeck 11.9), the bow points to +z, +x is the starboard side.
 // Bone angles [x, y, z]: x < 0 swings a limb forward; LeftArm z > 0 / RightArm z < 0 raise arms sideways;
 // Head x < 0 lifts the chin. Root offsets y (up), z (forward), x (side), rotY (turn). Times in keys/faces/cam are seconds from shot start.
-import { DURATION, LINES, BEATS, CAPTIONS } from './timeline.js';
+import { DURATION, LINES, BEATS, CAPTIONS, RETIME } from './timeline.js';
 export { DURATION, CAPTIONS, BEATS, LINES };
 
 const L = i => LINES[i].from, E = i => LINES[i].to, B = k => BEATS[k];
+// x s into line i as placed for the previous narrator -> the same word in the new one (RETIME from sound.py)
+const R = (i, x) => {
+  const r = RETIME[i]; if (!r || x < 0) return L(i) + x;
+  const [o, n] = r; if (x >= o[o.length - 1]) return L(i) + n[n.length - 1] + (x - o[o.length - 1]);
+  let k = 0; while (x > o[k + 1]) k++;
+  const f = o[k + 1] > o[k] ? (x - o[k]) / (o[k + 1] - o[k]) : 0; return L(i) + n[k] + f * (n[k + 1] - n[k]);
+};
 const PI = Math.PI;
 const D = 6, QD = 11.9;      // deck, quarterdeck
 
@@ -104,7 +111,7 @@ const CAP_ON = { prop: undefined };
 // ================= 1. NIGHT =================
 shot(0, { aperture: 0, wide: true, cam: [{ t: 0, pos: [-90, 40, -120], look: [0, 10, 30], fov: 46 }, { t: L(2), pos: [-70, 34, -95], look: [0, 10, 20], fov: 46 }],
   actors: crowd([[1.2, -6, PI, 'idle'], [-1.5, 6, 0, 'idle'], [0.5, 18, PI, 'idle']], 'idle') });
-shot(L(2), { aperture: 0, wide: true, cam: [{ t: 0, pos: [30, 70, -60], look: [0, 0, 10], fov: 58 }, { t: E(2) - L(2) + 0.5, pos: [36, 110, -80], look: [0, 0, 10], fov: 62 }], actors: {} });
+shot(L(2), { aperture: 0, wide: true, cam: [{ t: 0, pos: [30, 70, -60], look: [0, 0, 10], fov: 58 }, { t: E(2) - R(2, 0.5), pos: [36, 110, -80], look: [0, 0, 10], fov: 62 }], actors: {} });
 
 // ================= 2. THE LANTERNS =================
 const HANG = [[10.2, -25.6, PI / 2], [10.3, -21.5, PI / 2], [10.4, -18.6, PI / 2 - 0.2]];
@@ -114,7 +121,7 @@ shot(L(3), { cam: [{ t: 0, pos: [1.0, 10.5, -14.5], look: [10, 8.6, -23], fov: 5
   actors: { ...Object.fromEntries(HANG.map(([x, z, r], i) => ['crowd' + i, { pos: [x, D, z], ground: true, rotY: r, faces: [[0, 'worried']], keys: hangKeys(i), idx: i }])),
     captain: { pos: [2.6, D, -27.5], ground: true, rotY: PI / 2 + 0.6, faces: [[0, 'determined']], keys: [{ t: 0, RightArm: [-1.6, 0, -0.5], Head: [-0.1, 0, 0] }, { t: 1.5, RightArm: [-1.7, 0, -0.9], Head: [-0.1, 0.2, 0] }] } } });
 for (const [k] of HANG.entries()) S[S.length - 1].actors['crowd' + k].prop = 'lantern';
-shot(L(3) + 2.9, { noSword: true, cam: [{ t: 0, relLive: 'captain', pos: [1.6, 5.4, 9], look: [0, 4.4, 0], fov: 40 }, { t: 2.6, relLive: 'captain', pos: [1.4, 5.3, 8], look: [0, 4.4, 0], fov: 40 }], focus: 'captain', deckLight: 1.4,
+shot(R(3, 2.9), { noSword: true, cam: [{ t: 0, relLive: 'captain', pos: [1.6, 5.4, 9], look: [0, 4.4, 0], fov: 40 }, { t: 2.6, relLive: 'captain', pos: [1.4, 5.3, 8], look: [0, 4.4, 0], fov: 40 }], focus: 'captain', deckLight: 1.4,
   actors: { captain: { pos: [2.6, D, -27.5], ground: true, rotY: 0.9, faces: [[0, 'determined'], [1.2, 'calm']], keys: [{ t: 0, RightArm: [-0.4, 0, -0.1] }, { t: 0.6, RightArm: [-2.5, 0, -0.1], Head: [-0.1, 0, 0] }, { t: 2.6, RightArm: [-2.6, 0, -0.1], Head: [-0.1, 0, 0] }] },
     ...crowd([[8.4, -22, -PI / 2, 'look']], 'look', 0, { prop: 'lantern' }) } });
 
@@ -128,10 +135,10 @@ shot(L(5), { aperture: 0, wide: true, cam: [{ t: 0, pos: [70, 120, -50], look: [
 const C0 = railX(21.5);
 shot(L(6), { aperture: 0, cam: [{ t: 0, pos: [5.5, 8.6, 27.5], look: [C0, 8.6, 21.5], fov: 44 }, { t: 3.0, pos: [5.8, 8.4, 27], look: [C0 - 1, 7.8, 21.5], fov: 42 }], deckLight: 1.5,
   actors: {} });
-shot(L(6) + 3.0, { aperture: 0, cam: [{ t: 0, pos: [4.0, 8.0, 25.8], look: [8, 6.6, 20.5], fov: 42 }, { t: L(7) - L(6) - 3.0, pos: [4.4, 7.8, 25.2], look: [8, 6.6, 20.5], fov: 40 }], deckLight: 1.6,
+shot(R(6, 3.0), { aperture: 0, cam: [{ t: 0, pos: [4.0, 8.0, 25.8], look: [8, 6.6, 20.5], fov: 42 }, { t: L(7) - L(6) - 3.0, pos: [4.4, 7.8, 25.2], look: [8, 6.6, 20.5], fov: 40 }], deckLight: 1.6,
   actors: crowd([[2.5, 21.5, PI / 2, 'scared']], 'scared') });
 shot(L(7), { aperture: 0, wide: true, cam: [{ t: 0, pos: [32, 7, -6], look: [12, 5, 16], fov: 56 }, { t: 2.4, pos: [30, 7.5, -3], look: [12, 5, 18], fov: 56 }], greenBoost: 1.6, actors: {} });
-shot(L(7) + 2.4, { aperture: 0, wide: true, cam: [{ t: 0, pos: [-22, 30, -18], look: [2, 4, 12], fov: 54 }, { t: L(8) - L(7) - 2.4, pos: [-20, 27, -15], look: [2, 4, 14], fov: 54 }], deckLight: 1.4,
+shot(R(7, 2.4), { aperture: 0, wide: true, cam: [{ t: 0, pos: [-22, 30, -18], look: [2, 4, 12], fov: 54 }, { t: L(8) - L(7) - 2.4, pos: [-20, 27, -15], look: [2, 4, 14], fov: 54 }], deckLight: 1.4,
   actors: crowd([[-1, 8, 0, 'scared'], [1.5, 4, 0, 'scared'], [-2.2, 0, 0.3, 'shocked'], [2.4, 12, -0.4, 'scared']], 'scared') });
 
 // ================= 5. THE FIGHT =================
@@ -143,18 +150,18 @@ const PIP_B = [0.3, D, 26.4];
 const pipSwing = from => ({ pos: PIP_B, ground: true, rotY: -PI / 2, scale: 0.88, prop: 'bucket', faces: [[0, 'fierce'], [B('bucket') + 0.4 - from, 'cheer']],
   keys: at(from, [{ t: B('bucket') - 1.4, Torso: [0, 0, 0], RightArm: [-0.4, 0, -0.3] }, { t: B('bucket') - 0.35, Torso: [-0.15, 0.4, 0], RightArm: [-2.2, 0.6, -1.4], LeftArm: [-0.6, 0, 0.5] },
     { t: B('bucket'), Torso: [0.2, -0.6, 0], RightArm: [-1.3, -0.6, 0.1], LeftArm: [-0.3, 0, 0.6], e: 'in' }, { t: B('bucket') + 0.8, Torso: [0.1, -0.5, 0], RightArm: [-1.0, -0.4, 0], LeftArm: [-0.3, 0, 1.6] }]) });
-shot(L(8) + 2.6, { aperture: 0, cam: [{ t: 0, pos: [5.5, 10.5, 36], look: [-3.5, 7.0, 25.5], fov: 52 }, { t: L(9) - L(8) - 2.6, pos: [5.8, 11, 35.5], look: [-7.5, 8.0, 25.5], fov: 54 }], focus: 'pip', deckLight: 1.6,
-  actors: { pip: pipSwing(L(8) + 2.6), ...crowd([[3.2, 22.5, -0.6, 'swing']], 'swing', 1, { prop: 'oar' }) } });
+shot(R(8, 2.6), { aperture: 0, cam: [{ t: 0, pos: [5.5, 10.5, 36], look: [-3.5, 7.0, 25.5], fov: 52 }, { t: L(9) - L(8) - 2.6, pos: [5.8, 11, 35.5], look: [-7.5, 8.0, 25.5], fov: 54 }], focus: 'pip', deckLight: 1.6,
+  actors: { pip: pipSwing(R(8, 2.6)), ...crowd([[3.2, 22.5, -0.6, 'swing']], 'swing', 1, { prop: 'oar' }) } });
 
 // ================= 6. THE EELS =================
 shot(L(9), { aperture: 0, wide: true, cam: [{ t: 0, pos: [38, 9, 36], look: [14, 3, 6], fov: 56 }, { t: L(10) - L(9), pos: [36, 9.5, 32], look: [14, 3, 4], fov: 56 }], greenBoost: 1.3, actors: {} });
 shot(L(10), { aperture: 0, cam: [{ t: 0, pos: [1.0, 10.2, 2.2], look: [12.4, 9.4, 2], fov: 48 }, { t: 1.6, pos: [1.5, 10.2, 2.2], look: [12.4, 9.5, 2], fov: 48 }], deckLight: 1.3, actors: {} });
-shot(L(10) + 1.6, { aperture: 0, wide: true, cam: [{ t: 0, pos: [-20, 30, -26], look: [2, 6, 14], fov: 54 }, { t: L(11) - L(10) - 1.6, pos: [-18, 28, -23], look: [2, 6, 16], fov: 54 }], deckLight: 1.2,
+shot(R(10, 1.6), { aperture: 0, wide: true, cam: [{ t: 0, pos: [-20, 30, -26], look: [2, 6, 14], fov: 54 }, { t: L(11) - L(10) - 1.6, pos: [-18, 28, -23], look: [2, 6, 16], fov: 54 }], deckLight: 1.2,
   actors: crowd([[0, 10, PI, 'duck'], [-2.5, 20, PI, 'scared'], [2, 26, PI, 'duck'], [-1, 2, PI, 'scared']], 'scared') });
 // darkness: only the eyes and the claws
 shot(L(11), { aperture: 0, cam: [{ t: 0, pos: [-1, 8, 8], look: [0, 7, 24], fov: 52 }, { t: 1.6, pos: [-1, 7.8, 9], look: [0, 7, 24], fov: 52 }], exposure: 0.9,
   actors: crowd([[-2.6, 12.5, 0.2, 'scared'], [2.3, 13.2, -0.3, 'scared']], 'scared') });
-shot(L(11) + 1.6, { aperture: 0, cam: [{ t: 0, pos: [3.5, 7.6, 31], look: [0, 6.6, 24], fov: 44 }, { t: L(12) - L(11) - 1.6, pos: [3.2, 7.4, 30], look: [0, 6.6, 24], fov: 44 }], exposure: 0.9, actors: {} });
+shot(R(11, 1.6), { aperture: 0, cam: [{ t: 0, pos: [3.5, 7.6, 31], look: [0, 6.6, 24], fov: 44 }, { t: L(12) - L(11) - 1.6, pos: [3.2, 7.4, 30], look: [0, 6.6, 24], fov: 44 }], exposure: 0.9, actors: {} });
 
 // ================= 7. FIRE =================
 const slide = from => ({ pos: [0.3, 50, 1.6], rotY: PI, faces: [[0, 'fierce']], keys: at(from, [{ t: B('climb') - 0.2, y: 0, LeftArm: [-2.8, 0, 0.3], RightArm: [-2.8, 0, -0.3], LeftLeg: [-0.4, 0, 0.2], RightLeg: [-0.3, 0, -0.2] },
@@ -162,9 +169,9 @@ const slide = from => ({ pos: [0.3, 50, 1.6], rotY: PI, faces: [[0, 'fierce']], 
 shot(L(12), { aperture: 0, cam: [{ t: 0, pos: [-14, 36, -9], look: [0, 40, 1.6], fov: 60 }, { t: 1.9, pos: [-14, 14, -9], look: [0, 9, 1.6], fov: 60 }], camEase: 'in', exposure: 1.1,
   actors: { hero: slide(L(12)) } });
 const HERO_OIL = [7.0, D, 3.4];
-shot(L(12) + 1.9, { cam: [{ t: 0, pos: [-1.5, 11.5, 0.2], look: [9.2, 7.0, 1.6], fov: 52 }, { t: L(13) - L(12) - 1.9, pos: [-2.0, 11.8, 0.2], look: [9.2, 8.0, 1.6], fov: 54 }], focus: 'hero', fireBoost: 1.0,
+shot(R(12, 1.9), { cam: [{ t: 0, pos: [-1.5, 11.5, 0.2], look: [9.2, 7.0, 1.6], fov: 52 }, { t: L(13) - L(12) - 1.9, pos: [-2.0, 11.8, 0.2], look: [9.2, 8.0, 1.6], fov: 54 }], focus: 'hero', fireBoost: 1.0,
   actors: { hero: { pos: HERO_OIL, ground: true, rotY: 2.2, prop: 'lantern', walk: { from: 0, speed: 2.5, until: 0.3 }, faces: [[0, 'determined'], [B('light') - L(12) - 1.9 + 0.2, 'fierce']],
-    keys: at(L(12) + 1.9, [{ t: L(12) + 1.9, RightArm: [-0.5, 0, -0.1] }, { t: B('light') - 0.4, RightArm: [-3.0, 0, -0.1], Torso: [-0.15, 0, 0] }, { t: B('light'), RightArm: [-1.1, 0, -0.1], Torso: [0.35, 0, 0], e: 'in' },
+    keys: at(R(12, 1.9), [{ t: R(12, 1.9), RightArm: [-0.5, 0, -0.1] }, { t: B('light') - 0.4, RightArm: [-3.0, 0, -0.1], Torso: [-0.15, 0, 0] }, { t: B('light'), RightArm: [-1.1, 0, -0.1], Torso: [0.35, 0, 0], e: 'in' },
       { t: B('light') + 0.6, RightArm: [-0.6, 0, -0.6], LeftArm: [-1.0, 0, 0.9], Torso: [-0.1, 0, 0], z: -1.2 }]) } } });
 // the lantern leaves the hand when it smashes on the barrel
 S[S.length - 1].actors.hero.propUntil = B('light');
@@ -174,12 +181,12 @@ shot(L(13), { aperture: 0, cam: [{ t: 0, pos: [-2.5, 14, 0.0], look: [9, 6.4, 1.
 // ================= 8. THE SERPENT =================
 shot(L(14), { aperture: 0, wide: true, lurch: true, shake: [{ t: B('tilt') - L(14), dur: 1.4, amp: 0.6 }], cam: [{ t: 0, pos: [70, 14, 10], look: [0, 6, -8], fov: 50 }, { t: L(15) - L(14), pos: [68, 13, 8], look: [0, 4, -10], fov: 50 }], fireBoost: 0.8, actors: {} });
 shot(L(15), { aperture: 0, wide: true, cam: [{ t: 0, pos: [52, 34, -66], look: [0, 2, -24], fov: 52 }, { t: 2.9, pos: [48, 30, -60], look: [0, 4, -24], fov: 52 }], actors: {} });
-shot(L(15) + 2.9, { aperture: 0, cam: [{ t: 0, pos: [-2, 8.5, -1], look: [0, 15, -25], fov: 62 }, { t: L(16) - L(15) - 2.9, pos: [-2, 8.5, -3], look: [0, 16, -25], fov: 62 }], fireBoost: 0.8,
+shot(R(15, 2.9), { aperture: 0, cam: [{ t: 0, pos: [-2, 8.5, -1], look: [0, 15, -25], fov: 62 }, { t: L(16) - L(15) - 2.9, pos: [-2, 8.5, -3], look: [0, 16, -25], fov: 62 }], fireBoost: 0.8,
   actors: crowd([[-2.5, -16, PI, 'lookup'], [2.2, -18, PI + 0.2, 'lookup'], [0.5, -20.5, PI, 'shocked']], 'lookup') });
 const KIDS = [[-2.8, -39.6, PI, 'duck'], [2.6, -39.4, PI, 'duck'], [0.2, -39.0, PI, 'duck']];
 shot(L(16), { aperture: 0, cam: [{ t: 0, pos: [6, 15.5, -30.5], look: [0, 15, -46], fov: 52 }, { t: 2.6, pos: [6.5, 15.8, -31], look: [0, 17, -46], fov: 52 }], focus: 'kid0',
   actors: kids(KIDS, 'duck') });
-shot(L(16) + 2.6, { aperture: 0, cam: [{ t: 0, pos: [-7.5, 14, -33], look: [0, 15.5, -42.5], fov: 46 }, { t: L(17) - L(16) - 2.6, pos: [-7, 14.2, -33.6], look: [0, 15.5, -42.5], fov: 46 }],
+shot(R(16, 2.6), { aperture: 0, cam: [{ t: 0, pos: [-7.5, 14, -33], look: [0, 15.5, -42.5], fov: 46 }, { t: L(17) - L(16) - 2.6, pos: [-7, 14.2, -33.6], look: [0, 15.5, -42.5], fov: 46 }],
   actors: kids(KIDS.map(([x, z, r]) => [x, z, r - 0.3 * Math.sign(x), 'duck']), 'duck') });
 
 // ================= 9. CAPTAIN ROOK =================
@@ -219,7 +226,7 @@ S[S.length - 1].compassUntil = true;
 shot(B('catch') + 0.35, { aperture: 0.0012, camObj: 'compass', cam: [{ t: 0, pos: [0.2, 2.8, 0.8], look: [0, 0, 0], fov: 42 }, { t: L(20) - B('catch') - 0.35, pos: [0.18, 2.5, 0.7], look: [0, 0, 0], fov: 42 }], focus: 'compass',
   actors: { hero: heroQ([[0, 'shocked']], [{ t: 0, RightArm: [-1.5, 0, -0.1], LeftArm: [-1.2, 0, 0.3], Head: [0.3, 0, 0], z: 0.4 }]) }, compass: { key: 'hero', off: [0, 0.45, 0] } });
 shot(L(20), { aperture: 0, greenBoost: 1, cam: [{ t: 0, pos: [9.5, 21, -55.5], look: [0, 19.8, -55], fov: 42 }, { t: L(21) - L(20), pos: [8.8, 20.9, -55.5], look: [0, 19.8, -55], fov: 40 }], focus: 'captain',
-  actors: { captain: capOn(L(20), [{ t: L(20), rotY: PI + PI / 2 - 0.3, RightArm: [-2.9, 0, -0.3], LeftArm: [-1.0, 0, 0.8], Head: [-0.15, 0, 0] }, { t: L(20) + 1.5, rotY: PI + PI / 2 - 0.3, RightArm: [-2.2, 0, -0.9], LeftArm: [-1.0, 0, 0.8], Head: [-0.2, 0, 0] }], [[0, 'fierce'], [1.6, 'determined']]) } });
+  actors: { captain: capOn(L(20), [{ t: L(20), rotY: PI + PI / 2 - 0.3, RightArm: [-2.9, 0, -0.3], LeftArm: [-1.0, 0, 0.8], Head: [-0.15, 0, 0] }, { t: R(20, 1.5), rotY: PI + PI / 2 - 0.3, RightArm: [-2.2, 0, -0.9], LeftArm: [-1.0, 0, 0.8], Head: [-0.2, 0, 0] }], [[0, 'fierce'], [1.6, 'determined']]) } });
 
 // ================= 11. UNDER =================
 shot(L(21), { aperture: 0, wide: true, shake: [{ t: B('roll') - L(21), dur: 2.4, amp: 0.4 }], cam: [{ t: 0, pos: [46, 32, -18], look: [8, 6, -48], fov: 52 }, { t: L(22) - L(21), pos: [44, 28, -16], look: [12, 0, -48], fov: 52 }],
@@ -235,16 +242,16 @@ shot(L(24), { aperture: 0, exposure: 1.3, cam: [{ t: 0, pos: [22, 3, -16], look:
     ...crowd([[9.4, -24.5, PI / 2, 'sad'], [9.6, -30.5, PI / 2 + 0.3, 'sad']], 'sad', 1) }, hat: { key: 'crowd0', at: 'tip', wet: true } });
 const SILENT = [[-2.6, -22.5, 0.25], [2.8, -22.8, -0.3], [-4.6, -19.5, 0.7], [4.6, -19.8, -0.7], [-0.6, -24.2, 0.05], [1.4, -25, -0.1], [-3.2, -25.5, 0.3]];
 const pipHat = { pos: [0.6, D, -21.2], ground: true, rotY: 0, scale: 0.88, faces: [[0, 'sad']], keys: [{ t: 0, Head: [0.45, 0, 0], LeftArm: [-1.1, 0, -0.35], RightArm: [-1.1, 0, 0.35] }] };
-shot(L(24) + 1.8, { aperture: 0, cam: [{ t: 0, pos: [3.5, 12.5, -10.5], look: [0.5, 8, -22], fov: 52 }, { t: L(25) - L(24) - 1.8, pos: [3.2, 12.2, -11.5], look: [0.5, 8, -22], fov: 52 }], focus: 'pip',
+shot(R(24, 1.8), { aperture: 0, cam: [{ t: 0, pos: [3.5, 12.5, -10.5], look: [0.5, 8, -22], fov: 52 }, { t: L(25) - L(24) - 1.8, pos: [3.2, 12.2, -11.5], look: [0.5, 8, -22], fov: 52 }], focus: 'pip',
   actors: { pip: pipHat, ...crowd(SILENT.map(([x, z, r]) => [x, z, r, 'sad']), 'sad') }, hat: { key: 'pip', at: 'hands', off: [0, -0.9, 0.3], wet: true } });
 shot(L(25), { aperture: 0.0014, cam: [{ t: 0, relLive: 'pip', pos: [0.5, 3.6, 3.6], look: [0, 2.4, 0], fov: 38 }, { t: L(26) - L(25), relLive: 'pip', pos: [0.45, 3.5, 3.3], look: [0, 2.4, 0], fov: 38 }], focus: 'pip',
   actors: { pip: { ...pipHat, extra(t, p) { const s = Math.sin(t * 38) * 0.05 + Math.sin(t * 23) * 0.03; p.LeftArm[0] += s; p.RightArm[0] -= s; p.LeftArm[2] += s; } } }, hat: { key: 'pip', at: 'hands', off: [0, -0.9, 0.3], wet: true } });
 
 // ================= 13. THE VOICE =================
-shot(L(26), { aperture: 0, wide: true, cam: [{ t: 0, pos: [-60, 70, -90], look: [10, 0, 0], fov: 56 }, { t: B('face') - L(26) + 0.4, pos: [-50, 90, -80], look: [14, 0, 0], fov: 58 }], actors: {} });
+shot(L(26), { aperture: 0, wide: true, cam: [{ t: 0, pos: [-60, 70, -90], look: [10, 0, 0], fov: 56 }, { t: B('face') - R(26, 0.4), pos: [-50, 90, -80], look: [14, 0, 0], fov: 58 }], actors: {} });
 shot(B('face') + 0.4, { aperture: 0, cam: [{ t: 0, pos: [2, 18, -24], look: [36, 0, -2], fov: 56 }, { t: L(27) - B('face') - 0.4, pos: [2, 19, -25], look: [36, 0, -2], fov: 56 }],
   actors: crowd([[9.8, -18, PI / 2, 'shocked'], [10.0, -21, PI / 2 - 0.2, 'scared'], [9.8, -24, PI / 2, 'scared']], 'scared') });
-shot(L(27), { aperture: 0, cam: [{ t: 0, pos: [14, 82, -40], look: [30, 0, -6], fov: 50 }, { t: E(27) - L(27) + 0.5, pos: [16, 76, -38], look: [30, 0, -6], fov: 50 }], actors: {} });
+shot(L(27), { aperture: 0, cam: [{ t: 0, pos: [14, 82, -40], look: [30, 0, -6], fov: 50 }, { t: E(27) - R(27, 0.5), pos: [16, 76, -38], look: [30, 0, -6], fov: 50 }], actors: {} });
 const CREW = [[-2.4, -16.5, PI / 2], [-0.4, -17.4, PI / 2], [1.8, -16.2, PI / 2], [3.6, -18.0, PI / 2], [-1.6, -19.6, PI / 2], [0.8, -20.2, PI / 2], [2.8, -21.0, PI / 2], [-3.4, -21.5, PI / 2]];
 shot(E(27) + 0.5, { aperture: 0, greenBoost: 1.3, cam: [{ t: 0, pos: [-1, 12, -6], look: [1.5, 8.5, -19], fov: 48 }, { t: L(29) - E(27) - 0.5, pos: [-1.2, 11.8, -7], look: [1.5, 8.5, -19], fov: 48 }],
   actors: { ...crowd(CREW.map(([x, z, r], i) => [x, z, r, i % 2 ? 'scared' : 'shocked']), 'scared'), pip: { ...pipHat, pos: [0.4, D, -15], rotY: PI / 2, faces: [[0, 'scared']] } }, hat: { key: 'pip', at: 'hands', off: [0, -0.9, 0.3], wet: true } });
@@ -256,7 +263,7 @@ const turnCrew = from => Object.fromEntries(CREW.map(([x, z, r], i) => ['crowd' 
 shot(L(29), { aperture: 0, cam: [{ t: 0, relLive: 'hero', pos: [2.4, 7.6, -6], look: [0, 4, 9], fov: 48 }, { t: L(30) - L(29), relLive: 'hero', pos: [2.2, 7.4, -5.5], look: [0, 4, 9], fov: 48 }], focus: 'crowd1',
   actors: { hero: { pos: HERO_M, ground: true, rotY: PI, faces: [[0, 'worried']], keys: [{ t: 0, ...idle }] }, ...turnCrew(L(29)),
     pip: { ...pipHat, pos: [0.4, D, -15], rotY: 0, faces: [[0, 'sad']] } }, hat: { key: 'pip', at: 'hands', off: [0, -0.9, 0.3], wet: true } });
-shot(L(29) + 1.0, { aperture: 0, cam: [{ t: 0, relLive: 'hero', pos: [0.3, 4.7, 4.6], look: [0, 4.7, 0], fov: 38 }, { t: L(30) - L(29) - 1.0, relLive: 'hero', pos: [0.3, 4.7, 4.2], look: [0, 4.7, 0], fov: 38 }], focus: 'hero',
+shot(R(29, 1.0), { aperture: 0, cam: [{ t: 0, relLive: 'hero', pos: [0.3, 4.7, 4.6], look: [0, 4.7, 0], fov: 38 }, { t: L(30) - L(29) - 1.0, relLive: 'hero', pos: [0.3, 4.7, 4.2], look: [0, 4.7, 0], fov: 38 }], focus: 'hero',
   actors: { hero: { pos: HERO_M, ground: true, rotY: PI, faces: [[0, 'worried']], keys: [{ t: 0, ...idle, Head: [0.1, 0, 0] }] } } });
 const pipGive = from => ({ pos: [0.4, D, -15], ground: true, rotY: 0, scale: 0.88, walk: { from: L(30) - from + 0.1, speed: 2.4, until: B('give') - from - 0.6, cadence: 6 }, faces: [[0, 'sad'], [B('give') - from, 'worried']],
   keys: [{ t: -9, Head: [0.3, 0, 0], LeftArm: [-1.1, 0, -0.35], RightArm: [-1.1, 0, 0.35] }, { t: B('give') - from - 0.5, Head: [0.1, 0, 0], LeftArm: [-1.1, 0, -0.35], RightArm: [-1.1, 0, 0.35] },
@@ -264,7 +271,7 @@ const pipGive = from => ({ pos: [0.4, D, -15], ground: true, rotY: 0, scale: 0.8
 const heroTake = from => ({ pos: HERO_M, ground: true, rotY: PI, faces: [[0, 'worried'], [B('give') - from + 0.3, 'sad']],
   keys: [{ t: -9, ...idle }, { t: B('give') - from - 0.5, ...idle }, { t: B('give') - from, LeftArm: [-1.2, 0, -0.3], RightArm: [-1.2, 0, 0.3], Head: [0.3, 0, 0] }, { t: B('give') - from + 1, LeftArm: [-1.1, 0, -0.3], RightArm: [-1.1, 0, 0.3], Head: [0.35, 0, 0] }] });
 const HAT_SWAP = from => ({ hatSwap: B('give') - from });
-shot(L(30), { aperture: 0, cam: [{ t: 0, pos: [-1.8, 15.5, -0.5], look: [0.3, 7.2, -11.5], fov: 50 }, { t: B('give') - L(30) + 0.5, pos: [-1.7, 15, -1.2], look: [0.3, 7.2, -10.5], fov: 48 }], focus: 'pip',
+shot(L(30), { aperture: 0, cam: [{ t: 0, pos: [-1.8, 15.5, -0.5], look: [0.3, 7.2, -11.5], fov: 50 }, { t: B('give') - R(30, 0.5), pos: [-1.7, 15, -1.2], look: [0.3, 7.2, -10.5], fov: 48 }], focus: 'pip',
   actors: { pip: pipGive(L(30)), hero: heroTake(L(30)), ...crowd(CREW.slice(0, 5).map(([x, z]) => [x, z, Math.atan2(HERO_M[0] - x, HERO_M[2] - z), 'sad']), 'sad') },
   hat: { key: 'pip', at: 'hands', off: [0, -0.9, 0.3], wet: true }, ...HAT_SWAP(L(30)) });
 shot(B('give') + 0.5, { aperture: 0.001, cam: [{ t: 0, relLive: 'hero', pos: [-2.2, 5.2, 3.6], look: [0, 3.4, 0.8], fov: 42 }, { t: L(31) - B('give') - 0.5, relLive: 'hero', pos: [-2.0, 5.0, 3.3], look: [0, 3.4, 0.8], fov: 42 }], focus: 'hero',
@@ -286,7 +293,7 @@ shot(L(33), { aperture: 0.0008, cam: [{ t: 0, relLive: 'hero', pos: [0.8, 5.4, 6
 const HERO_W = [0, QD, -40.2];
 shot(L(34), { aperture: 0, cam: [{ t: 0, pos: [3.2, 16.8, -33.5], look: [0, 15, -40], fov: 46 }, { t: 1.7, pos: [3.6, 17.2, -34.2], look: [0, 15.2, -40], fov: 46 }], focus: 'hero',
   actors: { hero: { pos: HERO_W, rotY: 0, faces: [[0, 'determined']], keys: [{ t: 0, LeftArm: [-1.7, 0, -0.3], RightArm: [-1.7, 0, 0.3], Torso: [0.05, 0, 0] }, { t: 1.7, LeftArm: [-1.9, 0, -0.1], RightArm: [-1.4, 0, 0.5], Torso: [0.05, -0.2, 0] }] } }, hat: { key: 'hero', at: 'head' } });
-shot(L(34) + 1.7, { aperture: 0, wide: true, worldCam: true, cam: [{ t: 0, pos: [70, 40, -100], look: [-20, 8, 0], fov: 52 }, { t: DURATION - L(34) - 1.7, pos: [80, 48, -120], look: [-30, 8, 10], fov: 54 }],
+shot(R(34, 1.7), { aperture: 0, wide: true, worldCam: true, cam: [{ t: 0, pos: [70, 40, -100], look: [-20, 8, 0], fov: 52 }, { t: DURATION - L(34) - 1.7, pos: [80, 48, -120], look: [-30, 8, 10], fov: 54 }],
   actors: { hero: { pos: HERO_W, rotY: 0, faces: [[0, 'determined']], keys: [{ t: 0, LeftArm: [-1.9, 0, -0.1], RightArm: [-1.4, 0, 0.5], Torso: [0.05, -0.2, 0] }] } }, hat: { key: 'hero', at: 'head' } });
 
 for (let i = 0; i < S.length; i++) S[i].to = i + 1 < S.length ? S[i + 1].from : DURATION + 0.01;

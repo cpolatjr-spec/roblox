@@ -150,7 +150,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
         c.rgb *= mix(1.0 - amount, 1.0, smoothstep(0.95, 0.25, length(d)));
         c.rgb = mix(vec3(dot(c.rgb, vec3(0.299,0.587,0.114))), c.rgb, sat) * tint;
         c.rgb = mix(c.rgb, flashCol, flash); c.rgb *= 1.0 - fade;
-        gl_FragColor = c; }`,
+        gl_FragColor = vec4(c.rgb, 1.0); }`,
   });
   composer.addPass(grade);
 
@@ -404,7 +404,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     grade.uniforms.amount.value = 0.42; grade.uniforms.uw.value = uw ? 1 : 0; grade.uniforms.time.value = t;
 
     composer.render();
-    out.drawImage(glCanvas, 0, 0, outCanvas.width, outCanvas.height);
+    out.globalAlpha = 1; out.fillStyle = '#000'; out.fillRect(0, 0, outCanvas.width, outCanvas.height); out.drawImage(glCanvas, 0, 0, outCanvas.width, outCanvas.height);
     if (captions) drawCaption(t);
     drawCard(t);
   }

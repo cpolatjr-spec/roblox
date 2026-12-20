@@ -131,7 +131,14 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
   // NaN/Inf guard: one bad pixel (a light touching geometry, a degenerate normal) becomes a black or ghosted frame
   // once bloom spreads it, so every frame is cleaned before and after the GTAO/bokeh passes.
   const sanitize = () => new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main() { vec4 c = texture2D(tDiffuse, vUv); bvec4 bad = bvec4(c.r != c.r || c.r > 6e4, c.g != c.g || c.g > 6e4, c.b != c.b || c.b > 6e4, c.a != c.a); if (any(bad)) c = vec4(0.0, 0.0, 0.0, 1.0); gl_FragColor = vec4(min(c.rgb, vec3(64.0)), 1.0); }' });
+    fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
+      bool bad(vec3 c) { return c.r != c.r || c.g != c.g || c.b != c.b || max(c.r, max(c.g, c.b)) > 6e4; }
+      void main() { vec3 c = texture2D(tDiffuse, vUv).rgb;
+        if (bad(c)) { vec2 tx = 1.0 / vec2(textureSize(tDiffuse, 0)); vec3 sum = vec3(0.0); float n = 0.0;
+          for (int i = 1; i <= 4; i++) { float r = float(i * i); vec3 a = texture2D(tDiffuse, vUv + vec2(r, 0.0) * tx).rgb, b = texture2D(tDiffuse, vUv - vec2(r, 0.0) * tx).rgb, e = texture2D(tDiffuse, vUv + vec2(0.0, r) * tx).rgb, f = texture2D(tDiffuse, vUv - vec2(0.0, r) * tx).rgb;
+            if (!bad(a)) { sum += min(a, vec3(64.0)); n += 1.0; } if (!bad(b)) { sum += min(b, vec3(64.0)); n += 1.0; } if (!bad(e)) { sum += min(e, vec3(64.0)); n += 1.0; } if (!bad(f)) { sum += min(f, vec3(64.0)); n += 1.0; } }
+          c = n > 0.0 ? sum / n : vec3(8.0); }
+        gl_FragColor = vec4(min(c, vec3(64.0)), 1.0); }` });
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(sanitize());
   const gtao = new GTAOPass(scene, camera, width, height);

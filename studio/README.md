@@ -26,3 +26,10 @@ finished 1080x1920 60 fps video is rendered on the Mac's GPU through the Claude 
 7. `bash finish.sh <new> <saved.mp4> <final.mp4>`
 
 Default voices: hero `am_fenrir` (speed 0.9, no pitch change). Villain `bm_lewis` (speed 0.82) with the `evil` effect.
+
+## ElevenLabs narrator (Adam), from 2026-12-20
+`tools/eleven_voice/make_voice.py <dir> --script narration.txt [--words]` (or `--raw raw.mp3` for a file downloaded from the
+ElevenLabs website). Voice Adam `pNInz6obpgDQGcFmaJgB`, model `eleven_v4`, default settings, no [tags], MP3 44.1 kHz.
+Then: `asetrate=57330,aresample=48000` (1.3x speed and pitch), `even_pauses.py pitched.wav voice.mp3 1.12 0.1116`,
+optional `tr.py voice.mp3` for word timings. Spoken spellings for tricky names go in `say.json` (captions keep the real spelling).
+Checks: pitched = raw / 1.3 exactly; voice is about raw / 1.6. About 4.6 words per second after processing.

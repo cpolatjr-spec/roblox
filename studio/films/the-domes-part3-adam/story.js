@@ -208,4 +208,19 @@ shot(L(37) - 0.3, { morning: true, gold: true, aperture: 0, glowRamp: [0, 1.0, 1
   actors: { hero: { ...ON_HILL, faces: [[0, 'happy']], keys: [{ t: 0, ...idle, Head: [-0.3, 0, 0] }, { t: 0.7, e: 'io', RightArm: [-3.0, 0, -0.1], LeftArm: [-0.1, 0, 0.3], Head: [-0.45, 0, 0] }] } } });
 
 for (let i = 0; i < S.length; i++) S[i].to = i + 1 < S.length ? S[i + 1].from : DURATION + 0.01;
+// Adam narrator re-voice: lines are faster now, so squeeze each shot's camera moves, poses and faces to fit
+// its new length (shot lengths of the original Kokoro cut). Shots holding a story beat keep beat-synced timing.
+const OLD_DUR = [3.792,2.478,5.537,5.033,3.427,3.1,3.63,2.35,2.785,3.738,2.817,3.1,3.625,2.7,2.785,4.603,2.626,3.993,3.637,5.114,1.463,2.909,2.73,2.209,2.101,3.597,2.53,0.95,0.85,1.055,2.298,2.4,2.32,2.194,3.44,4.342,2.271,3.858,2.541,2.2,1.573,2.07,1.845,1.732,4.722];
+const BEAT_T = Object.values(BEATS);
+S.forEach((s, i) => {
+  if (BEAT_T.some(b => b >= s.from - 0.01 && b < s.to)) return;
+  const f = Math.min(1, (s.to - s.from) / OLD_DUR[i]);
+  if (f > 0.98) return;
+  (s.cam || []).forEach(k => { k.t *= f; });
+  Object.values(s.actors || {}).forEach(a => {
+    (a.keys || []).forEach(k => { k.t *= f; });
+    (a.faces || []).forEach(x => { x[0] *= f; });
+    if (a.walk && a.walk.until) { a.walk = { ...a.walk, until: a.walk.until * f, speed: a.walk.speed / Math.max(f, 0.75) }; }
+  });
+});
 export const SHOTS = S;

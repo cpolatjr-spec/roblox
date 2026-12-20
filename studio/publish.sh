@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Build a film and push it to the repository so the Mac's built-in browser can render it on the GPU.
 # Usage: bash publish.sh <film> <models,comma,separated>
-# Prints the render URL (open it in the Claude app's built-in browser).
+# Prints the render URL. The user opens it in Chrome or Safari on the Mac: it renders picture + sound on the GPU
+# and downloads <film>-<date>-<time>.mp4 by itself. Nobody needs to watch or poll it.
 set -euo pipefail
 cd "$(dirname "$0")"
 FILM=$1; MODELS=$2

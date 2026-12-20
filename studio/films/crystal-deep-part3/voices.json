@@ -1,9 +1,8 @@
 {
  "H": {
-  "voice": "am_fenrir",
-  "speed": 0.9,
-  "lang": "en-us",
-  "fx": "none"
+  "engine": "elevenlabs",
+  "voice": "adam",
+  "note": "ElevenLabs Adam pNInz6obpgDQGcFmaJgB, eleven_v4, chipmunk x1.3 + even pauses (tools/eleven_voice)"
  },
  "E": {
   "voice": "bm_lewis",

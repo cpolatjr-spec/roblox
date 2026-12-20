@@ -1,0 +1,1 @@
+miner,nib,baron,golem,villager

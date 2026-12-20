@@ -78,22 +78,7 @@ function loop(now) {
 if (!fixed) requestAnimationFrame(loop);
 draw();
 window.app = { ready: true, frame: (time) => { t = time; app.renderAt(time); return out.toDataURL('image/jpeg', 0.93).split(',')[1]; } };
-if (recording) {
-  const status = document.createElement('p');
-  status.style.cssText = 'font:600 16px system-ui;text-align:center';
-  document.querySelector('main').append(status);
-  window.__render = { progress: 0, done: false };
-  try {
-    const { recordFilm } = await import('./recorder.js');
-    const blob = await recordFilm(app, out, { fps: 60, width: w, height: h, onProgress: (p, s) => {
-      window.__render.progress = p; window.__render.seconds = s;
-      status.textContent = `Rendering on this GPU… ${Math.round(p * 100)}% (${s.toFixed(0)} s)`; } });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'the-domes.mp4'; document.body.append(a); a.click();
-    window.__render.done = true; window.__render.bytes = blob.size; window.__render.url = a.href;
-    status.textContent = `Done: ${(blob.size / 1e6).toFixed(1)} MB in ${window.__render.seconds.toFixed(0)} s`;
-  } catch (err) { window.__render.error = String(err); status.textContent = 'Render failed: ' + err; }
-}
+if (recording) (await import('./render.js')).renderAndDownload(app, out, { width: w, height: h });
 </script>
 </body>
 </html>

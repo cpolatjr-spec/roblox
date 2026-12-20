@@ -6,7 +6,12 @@ script.txt lines look like  SPEAKER|text . Speakers and their voices are set in 
    "fixes": {"l\u02c8a\u026avz": "l\u02c8\u026avz"}}
 fx: none | emperor (hero + villain double, see EMPEROR) | eerie (evil + ghostly whisper double, wobble, long echo) | evil (deeper, sub-octave growl, grit, throne-room echo) | room (light echo).
 "fixes" replaces phoneme strings before synthesis (pronunciation corrections).
-Usage: .venv/bin/python tools/narrate.py <film> [--phonemes]   (--phonemes only prints them for review)
+A speaker with "engine": "elevenlabs" (the Adam narrator) is skipped here: tools/eleven_voice/adam_lines.py makes those
+lines from one ElevenLabs take (tools/make.py runs both).
+Lines whose text, voice settings and fixes did not change since the last run are reused (voice/cache.json), so only
+new or edited lines are synthesized again. --all redoes every line.
+Usage: .venv/bin/python tools/narrate.py <film> [--phonemes] [--all]   (--phonemes prints every line; prefer
+tools/pron_check.py, which shows only new words and heteronyms)
 Writes films/<film>/voice/l<N>.wav and films/<film>/lines.json (durations).
 """
 import json, os, subprocess, sys
@@ -50,8 +55,21 @@ EMPEROR = ("[0]aresample=48000,asplit=3[a][b][c];[a]rubberband=pitch=0.84:forman
            "[main][growl][ghost][sb]amix=inputs=4:normalize=0,asoftclip=type=tanh:param=1.1,"
            "aecho=0.9:0.55:240|560:0.22|0.12,volume=10dB,alimiter=limit=0.95:level=false,apad=pad_dur=1.4," + TRIM)
 meta = []
+CACHE = f"{FD}/voice/cache.json"
+cache = json.load(open(CACHE)) if os.path.exists(CACHE) and "--all" not in sys.argv else {}
+old = {m["i"]: m for m in json.load(open(f"{FD}/lines.json"))} if os.path.exists(f"{FD}/lines.json") else {}
+made = 0
 for i, (sp, text) in enumerate(lines, 1):
     v = cfg[sp]
+    if v.get("engine") == "elevenlabs":
+        o = old.get(i, {})
+        same = o.get("text") == text and o.get("voice") == "elevenlabs-adam"
+        meta.append({"i": i, "speaker": sp, "text": text, "dur": o.get("dur", 0) if same else 0, **({"voice": "elevenlabs-adam"} if same else {})})
+        continue
+    key = json.dumps([text, v, fixes], sort_keys=True, ensure_ascii=False)
+    if cache.get(str(i)) == key and os.path.exists(f"{FD}/voice/l{i}.wav") and i in old:
+        meta.append(old[i]); continue
+    made += 1
     ph = k.tokenizer.phonemize(text, v["lang"])
     for a, b in fixes.items():
         ph = ph.replace(a, b)
@@ -75,6 +93,7 @@ for i, (sp, text) in enumerate(lines, 1):
         d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out]))
         meta.append({"i": i, "speaker": sp, "text": text, "phonemes": ph, "dur": round(d, 3)})
         print(f"{i:2} {sp} {d:5.2f}s {text}")
+        cache[str(i)] = key
         continue
     if v.get("fx") in ("evil", "eerie"):
         cmd = ["-filter_complex", EVIL if v["fx"] == "evil" else EERIE]
@@ -84,5 +103,8 @@ for i, (sp, text) in enumerate(lines, 1):
     d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out]))
     meta.append({"i": i, "speaker": sp, "text": text, "phonemes": ph, "dur": round(d, 3)})
     print(f"{i:2} {sp} {d:5.2f}s {text}")
+    cache[str(i)] = key
+json.dump(cache, open(CACHE, "w"))
+print(f"{made} line(s) synthesized, {sum(1 for m in meta if m['speaker'] in cfg and cfg[m['speaker']].get('engine') != 'elevenlabs') - made} reused")
 json.dump(meta, open(f"{FD}/lines.json", "w"), indent=1)
 print("total speech", round(sum(m["dur"] for m in meta), 1), "s")

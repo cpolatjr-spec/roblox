@@ -137,7 +137,13 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
         if (bad(c)) { vec2 tx = 1.0 / vec2(textureSize(tDiffuse, 0)); vec3 sum = vec3(0.0); float n = 0.0;
           for (int i = 1; i <= 4; i++) { float r = float(i * i); vec3 a = texture2D(tDiffuse, vUv + vec2(r, 0.0) * tx).rgb, b = texture2D(tDiffuse, vUv - vec2(r, 0.0) * tx).rgb, e = texture2D(tDiffuse, vUv + vec2(0.0, r) * tx).rgb, f = texture2D(tDiffuse, vUv - vec2(0.0, r) * tx).rgb;
             if (!bad(a)) { sum += min(a, vec3(64.0)); n += 1.0; } if (!bad(b)) { sum += min(b, vec3(64.0)); n += 1.0; } if (!bad(e)) { sum += min(e, vec3(64.0)); n += 1.0; } if (!bad(f)) { sum += min(f, vec3(64.0)); n += 1.0; } }
-          c = n > 0.0 ? sum / n : vec3(8.0); }
+          c = n > 0.0 ? sum / n : vec3(0.05); }
+        else { // a lone super-bright pixel (firefly) turns into a ring once the bokeh pass blurs it: clamp it to its neighbours
+          vec2 tx = 1.0 / vec2(textureSize(tDiffuse, 0)); vec3 m = vec3(0.0);
+          for (int i = 0; i < 4; i++) { vec2 o = i == 0 ? vec2(1.0, 0.0) : i == 1 ? vec2(-1.0, 0.0) : i == 2 ? vec2(0.0, 1.0) : vec2(0.0, -1.0);
+            vec3 a = texture2D(tDiffuse, vUv + o * tx).rgb; if (!bad(a)) m = max(m, a); }
+          float lc = max(c.r, max(c.g, c.b)), lm = max(m.r, max(m.g, m.b));
+          if (lc > 3.0 && lc > lm * 3.0 + 1.0) c = c * ((lm * 3.0 + 1.0) / lc); }
         gl_FragColor = vec4(min(c, vec3(64.0)), 1.0); }` });
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(sanitize());
@@ -375,8 +381,9 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     seaGlow.intensity = S.set === 'sea' ? (S.glow * 0.9 + S.rainbow * 1.2) : 0; seaGlow.groundColor.set(S.rainbow > 0.3 ? '#d080ff' : '#20c0b0');
     scene.environmentIntensity = (uw ? 0.15 : 0.25) * (shot.env ?? 1);
     scene.background.set(uw ? '#04202c' : '#02040a');
-    bloom.strength = (shot.bloom ?? 0.5) * 0.5;
-    renderer.toneMappingExposure = shot.exposure ?? (uw ? 1.2 : inside ? 1.1 : 1.15);
+    const fv = v => typeof v === 'function' ? v(lt) : v;
+    bloom.strength = (fv(shot.bloom) ?? 0.5) * 0.5;
+    renderer.toneMappingExposure = fv(shot.exposure) ?? (uw ? 1.2 : inside ? 1.1 : 1.15);
     scene.fog = uw ? new THREE.FogExp2('#05303c', 0.022) : (inside ? null : new THREE.Fog(S.fogCol, shot.fogNear ?? 220, shot.fogFar ?? 2400));
 
     // ---- camera ----

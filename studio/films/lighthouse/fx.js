@@ -54,7 +54,7 @@ export function buildFx({ scene, world, tm, std, glowTex, softTex, BT }) {
         void main(){ ${instanced ? 'mat4 im = instanceMatrix; vG = glowc;' : 'mat4 im = mat4(1.); vG = glowU;'} vec4 w = modelMatrix * im * vec4(position, 1.); vP = position;
           vN = normalize(mat3(modelMatrix * im) * normal); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: `uniform float time, flash; varying vec3 vN, vV, vP; varying vec4 vG; ${NOISE}
-        void main(){ float rim = pow(1. - max(dot(normalize(vN), vV), 0.), 2.5);
+        void main(){ float rim = pow(clamp(1. - dot(normalize(vN), vV), 0., 1.), 2.5);
           float smoke = fb(vP.xy * 1.4 + vec2(0., -time * 0.8)) ;
           vec3 c = vec3(0.006, 0.004, 0.012) + vec3(0.25, 0.12, 0.45) * rim * (0.6 + flash * 2.) + vec3(0.04, 0.02, 0.08) * smoke;
           c = mix(c, vG.rgb * (0.6 + rim * 1.5 + smoke * 0.8), vG.a);
@@ -136,7 +136,7 @@ export function buildFx({ scene, world, tm, std, glowTex, softTex, BT }) {
         float sm = fb(q + vec2(time * 0.15, -time * 0.4)) + fb(q * 2.3 - vec2(0., time * 0.6)) * 0.5;
         float edge = min(min(vUv.x, 1. - vUv.x), min(vUv.y, 1. - vUv.y));
         float a = smoothstep(0.0, 0.12 + 0.1 * fb(q * 1.7 + time * 0.3), edge + (sm - 0.7) * 0.12);
-        vec3 c = vec3(0.004, 0.002, 0.01) + vec3(0.12, 0.03, 0.22) * pow(sm * 0.66, 3.) * 1.6;
+        vec3 c = vec3(0.004, 0.002, 0.01) + vec3(0.12, 0.03, 0.22) * pow(max(sm * 0.66, 0.), 3.) * 1.6;
         float bn = fb(vUv * 5. + 3.) * 0.8 + (1. - vUv.y) * 0.25;
         float th = burn * 1.35 - 0.1;
         float hole = smoothstep(th - 0.02, th, bn);

@@ -93,7 +93,7 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
         float a1 = fb(p * 0.3 + vec2(tt * 0.25, tt * 0.15)), a2 = fb(p * 0.3 + vec2(0.25, 0.) + vec2(tt * 0.25, tt * 0.15)), a3 = fb(p * 0.3 + vec2(0., 0.25) + vec2(tt * 0.25, tt * 0.15));
         float b1 = fb(p * 1.2 - vec2(tt * 0.4, tt * 0.2)), b2 = fb(p * 1.2 + vec2(0.25, 0.) - vec2(tt * 0.4, tt * 0.2)), b3 = fb(p * 1.2 + vec2(0., 0.25) - vec2(tt * 0.4, tt * 0.2));
         vec3 N = normalize(vN + vec3((a1 - a2) * 1.3 + (b1 - b2) * 0.7, 0., (a1 - a3) * 1.3 + (b1 - b3) * 0.7) * det * (1. + storm));
-        float fres = 0.04 + 0.96 * pow(1. - max(dot(N, V), 0.), 5.);
+        float fres = 0.04 + 0.96 * pow(clamp(1. - dot(N, V), 0., 1.), 5.);
         vec3 R = reflect(-V, N);
         vec3 skyc = mix(mix(vec3(0.03, 0.07, 0.14), vec3(0.1, 0.03, 0.14), storm), vec3(0.9, 0.55, 0.4), dawn * smoothstep(0.3, 0.0, R.y));
         skyc += vec3(0.5, 0.45, 0.8) * flash;
@@ -252,7 +252,7 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
   const beamU = { k: { value: 1 }, col: { value: new THREE.Color('#ffd27a') } };
   const beamMat = new THREE.ShaderMaterial({ uniforms: beamU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false,
     vertexShader: 'varying vec2 vUv; varying vec3 vN, vV; void main(){ vUv = uv; vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
-    fragmentShader: 'uniform float k; uniform vec3 col; varying vec2 vUv; varying vec3 vN, vV; void main(){ float along = vUv.y; float edge = pow(abs(dot(vN, vV)), 1.5); float a = k * edge * pow(along, 2.2) * 0.55; gl_FragColor = vec4(col * a, a); }' });
+    fragmentShader: 'uniform float k; uniform vec3 col; varying vec2 vUv; varying vec3 vN, vV; void main(){ float along = clamp(vUv.y, 0., 1.); float edge = pow(clamp(abs(dot(vN, vV)), 0., 1.), 1.5); float a = k * edge * pow(along, 2.2) * 0.55; gl_FragColor = vec4(col * a, a); }' });
   const BEAM = new THREE.Group(); BEAM.position.set(0, RY + 4.4, 0); LH.add(BEAM);
   for (const s of [1, -1]) { const g = new THREE.CylinderGeometry(1.0, 16, 320, 32, 1, true); g.translate(0, -160, 0); const m = new THREE.Mesh(g, beamMat); m.rotation.z = s * (PI / 2 + 0.015); BEAM.add(m); m.renderOrder = 12; }
   // a tiny hatch in the lantern room floor (open/close) and the spare lamp box
@@ -463,8 +463,10 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
     glowPools.forEach((s, k) => { s.material.opacity = (0.35 + 0.25 * Math.sin(t * 2 + k)) * S.glow + S.rainbow * 0.6; });
     // the lamp, the beam, the windows
     const on = S.lampOn;
-    coreM.emissiveIntensity = 6 * on + S.flare * 40; lampGlow.material.opacity = 0.9 * on + S.flare; lampGlow.scale.setScalar(14 + S.flare * 60);
-    lampLight.intensity = 900 * on * (1 - S.dawn * 0.8) + S.flare * 1500; lens.rotation.y = S.beamA; lensM.emissiveIntensity = 0.4 * on + S.flare * 3;
+    // the flare must not white out the whole frame when the camera is inside the lantern room
+    const camD = S.camPos ? Math.hypot(S.camPos.x, S.camPos.y - (RY + 4.4), S.camPos.z) : 99, nearK = Math.min(1, Math.max(0, (camD - 8) / 30)), fl = S.flare * (0.2 + 0.8 * nearK), lk = 0.12 + 0.88 * nearK;
+    coreM.emissiveIntensity = (6 * on + fl * 40) * (0.3 + 0.7 * nearK); lampGlow.material.opacity = Math.min(1, 0.9 * on + fl) * (0.25 + 0.75 * nearK); lampGlow.scale.setScalar((14 + fl * 60) * (0.5 + 0.5 * nearK));
+    lampLight.intensity = (900 * on * (1 - S.dawn * 0.8) + fl * 1500) * lk; lens.rotation.y = S.beamA; lensM.emissiveIntensity = 0.4 * on + S.flare * 3;
     BEAM.rotation.y = S.beamA; BEAM.visible = S.beamK > 0.01; beamU.k.value = S.beamK; beamU.col.value.set(S.beamCol || '#ffd27a');
     lens.visible = !S.lensBroken; LAMP.children[0].visible = true;
     const winOn = S.winOn ?? 1; winM.emissiveIntensity = 1.4 * winOn; MAT.glassWarm.emissiveIntensity = 1.6 * winOn;

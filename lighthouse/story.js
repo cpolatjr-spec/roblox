@@ -256,7 +256,7 @@ shot(L(41), { set: 'int', aperture: 0, camF: (lt) => { const k = 120 + lt * 60; 
   actors: { hero: hero({ stair: { from: 120, to: 120 + 60 * (L(42) - L(41)), t0: 0, t1: L(42) - L(41) }, faces: [[0, 'fierce']], prop: 'crystal', keys: [{ t: 0 }], extra: run(16, 1.0) }) } });
 // ================= 42. THE CRYSTAL INTO THE LAMP; I TURNED THE KEY =================
 const KEYP = [-1.4, RY + 0.05, -1.4];
-shot(L(42), { aperture: 0.0008, exposure: 1.0, hemi: 1.3, focus: [0, RY + 4.4, 0], cam: cam(L(43) - L(42), [[-3.2, RY + 5.8, 2.6], [0, RY + 3.6, 0]], [[-2.8, RY + 5.2, 2.4], [0, RY + 3.8, 0]], 56, 52),
+shot(L(42), { aperture: 0.0008, exposure: (lt) => 1.0 - 0.72 * ramp(lt, B('turnK') - L(42), B('turnK') - L(42) + 0.25), bloom: (lt) => 0.5 - 0.35 * ramp(lt, B('turnK') - L(42), B('turnK') - L(42) + 0.25), hemi: 1.3, focus: [0, RY + 4.4, 0], cam: cam(L(43) - L(42), [[-3.2, RY + 5.8, 2.6], [0, RY + 3.6, 0]], [[-2.8, RY + 5.2, 2.4], [0, RY + 3.8, 0]], 56, 52),
   actors: { hero: hero({ pos: KEYP, rotY: yaw(KEYP, [0, 0, 0]), faces: [[0, 'determined'], [B('turnK') - L(42), 'fierce']], prop: 'crystal', propUntil: B('push') - L(42) + 1.0, prop2: 'key', prop2From: 1.4,
     keys: [{ t: 0, RightArm: [-1.0, 0, -0.1] }, { t: 1.0, RightArm: [-2.1, 0, 0.1], Torso: [0.25, 0, 0] }, { t: 1.5, RightArm: [-0.6, 0, -0.1], Torso: [0, 0, 0], LeftArm: [-1.5, 0, 0.1] }, { t: B('turnK') - L(42), LeftArm: [-1.5, 0.8, 0.1] }] }) },
   S: (S, t, lt) => { S.boxOpen = 1; S.spareLampPos = [0, 1.4, 0]; if (lt > 1.0) S.bigCrystal = { p: v3(0, RY + 4.4, 0), s: 0.6, light: t > B('turnK') ? 150 : 40, glow: t > B('turnK') ? 2.5 : 1.2 }; } });

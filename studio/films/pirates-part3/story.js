@@ -3,10 +3,17 @@
 // (world coords: the giant skull faces -z, its cranium is centred at (0, 95, 0); the throne-room floor inside is y = 80).
 // Bone angles [x, y, z]: x < 0 swings a limb forward; LeftArm z > 0 / RightArm z < 0 raise arms sideways;
 // Head x < 0 lifts the chin. Root offsets y (up), z (forward), x (side), rotY (turn). Times in keys/faces/cam are seconds from shot start.
-import { DURATION, LINES, BEATS, CAPTIONS } from './timeline.js';
+import { DURATION, LINES, BEATS, CAPTIONS, RETIME } from './timeline.js';
 export { DURATION, CAPTIONS, BEATS, LINES };
 
 const L = i => LINES[i].from, E = i => LINES[i].to, B = k => BEATS[k];
+// x s into line i as placed for the previous narrator -> the same word in the new one (RETIME from sound.py)
+const R = (i, x) => {
+  const r = RETIME[i]; if (!r || x < 0) return L(i) + x;
+  const [o, n] = r; if (x >= o[o.length - 1]) return L(i) + n[n.length - 1] + (x - o[o.length - 1]);
+  let k = 0; while (x > o[k + 1]) k++;
+  const f = o[k + 1] > o[k] ? (x - o[k]) / (o[k + 1] - o[k]) : 0; return L(i) + n[k] + f * (n[k + 1] - n[k]);
+};
 const PI = Math.PI;
 const D = 6, QD = 11.9, FY = 80;
 
@@ -305,7 +312,7 @@ shot(B('split') - 0.4, { ...IN, aperture: 0, wide: true, cam: cam(L(27) - B('spl
   actors: { hero: heroYell(B('split') - 0.4), pip: pipRun(B('split') - 0.4), ...crowdAt([[-4, -2, 0, 'scared'], [4, -3, 0, 'scared'], [-1, -7, 0, 'shocked']], 'scared', 0, FY) }, ...HAT });
 // the island shakes
 shot(L(27), { set: 'island', aperture: 0, wide: true, worldCam: true, shakeAmp: 1.6, exposure: 0.55, cam: cam(1.6, [[90, 32, -250], [0, 62, 0]], [[86, 30, -240], [0, 62, 0]], 52, 52), actors: {} });
-shot(L(27) + 1.6, { ...IN, aperture: 0, wide: true, shakeAmp: 0.5, cam: cam(L(28) - L(27) - 1.6, [[9, FY + 11, 34], [0, FY + 2, -10]], [[8, FY + 11, 32], [0, FY + 2, -12]], 54, 54),
+shot(R(27, 1.6), { ...IN, aperture: 0, wide: true, shakeAmp: 0.5, cam: cam(L(28) - L(27) - 1.6, [[9, FY + 11, 34], [0, FY + 2, -10]], [[8, FY + 11, 32], [0, FY + 2, -12]], 54, 54),
   actors: { hero: { ...heroYell(0), faces: [[0, 'scared']] }, pip: { pos: [0.6, FY, 8], rotY: 0, scale: 0.88, ...MOOD.stumble, idx: 9 }, ...crowdAt([[-4, -2, 0.3, 'stumble'], [4, -3, -0.3, 'stumble'], [-1, -7, 0, 'stumble'], [6, 2, 0.4, 'stumble']], 'stumble', 0, FY) }, ...HAT });
 // they run; I can't
 shot(L(28), { ...IN, aperture: 0, shakeAmp: 0.35, cam: cam(B('stuck') - L(28), [[-8, FY + 4.5, 22], [0, FY + 3, -20]], [[-7.5, FY + 4.5, 20], [0, FY + 3, -24]], 50, 50),
@@ -319,7 +326,7 @@ shot(B('stuck'), { ...IN, aperture: 0.0008, shakeAmp: 0.2, cam: cam(L(29) - B('s
 
 // ================= 8. PIP SAILS AWAY =================
 shot(L(29), { set: 'island', aperture: 0, wide: true, worldCam: true, showShip: true, noEyeFire: true, cam: cam(2.1, [[-25, 93, -62], [-12, 30, -320]], [[-25, 93, -61], [-14, 30, -330]], 34, 34), actors: {}, fogTo: { from: 0, to: 2.1, near: 60, far: 700 } });
-shot(L(29) + 2.1, { aperture: 0.0010, focus: 'pip', cam: cam(B('night') - L(29) - 2.1, [[2.6, 15.2, -57], [0, 15, -44]], [[3, 17, -76], [0, 15, -44]], 40, 42),
+shot(R(29, 2.1), { aperture: 0.0010, focus: 'pip', cam: cam(B('night') - L(29) - 2.1, [[2.6, 15.2, -57], [0, 15, -44]], [[3, 17, -76], [0, 15, -44]], 40, 42),
   actors: { pip: { pos: [0.6, QD, -44.6], rotY: PI, scale: 0.88, faces: [[0, 'crying']], keys: [{ t: 0, Head: [-0.25, 0, 0], LeftArm: [-1.4, 0, 0.1], RightArm: [-1.4, 0, -0.1] }, { t: 2.5, Head: [-0.3, 0, 0], LeftArm: [-2.6, 0, 0.6], RightArm: [-1.3, 0, -0.1] }] } },
   fogTo: { from: 0.6, to: B('night') - L(29) - 2.4, near: 2, far: 28 }, fogNear: 50, fogFar: 600 });
 

@@ -369,10 +369,19 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     grade.uniforms.amount.value = inGarage ? 0.45 : 0.32;
 
     composer.render();
-    out.fillStyle = '#000'; out.fillRect(0, 0, outCanvas.width, outCanvas.height);
-    out.drawImage(glCanvas, 0, 0, outCanvas.width, outCanvas.height);
+    // Copy the GL frame to the 2D canvas. On the Mac GPU this copy sometimes came back empty under load (a black frame, or the
+    // previous frame with two captions on top of each other), so: wait for the GPU, copy, check, retry.
+    const gl = renderer.getContext(); gl.finish();
+    for (let k = 0; k < 4; k++) {
+      out.globalAlpha = 1; out.fillStyle = '#000'; out.fillRect(0, 0, outCanvas.width, outCanvas.height); out.drawImage(glCanvas, 0, 0, outCanvas.width, outCanvas.height);
+      const W = outCanvas.width, H = outCanvas.height; let sum = 0;
+      for (const [fx, fy] of [[0.5, 0.2], [0.2, 0.8], [0.8, 0.5], [0.5, 0.95]]) { const p = out.getImageData(Math.floor(W * fx), Math.floor(H * fy), 1, 1).data; sum += p[0] + p[1] + p[2]; }
+      if (sum > 0 || t < 0.9) break;
+      gl.finish(); composer.render(); gl.finish();
+    }
     if (captions) drawCaption(t);
     drawCard(t);
+    out.getImageData(0, 0, 1, 1);   // sync point: the frame is complete before the recorder takes it
   }
 
   return { renderAt, setSize, duration: STORY.DURATION, renderer, dbg: { scene, camera, world, fx, actors, bloom, bokeh, gtao, renderer, grade, THREE } };

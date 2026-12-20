@@ -246,6 +246,54 @@ def villager():
     L.export_glb(os.path.join(OUT, "villager.glb"))
 
 
+def golem():
+    """A crystal golem (the Baron's guard): rough stone blocks, glowing crystal eyes, crystals growing out of its back
+    and shoulders, heavy boulder fists. Scaled up about 2.8x in Three.js."""
+    L.reset()
+    rig = L.make_rig("GolemRig")
+    b = L.Builder(L.BONES)
+    st = L.mat("rock_golem", "#8a8296", 0.9)
+    st2 = L.mat("rock_golemdark", "#5e5868", 0.9)
+    moss = L.mat("rock_moss", "#4a6a5a", 0.95)
+    eye = L.mat("glow_eye", "#9fe8ff", 0.1, 0.0, 5.0)
+    cry = L.mat("glow_crystal", "#c98cff", 0.1, 0.0, 2.6)
+    cry2 = L.mat("glow_crystalblue", "#7fd8ff", 0.1, 0.0, 2.4)
+    rnd = random.Random(7)
+    b.box((0, 0, 3.0), (2.3, 1.3, 2.1), st, "Torso", bevel=0.22)
+    b.box((0, -0.1, 2.2), (2.0, 1.25, 0.6), st2, "Torso", bevel=0.18)
+    for k in range(9):                                                    # chips and plates on the chest
+        x, z = rnd.uniform(-0.9, 0.9), rnd.uniform(2.3, 3.8)
+        b.box((x, -0.62, z), (rnd.uniform(0.3, 0.6), 0.14, rnd.uniform(0.25, 0.5)), st2 if k % 2 else st, "Torso", bevel=0.06,
+              rot=(0, rnd.uniform(-0.3, 0.3), rnd.uniform(-0.4, 0.4)))
+    b.box((0.5, -0.6, 3.6), (0.7, 0.1, 0.3), moss, "Torso", bevel=0.05)
+    for k in range(14):                                                   # crystals growing out of the back
+        x, z = rnd.uniform(-0.9, 0.9), rnd.uniform(2.3, 4.1)
+        ln = rnd.uniform(0.6, 1.5)
+        b.cyl((x, 0.6 + ln * 0.3, z), rnd.uniform(0.14, 0.26), ln, cry if k % 3 else cry2, "Torso", radius2=0.0, seg=6,
+              rot=(-1.1 - rnd.uniform(0, 0.5), rnd.uniform(-0.5, 0.5), 0))
+    for side, bone in ((1, "LeftArm"), (-1, "RightArm")):
+        x = 1.65 * side
+        b.sphere((x, 0, 3.8), 0.78, st2, bone, scale=(1.0, 0.95, 0.75), seg=12)       # boulder shoulder
+        b.box((x, 0, 3.05), (1.1, 1.1, 1.4), st, bone, bevel=0.2)
+        b.box((x, 0, 2.05), (1.35, 1.3, 0.95), st2, bone, bevel=0.25)                  # big fist
+        for k in range(3):
+            b.cyl((x + side * 0.4, rnd.uniform(-0.2, 0.3), 3.9 + k * 0.1), 0.13, 0.7 + k * 0.2, cry if k % 2 else cry2, bone, radius2=0.0, seg=6,
+                  rot=(rnd.uniform(-0.3, 0.3), side * (0.5 + k * 0.2), 0))
+    for side, bone in ((1, "LeftLeg"), (-1, "RightLeg")):
+        x = 0.55 * side
+        b.box((x, 0, 1.2), (1.05, 1.1, 1.7), st, bone, bevel=0.18)
+        b.box((x, -0.08, 0.28), (1.2, 1.35, 0.56), st2, bone, bevel=0.15)
+    b.box((0, -0.02, 4.75), (1.3, 1.15, 1.2), st, "Head", bevel=0.22)
+    b.box((0, -0.25, 5.2), (1.45, 0.9, 0.3), st2, "Head", bevel=0.1)                    # heavy brow
+    for s in (1, -1):
+        b.box((0.3 * s, -0.6, 4.85), (0.3, 0.06, 0.16), eye, "Head", bevel=0.03)
+    b.box((0, -0.6, 4.45), (0.6, 0.05, 0.08), st2, "Head", bevel=0.02)                  # mouth slit
+    for k in range(4):
+        b.cyl((rnd.uniform(-0.4, 0.4), 0.1, 5.35), 0.12, 0.6 + k * 0.15, cry, "Head", radius2=0.0, seg=6, rot=(-0.4 + k * 0.1, rnd.uniform(-0.6, 0.6), 0))
+    b.to_object("Golem", rig)
+    L.export_glb(os.path.join(OUT, "golem.glb"))
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for w in sys.argv[1:] or ["miner", "nib", "baron", "mguard", "villager"]:

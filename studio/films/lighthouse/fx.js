@@ -375,7 +375,8 @@ export function buildFx({ scene, world, tm, std, glowTex, softTex, BT }) {
     lights.visible = sea && !!S.streams;
     if (lights.visible) { const st = S.streams; for (let i = 0; i < NLS; i++) { const d = lightD[i]; const u = clamp01((t - st.t0 - d.d) / d.dur); if (t < st.t0 + d.d || u >= 1) { hide(lights, i); continue; }
       const sh = shD[d.to], to = tmpV.set(sh.x, waveH(sh.x, sh.z, t, S.swell) + 5, sh.z), from = st.from; const p = tmp2.copy(from).lerp(to, ease.io(u)); p.y += Math.sin(u * PI) * d.arc;
-      put(lights, i, p.x, p.y, p.z, 0, 0, 0, 1 + Math.sin(u * PI)); lights.setColorAt(i, hueCol(sh.hue, 3)); } lights.instanceMatrix.needsUpdate = true; lights.instanceColor.needsUpdate = true; }
+      const cd = p.distanceTo(S.camPos); if (cd < 3) { hide(lights, i); continue; } // a ball flying through the lens fills the frame for one frame
+      put(lights, i, p.x, p.y, p.z, 0, 0, 0, (1 + Math.sin(u * PI)) * clamp01((cd - 3) / 4)); lights.setColorAt(i, hueCol(sh.hue, 3)); } lights.instanceMatrix.needsUpdate = true; lights.instanceColor.needsUpdate = true; }
     // ---- the big crystal (wreck hold / lamp) ----
     noteMesh.visible = !!S.note; if (S.note) { noteMesh.position.set(...S.note.p); noteMesh.lookAt(S.camPos); noteMesh.rotateZ(S.note.roll || 0); }
     bigCrystal.visible = !!S.bigCrystal; if (bigCrystal.visible) { bigCrystal.position.copy(S.bigCrystal.p); bigCrystal.rotation.y = t * 0.6; bigCrystal.scale.setScalar(S.bigCrystal.s ?? 1); bigCrystal.userData.pl.intensity = S.bigCrystal.light ?? 120; bigCrystal.userData.m.emissiveIntensity = S.bigCrystal.glow ?? 3; }

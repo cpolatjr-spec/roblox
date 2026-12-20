@@ -448,8 +448,14 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     let k = 0;
     for (const z of [-12, -4.2, 8, 16]) for (const s of [1, -1]) { house(parent, s * 6.9, z, 5.2, 5.6, 5.0 + (k % 3) * 0.6, walls[k % 8], roofs[k % 4], k + 3, windows); k++; }
     // laundry lines between houses across the aisle
-    for (const z of [-8.1, 12]) { rope(parent, [-4.3, 10.8, z], [4.3, 10.8, z], 0.03);
-      for (let i = 0; i < 5; i++) { const cl = mesh(new THREE.PlaneGeometry(0.9, 1.2), std(['#f2f2f2', '#2e86c1', '#e84393', '#ffd23f', '#229954'][i], { side: THREE.DoubleSide }), parent, -3.2 + i * 1.6, 10.1, z, false); } }
+    // clothes are real shapes (shirts and trousers) hung by pegs; flat rectangles read as stray squares on screen
+    const shirtS = new THREE.Shape([[-0.45, 0], [-0.75, -0.2], [-0.6, -0.45], [-0.32, -0.32], [-0.32, -1.05], [0.32, -1.05], [0.32, -0.32], [0.6, -0.45], [0.75, -0.2], [0.45, 0], [0.15, -0.1], [-0.15, -0.1]].map(([x, y]) => new THREE.Vector2(x, y)));
+    const pantsS = new THREE.Shape([[-0.36, 0], [0.36, 0], [0.4, -1.15], [0.1, -1.15], [0, -0.45], [-0.1, -1.15], [-0.4, -1.15]].map(([x, y]) => new THREE.Vector2(x, y)));
+    const shirtG = new THREE.ShapeGeometry(shirtS), pantsG = new THREE.ShapeGeometry(pantsS);
+    for (const z of [-8.1, 12]) { rope(parent, [-4.3, 10.8, z], [4.3, 10.8, z], 0.06);
+      for (let i = 0; i < 5; i++) { const x = -3.2 + i * 1.6, sag = 0.12 * (1 - ((x / 4.3) ** 2));
+        const cl = mesh(i % 2 ? pantsG : shirtG, std(['#f2f2f2', '#2e86c1', '#e84393', '#ffd23f', '#229954'][i], { side: THREE.DoubleSide, roughness: 0.9 }), parent, x, 10.78 - sag, z, false); cl.rotation.z = (i - 2) * 0.04;
+        for (const px of [-0.3, 0.3]) box(parent, 0.07, 0.22, 0.07, MAT.darkWood, x + px, 10.82 - sag, z); } }
     // the market at the bow: stalls with striped awnings, crates, barrels, apples
     const stripe = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 16; const g = c.getContext('2d');
       for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#f4efe4' : '#c0262c'; g.fillRect(i * 32, 0, 32, 16); }

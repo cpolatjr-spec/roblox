@@ -29,6 +29,10 @@ SEQ = [("P", 1.6, 0), ("L", 1, 1.0), ("L", 2, .9), ("L", 3, .8), ("L", 4, .8), (
        ("L", 30, .6), ("L", 31, .5), ("L", 32, .8), ("L", 33, 1.0), ("L", 34, .9), ("L", 35, .5),
        ("L", 36, .6), ("L", 37, 1.0), ("L", 38, 1.6), ("B", "card", 0), ("L", 39, 3.6)]
 
+# ElevenLabs Adam narrator (2026-12-20): the voice is ~1.4x faster with short even pauses, so the gaps between lines
+# shrink too (x0.6 for short gaps, x0.8 for the dramatic ones); the cliffhanger and end card keep theirs.
+SEQ = [(k, v, p if (k == "L" and v >= 38) else round(p * (.6 if p < 1 else .8), 2)) for k, v, p in SEQ]
+
 R_, Y_, C_, G_, P_, O_ = "#ff4a3d", "#ffd23f", "#7fe9ff", "#4dff7a", "#d59bff", "#ff9a3c"
 COLORS = {1: {"sky": C_, "underground": P_}, 2: {"crystals": P_, "purple": P_, "blue": C_, "gold": Y_, "stars": Y_},
           3: {"waterfalls": C_, "lakes": C_, "shine": C_}, 4: {"lava": O_, "orange": O_, "steam": C_},

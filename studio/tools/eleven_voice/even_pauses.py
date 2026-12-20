@@ -43,6 +43,7 @@ def main(src, out, tempo=1.12, cap=0.17):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', tmp], input=y.tobytes(), check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', f'atempo={tempo},loudnorm=I=-14:TP=-1.0:LRA=9', '-ar', '48000', '-b:a', '192k', out], check=True)
     import os; os.remove(tmp)
+    import json; json.dump({'sr': SR, 'tempo': tempo, 'keep': keep}, open(out + '.map.json', 'w'))   # time map for word timings
     print(f'{len(a) / SR:.1f}s -> {len(y) / SR / tempo:.2f}s, {cuts} pauses shortened')
 if __name__ == '__main__':
     main(*sys.argv[1:])

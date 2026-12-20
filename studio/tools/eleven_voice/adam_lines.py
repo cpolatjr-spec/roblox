@@ -42,6 +42,7 @@ def even(a, speech_db, tempo, cap):
     ps = []
     for k0, k1 in keep:
         p = a[k0:k1].copy(); p[:f] *= np.linspace(0, 1, f); p[-f:] *= np.linspace(1, 0, f); ps.append(p)
+    even.keep = keep
     return np.concatenate(ps)
 
 
@@ -62,9 +63,13 @@ def main(fd, raw, bounds, tempo=1.12, cap=0.1116):
         cuts.append((lo + int(np.argmin(env[lo:hi]))) * hop)
     cuts.append(len(a))
     os.makedirs(f'{fd}/voice', exist_ok=True)
-    clips = {}
+    clips, wmap = {}, {}
     for k, c0, c1 in zip(ks, cuts, cuts[1:]):
         y = even(a[c0:c1], speech, tempo, cap)
+        o, segs = 0, []                                    # raw-time -> line-time map (for word timings)
+        for k0, k1 in even.keep:
+            segs.append([round((c0 + k0) / SR * 1.3, 4), round((c0 + k1) / SR * 1.3, 4), round(o / SR / tempo, 4)]); o += k1 - k0
+        wmap[k] = segs
         tmp = f'{fd}/voice/_tmp.wav'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={tempo}', tmp],
                        input=y.tobytes(), check=True)
@@ -81,6 +86,7 @@ def main(fd, raw, bounds, tempo=1.12, cap=0.1116):
             wavfile.write(f'{fd}/voice/l{m["i"]}.wav', SR, (clips[m['i']] * g).astype(np.float32))
             m['dur'] = round(len(clips[m['i']]) / SR, 3); m['voice'] = 'elevenlabs-adam'
     json.dump(meta, open(f'{fd}/lines.json', 'w'), indent=1)
+    json.dump(wmap, open(f'{fd}/voice/wordmap.json', 'w'))
     tot = sum(len(c) for c in clips.values()) / SR
     print(f'{len(clips)} narrator lines, {tot:.1f}s (raw {len(a) * 1.3 / SR:.1f}s, x{len(a) * 1.3 / SR / tot:.2f}), gain {20 * np.log10(g):+.1f} dB')
 

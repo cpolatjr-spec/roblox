@@ -364,6 +364,49 @@ def guard():
     L.export_glb(os.path.join(OUT, "guard.glb"))
 
 
+def mom():
+    """The hero's mother: plum cardigan over a cream blouse, long brown hair, a long skirt."""
+    L.reset()
+    rig = L.make_rig("MomRig")
+    b = L.Builder(L.BONES)
+    skin = L.mat("skin", SKIN, 0.55)
+    face = L.mat("face", "#ffffff", 0.6)
+    plum = L.mat("knit_plum", "#7a3b5e", 0.85)
+    plum_dk = L.mat("knit_plumdark", "#5c2a46", 0.85)
+    cream = L.mat("cloth_cream", "#efe4cf", 0.8)
+    skirt = L.mat("cloth_skirt", "#3c4a6b", 0.8)
+    shoe = L.mat("leather_brown", "#4a2c1d", 0.6)
+    hair = L.mat("hair_brown", "#5a3420", 0.45)
+    gold = L.mat("metal_gold", "#d9ab45", 0.3, 1.0)
+
+    b.box((0, 0, 3.0), (2.0, 1.0, 2.0), cream, "Torso", bevel=0.08)
+    for side in (1, -1):                                                                # open cardigan fronts
+        b.box((0.62 * side, -0.02, 3.0), (0.78, 1.06, 2.02), plum, "Torso", bevel=0.08)
+        b.box((0.24 * side, -0.53, 3.0), (0.08, 0.04, 1.9), plum_dk, "Torso", bevel=0.02)
+    b.box((0, 0, 2.08), (2.05, 1.06, 0.16), plum_dk, "Torso", bevel=0.04)
+    for k in range(3):
+        b.sphere((0.32, -0.56, 3.55 - 0.45 * k), 0.07, gold, "Torso", seg=10)
+    b.sphere((0, -0.52, 3.8), 0.09, gold, "Torso", seg=10)                                # pendant
+    for side, bone in ((1, "LeftArm"), (-1, "RightArm")):
+        x = 1.5 * side
+        b.box((x, 0, 3.15), (1.0, 1.0, 1.7), plum, bone, bevel=0.08)
+        b.box((x, 0, 2.36), (1.04, 1.04, 0.16), plum_dk, bone, bevel=0.04)
+        b.box((x, 0, 2.12), (0.94, 0.94, 0.34), skin, bone, bevel=0.08)
+    for side, bone in ((1, "LeftLeg"), (-1, "RightLeg")):
+        x = 0.5 * side
+        b.box((x, 0, 1.2), (1.04, 1.04, 1.62), skirt, bone, bevel=0.06)
+        b.box((x, -0.04, 0.17), (0.96, 1.06, 0.34), shoe, bone, bevel=0.08)
+
+    body_base(b, skin, face)
+    b.sphere((0, 0.04, 5.08), 0.72, hair, "Head", scale=(1.02, 1.0, 0.62), seg=28)       # crown
+    b.box((0, 0.5, 4.2), (1.42, 0.42, 1.7), hair, "Head", bevel=0.2)                    # long hair down the back
+    for side in (1, -1):
+        b.box((0.66 * side, 0.08, 4.55), (0.2, 0.9, 1.15), hair, "Head", bevel=0.09)      # side locks
+    b.sphere((-0.2, -0.5, 5.1), 0.28, hair, "Head", scale=(1.6, 0.5, 0.55), seg=16, rot=(0, 0.35, 0))  # side-swept fringe
+    b.to_object("Mom", rig)
+    L.export_glb(os.path.join(OUT, "mom.glb"))
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     which = sys.argv[1:] or ["baker", "kid", "emperor", "hero", "emperor2", "mask", "guard"]

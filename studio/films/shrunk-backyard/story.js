@@ -260,7 +260,7 @@ shot(B('flood'), { aperture: 0.0008, focus: 'hero', camEase: 'sin', cam: cam(L(2
 // ================= 18. THE LEAF SURFBOARD =================
 const W0 = 3.2;
 const leafZ = t => t < B('jumpleaf') ? 318 : 318 + 382 * ease.sin(clamp01((t - B('jumpleaf')) / 12.05));
-const leafAt = t => { if (t < B('jumpleaf')) { const k = ease.out(ramp(t, 85.9, 87.35)); return [304 + Math.sin(t * 4) * 3 * (1 - k), lerp(40, W0 + 0.2, k), 318]; }
+const leafAt = t => { if (t < B('jumpleaf')) { const k = ease.out(ramp(t, B('jumpleaf') - 1.55, B('jumpleaf') - 0.1)); return [304 + Math.sin(t * 4) * 3 * (1 - k), lerp(40, W0 + 0.2, k), 318]; }
   const z = leafZ(t); return [riverX(z), W0 + 0.2, z]; };
 const leafYaw = t => { const z = leafZ(t); return Math.atan2(18 / 110 * Math.cos((z - 300) / 110) + 8 / 37 * Math.cos(z / 37), 1); };
 const leafDef = (keys = [{ t: 0, bob: 1 }], extra = {}) => ({ fn: (lt, t) => ({ pos: leafAt(t), rotY: leafYaw(t) }), keys, ...extra });
@@ -299,10 +299,10 @@ shot(B('pull'), { aperture: 0.001, focus: 'hero', ...floodShot(), camRel: 'c:lea
   cr: { leaf: leafDef(), beetle: beetle(BKEYS, B('pull')) } });
 
 // ================= 20. THE FROG =================
-const FZ = 745, FROGP = [riverX(FZ), -1, FZ], LSTOP = leafAt(102.81);
+const FZ = 745, FROGP = [riverX(FZ), -1, FZ], LSTOP = leafAt(B('slap'));
 const frog = (from, extra = {}) => ({ pos: FROGP, rotY: PI, tongueTo: [LSTOP[0], LSTOP[1] + 0.8, LSTOP[2]],
   keys: K(from, [{ t: from, rise: 0, jaw: 0, tongue: 0 }, { t: B('rise'), rise: 0 }, { t: B('rise') + 1.1, rise: 1, e: 'out' }, { t: B('mouth'), jaw: 0 }, { t: B('mouth') + 0.5, jaw: 1 }, { t: B('tongue'), tongue: 0 },
-    { t: 100.4, tongue: 0.72, e: 'out' }, { t: B('slap') - 0.3, tongue: 0.8 }, { t: B('slap'), tongue: 1, e: 'in' }, { t: B('slap') + 0.6, tongue: 1 }, { t: B('slap') + 1.1, tongue: 0, jaw: 0.2 }]), ...extra });
+    { t: B('slap') - 2.407, tongue: 0.72, e: 'out' }, { t: B('slap') - 0.3, tongue: 0.8 }, { t: B('slap'), tongue: 1, e: 'in' }, { t: B('slap') + 0.6, tongue: 1 }, { t: B('slap') + 1.1, tongue: 0, jaw: 0.2 }]), ...extra });
 const BOARD = (keys) => ({ ...beetle([{ t: 0, flail: 0 }], 0), fn: (lt, t) => ({ pos: beetleOnLeaf(t), rotY: leafYaw(t) + PI }), keys });
 shot(L(27), { aperture: 0.0006, focus: 'hero', ...floodShot(), camRel: 'c:leaf', camEase: 'sin', cam: cam(B('rise') - L(27), [[-10, 7, -9], [0, 8, 30]], [[-10, 7, -8], [0, 9, 30]], 48, 46),
   puffs: [0, 0.15, 0.3].map(d => ({ t0: B('frog') + d, p: [FROGP[0], W0, FZ - 10], r: 8, size: 6, n: 8, rise: 4, col: '#e8f6ff' })),
@@ -435,9 +435,9 @@ shot(L(41), GSHOT({ aperture: 0, exposure: 0.6, bloom: 0.1, camEase: 'sin', cam:
 const GB = [-500, 0, 1082];
 const GBEND = k => ({ Torso: [k, 0, 0], Head: [0.4, 0, 0], LeftArm: [-0.5, 0, 0.3], RightArm: [-0.5, 0, -0.3] });
 const grubbsBench = (faces, keys, extra = {}) => ({ pos: GB, rotY: PI, faces, keys, ...extra });
-shot(E(41) + 0.3, GSHOT({ aperture: 0.0008, focus: 'grubbs', camEase: 'sin', cam: cam(149.0 - E(41) - 0.3, [[-510, 76, 1017], [-500, 128, 1060]], [[-511, 75.5, 1016], [-500, 132, 1060]], 62, 60),
+shot(E(41) + 0.3, GSHOT({ aperture: 0.0008, focus: 'grubbs', camEase: 'sin', cam: cam(L(42) + 2.853 - E(41) - 0.3, [[-510, 76, 1017], [-500, 128, 1060]], [[-511, 75.5, 1016], [-500, 132, 1060]], 62, 60),
   actors: { ...jarCrowd(), hero: hero(HW, 0, [[0, 'shocked']], [{ t: 0, ...UP }]), grubbs: grubbsBench([[0, 'grubbsEvil']], [{ t: 0, ...GBEND(0.2) }, { t: 1.2, ...GBEND(0.45), LeftArm: [-1.2, 0, 1.0], RightArm: [-1.2, 0, -1.0] }], { extra: sway(0.1) }) } }));
-shot(149.0, GSHOT({ aperture: 0.0008, focus: 'grubbs', camRel: 'grubbs', camEase: 'sin', cam: cam(L(43) - 149.0, [[8, -20, -62], [0, 12, 0]], [[6, -16, -56], [0, 12, 0]], 44, 40),
+shot(L(42) + 2.853, GSHOT({ aperture: 0.0008, focus: 'grubbs', camRel: 'grubbs', camEase: 'sin', cam: cam(L(43) - L(42) - 2.853, [[8, -20, -62], [0, 12, 0]], [[6, -16, -56], [0, 12, 0]], 44, 40),
   actors: { ...jarCrowd(), hero: hero(HW, 0, [[0, 'scared']], [{ t: 0, ...SCARED }]), grubbs: grubbsBench([[0, 'grubbsSly'], [1.6, 'grubbsEvil']], [{ t: 0, ...GBEND(0.45) }, { t: 1.4, ...GBEND(0.5), RightArm: [-1.4, 0, 0.1] }], { extra: sway(0.06) }) } }));
 
 // ================= 30. THE SPRAY BOTTLE: SHRINK ... AND GROW =================

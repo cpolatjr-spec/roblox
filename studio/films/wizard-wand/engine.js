@@ -1,0 +1,385 @@
+// Renderer for "The Wand Nobody Wanted". The world (world.js) and props/effects (fx.js) are built once; renderAt(t) is
+// deterministic: every effect is computed from t, never from the previous frame.
+// Post chain and GPU guards are the lighthouse film's (NaN/firefly sanitize, GPU wait + retry on the frame copy).
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { loadTextureSets, kindFor, KINDS } from './textures.js';
+import { Face } from './faces.js';
+import * as STORY from './story.js';
+import { ease, clamp01, ramp, lerp, bump, v3, rnd } from './util.js';
+import { buildWorld } from './world.js';
+import { buildFx } from './fx.js';
+
+const BONES = ['Torso', 'Head', 'LeftArm', 'RightArm', 'LeftLeg', 'RightLeg'];
+const ROOT = ['x', 'y', 'z', 'rotY', 'rotZ', 'rotX'];
+const BT = STORY.BEATS;
+const PI = Math.PI;
+
+function samplePose(keys, t) {
+  let i = 0;
+  while (i < keys.length - 1 && keys[i + 1].t <= t) i++;
+  const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
+  const span = b.t - a.t, k = span > 0 ? ease[b.e || 'io'](clamp01((t - a.t) / span)) : 0;
+  const out = {};
+  for (const n of BONES) { const va = a[n] || [0, 0, 0], vb = b[n] || [0, 0, 0]; out[n] = va.map((v, j) => v + (vb[j] - v) * k); }
+  for (const r of ROOT) out[r] = (a[r] || 0) + ((b[r] || 0) - (a[r] || 0)) * k;
+  return out;
+}
+
+// the crowd of students: model, robe colour, hair colour, skin, size
+export const EXTRAS = [
+  ['student', '#5a2a8a', '#3a2414', '#e0b090', 1.0], ['student', '#2a4a9a', '#d8b060', '#f0c8a0', 0.95], ['pip', '#8a2a3a', '#1a1410', '#8a5a3a', 1.0], ['student', '#2a7a6a', '#a04a20', '#f0c8a0', 1.05],
+  ['icegirl', '#a06a1a', '#3a2a1a', '#c89070', 1.0], ['wiz', '#3a3a5a', '#101010', '#6a4028', 1.0], ['student', '#7a2a6a', '#e8d0a0', '#f0d0b0', 0.9], ['pip', '#2a5a2a', '#6a2a14', '#e8b890', 0.98],
+  ['firekid', '#2a3a7a', '#1a1418', '#c89070', 0.95], ['student', '#8a4a1a', '#2a1a10', '#a87858', 1.05], ['icegirl', '#5a1a4a', '#e0b850', '#f0c8a0', 0.96], ['wiz', '#1a5a6a', '#c04030', '#f0c8a8', 1.0],
+  ['student', '#4a2a7a', '#101010', '#8a5a3a', 1.0], ['pip', '#6a2a2a', '#d8d0c0', '#f0c8a0', 0.95], ['firekid', '#4a4a4a', '#3a2414', '#e0b090', 0.9], ['student', '#2a2a6a', '#6a3a1c', '#c89878', 1.02],
+  ['wiz', '#6a1a2a', '#d8b060', '#f0c8a0', 0.98], ['icegirl', '#1a4a3a', '#1c1418', '#8a5a3a', 1.0], ['student', '#5a5a1a', '#a04a20', '#e8c0a0', 0.97], ['pip', '#3a1a5a', '#3a2a1a', '#d0a080', 1.0],
+];
+
+export async function createFilm({ glCanvas, outCanvas, width, height, onProgress = () => {} }) {
+  const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(1);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#0a0a10');
+  const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 4000);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const hemi = new THREE.HemisphereLight('#c8d0e8', '#3a2a20', 0.9); scene.add(hemi);
+  const keyL = new THREE.PointLight('#fff0dd', 0, 30, 1.6); scene.add(keyL);       // soft fill near the focus actor in close shots
+
+  // ---------------- assets ----------------
+  const loader = new GLTFLoader();
+  const files = ['wiz', 'pip', 'draven', 'grimvale', 'icegirl', 'firekid', 'student'];
+  const loaded = {}; let done = 0; const total = files.length + 1;
+  const texP = loadTextureSets(Object.keys(KINDS), renderer.capabilities.getMaxAnisotropy()).then(t => { onProgress(++done / total); return t; });
+  await Promise.all(files.map(f => new Promise((res, rej) => loader.load(`./${f}.json`, g => { loaded[f] = g; onProgress(++done / total); res(); }, undefined, rej))));
+  const TEX = await texP;
+
+  function dress(m, face) {
+    const name = m.name || '', kind = name.split('_')[0], tk = kindFor(name);
+    if (tk) { const t = TEX[tk]; m.map = t.map; m.normalMap = t.normalMap; m.roughnessMap = t.roughnessMap; m.normalScale.setScalar(KINDS[tk].normal); m.roughness = 1; m.metalness = 0; if (KINDS[tk].colored) m.color.set('#ffffff'); }
+    if (kind === 'skin') { m.roughness = 0.6; m.metalness = 0; }
+    if (kind === 'hair') { m.roughness = 0.4; m.metalness = 0; }
+    if (kind === 'metal') { m.metalness = 1; m.roughness = 0.3; }
+    if (kind === 'plastic') { m.roughness = 0.35; m.metalness = 0; }
+    if (kind === 'glow') { m.emissive = m.color.clone(); m.emissiveIntensity = 2.2; }
+    if (name === 'face' && face) {
+      m.map = face.texture; m.transparent = true; m.alphaTest = 0.4; m.color.set('#ffffff');
+      m.emissiveMap = face.glow; m.emissive.set('#ffffff'); m.emissiveIntensity = 3;
+      m.polygonOffset = true; m.polygonOffsetFactor = -2; m.roughness = 0.6; m.metalness = 0;
+    }
+    m.needsUpdate = true;
+  }
+  function prep(root, face) {
+    const mats = {};
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      o.material = o.material.clone(); dress(o.material, face); mats[o.material.name] = o.material;
+      o.castShadow = o.material.name !== 'face'; o.receiveShadow = true;
+      o.frustumCulled = !o.isSkinnedMesh;
+    });
+    return mats;
+  }
+  const tm = (kind, color, o = {}) => { const t = TEX[kind]; const m = new THREE.MeshStandardMaterial({ color, map: t.map, normalMap: t.normalMap, roughnessMap: t.roughnessMap, roughness: 1, ...o }); m.normalScale.setScalar(KINDS[kind].normal); return m; };
+  const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o });
+  const radTex = (stops) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    stops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const glowTex = radTex([[0, 'rgba(255,255,255,1)'], [0.2, 'rgba(255,255,255,0.7)'], [0.5, 'rgba(255,255,255,0.15)'], [1, 'rgba(255,255,255,0)']]);
+  const softTex = radTex([[0, 'rgba(255,255,255,0.85)'], [0.5, 'rgba(255,255,255,0.4)'], [1, 'rgba(255,255,255,0)']]);
+
+  // ---------------- world + effects ----------------
+  const world = buildWorld({ scene, tm, std, TEX, glowTex, softTex });
+  const fx = buildFx({ scene, world, tm, std, glowTex });
+  const wsTmp = new THREE.Vector3(); const glowSprites = []; scene.traverse(o => { if (o.isSprite && o.material.blending === THREE.AdditiveBlending) glowSprites.push(o); });
+  // glow points never grow past ~6% of the frame height (a spark next to the lens used to white out the whole frame)
+  scene.traverse(o => { if (o.isPoints && o.material && o.material.sizeAttenuation !== false) { o.material.onBeforeCompile = sh => {
+    sh.vertexShader = sh.vertexShader.replace('#include <fog_vertex>', 'gl_PointSize = min(gl_PointSize, scale * 0.12);\n#include <fog_vertex>'); }; o.material.needsUpdate = true; } });
+
+  // ---------------- actors ----------------
+  const actors = {};
+  function addActor(key, src, faceOpts) {
+    const root = SkeletonUtils.clone(src), face = new Face(faceOpts);
+    const mats = prep(root, face); scene.add(root);
+    const bones = {}; root.traverse(o => { if (o.isBone) bones[o.name] = o; });
+    const rest = {}; for (const [n, b] of Object.entries(bones)) rest[n] = { q: b.quaternion.clone(), p: b.position.clone() };
+    actors[key] = { root, bones, rest, face, mats };
+    return actors[key];
+  }
+  addActor('hero', loaded.wiz.scene, {});
+  addActor('pip', loaded.pip.scene, { lashes: true });
+  addActor('draven', loaded.draven.scene, {});
+  addActor('grim', loaded.grimvale.scene, {});
+  addActor('ice', loaded.icegirl.scene, { lashes: true });
+  addActor('fire', loaded.firekid.scene, {});
+  const extras = EXTRAS.map(([m, robe, hair, skin, s], i) => {
+    const a = addActor('x' + i, loaded[m].scene, { lashes: m === 'pip' || m === 'icegirl' });
+    for (const [n, mt] of Object.entries(a.mats)) {
+      if (n.startsWith('knit_robe')) mt.color.set(robe).multiplyScalar(n.endsWith('dark') ? 0.65 : 1);
+      if (hair && n.startsWith('hair')) mt.color.set(hair); if (n === 'skin') mt.color.set(skin); }
+    a.size = s; return a;
+  });
+  const handOff = new THREE.Vector3(0, -1.85, -0.1);
+
+  const props = {};
+  function showProps(key, d, lt) {
+    const a = actors[key];
+    const list = d ? [].concat(d.prop && !(d.propUntil !== undefined && lt > d.propUntil) && !(d.propFrom !== undefined && lt < d.propFrom) ? [[d.prop, d.propArm || 'RightArm']] : [], d.prop2 && !(d.prop2From !== undefined && lt < d.prop2From) && !(d.prop2Until !== undefined && lt > d.prop2Until) ? [[d.prop2, 'LeftArm']] : []) : [];
+    const P = props[key] || (props[key] = {});
+    const want = new Set(list.map(([k, arm]) => k + '@' + arm));
+    for (const [k, arm] of list) { const id = k + '@' + arm; if (!P[id]) { P[id] = fx.props[k](); } const o = P[id]; if (o.parent !== a.bones[arm]) a.bones[arm].add(o); o.position.copy(handOff); o.rotation.set(d.propRot?.[0] || 0, d.propRot?.[1] || 0, d.propRot?.[2] || 0); }
+    for (const [id, o] of Object.entries(P)) o.visible = want.has(id) && !!d;
+  }
+
+  // ---------------- post ----------------
+  const target = new THREE.WebGLRenderTarget(width, height, { type: THREE.HalfFloatType, samples: 4 });
+  const composer = new EffectComposer(renderer, target);
+  const sanitize = () => new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
+      bool bad(vec3 c) { return c.r != c.r || c.g != c.g || c.b != c.b || max(c.r, max(c.g, c.b)) > 6e4; }
+      void main() { vec3 c = texture2D(tDiffuse, vUv).rgb;
+        if (bad(c)) { vec2 tx = 1.0 / vec2(textureSize(tDiffuse, 0)); vec3 sum = vec3(0.0); float n = 0.0;
+          for (int i = 1; i <= 4; i++) { float r = float(i * i); vec3 a = texture2D(tDiffuse, vUv + vec2(r, 0.0) * tx).rgb, b = texture2D(tDiffuse, vUv - vec2(r, 0.0) * tx).rgb, e = texture2D(tDiffuse, vUv + vec2(0.0, r) * tx).rgb, f = texture2D(tDiffuse, vUv - vec2(0.0, r) * tx).rgb;
+            if (!bad(a)) { sum += min(a, vec3(64.0)); n += 1.0; } if (!bad(b)) { sum += min(b, vec3(64.0)); n += 1.0; } if (!bad(e)) { sum += min(e, vec3(64.0)); n += 1.0; } if (!bad(f)) { sum += min(f, vec3(64.0)); n += 1.0; } }
+          c = n > 0.0 ? sum / n : vec3(0.05); }
+        else { vec2 tx = 1.0 / vec2(textureSize(tDiffuse, 0)); vec3 m = vec3(0.0);
+          for (int i = 0; i < 4; i++) { vec2 o = i == 0 ? vec2(1.0, 0.0) : i == 1 ? vec2(-1.0, 0.0) : i == 2 ? vec2(0.0, 1.0) : vec2(0.0, -1.0);
+            vec3 a = texture2D(tDiffuse, vUv + o * tx).rgb; if (!bad(a)) m = max(m, a); }
+          float lc = max(c.r, max(c.g, c.b)), lm = max(m.r, max(m.g, m.b));
+          if (lc > 3.0 && lc > lm * 3.0 + 1.0) c = c * ((lm * 3.0 + 1.0) / lc); }
+        gl_FragColor = vec4(min(c, vec3(64.0)), 1.0); }` });
+  composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(sanitize());
+  const gtao = new GTAOPass(scene, camera, width, height);
+  gtao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.5, thickness: 1.5, scale: 1.2, samples: 16 });
+  gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 3, rings: 2, samples: 16 });
+  gtao.blendIntensity = 0.6; composer.addPass(gtao);
+  { const r0 = gtao.render.bind(gtao); gtao.render = (...a) => { const hid = []; scene.traverse(o => { if (o.visible && (o.isSprite || o.isPoints || o.isInstancedMesh || (o.isMesh && o.material && (o.material.depthWrite === false || o.material.isShaderMaterial)))) { o.visible = false; hid.push(o); } }); r0(...a); for (const o of hid) o.visible = true; }; }
+  const bokeh = new BokehPass(scene, camera, { focus: 14, aperture: 0.0008, maxblur: 0.0035 }); composer.addPass(bokeh); composer.addPass(sanitize());
+  const bloom = new UnrealBloomPass(new THREE.Vector2(width, height), 0.5, 0.5, 0.85); composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+  const grade = new ShaderPass({
+    uniforms: { tDiffuse: { value: null }, amount: { value: 0.45 }, aspect: { value: width / height }, texel: { value: new THREE.Vector2(1 / width, 1 / height) }, sharpen: { value: 0.4 }, flash: { value: 0 }, fade: { value: 0 }, tint: { value: new THREE.Color(1, 1, 1) }, sat: { value: 1.12 }, flashCol: { value: new THREE.Color(1, 1, 1) }, time: { value: 0 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float amount, aspect, sharpen, flash, fade, sat, time; uniform vec3 tint, flashCol; uniform vec2 texel; varying vec2 vUv;
+      void main(){ vec2 uv = vUv;
+        vec4 c = texture2D(tDiffuse, uv);
+        vec3 blur = (texture2D(tDiffuse, uv + vec2(texel.x, 0.)).rgb + texture2D(tDiffuse, uv - vec2(texel.x, 0.)).rgb + texture2D(tDiffuse, uv + vec2(0., texel.y)).rgb + texture2D(tDiffuse, uv - vec2(0., texel.y)).rgb) * 0.25;
+        c.rgb = clamp(c.rgb + (c.rgb - blur) * sharpen, 0., 1.);
+        c.rgb = mix(c.rgb, c.rgb * c.rgb * (3. - 2. * c.rgb), 0.2);
+        vec2 d = (vUv - 0.5) * vec2(aspect, 1.0) * 1.35;
+        c.rgb *= mix(1.0 - amount, 1.0, smoothstep(0.95, 0.25, length(d)));
+        c.rgb = mix(vec3(dot(c.rgb, vec3(0.299,0.587,0.114))), c.rgb, sat) * tint;
+        c.rgb = mix(c.rgb, flashCol, flash); c.rgb *= 1.0 - fade;
+        gl_FragColor = vec4(c.rgb, 1.0); }`,
+  });
+  composer.addPass(grade);
+
+  const out = outCanvas.getContext('2d');
+  function setSize(w, h) {
+    width = w; height = h; renderer.setSize(w, h, false); composer.setSize(w, h);
+    outCanvas.width = w; outCanvas.height = h; camera.aspect = w / h; camera.updateProjectionMatrix();
+    grade.uniforms.aspect.value = w / h; grade.uniforms.texel.value.set(1 / w, 1 / h);
+  }
+  setSize(width, height);
+
+  const e = new THREE.Euler(), q = new THREE.Quaternion(), qy = new THREE.Quaternion();
+  const look = new THREE.Vector3(), tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
+  const up = new THREE.Vector3(0, 1, 0);
+
+  function rootPos(def, lt) {
+    if (def.posF) return def.posF(lt);
+    let p = (def.pos || [0, 0, 0]).slice();
+    if (def.path) { const k = ease[def.path.e || 'io'](ramp(lt, def.path.from, def.path.to)); p = p.map((x, i) => lerp(x, def.path.p[i], k)); if (def.path.arc) p[1] += Math.sin(PI * k) * def.path.arc; }
+    return p;
+  }
+  const rotOf = (def, lt) => typeof def.rotYF === 'function' ? def.rotYF(lt) : def.rotY || 0;
+  function poseActor(a, def, t) {
+    const pose = samplePose(def.keys, t);
+    if (def.walk) {
+      const w0 = def.walk.from || 0, until = def.walk.until ?? 99;
+      const moving = t < w0 ? 0 : t < until ? 1 : clamp01(1 - (t - until) * 3);
+      const p = t * (def.walk.cadence || 7.5), s = Math.sin(p) * (def.walk.swing || 0.7) * moving;
+      pose.LeftLeg[0] -= s; pose.RightLeg[0] += s; pose.LeftArm[0] += s * 0.8 * (def.walk.arms ?? 1); pose.RightArm[0] -= s * 0.8 * (def.walk.arms ?? 1);
+      pose.y += Math.abs(Math.cos(p)) * 0.12 * moving; pose.Torso[1] += Math.sin(p) * 0.05 * moving;
+    }
+    def.extra?.(t, pose, def.idx || 0);
+    const br = Math.sin(t * (def.breath || 2.4) + (def.idx || 0) * 1.7) * (def.breathAmp || 0.025);
+    pose.Torso[0] += br * 0.4; pose.LeftArm[2] += br; pose.RightArm[2] -= br;
+    for (const n of BONES) a.bones[n].quaternion.copy(a.rest[n].q).multiply(q.setFromEuler(e.set(...pose[n], 'YXZ')));
+    const r = a.bones.Root;
+    r.quaternion.copy(a.rest.Root.q).multiply(qy.setFromAxisAngle(up, pose.rotY)).multiply(q.setFromEuler(e.set(pose.rotX, 0, pose.rotZ, 'YXZ')));
+    r.position.copy(a.rest.Root.p); r.position.x += pose.x; r.position.y += pose.y; r.position.z += pose.z;
+    a.root.rotation.set(0, rotOf(def, t), 0);
+    if (a.face) a.face.set(def.faces.reduce((f, [ft, n]) => (t >= ft ? n : f), def.faces[0][1]));
+  }
+
+  function camAt(shot, lt) {
+    if (shot.camF) return shot.camF(lt, { actors });
+    const ks = shot.cam, a = ks[0], b = ks[ks.length - 1];
+    const k = ease[shot.camEase || 'io'](clamp01((lt - a.t) / Math.max(0.01, b.t - a.t)));
+    const Lr = (x, y) => x.map((vv, j) => vv + (y[j] - vv) * k);
+    let pos = Lr(a.pos, b.pos), lk = Lr(a.look, b.look);
+    const relKey = a.rel || a.relLive;
+    if (relKey) {
+      const def = shot.actors[relKey]; let ox, oy, oz;
+      if (a.relLive) { actors[relKey].bones.Root.getWorldPosition(tmp2); ox = tmp2.x; oy = tmp2.y - 2.0; oz = tmp2.z; } else [ox, oy, oz] = rootPos(def, lt);
+      const ry = a.relRot ? rotOf(def, lt) : 0, cy = Math.cos(ry), sy = Math.sin(ry);
+      const tr = p => [ox + p[0] * cy + p[2] * sy, oy + p[1], oz - p[0] * sy + p[2] * cy];
+      pos = tr(pos); lk = tr(lk);
+    }
+    pos[0] += Math.sin(lt * 1.3) * 0.03 * (shot.sway ?? 1); pos[1] += Math.sin(lt * 1.7 + 1) * 0.02 * (shot.sway ?? 1);
+    return { pos, look: lk, fov: a.fov + (b.fov - a.fov) * k };
+  }
+
+  function drawCaption(t) {
+    const c = STORY.CAPTIONS.find(c => t >= c.from && t < c.to);
+    if (!c) return;
+    const age = t - c.from, sc = age < 0.08 ? 1.22 - 0.22 * (age / 0.08) : 1;
+    const Wd = outCanvas.width, size = Math.round(Wd * 0.1 * sc);
+    out.save();
+    out.font = `800 ${size}px Poppins, "Arial Black", sans-serif`;
+    out.textAlign = 'center'; out.textBaseline = 'middle'; out.lineJoin = 'round';
+    const x = Wd / 2, y = outCanvas.height * 0.665;
+    out.shadowColor = 'rgba(0,0,0,0.55)'; out.shadowBlur = size * 0.18; out.shadowOffsetY = size * 0.05;
+    out.lineWidth = size * 0.2; out.strokeStyle = c.villain ? '#1a0626' : '#000'; out.strokeText(c.text, x, y);
+    out.shadowColor = 'transparent'; out.fillStyle = c.color || (c.villain ? '#d8a8ff' : '#fff'); out.fillText(c.text, x, y);
+    out.restore();
+  }
+
+  // ---------------- the state of the world at time t ----------------
+  const shotAt = t => STORY.SHOTS.find(s => t >= s.from && t < s.to) || STORY.SHOTS[STORY.SHOTS.length - 1];
+  function state(t, shot, lt) {
+    const S = STORY.baseState(t);
+    S.set = shot.set || S.set || 'class';
+    if (shot.S) shot.S(S, t, lt);
+    return S;
+  }
+
+  const qTmp = new THREE.Quaternion(), eTmp = new THREE.Euler();
+  function renderAt(t, { captions = true } = {}) {
+    const shot = shotAt(t);
+    const lt = t - shot.from;
+    const S = state(t, shot, lt);
+    // ---- actors ----
+    const defs = { ...shot.actors };
+    const ex = shot.extras ? shot.extras(t, lt, S) : [];
+    extras.forEach((a, i) => { if (ex[i]) defs['x' + i] = { idx: i, ...ex[i] }; });
+    for (const [key, a] of Object.entries(actors)) {
+      const def = defs[key];
+      a.root.visible = !!def;
+      if (!def) { showProps(key, null, lt); continue; }
+      const p = rootPos(def, lt);
+      a.root.position.set(...p); a.root.scale.setScalar((def.scaleF ? def.scaleF(lt) : (def.scale || 1)) * (a.size || 1));
+      poseActor(a, def, lt);
+      if (def.shudder) { a.root.position.x += Math.sin(t * 47) * def.shudder; }
+      a.root.updateMatrixWorld(true);
+      showProps(key, def, lt);
+    }
+    scene.updateMatrixWorld(true);
+    if (shot.after) shot.after(S, t, lt, { actors, fx, world });
+    fx.update(t, S, { actors });
+    // riders sit on the dragon's seats (placed after the dragon is posed)
+    for (const [key, a] of Object.entries(actors)) { const def = defs[key]; if (!def || def.seat == null || !fx.dragon) continue;
+      fx.dragon.root.updateMatrixWorld(true); fx.dragon.seats[def.seat].getWorldPosition(tmp2); a.root.position.copy(tmp2);
+      fx.dragon.root.getWorldQuaternion(qTmp); eTmp.setFromQuaternion(qTmp, 'YXZ'); a.root.rotation.set(eTmp.x, eTmp.y + (def.rotY || 0), eTmp.z, 'YXZ');
+      a.root.updateMatrixWorld(true); showProps(key, def, lt); }
+    // props with state: the stick's glowing crack, the staff growing, the fire wand's flames
+    for (const P of Object.values(props)) for (const o of Object.values(P)) { if (!o.visible) continue; const u = o.userData;
+      if (u.crack) { u.crack.opacity = S.stickGlow ?? 0; u.glow.material.opacity = (S.stickGlow ?? 0) * 0.9; u.glow.scale.setScalar(1.2 + (S.stickGlow ?? 0) * 2.5); }
+      if (u.leaves) { const gk = S.staffGlow ?? 1; u.halo.scale.setScalar(3.2 * (0.6 + gk) * (1 + Math.sin(t * 9) * 0.06)); u.halo.material.opacity = 0.5 + 0.4 * Math.min(1, gk); u.leaves.forEach((l, i) => { l.scale.setScalar(Math.min(1, Math.max(0.01, (S.staffGrow ?? 1) * 1.6 - i / u.leaves.length * 0.6))); }); }
+      if (u.flames) u.flames.forEach((f, i) => { f.scale.setScalar(1.0 + Math.sin(t * 17 + i * 2) * 0.3 + (S.fireBig ?? 0) * 1.5); }); }
+    if (shot.after2) shot.after2(S, t, lt, { actors, fx, world, props });
+
+    // ---- camera ----
+    const cam = camAt(shot, lt);
+    if (shot.lookAt) { actors[shot.lookAt].bones.Head.getWorldPosition(tmp2); const k = shot.lookK ?? 1; cam.look = cam.look.map((x, i) => lerp(x, tmp2.getComponent(i), k)); }
+    tmp.set(...cam.pos); look.set(...cam.look);
+    // keep the lens out of heads and bodies: push the camera back along its view line
+    if (shot.minD !== 0) for (let it = 0; it < 30; it++) { let worst = 0;
+      for (const [key, a] of Object.entries(actors)) { if (!defs[key] || !a.root.visible) continue; const sc = a.root.scale.x;
+        for (const [bn, r] of [['Head', 3.4], ['Torso', 2.6]]) { const b = a.bones[bn]; if (!b) continue; b.getWorldPosition(tmp2); const need = r * sc * (shot.minD ?? 1) - tmp.distanceTo(tmp2); if (need > worst) worst = need; }
+        // a face near the middle of the frame always shows the whole head and some shoulders (no hair cut off)
+        a.bones.Head.getWorldPosition(tmp2); tmp2.y += 0.6 * sc; const dh = tmp.distanceTo(tmp2); const vA = tmp2.clone().sub(tmp).normalize(), vL = look.clone().sub(tmp).normalize();
+        if (vA.dot(vL) > Math.cos(cam.fov * PI / 180 * 0.45)) { const need = (shot.frameH ?? 5.2) * sc / (2 * Math.tan(cam.fov * PI / 360)) - dh; if (need > worst) worst = need; } }
+      if (S.dragon && fx.dragon && fx.dragon.D.visible) { const sc = (S.dragon.scale || 4.2) / 4.2;
+        for (const [o, r] of [[fx.dragon.head, 8], [fx.dragon.root, 15]]) { o.getWorldPosition(tmp2); if (o === fx.dragon.root) tmp2.y += 8 * sc; const need = r * sc * (shot.minD ?? 1) - tmp.distanceTo(tmp2); if (need > worst) worst = need; } }
+      if (worst <= 0.01) break; tmp2.copy(tmp).sub(look); if (tmp2.lengthSq() < 1e-6) tmp2.set(0, 0, 1); tmp.addScaledVector(tmp2.normalize(), Math.min(0.5, worst + 0.05)); }
+    const shk = (S.shake || 0) * (shot.shakeCam ?? 0.35);
+    if (shk > 0) { tmp.x += Math.sin(t * 61) * shk; tmp.y += Math.cos(t * 53) * shk * 0.7; look.x += Math.sin(t * 47) * shk * 0.6; }
+    // crowd extras never block the lens: hide any extra right next to the camera or standing in the line of sight
+    { const dir = look.clone().sub(tmp), dl = dir.length(); dir.normalize();
+      for (const [key, a] of Object.entries(actors)) { if (!key.startsWith('x') || !a.root.visible) continue; a.bones.Torso.getWorldPosition(tmp2); tmp2.y += 1;
+        const rel = tmp2.clone().sub(tmp), along = rel.dot(dir), lat = rel.addScaledVector(dir, -along).length();
+        if (tmp.distanceTo(tmp2) < 5 || (along > 0 && along < dl - 1.5 && lat < 1.8)) a.root.visible = false; } }
+    camera.position.copy(tmp); camera.up.set(0, 1, 0); camera.lookAt(look);
+    if (shot.roll) camera.rotateZ(typeof shot.roll === 'number' ? shot.roll : lerp(shot.roll[0], shot.roll[1], ease.io(ramp(lt, 0, shot.to - shot.from))));
+    camera.fov = cam.fov; camera.near = shot.near ?? Math.min(0.5, Math.max(0.05, tmp.distanceTo(look) * 0.03)); camera.far = shot.far ?? 4000;
+    { const co = typeof window !== 'undefined' && window.__camOverride; if (co) { camera.position.set(...co.pos); camera.lookAt(...co.look); camera.fov = co.fov || camera.fov; } }
+    camera.updateProjectionMatrix();
+    world.update(t, S, camera);
+
+    // ---- lights ----
+    const set = S.set, mo = S.morning ?? 0;
+    const L_ = {
+      hall: { hemi: 0.55, hc: '#8a90c8', hg: '#3a2a20', env: 0.22, bg: '#05040a', bt: 2.4, ex: 1.15, fog: new THREE.FogExp2('#140c20', 0.005), key: 10, kc: '#ffe0c0' },
+      city: { hemi: lerp(0.8, 1.5, mo), hc: mo > 0.5 ? '#d8e8ff' : '#c8a0d8', hg: '#4a3a40', env: 0.4, bg: '#000000', bt: 2.3, ex: lerp(1.05, 1.0, mo), fog: new THREE.Fog(mo > 0.5 ? '#c8d8f0' : '#3a2048', 350, 2300), key: 8, kc: '#fff0dd' },
+      arena: { hemi: 1.35, hc: '#d8e8ff', hg: '#5a5040', env: 0.4, bg: '#000000', bt: 2.4, ex: 1.0, fog: new THREE.Fog('#c8d8f0', 350, 2300), key: 6, kc: '#fff0dd' },
+      lib: { hemi: 0.75, hc: '#6a7ac0', hg: '#2a2030', env: 0.25, bg: '#04040c', bt: 2.2, ex: 1.1, fog: new THREE.FogExp2('#080a18', 0.006), key: 8, kc: '#c8c0ff' },
+      cave: { hemi: 0.4, hc: '#7a70b0', hg: '#2a1a3a', env: 0.12, bg: '#05030a', bt: 2.3, ex: 1.0, fog: new THREE.FogExp2('#140a24', 0.005), key: 9, kc: '#e0d0ff' },
+    }[set] || {};
+    hemi.intensity = L_.hemi * (shot.hemi ?? 1); hemi.color.set(L_.hc); hemi.groundColor.set(L_.hg);
+    scene.environmentIntensity = L_.env * (shot.env ?? 1); scene.background.set(L_.bg);
+    const fv = v => typeof v === 'function' ? v(lt) : v;
+    bloom.strength = (fv(shot.bloom) ?? 0.5) * 0.5;
+    bloom.threshold = shot.bloomT ?? L_.bt;
+    renderer.toneMappingExposure = fv(shot.exposure) ?? L_.ex;
+    scene.fog = L_.fog;
+    const focusKey = shot.focus === undefined ? (shot.actors.hero ? 'hero' : Object.keys(shot.actors)[0]) : shot.focus;
+    if (Array.isArray(focusKey)) tmp.set(...focusKey);
+    else if (focusKey && actors[focusKey] && defs[focusKey]) actors[focusKey].bones.Head.getWorldPosition(tmp); else tmp.copy(look);
+    keyL.position.copy(tmp).add(v3(0, 2.5, 0).add(camera.position.clone().sub(tmp).normalize().multiplyScalar(3)));
+    keyL.intensity = shot.key ?? L_.key;
+    keyL.color.set(L_.kc);
+    bokeh.enabled = shot.aperture !== 0;
+    bokeh.uniforms.focus.value = camera.position.distanceTo(tmp);
+    bokeh.uniforms.aperture.value = shot.aperture ?? 0.0006;
+    gtao.enabled = shot.gtao === true;
+
+    // ---- grade ----
+    grade.uniforms.flash.value = S.flash || 0; grade.uniforms.flashCol.value.set(S.flashCol || '#ffffff');
+    grade.uniforms.fade.value = S.fade || 0;
+    grade.uniforms.tint.value.setRGB(...(S.tint || [1, 1, 1]));
+    grade.uniforms.sat.value = S.sat ?? 1.12;
+    grade.uniforms.amount.value = S.vignette ?? 0.42; grade.uniforms.time.value = t;
+
+    // glow sprites right in front of the lens fade out instead of filling the frame
+    const faded = []; for (const sp of glowSprites) { if (!sp.visible) continue; sp.getWorldPosition(tmp2); const d = tmp2.distanceTo(camera.position), sc = sp.getWorldScale(wsTmp).x;
+      if (d < sc * 1.5) { faded.push([sp, sp.material.opacity]); sp.material.opacity *= Math.max(0, d / (sc * 1.5)) ** 2; } }
+    composer.render();
+    for (const [sp, o] of faded) sp.material.opacity = o;
+    const gl = renderer.getContext(); gl.finish();
+    for (let k = 0; k < 4; k++) {
+      out.globalAlpha = 1; out.fillStyle = '#000'; out.fillRect(0, 0, outCanvas.width, outCanvas.height); out.drawImage(glCanvas, 0, 0, outCanvas.width, outCanvas.height);
+      const W = outCanvas.width, H = outCanvas.height; let sum = 0;
+      for (const [fx_, fy] of [[0.5, 0.2], [0.2, 0.8], [0.8, 0.5], [0.5, 0.95]]) { const p = out.getImageData(Math.floor(W * fx_), Math.floor(H * fy), 1, 1).data; sum += p[0] + p[1] + p[2]; }
+      if (sum > 0) break;
+      gl.finish(); composer.render(); gl.finish();
+    }
+    if (captions) drawCaption(t);
+    out.getImageData(0, 0, 1, 1);   // sync point: the frame is complete before the recorder takes it
+  }
+
+  return { renderAt, setSize, duration: STORY.DURATION, renderer, dbg: { scene, camera, world, fx, actors, extras, bloom, bokeh, gtao, renderer, grade, THREE } };
+}

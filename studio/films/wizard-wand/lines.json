@@ -1,0 +1,422 @@
+[
+ {
+  "i": 1,
+  "speaker": "H",
+  "text": "In this world, a wand picks you on your tenth birthday. Mine was a cracked old stick that nobody wanted.",
+  "dur": 4.626,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 2,
+  "speaker": "H",
+  "text": "The Wand Ceremony happens once a year, in the great hall of Spellhollow Academy.",
+  "dur": 3.515,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 3,
+  "speaker": "H",
+  "text": "A thousand wands float above the crowd, glowing every color you can imagine.",
+  "dur": 3.576,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 4,
+  "speaker": "H",
+  "text": "One by one, the kids step forward, and a wand flies down into their hand.",
+  "dur": 3.614,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 5,
+  "speaker": "H",
+  "text": "A girl with red braids got a wand made of ice. It frosted the whole floor around her.",
+  "dur": 3.86,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 6,
+  "speaker": "H",
+  "text": "A tiny kid got a wand of pure fire, so big he could barely hold it.",
+  "dur": 3.313,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 7,
+  "speaker": "H",
+  "text": "Draven, the Headmaster's favorite, got a black wand with a blood red crystal. Lightning crackled around him.",
+  "dur": 4.881,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 8,
+  "speaker": "H",
+  "text": "My best friend Pip got a silver wand that sparkled like stars. Everyone clapped.",
+  "dur": 3.853,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 9,
+  "speaker": "H",
+  "text": "Then it was my turn. I raised my hand. And I waited.",
+  "dur": 2.46,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 10,
+  "speaker": "H",
+  "text": "Nothing came. Not one wand.",
+  "dur": 1.752,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 11,
+  "speaker": "H",
+  "text": "Then, from a dusty box in the corner, a cracked brown stick rolled across the floor and bumped into my shoe.",
+  "dur": 4.648,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 12,
+  "speaker": "H",
+  "text": "The whole hall exploded with laughter.",
+  "dur": 2.1,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 13,
+  "speaker": "H",
+  "text": "Spellhollow is a floating city of towers, held up by giant glowing crystals.",
+  "dur": 3.836,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 14,
+  "speaker": "H",
+  "text": "Brooms zip between the rooftops. Owls carry letters. Staircases move on their own.",
+  "dur": 4.099,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 15,
+  "speaker": "H",
+  "text": "And at the top of the tallest tower lives the Headmaster, Grimvale. The most powerful wizard in the world.",
+  "dur": 4.72,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 16,
+  "speaker": "H",
+  "text": "He looked down at my stick, and for one second, he stopped smiling.",
+  "dur": 2.785,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 17,
+  "speaker": "E",
+  "text": "Burn that stick, boy. It is worthless.",
+  "phonemes": "b\u02c8\u025c\u02d0n \u00f0at st\u02c8\u026ak, b\u02c8\u0254\u026a. \u026at \u026az w\u02c8\u025c\u02d0\u03b8l\u0259s.",
+  "dur": 2.239
+ },
+ {
+  "i": 18,
+  "speaker": "H",
+  "text": "But I didn't. Something about it felt warm. Like it was alive.",
+  "dur": 2.909,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 19,
+  "speaker": "H",
+  "text": "The next morning, Grimvale put me in a duel against Draven.",
+  "dur": 2.587,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 20,
+  "speaker": "H",
+  "text": "He had never lost a duel.",
+  "dur": 1.363,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 21,
+  "speaker": "H",
+  "text": "He fired first. A ball of red lightning the size of a car.",
+  "dur": 2.961,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 22,
+  "speaker": "H",
+  "text": "I waved my stick. It made one tiny spark. The crowd laughed again.",
+  "dur": 3.47,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 23,
+  "speaker": "H",
+  "text": "The blast slammed into me and threw me across the arena.",
+  "dur": 2.483,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 24,
+  "speaker": "H",
+  "text": "Draven raised his wand for the final blast.",
+  "dur": 1.95,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 25,
+  "speaker": "H",
+  "text": "I grabbed my stick with both hands and screamed. And it fired a blast of golden light so bright, it knocked Draven right out of the arena.",
+  "dur": 5.748,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 26,
+  "speaker": "H",
+  "text": "Total silence. Then Pip started cheering. Then everyone did.",
+  "dur": 3.054,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 27,
+  "speaker": "H",
+  "text": "That night, Grimvale called me to the Forbidden Library. Alone.",
+  "dur": 2.927,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 28,
+  "speaker": "H",
+  "text": "The library is a maze of floating staircases above a bottomless pit of darkness.",
+  "dur": 3.574,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 29,
+  "speaker": "H",
+  "text": "The second I stepped in, the stairs started moving.",
+  "dur": 2.26,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 30,
+  "speaker": "H",
+  "text": "One step vanished under my foot. Then another. I jumped from staircase to staircase as they spun and flipped.",
+  "dur": 4.642,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 31,
+  "speaker": "H",
+  "text": "Books flew off the shelves and snapped at me like angry birds.",
+  "dur": 2.802,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 32,
+  "speaker": "H",
+  "text": "At the very bottom of the maze, a glowing book lay open on a stone table.",
+  "dur": 3.356,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 33,
+  "speaker": "H",
+  "text": "It showed a picture of a staff made of living oak, full of light. The First Wand.",
+  "dur": 3.751,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 34,
+  "speaker": "H",
+  "text": "Under it, in big letters: Snapped and lost, one hundred years ago.",
+  "dur": 3.511,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 35,
+  "speaker": "H",
+  "text": "And the crack on my stick matched the drawing perfectly.",
+  "dur": 2.389,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 36,
+  "speaker": "H",
+  "text": "Before I could run, the floor dropped away.",
+  "dur": 1.987,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 37,
+  "speaker": "H",
+  "text": "I fell deep into the crystal caves under the city, and landed right in front of a dragon.",
+  "dur": 3.802,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 38,
+  "speaker": "H",
+  "text": "It was huge. Purple scales. Eyes like burning gold. Smoke pouring from its nose.",
+  "dur": 4.755,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 39,
+  "speaker": "H",
+  "text": "It roared so loud the crystals cracked.",
+  "dur": 2.083,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 40,
+  "speaker": "H",
+  "text": "I lifted my stick. My hand was shaking.",
+  "dur": 1.944,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 41,
+  "speaker": "H",
+  "text": "But the dragon didn't attack. It bowed. Its huge head right in front of me.",
+  "dur": 3.468,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 42,
+  "speaker": "H",
+  "text": "The Grand Dragon only bows to one thing. The true owner of the First Wand.",
+  "dur": 4.054,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 43,
+  "speaker": "H",
+  "text": "Then slow clapping echoed through the cave.",
+  "dur": 2.288,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 44,
+  "speaker": "H",
+  "text": "Grimvale floated down from the darkness, his eyes glowing red.",
+  "dur": 3.034,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 45,
+  "speaker": "E",
+  "text": "One hundred years ago, I snapped that wand, so no one could ever be stronger than me.",
+  "phonemes": "w\u02c8\u0252n h\u02c8\u028cnd\u0279\u026ad j\u02c8i\u0259z \u0250\u0261\u02c8\u0259\u028a, a\u026a sn\u02c8apt \u00f0at w\u02c8\u0252nd, s\u02cc\u0259\u028a n\u02c8\u0259\u028aw\u02c8\u0252n k\u028ad \u02c8\u025bv\u0259 bi\u02d0 st\u0279\u02c8\u0252\u014b\u0261\u0259 \u00f0\u0250n m\u02cci\u02d0.",
+  "dur": 4.815
+ },
+ {
+  "i": 46,
+  "speaker": "E",
+  "text": "I hid the pieces where no one would find them. And then a wand box rolled it right to you.",
+  "phonemes": "a\u026a h\u02c8\u026ad \u00f0\u0259 p\u02c8i\u02d0s\u026az w\u02cce\u0259 n\u02c8\u0259\u028aw\u02c8\u0252n w\u028ad f\u02c8a\u026and \u00f0\u02cc\u025bm. and \u00f0\u02c8\u025bn \u0250 w\u02c8\u0252nd b\u02c8\u0252ks \u0279\u02c8\u0259\u028ald \u026at \u0279\u02c8a\u026at t\u0259 ju\u02d0.",
+  "dur": 5.057
+ },
+ {
+  "i": 47,
+  "speaker": "H",
+  "text": "The cracked stick never picked me by accident. It had been waiting for someone brave enough to keep it.",
+  "dur": 3.896,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 48,
+  "speaker": "E",
+  "text": "Now give it to me!",
+  "phonemes": "n\u02c8a\u028a \u0261\u02c8\u026av \u026at t\u0259 m\u02cci\u02d0!",
+  "dur": 1.047
+ },
+ {
+  "i": 49,
+  "speaker": "H",
+  "text": "Grimvale blasted a storm of red lightning straight at me.",
+  "dur": 2.619,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 50,
+  "speaker": "H",
+  "text": "I held up my stick. And for the first time, I wasn't scared.",
+  "dur": 2.651,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 51,
+  "speaker": "H",
+  "text": "The crack began to glow. Roots and leaves burst out of the wood.",
+  "dur": 2.843,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 52,
+  "speaker": "H",
+  "text": "The stick grew in my hands into a tall staff of living oak, blazing with golden light.",
+  "dur": 4.133,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 53,
+  "speaker": "H",
+  "text": "The red lightning hit it and bounced straight back at Grimvale.",
+  "dur": 2.643,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 54,
+  "speaker": "H",
+  "text": "The dragon roared and blasted fire beside me. Pip and Draven ran in, wands out, fighting on my side.",
+  "dur": 4.953,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 55,
+  "speaker": "H",
+  "text": "Grimvale's wand shattered. His red eyes went dark. And he shrank into a tiny, harmless old man.",
+  "dur": 4.691,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 56,
+  "speaker": "H",
+  "text": "The dragon flew us up through the caves and out into the morning sky.",
+  "dur": 2.755,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 57,
+  "speaker": "H",
+  "text": "The whole city of Spellhollow was waiting in the streets below.",
+  "dur": 2.583,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 58,
+  "speaker": "H",
+  "text": "Grimvale was locked away in his own tower, forever.",
+  "dur": 2.533,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 59,
+  "speaker": "H",
+  "text": "And the academy got a new protector. The kid with the wand nobody wanted.",
+  "dur": 3.343,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 60,
+  "speaker": "H",
+  "text": "Because the best wand doesn't pick the strongest wizard. It picks the bravest one.",
+  "dur": 3.398,
+  "voice": "elevenlabs-adam"
+ }
+]

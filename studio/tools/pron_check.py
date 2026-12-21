@@ -29,7 +29,7 @@ def load_list(name):
 def main():
     film = sys.argv[1]
     fd = os.path.join(ROOT, "films", film)
-    lines = [l.split("|", 1) for l in open(os.path.join(fd, "script.txt")).read().strip().split("\n") if l.strip()]
+    lines = [l.split("|", 1) for l in open(os.path.join(fd, "script.txt")).read().strip().split("\n") if l.strip() and not l.lstrip().startswith("#")]
     cfg = json.load(open(os.path.join(fd, "voices.json")))
     checked, het = load_list("checked.txt") | load_list("common.txt"), load_list("heteronyms.txt")
     say = {}

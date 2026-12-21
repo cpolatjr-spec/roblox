@@ -46,5 +46,8 @@ Every film keeps these. Do not redesign them without asking the user.
   - Hide it in the set as if it belongs there: on a shelf, a branch, a rock, a sign. Not on a character and not in the first 3 seconds.
   - Findable, not obvious: fully in view and in focus for at least 1.5 s, about 3-6% of the frame width, away from the captions and
     from the edges (Shorts buttons cover the right side and the bottom).
+  - **Every script marks the crown** (user, 2026-12-21): put a stage note right after the line it appears in, in the version the user
+    reads and in `script.txt`, e.g. `# CROWN: on the top shelf, behind the blue jar`. The tools skip lines that start with `#`, so it is
+    never spoken or captioned. If the crown moves during production, update the note.
   - The narrator never mentions it. Check it on a still, and report the time and place to the user with the finished film, so they can
     ask "Did you find the crown?" in the comments.

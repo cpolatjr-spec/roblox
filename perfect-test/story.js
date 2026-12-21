@@ -52,7 +52,7 @@ function classExtras(mode = 'write', o = {}) {
       const p = lt < t0 ? [pos[0], lerp(SEAT_Y, 0, clamp01((lt - t0 + 0.3) / 0.3)), pos[2]] : [lerp(stand[0], DOOR[0] + 1, k), 0, lerp(stand[2], DOOR[1], k)];
       return { pos: p, rotY: Math.atan2(DOOR[0] - pos[0], DOOR[1] - pos[2]), faces: [[0, 'scared']], keys: lt < t0 ? sitK({ RightArm: [-1.4, 0, 0], LeftArm: [-1.4, 0, 0] }) : [{ t: 0 }], extra: lt < t0 ? undefined : run(14, 0.9) }; }
     if (mode === 'cheer') { const t0 = o.at?.(i) ?? 0, up = lt > t0; return { pos: up ? [pos[0], Math.abs(Math.sin((lt - t0) * 7 + i)) * 0.6, pos[2]] : pos, rotY: PI + (up ? Math.sin(i) * 0.6 : 0), faces: [[0, up ? 'cheer' : 'worried']],
-      keys: up ? [{ t: 0, LeftArm: [-0.2, 0, 2.6], RightArm: [-0.2, 0, -2.6], Head: [-0.3, 0, 0] }] : sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0], Head: [0.3, 0, 0] }), prop: up ? 'paper' : undefined, propRot: [PI, 0, 0] }; }
+      keys: up ? [{ t: 0, LeftArm: [-0.2, 0, 2.6], RightArm: [-0.2, 0, -2.6], Head: [i < 6 ? 0.2 : -0.3, 0, 0] }] : sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0], Head: [0.3, 0, 0] }), prop: up ? 'paper' : undefined, propRot: [PI, 0, 0] }; }
     if (mode === 'attentive') return { pos, rotY: PI, faces: [[0, i % 3 ? 'curious' : 'happy']], keys: sitK({ RightArm: i % 4 === 0 ? [-2.9, 0, -0.2] : [-1.0, 0, 0], LeftArm: [-1.0, 0, 0], Head: [-0.1, 0, 0] }), extra: idleHead(0.1) };
     return null;
   });
@@ -153,9 +153,9 @@ shot(B('kids'), { set: 'hall', cam: orb(B('teens') - B('kids'), [HX - 6.3, 3.6, 
   actors: {}, extras: hallExtras() });
 shot(B('teens'), { set: 'hall', cam: orb(B('men') - B('teens'), [HX + 6.3, 4.6, -24.6], -PI / 2 - 0.4, -PI / 2 - 0.1, 0.1, 0.05, 9.5, 8, 40, 38), aperture: 0.001, focus: [HX + 6.3, 4.6, -24.6],
   actors: {}, extras: hallExtras() });
-shot(B('men'), { cam: orb(B('squeezed') - B('men'), [-16, 4.8, ROWS[1] + 1.9], PI + 0.5, PI + 0.2, 0.1, 0.1, 8, 6.5, 40, 36), aperture: 0.001, focus: [-16, 4.8, ROWS[1] + 1.9],
+shot(B('men'), { cam: orb(B('squeezed') - B('men'), [-16, 4.9, ROWS[3] + 1.9], PI - 0.5, PI - 0.25, 0.12, 0.1, 8, 6.5, 44, 40), aperture: 0.001, focus: [-16, 4.9, ROWS[3] + 1.9],
   actors: {}, extras: classExtras('idle') });
-shot(B('squeezed'), { cam: cam(E(6) - B('squeezed'), [[-22, 12, 22], [-8, 3, 0]], [[-20, 9, 14], [-8, 3, 0]], 40, 44), aperture: 0, actors: {}, extras: classExtras('idle') });
+shot(B('squeezed'), { cam: orb(E(6) - B('squeezed'), [0, 4.4, ROWS[3] + 1.6], PI + 0.35, PI + 0.05, 0.2, 0.12, 8, 6.2, 44, 42), aperture: 0, actors: {}, extras: classExtras('idle') });
 
 // ===== 7. every clock stuck on 3:59 =====
 shot(L(7), { set: 'hall', cam: cam(B('minute') - L(7), [[HX - 2, 11, -24], [HX - 8.9, 11.4, -20]], [[HX - 4.5, 11.4, -21.5], [HX - 8.9, 11.4, -20]], 40, 34), aperture: 0, actors: {}, extras: hallExtras() });
@@ -431,8 +431,8 @@ shot(B('lib2'), { set: 'lib', cam: cam(E(53) - B('lib2'), [[LX - 2, 9, 16], [LX,
 // ===== 54. one by one, they all scored one hundred: the old men, the teens, Maya last =====
 const C54 = (i) => i < 6 ? B('old') - L(54) : i < 12 ? B('teens2') - L(54) : B('teens2') - L(54) + 0.6;
 shot(L(54), { cam: cam(B('old') - L(54), [[0.0, 8, -18], [0, 3.6, 8]], [[0, 7, -14], [0, 3.6, 8]], 46, 44), aperture: 0, actors: { maya: sitMaya({ faces: [[0, 'worried']] }) }, extras: classExtras('cheer', { at: i => C54(i) + 0.4 + (i % 6) * 0.25 }) });
-shot(B('old'), { cam: orb(B('teens2') - B('old'), [-16, 5.5, ROWS[1] + 1.9], PI + 0.4, PI + 0.1, 0.05, 0.05, 9, 7, 40, 38), aperture: 0.001, focus: [-16, 5.5, ROWS[1] + 1.9],
-  actors: {}, extras: (t, lt) => classExtras('cheer', { at: i => C54(i) - (B('old') - L(54)) })(t, lt) });
+shot(B('old'), { cam: cam(B('teens2') - B('old'), [[4, 6.2, 12.6], [8, 5.2, ROWS[3] + 1.9]], [[4, 6.0, 13.4], [0, 5.2, ROWS[3] + 1.9]], 52, 52), aperture: 0, focus: [0, 5.5, ROWS[3] + 1.9],
+  actors: {}, extras: (t, lt) => classExtras('cheer', { at: i => C54(i) - (B('old') - L(54)) })(t, lt).map((d, i) => i < 6 ? { pos: seatAt(...seatOf(i)), rotY: PI, faces: [[0, 'cheer']], keys: sitK({ LeftArm: [-0.4, 0, 2.5], RightArm: [-0.4, 0, -2.5], Head: [0, 0, 0] }), extra: (tt, p) => { p.LeftArm[2] += Math.sin(tt * 9 + i) * 0.25; p.RightArm[2] -= Math.sin(tt * 9 + i) * 0.25; } } : d) });
 shot(B('teens2'), { cam: cam(B('mayaL') - B('teens2'), [[14, 10, 22], [0, 4, 4]], [[12, 9, 18], [0, 4, 4]], 44, 42), aperture: 0,
   actors: { maya: sitMaya({ faces: [[0, 'worried']] }) }, extras: (t, lt) => classExtras('cheer', { at: i => C54(i) - (B('teens2') - L(54)) })(t, lt) });
 shot(B('mayaL'), { cam: orb(E(54) - B('mayaL'), [MAYA_SEAT[0], 5.5, MAYA_SEAT[2]], PI + 0.3, PI - 0.2, 0.15, 0.05, 5.5, 4.2, 38, 34), aperture: 0.0014, focus: 'maya',

@@ -57,11 +57,12 @@ function classExtras(mode = 'write', o = {}) {
     return null;
   });
 }
+const HALL_ORDER = [9, 15, 7, 6, 8, 10, 0, 11, 12, 13, 1, 14, 16, 17, 2, 3, 4, 5], HALL_SLOT = []; HALL_ORDER.forEach((x, k) => { HALL_SLOT[x] = k; });
 // hallway crowd: students at the lockers on both sides, some walking
 function hallExtras(o = {}) {
-  return (t, lt) => SEATS.map((_, i) => {
+  return (t, lt) => SEATS.map((_, j) => { const i = HALL_SLOT[j];
     const side = i % 2 ? 1 : -1, z = -12 - i * 4.2 - (i % 3) * 1.1;
-    if (i % 5 === 2) { const z0 = z + 10; return { pos: [HX + side * 2.5, 0, z0], path: { p: [HX + side * 2.5, 0, z0 - 30], from: 0, to: 12, e: 'lin' }, rotY: PI, faces: [[0, 'neutral']], keys: [{ t: 0 }], walk: { cadence: 7 } }; }
+    if (i % 5 === 2) { const z0 = z; return { pos: [HX + side * 2.5, 0, z0], path: { p: [HX + side * 2.5, 0, z0 - 30], from: 0, to: 12, e: 'lin' }, rotY: PI, faces: [[0, 'neutral']], keys: [{ t: 0 }], walk: { cadence: 7 } }; }
     return { pos: [HX + side * 6.3, 0, z], rotY: side > 0 ? -PI / 2 + (i % 3 - 1) * 0.5 : PI / 2 + (i % 3 - 1) * 0.5, faces: [[0, ['neutral', 'sad', 'worried', 'curious'][i % 4]]],
       keys: [{ t: 0, Head: [0.1, 0, 0], RightArm: i % 4 === 0 ? [-1.3, 0, 0.2] : [0, 0, -0.08], LeftArm: [0, 0, 0.08] }], prop: i % 4 === 0 ? 'book' : undefined, extra: idleHead(0.25) };
   });
@@ -101,7 +102,7 @@ export function baseState(t) {
   S.snap = t > B('snap') - 0.2 && t < B('sharpen') ? B('snap') + 0.12 : null;
   S.shake = Math.max(bump(t, B('slam') + 0.05, B('slam') + 0.6) * 0.8, bump(t, B('again') - 0.05, B('again') + 0.4) * 0.9, bump(t, B('n98'), B('n98') + 0.5) * 0.5, bump(t, B('zero2') + 0.1, B('zero2') + 0.7) * 0.7,
     bump(t, B('v3'), B('v3') + 0.5) * 0.5, bump(t, B('student'), B('student') + 0.5) * 0.6, bump(t, B('burst') + 0.15, B('burst') + 0.9) * 0.8, bump(t, B('rang'), B('rang') + 1.2) * 0.25);
-  const flashes = [[B('again') - 0.02, 0.35, '#ff3020', 0.3], [B('n98'), 0.3, '#ff2010', 0.3], [B('student'), 0.6, '#ffffff', 0.5], [B('burst') + 0.15, 0.85, '#fff0c8', 1.1], [B('zero2') + 0.12, 0.4, '#ffffff', 0.3], [B('rang') + 0.1, 0.3, '#fff4d0', 0.4]];
+  const flashes = [[B('again') - 0.02, 0.35, '#ff3020', 0.3], [B('n98'), 0.3, '#ff2010', 0.3], [B('student'), 0.6, '#ffffff', 0.5], [B('burst') + 0.15, 0.6, '#fff0c8', 0.7], [B('zero2') + 0.12, 0.4, '#ffffff', 0.3], [B('rang') + 0.1, 0.3, '#fff4d0', 0.4]];
   const fl = flashes.find(([x, , , d]) => t > x && t < x + d); S.flash = fl ? fl[1] * (1 - (t - fl[0]) / fl[3]) : 0; S.flashCol = fl ? fl[2] : '#ffffff';
   S.fade = ramp(t, B('end') - 0.2, B('end') + 0.7) * 0.0;
   S.tint = S.night ? [0.9, 0.95, 1.08] : t >= B('burst') ? [1.04, 1.0, 0.95] : [1.0, 0.99, 0.98];
@@ -116,17 +117,17 @@ const shot = (from, def) => S_.push({ from, set: 'class', actors: {}, ...def });
 const dur = (a, b) => b - a;
 
 // ===== 1. HOOK: the final test, three seconds left =====
-shot(0, { cam: orb(2.0, HEAD_SEAT, PI + 0.25, PI + 0.05, 0.05, 0.0, 6.5, 4.4, 38, 34), aperture: 0.0012,
+shot(0, { cam: orb(2.0, HEAD_SEAT, PI + 0.25, PI + 0.05, 0.08, 0.02, 9.0, 6.8, 38, 34), aperture: 0.0012,
   actors: { hero: sitHero({ faces: [[0, 'scared']], extra: (t, p) => { writing(14, 0.08)(t, p); shaking(0.05)(t, p); } }), maya: sitMaya({ faces: [[0, 'worried']] }), grim: grimAt([0, 0, -10], 0, { faces: [[0, 'evil']], keys: [{ t: 0, LeftArm: [-1.3, 0.9, 0.4], RightArm: [-1.3, -0.9, -0.4] }] }) },
   extras: classExtras('write'), S: (S) => { S.paper = 'test'; S.paperP = 0.9; } });
 shot(2.0, { cam: cam(E(1) - 2.0, [[9, 11, 16], [0, 7, -14]], [[5, 15, 24], [0, 10, -18]], 44, 50), aperture: 0,
   actors: { hero: sitHero({ faces: [[0, 'scared']] }), maya: sitMaya({ faces: [[0, 'worried']] }), grim: grimAt([0, 0, -10], 0, { faces: [[0, 'evil']], keys: [{ t: 0, LeftArm: [-1.3, 0.9, 0.4], RightArm: [-1.3, -0.9, -0.4] }] }) },
   extras: classExtras('write'), S: (S) => { S.paper = 'test'; S.paperP = 0.9; } });
 // ===== 2. three seconds left; pencil shaking; one question to go =====
-shot(L(2), { cam: cam(B('shake') - L(2), [[6.5, 13.0, -14], [6.5, 14.4, -23.5]], [[6.5, 14.0, -17.5], [6.5, 14.4, -23.5]], 40, 36), aperture: 0, actors: {} });
-shot(B('shake'), { cam: cam(B('onego') - B('shake'), [[1.6, 6.2, 4.5], [-0.1, 3.3, 2.0]], [[1.2, 5.4, 3.6], [-0.1, 3.25, 2.1]], 40, 34), aperture: 0.002, focus: [-0.1, 3.3, 2.0],
+shot(L(2), { cam: cam(B('shake') - L(2), [[6.5, 12.6, -8], [6.5, 14.4, -23.5]], [[6.5, 13.6, -11], [6.5, 14.4, -23.5]], 46, 42), aperture: 0, actors: {} });
+shot(B('shake'), { cam: cam(B('onego') - B('shake'), [[2.0, 7.0, 5.0], [-0.1, 3.3, 2.0]], [[1.5, 6.2, 4.2], [-0.1, 3.25, 2.1]], 42, 38), aperture: 0.002, focus: [-0.1, 3.3, 2.0],
   actors: { hero: sitHero({ faces: [[0, 'scared']], extra: (t, p) => { shaking(0.07)(t, p); } }) }, S: (S) => { S.paper = 'q100'; } });
-shot(B('onego'), { cam: orb(E(2) - B('onego'), HEAD_SEAT, PI - 0.15, PI + 0.15, 0.08, 0.02, 3.6, 2.6, 36, 32), aperture: 0.0015,
+shot(B('onego'), { cam: orb(E(2) - B('onego'), HEAD_SEAT, PI - 0.15, PI + 0.15, 0.08, 0.02, 6.2, 5.0, 36, 32), aperture: 0.0015,
   actors: { hero: sitHero({ faces: [[0, 'scared']], keys: sitK({ ...writeArms, Head: [0.2, 0, 0] }), extra: shaking(0.06) }), maya: sitMaya({ faces: [[0, 'worried']] }) }, extras: classExtras('write'), S: (S) => { S.paper = 'q100'; } });
 
 // ===== 3. ONE WEEK EARLIER: walking through the gates =====
@@ -134,23 +135,23 @@ const GZ = EXT.gateZ;
 const heroWalk = (p0, p1, t0, t1, d = {}) => ({ pos: p0, path: { p: p1, from: t0, to: t1, e: 'lin' }, rotY: Math.atan2(p1[0] - p0[0], p1[2] - p0[2]), faces: [[0, 'curious']], keys: [{ t: 0, Head: [-0.1, 0, 0] }], walk: { until: t1, cadence: 7.5 }, ...d });
 shot(L(3), { set: 'ext', cam: cam(B('greystone') - L(3), [[XX + 6, 3.5, GZ + 22], [XX, 8, GZ - 10]], [[XX + 4, 4.5, GZ + 16], [XX, 12, GZ - 30]], 46, 48), aperture: 0,
   actors: { hero: heroWalk([XX, 0, GZ + 10], [XX, 0, GZ - 6], 0, 4) } });
-shot(B('greystone'), { set: 'ext', cam: cam(E(3) - B('greystone'), [[XX - 10, 2.5, GZ - 10], [XX, 14, -10]], [[XX - 8, 3.5, GZ - 18], [XX, 26, -10]], 50, 54), aperture: 0,
+shot(B('greystone'), { set: 'ext', cam: cam(E(3) - B('greystone'), [[XX - 3.5, 2.2, GZ - 4], [XX, 14, -10]], [[XX - 3, 3.2, GZ - 12], [XX, 26, -10]], 50, 54), aperture: 0,
   actors: { hero: heroWalk([XX, 0, GZ - 4], [XX, 0, GZ - 12], 0, 2.2, { faces: [[0, 'shocked']], keys: [{ t: 0, Head: [-0.4, 0, 0] }] }) } });
 // ===== 4. the gates slam; the rule above the doors =====
 shot(L(4), { set: 'ext', cam: cam(B('doors') - L(4), [[XX + 5, 5, GZ - 22], [XX, 6, GZ]], [[XX + 3, 4.5, GZ - 18], [XX, 6, GZ]], 44, 40), aperture: 0,
   actors: { hero: { pos: [XX, 0, GZ - 14], rotY: 0.3, faces: [[0, 'curious'], [B('slam') - L(4) + 0.1, 'shocked']], keys: [{ t: 0, Head: [0, 0, 0] }, { t: B('slam') - L(4) + 0.15, Head: [0, 0.5, 0], LeftArm: [-1.4, 0, 0.5], RightArm: [-1.4, 0, -0.5] }] } } });
-shot(B('doors'), { set: 'ext', cam: cam(E(4) - B('doors'), [[XX - 3, 3, 26], [XX, 16, 0]], [[XX - 2, 4, 18], [XX, 24, 0]], 44, 40), aperture: 0,
+shot(B('doors'), { set: 'ext', cam: cam(E(4) - B('doors'), [[XX - 4, 3, 44], [XX, 12, 0]], [[XX - 2, 5, 34], [XX, 20, 0]], 50, 48), aperture: 0,
   actors: { hero: { pos: [XX, 0, 14], rotY: PI, faces: [[0, 'shocked']], keys: [{ t: 0, Head: [-0.6, 0, 0] }] } } });
 // ===== 5. SCORE ONE HUNDRED. THEN YOU MAY GO HOME. =====
-shot(L(5), { set: 'ext', cam: cam(B('home') - L(5), [[XX - 6, 21, 18], [XX - 4, 23.6, 0]], [[XX - 3, 22.5, 14], [XX - 3, 23.6, 0]], 34, 30), aperture: 0, actors: {} });
-shot(B('home'), { set: 'ext', cam: cam(E(5) - B('home') + 0.16, [[XX + 5, 22, 14], [XX + 5, 23.6, 0]], [[XX + 2, 21, 20], [XX, 22, 0]], 32, 44), aperture: 0, actors: {} });
+shot(L(5), { set: 'ext', cam: cam(B('home') - L(5), [[XX - 9, 22, 26], [XX - 9, 23.6, 0]], [[XX + 9, 23, 24], [XX + 9, 23.6, 0]], 42, 42), aperture: 0, actors: {} });
+shot(B('home'), { set: 'ext', cam: cam(E(5) - B('home') + 0.16, [[XX + 2, 16, 44], [XX, 22, 0]], [[XX, 19, 52], [XX, 22, 0]], 46, 50), aperture: 0, actors: {} });
 
 // ===== 6. the hallway full of students =====
 shot(L(6), { set: 'hall', cam: cam(B('kids') - L(6), [[HX - 2, 6, -2], [HX, 4, -60]], [[HX - 1, 6.5, -14], [HX, 4.5, -70]], 50, 46), aperture: 0,
   actors: { hero: heroWalk([HX, 0, -8], [HX, 0, -24], 0, 4.5, { faces: [[0, 'worried']], keys: [{ t: 0, Head: [0, 0.4, 0] }] }) }, extras: hallExtras() });
-shot(B('kids'), { set: 'hall', cam: orb(B('teens') - B('kids'), [HX - 6.3, 4.7, -16], PI / 2 + 0.5, PI / 2 + 0.2, 0.05, 0.08, 9, 7, 40, 38, [HX - 6.3, 4.7, -20]), aperture: 0.001, focus: [HX - 6.3, 4.7, -18],
+shot(B('kids'), { set: 'hall', cam: orb(B('teens') - B('kids'), [HX - 6.3, 3.6, -12], PI / 2 + 0.5, PI / 2 + 0.2, 0.1, 0.12, 9, 7.5, 40, 38), aperture: 0.001, focus: [HX - 6.3, 3.6, -12],
   actors: {}, extras: hallExtras() });
-shot(B('teens'), { set: 'hall', cam: orb(B('men') - B('teens'), [HX + 6.3, 5.2, -31], -PI / 2 - 0.4, -PI / 2 - 0.1, 0.1, 0.05, 9, 7.5, 40, 38), aperture: 0.001, focus: [HX + 6.3, 5.2, -31],
+shot(B('teens'), { set: 'hall', cam: orb(B('men') - B('teens'), [HX + 6.3, 4.6, -24.6], -PI / 2 - 0.4, -PI / 2 - 0.1, 0.1, 0.05, 9.5, 8, 40, 38), aperture: 0.001, focus: [HX + 6.3, 4.6, -24.6],
   actors: {}, extras: hallExtras() });
 shot(B('men'), { cam: orb(B('squeezed') - B('men'), [-16, 4.8, ROWS[1] + 1.9], PI + 0.5, PI + 0.2, 0.1, 0.1, 8, 6.5, 40, 36), aperture: 0.001, focus: [-16, 4.8, ROWS[1] + 1.9],
   actors: {}, extras: classExtras('idle') });
@@ -158,13 +159,13 @@ shot(B('squeezed'), { cam: cam(E(6) - B('squeezed'), [[-22, 12, 22], [-8, 3, 0]]
 
 // ===== 7. every clock stuck on 3:59 =====
 shot(L(7), { set: 'hall', cam: cam(B('minute') - L(7), [[HX - 2, 11, -24], [HX - 8.9, 11.4, -20]], [[HX - 4.5, 11.4, -21.5], [HX - 8.9, 11.4, -20]], 40, 34), aperture: 0, actors: {}, extras: hallExtras() });
-shot(B('minute'), { cam: cam(E(7) - B('minute'), [[-6.5, 12.5, -16], [-6.5, 14.4, -23.6]], [[-6.5, 13.8, -19.5], [-6.5, 14.4, -23.6]], 40, 34), aperture: 0, actors: {} });
+shot(B('minute'), { cam: cam(E(7) - B('minute'), [[-6.5, 12.8, -10], [-6.5, 14.4, -23.6]], [[-6.5, 13.8, -13], [-6.5, 14.4, -23.6]], 46, 42), aperture: 0, actors: {} });
 
 // ===== 8. Maya =====
-shot(L(8), { cam: orb(B('twelve') - L(8), [4, 4.7, 3.9], PI - 0.6, PI - 0.2, 0.1, 0.06, 11, 9, 40, 38), aperture: 0.0008, focus: [4, 4.7, 3.9],
+shot(L(8), { cam: orb(B('twelve') - L(8), [4, 4.5, 3.9], PI - 0.7, PI - 0.5, 0.45, 0.4, 12, 10, 46, 44), aperture: 0.0008, focus: [4, 4.7, 3.9],
   actors: { hero: sitHero({ faces: [[0, 'curious']], keys: sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0], Head: [0, -0.6, 0] }), extra: undefined, prop: undefined }),
     maya: sitMaya({ faces: [[0, 'happy']], keys: [{ t: 0, ...SIT, RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0], Head: [0, 0.6, 0] }, { t: 0.6, ...SIT, RightArm: [-1.0, 0, 0], LeftArm: [-0.4, 0, 2.6], Head: [0, 0.6, 0] }, { t: 1.4, ...SIT, RightArm: [-1.0, 0, 0], LeftArm: [-0.6, 0, 2.2], Head: [0, 0.6, 0] }] }) }, extras: classExtras('idle') });
-shot(B('twelve'), { cam: orb(E(8) - B('twelve') + 0.04, HEAD_MAYA, PI + 0.4, PI + 0.1, 0.06, 0.03, 4.6, 3.6, 36, 32), aperture: 0.0016, focus: 'maya',
+shot(B('twelve'), { cam: orb(E(8) - B('twelve') + 0.04, HEAD_MAYA, PI + 0.4, PI + 0.1, 0.1, 0.06, 7.2, 5.8, 36, 32), aperture: 0.0016, focus: 'maya',
   actors: { maya: sitMaya({ faces: [[0, 'sad']], keys: sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0], Head: [0.25, 0.3, 0] }) }), hero: sitHero({ prop: undefined, extra: undefined, keys: sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0], Head: [0, -0.6, 0] }) }) }, extras: classExtras('idle') });
 // ===== 9. she whispered; Principal Grimsby =====
 shot(L(9), { cam: orb(B('grimsby') - L(9), [4, 4.9, 3.9], PI + 0.05, PI - 0.05, 0.04, 0.02, 6, 4.6, 36, 32), aperture: 0.0012, focus: [4, 4.9, 3.9],
@@ -174,39 +175,39 @@ shot(B('grimsby'), { cam: cam(E(9) - B('grimsby'), [[-12, 6, -2], [DOOR[0], 6, D
   S: (S) => { S.doorOpen = 0.25; } });
 // ===== 10. he walked in: tall, thin, red pen, tiny badge =====
 const GW0 = [DOOR[0] + 1, 0, DOOR[1]], GW1 = [-4, 0, -10];
-shot(L(10), { cam: cam(B('tall') - L(10), [[-16, 1.2, -4], [DOOR[0] + 2, 7, DOOR[1]]], [[-15, 1.0, -6], [DOOR[0] + 4, 7.5, DOOR[1]]], 44, 42), aperture: 0,
+shot(L(10), { cam: cam(B('tall') - L(10), [[-15, 2, -19], [-21, 5.5, -12]], [[-15.5, 1.6, -18], [-18, 6, -11]], 50, 48), aperture: 0,
   actors: { grim: grimAt(GW0, Math.atan2(GW1[0] - GW0[0], GW1[2] - GW0[2]), { path: { p: GW1, from: 0.2, to: 3.4, e: 'lin' }, walk: { from: 0.2, until: 3.4, cadence: 5, swing: 0.5 }, faces: [[0, 'smug']] }) },
   extras: classExtras('look', { to: [DOOR[0], 0, DOOR[1]], face: 'scared' }), S: (S) => { S.doorOpen = 1; } });
-shot(B('tall'), { cam: cam(B('pen') - B('tall'), [[-5, 1.0, -2], [-4, 6.5, -10]], [[-5.5, 0.6, -3.5], [-4, 7.5, -10]], 48, 52), aperture: 0,
+shot(B('tall'), { cam: cam(B('pen') - B('tall'), [[-4.5, 1.0, 0], [-4, 5.5, -10]], [[-4.6, 0.8, -1.5], [-4, 6.2, -10]], 56, 60), aperture: 0,
   actors: { grim: grimAt(GW1, 0.5, { faces: [[0, 'smug']], keys: [{ t: 0, Head: [-0.15, 0, 0] }] }) }, extras: classExtras('idle') });
-shot(B('pen'), { cam: cam(B('badge') - B('pen'), [[-3.3, 6.0, -6.8], [-4.4, 5.7, -9.4]], [[-3.6, 5.8, -7.6], [-4.5, 5.7, -9.4]], 30, 26), aperture: 0.003, focus: [-4.5, 5.6, -9.4],
+shot(B('pen'), { cam: cam(B('badge') - B('pen'), [[-2.6, 4.5, -6.0], [-4.28, 3.95, -9.12]], [[-3.08, 4.2, -6.9], [-4.28, 3.95, -9.12]], 36, 32), aperture: 0.002, focus: [-4.28, 3.95, -9.12],
   actors: { grim: grimAt(GW1, 0.5, { keys: [{ t: 0, Head: [0.1, 0, 0] }] }) } });
-shot(B('badge'), { cam: cam(E(10) - B('badge'), [[-1.9, 6.2, -6.4], [-3.4, 5.6, -9.4]], [[-2.4, 5.9, -7.6], [-3.4, 5.5, -9.4]], 32, 30), aperture: 0.006, focus: [-1, 7, -4],
+shot(B('badge'), { cam: cam(E(10) - B('badge'), [[-1.68, 4.3, -7.1], [-3.12, 3.95, -9.76]], [[-2.16, 4.1, -8.0], [-3.12, 3.95, -9.76]], 34, 30), aperture: 0.002, focus: [-3.12, 3.95, -9.76],
   actors: { grim: grimAt(GW1, 0.5, { keys: [{ t: 0, Head: [0.1, 0, 0] }] }) } });
 // ===== 11. GRIMSBY: One test every Friday... =====
 const GF = [0, 0, -10];
-shot(L(11), { cam: cam((E(11) - L(11)) * 0.45, [[0, 3.5, -2], [0, 7.2, -10]], [[0, 4.4, -4.5], [0, 7.2, -10]], 40, 34), aperture: 0.0012, focus: 'grim',
+shot(L(11), { cam: cam((E(11) - L(11)) * 0.45, [[3.5, 3.0, -3.5], [0, 6.0, -10]], [[2.8, 3.6, -5.5], [0, 6.0, -10]], 44, 40), aperture: 0.0012, focus: 'grim',
   actors: { grim: grimAt(GF, 0, { faces: [[0, 'evil']], keys: [{ t: 0, RightArm: [-2.6, 0, -0.1], Head: [0.05, 0, 0] }, { t: 1.2, RightArm: [-2.5, 0, -0.1] }, { t: 2.2, RightArm: [-1.5, 0, -0.3] }] }) }, extras: classExtras('idle') });
 shot(L(11) + (E(11) - L(11)) * 0.45, { cam: cam((E(11) - L(11)) * 0.3, [[8, 13, 20], [0, 4, -6]], [[6, 11, 14], [0, 4, -6]], 44, 44), aperture: 0,
   actors: { grim: grimAt(GF, 0, { faces: [[0, 'evil']], keys: [{ t: 0, LeftArm: [-0.4, 0, 1.6], RightArm: [-0.4, 0, -1.6] }] }), hero: sitHero({ faces: [[0, 'worried']], prop: undefined, extra: undefined, keys: sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0] }) }), maya: sitMaya() }, extras: classExtras('idle') });
-shot(L(11) + (E(11) - L(11)) * 0.75, { cam: orb((E(11) - L(11)) * 0.25 + 0.14, [0, 7.0, -10], 0.15, -0.1, -0.12, -0.1, 4.6, 3.4, 38, 32), aperture: 0.0016, focus: 'grim',
+shot(L(11) + (E(11) - L(11)) * 0.75, { cam: orb((E(11) - L(11)) * 0.25 + 0.14, [0, 6.0, -10], 0.15, -0.1, -0.02, 0.0, 7.0, 5.8, 38, 34), aperture: 0.0016, focus: 'grim',
   actors: { grim: grimAt(GF, 0, { faces: [[0, 'evillaugh']], keys: [{ t: 0, Head: [0.15, 0, 0], Torso: [0.15, 0, 0] }] }) } });
 
 // ===== 12. FRIDAY: fifty questions, thirty minutes =====
-shot(L(12), { cam: cam(B('thirty') - L(12), [[3, 8, 9], [0, 3.2, 0]], [[2, 6.5, 6.5], [0, 3.2, 1.5]], 44, 40), aperture: 0,
+shot(L(12), { cam: cam(B('thirty') - L(12), [[-4.5, 7.5, -1], [0.5, 3.4, 1.5]], [[-3.8, 6.5, 0.2], [0.5, 3.4, 2]], 46, 42), aperture: 0,
   actors: { grim: grimAt([2.6, 0, -0.5], -PI / 2, { faces: [[0, 'smug']], keys: [{ t: 0, RightArm: [-1.4, 0, 0] }, { t: 0.5, RightArm: [-1.0, 0, 0] }] }), hero: sitHero({ faces: [[0, 'worried']], extra: undefined, keys: sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0] }) }) },
   extras: classExtras('idle'), S: (S) => { S.paper = 'test'; S.paperP = 0; } });
-shot(B('thirty'), { cam: cam(E(12) - B('thirty'), [[2.5, 9, -14], [0, 11.5, -23.5]], [[1.0, 10.5, -17], [0, 11.5, -23.5]], 46, 40), aperture: 0, actors: {} });
+shot(B('thirty'), { cam: cam(E(12) - B('thirty'), [[3, 10, -3], [0, 11.5, -23.5]], [[1.5, 10.8, -6], [0, 11.5, -23.5]], 52, 48), aperture: 0, actors: {} });
 // ===== 13. the clock ticked so loud =====
-shot(L(13), { cam: cam(B('teeth') - L(13), [[-6.5, 14.4, -19.5], [-6.5, 14.4, -23.6]], [[-6.5, 14.4, -21.0], [-6.5, 14.4, -23.6]], 40, 40), aperture: 0, actors: {} });
-shot(B('teeth'), { cam: orb(E(13) - B('teeth'), HEAD_SEAT, PI + 0.0, PI + 0.0, 0.02, 0.02, 3.4, 2.2, 32, 28), aperture: 0.002,
+shot(L(13), { cam: cam(B('teeth') - L(13), [[-6.5, 13.2, -12], [-6.5, 14.4, -23.6]], [[-6.5, 13.8, -14.5], [-6.5, 14.4, -23.6]], 44, 40), aperture: 0, actors: {} });
+shot(B('teeth'), { cam: orb(E(13) - B('teeth'), HEAD_SEAT, PI + 0.05, PI - 0.05, 0.04, 0.02, 4.6, 3.5, 32, 28), aperture: 0.002,
   actors: { hero: sitHero({ faces: [[0, 'fierce']], extra: shaking(0.02) }) }, S: (S) => { S.paper = 'test'; S.paperP = 0.1; } });
 // ===== 14. question ten easy, thirty harder, forty: snap =====
 shot(L(14), { cam: cam(B('q30') - L(14), [[2.2, 6.6, 4.4], [-0.2, 3.2, 2.2]], [[1.7, 5.8, 3.6], [-0.2, 3.2, 2.0]], 40, 36), aperture: 0.002, focus: PAPER,
   actors: { hero: sitHero({ faces: [[0, 'happy']], extra: writing(16, 0.08) }) }, S: (S, t, lt) => { S.paper = 'test'; S.paperP = lerp(0.1, 0.4, lt / 2.4); } });
 shot(B('q30'), { cam: orb(B('q40') - B('q30'), HEAD_SEAT, PI + 0.5, PI + 0.3, 0.1, 0.06, 5, 4, 36, 34), aperture: 0.0014,
   actors: { hero: sitHero({ faces: [[0, 'worried']], extra: writing(10, 0.05) }), maya: sitMaya({ faces: [[0, 'determined']], keys: sitK(writeArms), extra: writing(9, 0.05), prop: 'pencil' }) }, extras: classExtras('write'), S: (S) => { S.paper = 'test'; S.paperP = 0.6; } });
-shot(B('q40'), { cam: cam(E(14) - B('q40'), [[1.6, 5.4, 4.8], [-0.2, 3.6, 2.4]], [[1.1, 4.6, 3.9], [-0.2, 3.5, 2.4]], 40, 44), aperture: 0.0016, focus: PAPER,
+shot(B('q40'), { cam: cam(E(14) - B('q40'), [[-1.5, 5.4, -0.2], [0.3, 3.6, 2.3]], [[-1.1, 4.8, 0.6], [0.3, 3.5, 2.3]], 44, 46), aperture: 0.0016, focus: PAPER,
   actors: { hero: sitHero({ faces: [[0, 'determined'], [B('snap') - B('q40'), 'shocked']], extra: (t, p) => { if (t < B('snap') - B('q40')) writing(18, 0.1)(t, p); else { p.RightArm[0] = -1.5; p.Head[0] = 0; } }, propUntil: B('snap') - B('q40') + 0.12 }) },
   S: (S) => { S.paper = 'test'; S.paperP = 0.8; } });
 // ===== 15. sharpened it with my fingernails; finished with one second left =====
@@ -223,7 +224,7 @@ shot(B('redink'), { cam: cam(E(16) - B('redink'), [[0.6, 7.2, 4.6], [-0.2, 3.2, 
 // ===== 17. NINETY-EIGHT =====
 shot(L(17), { cam: cam(E(17) - L(17), [[0.0, 5.2, 2.4], [0.25, 3.2, 1.45]], [[0.1, 4.3, 1.9], [0.25, 3.2, 1.45]], 34, 26), aperture: 0, actors: {}, S: (S) => { S.paper = '98'; } });
 // ===== 18. GRIMSBY: so close =====
-shot(L(18), { cam: orb(E(18) - L(18), [0.9, 6.4, 0.6], PI - 0.5, PI - 0.15, -0.05, -0.1, 4.8, 3.6, 36, 30), aperture: 0.0016, focus: 'grim',
+shot(L(18), { cam: orb(E(18) - L(18), [1.3, 5.0, 1.0], 0.7, 0.5, 0.08, 0.04, 7.5, 6.2, 40, 38), aperture: 0.0016, focus: 'grim',
   actors: { grim: grimAt([1.3, 0, 0.0], 0.0, { faces: [[0, 'evillaugh']], keys: [{ t: 0, Torso: [0.4, 0, 0], Head: [0.3, 0, 0], RightArm: [-0.9, 0, 0] }] }), hero: sitHero({ faces: [[0, 'sad']], prop: undefined, extra: undefined, keys: sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0], Head: [-0.4, 0, 0] }) }) }, S: (S) => { S.paper = '98'; } });
 // ===== 19. he stamped one word: AGAIN =====
 const SL = B('again') - L(19);
@@ -234,7 +235,7 @@ shot(B('again') - 0.05, { cam: cam(E(19) - B('again') + 0.25, [[0.5, 6.6, 4.0], 
 
 // ===== 20. THAT NIGHT: sneaking into the library =====
 const HT = [LX - 7, 0, 2], LT = (x, z) => [LX + x, 0, z];
-shot(L(20), { set: 'lib', cam: cam(B('library') - L(20), [[LX + 14, 22, 26], [LX - 4, 2, 6]], [[LX + 12, 17, 24], [LX - 4, 2, 4]], 50, 46), aperture: 0,
+shot(L(20), { set: 'lib', cam: cam(B('library') - L(20), [[LX + 12, 20, 19], [LX - 2, 2, 8]], [[LX + 10, 15, 17], [LX - 2, 2, 7]], 52, 48), aperture: 0,
   actors: { hero: heroWalk(LT(10, 22), LT(-2, 9), 0, 3.2, { faces: [[0, 'worried']], prop: 'flashlight', keys: [{ t: 0, RightArm: [-1.4, 0, 0], Head: [0.05, 0, 0] }], walk: { until: 3.2, cadence: 6, arms: 0.2 } }),
     maya: heroWalk(LT(12, 25), LT(0, 12), 0, 3.2, { faces: [[0, 'worried']], keys: [{ t: 0, Head: [0.05, 0, 0] }], walk: { until: 3.2, cadence: 6 } }) } });
 shot(B('library'), { set: 'lib', cam: orb(E(20) - B('library') + 0.04, [LX + 2, 4.8, 11], 0.6, 0.9, 0.1, 0.15, 7, 5.5, 40, 36), aperture: 0.001, focus: 'hero',
@@ -243,66 +244,66 @@ shot(B('library'), { set: 'lib', cam: orb(E(20) - B('library') + 0.04, [LX + 2, 
 shot(L(21), { set: 'lib', cam: cam(B('floors') - L(21), [[LX, 1.5, 8], [LX, 60, -2]], [[LX + 2, 2, 6], [LX + 2, 60, 2]], 70, 64), aperture: 0, roll: [0, 0.6], actors: {} });
 shot(B('floors'), { set: 'lib', cam: cam(B('ladders') - B('floors'), [[LX - 14, 30, 14], [LX + 18, 26, -18]], [[LX - 10, 22, 14], [LX + 18, 18, -18]], 50, 46), aperture: 0, actors: {} });
 shot(B('ladders'), { set: 'lib', cam: cam(B('lamp') - B('ladders'), [[LX - 6, 3, -12], [LX - 14, 9, -19]], [[LX - 8, 6, -13], [LX - 14, 12, -19]], 40, 40), aperture: 0, actors: {} });
-shot(B('lamp'), { set: 'lib', cam: cam(E(21) - B('lamp'), [[LX + 5, 20, 9], [LX, 22, 4]], [[LX + 3.5, 21, 7.5], [LX, 22, 4]], 40, 34), aperture: 0, actors: {} });
+shot(B('lamp'), { set: 'lib', cam: cam(E(21) - B('lamp'), [[LX + 9, 15, 15], [LX, 21, 4]], [[LX + 7.5, 16.5, 12.5], [LX, 21.5, 4]], 46, 42), aperture: 0, actors: {} });
 // ===== 22. studying by flashlight: math, history, science, spelling =====
 const HSEAT = [LX - 7, 2.15, 5.2], MSEAT = [LX - 4, 2.15, 5.2];
 const libHero = (d = {}) => ({ pos: HSEAT, rotY: PI, faces: [[0, 'determined']], keys: sitK({ RightArm: [-1.25, 0.2, 0], LeftArm: [-1.1, -0.2, 0], Head: [0.35, 0, 0] }), prop: 'flashlight', prop2: 'book', ...d });
 const libMaya = (d = {}) => ({ pos: MSEAT, rotY: PI, faces: [[0, 'determined']], keys: sitK({ RightArm: [-1.1, 0.2, 0], LeftArm: [-1.1, -0.2, 0], Head: [0.35, 0, 0] }), prop: 'book', ...d });
-shot(L(22), { set: 'lib', cam: orb(B('math') - L(22), [LX - 5.5, 4.6, 5.2], PI - 0.4, PI - 0.15, 0.15, 0.1, 7, 5.5, 40, 38), aperture: 0.001, focus: 'hero',
+shot(L(22), { set: 'lib', cam: orb(B('math') - L(22), [LX - 5.5, 4.8, 5.2], PI - 0.4, PI - 0.15, 0.3, 0.25, 9, 7.5, 44, 42), aperture: 0.001, focus: 'hero',
   actors: { hero: libHero(), maya: libMaya() } });
-const subj = (from, to, who, yaw) => shot(from, { set: 'lib', cam: orb(to - from, who === 'hero' ? [HSEAT[0], 4.4, HSEAT[2] - 0.8] : [MSEAT[0], 4.4, MSEAT[2] - 0.8], PI + yaw, PI + yaw * 0.6, 0.35, 0.25, 3.4, 2.6, 36, 32), aperture: 0.002, focus: who,
+const subj = (from, to, who, yaw) => shot(from, { set: 'lib', cam: orb(to - from, who === 'hero' ? [HSEAT[0], 4.6, HSEAT[2] - 0.2] : [MSEAT[0], 4.6, MSEAT[2] - 0.2], PI + yaw, PI + yaw * 0.6, 0.2, 0.15, 4.6, 3.8, 36, 32), aperture: 0.002, focus: who,
   actors: { hero: libHero({ faces: [[0, who === 'hero' ? 'starry' : 'determined']] }), maya: libMaya({ faces: [[0, who === 'maya' ? 'happy' : 'determined']] }) } });
 subj(B('math'), B('history'), 'hero', 0.5); subj(B('history'), B('science'), 'maya', -0.5); subj(B('science'), B('spelling'), 'hero', -0.4); subj(B('spelling'), B('carry'), 'maya', 0.4);
 shot(B('carry'), { set: 'lib', cam: orb(E(22) - B('carry'), [LX - 5.5, 4.5, 4], PI - 0.2, PI + 0.3, 0.3, 0.45, 8, 7, 40, 40), aperture: 0,
   actors: { hero: libHero({ prop2: 'books', faces: [[0, 'cheer']] }), maya: libMaya({ prop: 'books', faces: [[0, 'happy']] }) }, S: (S) => { S.piles = 7; } });
 // ===== 23. keys jingling: the hall monitor =====
-shot(L(23), { set: 'lib', cam: cam(B('monitor') - L(23), [[LX + 15, 2.2, 14], [LX + 18, 2.2, 22]], [[LX + 15.5, 2.0, 15.5], [LX + 18, 2.2, 22]], 34, 28), aperture: 0.003, focus: [LX + 18, 2.2, 22],
-  actors: { monitor: { pos: LT(18.8, 24), path: { p: LT(18.8, 21), from: 0, to: 2, e: 'lin' }, rotY: PI, faces: [[0, 'neutral']], keys: [{ t: 0 }], walk: { until: 2, cadence: 5 } } } });
+shot(L(23), { set: 'lib', cam: cam(B('monitor') - L(23), [[LX + 15, 2.5, 11], [LX + 12, 2.5, 16.5]], [[LX + 14.6, 2.3, 12], [LX + 11.8, 2.5, 15.8]], 44, 40), aperture: 0.002, focus: [LX + 11.8, 2.5, 15.8],
+  actors: { monitor: { pos: LT(12.5, 19), path: { p: LT(11.8, 15.8), from: 0, to: 2, e: 'lin' }, rotY: PI, faces: [[0, 'neutral']], keys: [{ t: 0 }], walk: { until: 2, cadence: 5 } } } });
 shot(B('monitor'), { set: 'lib', cam: cam(E(23) - B('monitor'), [[LX + 10, 4, 10], [LX + 16, 5.5, 19]], [[LX + 11, 3.5, 11], [LX + 16, 6, 18]], 40, 36), aperture: 0.001, focus: 'monitor',
   actors: { monitor: { pos: LT(16, 19), path: { p: LT(15, 16), from: 0, to: 1.6, e: 'lin' }, rotY: PI + 0.3, faces: [[0, 'fierce']], keys: [{ t: 0 }], walk: { until: 1.6, cadence: 5 } },
     hero: libHero({ faces: [[0, 'shocked']], keys: sitK({ RightArm: [-1.25, 0.2, 0], LeftArm: [-1.1, -0.2, 0], Head: [0, -1.1, 0] }) }), maya: libMaya({ faces: [[0, 'scared']], keys: sitK({ RightArm: [-1.1, 0, 0], LeftArm: [-1.1, 0, 0], Head: [0, -1.0, 0] }) }) } });
 // ===== 24. we dove under a table; his shoes stopped in front of my face =====
-const PRONE = { rotX: -PI / 2, y: -1.1, LeftArm: [-2.6, 0, 0.3], RightArm: [-2.6, 0, -0.3], Head: [-1.1, 0, 0] };
-shot(L(24), { set: 'lib', cam: cam(B('shoes') - L(24), [[LX - 10, 6, 13], [LX - 6, 2.2, 3]], [[LX - 11, 5, 12], [LX - 6, 1.2, 2]], 44, 44), aperture: 0,
-  actors: { hero: { pos: [LX - 7, 0, 6], path: { p: [LX - 7.5, 0, 2.5], from: 0, to: 0.6, arc: 1.2 }, rotY: PI, faces: [[0, 'scared']], keys: [{ t: 0, Torso: [0.3, 0, 0] }, { t: 0.6, ...PRONE }] },
-    maya: { pos: [LX - 4, 0, 6], path: { p: [LX - 4.5, 0, 2.5], from: 0.1, to: 0.7, arc: 1.2 }, rotY: PI, faces: [[0, 'scared']], keys: [{ t: 0, Torso: [0.3, 0, 0] }, { t: 0.7, ...PRONE }] } } });
-shot(B('shoes'), { set: 'lib', cam: cam(E(24) - B('shoes'), [[LX - 8.6, 1.0, 5.0], [LX - 7.4, 0.8, -1.5]], [[LX - 8.4, 0.9, 4.2], [LX - 7.4, 0.7, -1.5]], 44, 40), aperture: 0.002, focus: [LX - 7.4, 0.8, -1.2],
-  actors: { hero: { pos: [LX - 7.5, 0, 2.5], rotY: PI, faces: [[0, 'scared']], keys: [{ t: 0, ...PRONE }] },
-    monitor: { pos: LT(-7.5, -5), path: { p: LT(-7.4, -2.3), from: 0, to: 1.2, e: 'out' }, rotY: 0, faces: [[0, 'fierce']], keys: [{ t: 0 }], walk: { until: 1.2, cadence: 5 } } } });
+const PRONE = { rotX: PI / 2, y: -1.1, LeftArm: [-2.6, 0, 0.3], RightArm: [-2.6, 0, -0.3], Head: [-1.1, 0, 0] };
+shot(L(24), { set: 'lib', cam: cam(B('shoes') - L(24), [[LX, 1.6, 6.5], [LX - 8, 1.0, 3]], [[LX - 0.5, 1.4, 6], [LX - 7.5, 0.8, 2.8]], 50, 48), aperture: 0, exposure: 1.7,
+  actors: { hero: { pos: [LX - 8.5, 0, 6.5], path: { p: [LX - 8.5, 0, 2.8], from: 0, to: 0.6, arc: 1.2 }, rotY: PI, faces: [[0, 'scared']], keys: [{ t: 0, Torso: [0.3, 0, 0] }, { t: 0.6, ...PRONE }] },
+    maya: { pos: [LX - 5.5, 0, 6.5], path: { p: [LX - 5.5, 0, 2.8], from: 0.1, to: 0.7, arc: 1.2 }, rotY: PI, faces: [[0, 'scared']], keys: [{ t: 0, Torso: [0.3, 0, 0] }, { t: 0.7, ...PRONE }] } } });
+shot(B('shoes'), { set: 'lib', cam: cam(E(24) - B('shoes'), [[LX - 5.6, 0.7, -6.5], [LX - 8.5, 0.8, 0.2]], [[LX - 6.0, 0.6, -6.0], [LX - 8.5, 0.8, 0.2]], 50, 46), aperture: 0.002, exposure: 1.7, focus: [LX - 8.5, 0.8, -1.5],
+  actors: { hero: { pos: [LX - 8.5, 0, 2.8], rotY: PI, faces: [[0, 'scared']], keys: [{ t: 0, ...PRONE }] },
+    monitor: { pos: LT(-12, -6), path: { p: LT(-8.5, -2.6), from: 0, to: 1.2, e: 'out' }, rotY: 0, faces: [[0, 'fierce']], keys: [{ t: 0 }], walk: { until: 1.2, cadence: 5 } } } });
 // ===== 25. he sniffed the air... and walked away =====
-shot(L(25), { set: 'lib', cam: orb(B('away') - L(25), [LX - 7.4, 6.2, -2.3], 0.5, 0.3, -0.2, -0.25, 5, 4, 36, 32), aperture: 0.0014, focus: 'monitor',
-  actors: { monitor: { pos: LT(-7.4, -2.3), rotY: 0, faces: [[0, 'curious']], keys: [{ t: 0, Head: [-0.3, -0.4, 0] }, { t: 0.8, Head: [-0.4, 0.4, 0] }, { t: 1.3, Head: [-0.3, 0, 0] }] } } });
-shot(B('away'), { set: 'lib', cam: cam(E(25) - B('away') + 0.04, [[LX - 8.3, 0.8, 4.4], [LX - 7.4, 0.8, -3]], [[LX - 8.0, 0.9, 3.6], [LX - 7.0, 1.3, -6]], 44, 44), aperture: 0.002,
-  actors: { hero: { pos: [LX - 7.5, 0, 2.5], rotY: PI, faces: [[0, 'worried']], keys: [{ t: 0, ...PRONE }] },
-    monitor: { pos: LT(-7.4, -2.3), path: { p: LT(-12, -12), from: 0, to: 2, e: 'in' }, rotY: PI + 0.4, faces: [[0, 'neutral']], keys: [{ t: 0 }], walk: { until: 2, cadence: 5 } } } });
+shot(L(25), { set: 'lib', cam: orb(B('away') - L(25), [LX - 8.5, 5.8, -2.6], 0.5, 0.3, 0.02, 0.0, 6, 5, 36, 32), aperture: 0.0014, focus: 'monitor',
+  actors: { monitor: { pos: LT(-8.5, -2.6), rotY: 0, faces: [[0, 'curious']], keys: [{ t: 0, Head: [-0.3, -0.4, 0] }, { t: 0.8, Head: [-0.4, 0.4, 0] }, { t: 1.3, Head: [-0.3, 0, 0] }] } } });
+shot(B('away'), { set: 'lib', cam: cam(E(25) - B('away') + 0.04, [[LX - 2, 6, -10], [LX - 10, 2.5, -4]], [[LX - 3, 5.5, -9], [LX - 12, 2.5, -4]], 50, 50), aperture: 0.002, exposure: 1.7,
+  actors: { hero: { pos: [LX - 8.5, 0, 2.8], rotY: PI, faces: [[0, 'worried']], keys: [{ t: 0, ...PRONE }] },
+    monitor: { pos: LT(-8.5, -2.6), path: { p: LT(-16, -4), from: 0, to: 2, e: 'in' }, rotY: PI + 0.4, faces: [[0, 'neutral']], keys: [{ t: 0 }], walk: { until: 2, cadence: 5 } } } });
 
 // ===== 26. every night for a week; asleep on books; words stuck to my face =====
 shot(L(26), { set: 'lib', cam: cam(B('asleep') - L(26), [[LX - 1, 9, 14], [LX - 6, 3.5, 3]], [[LX - 3, 11, 16], [LX - 6, 3.5, 3]], 40, 44), aperture: 0,
   actors: { hero: libHero({ faces: [[0, 'determined']], extra: writing(6, 0.04) }), maya: libMaya({ extra: idleHead(0.1) }) } });
-shot(B('asleep'), { set: 'lib', cam: orb(B('woke') - B('asleep'), [LX - 7, 4.0, 3.9], PI - 0.9, PI - 0.6, 0.12, 0.08, 4.4, 3.4, 36, 32), aperture: 0.002, focus: 'hero',
+shot(B('asleep'), { set: 'lib', cam: orb(B('woke') - B('asleep'), [LX - 7, 4.3, 4.2], PI - 0.9, PI - 0.6, 0.5, 0.42, 5.5, 4.5, 38, 34), aperture: 0.002, focus: 'hero',
   actors: { hero: libHero({ faces: [[0, 'smug']], prop: undefined, prop2: undefined, keys: sitK({ RightArm: [-1.5, 0, 0.6], LeftArm: [-1.5, 0, -0.6], Head: [0.7, 0, 0.5], Torso: [0.6, 0, 0] }) }) } });
-shot(B('woke'), { set: 'lib', cam: orb(E(26) - B('woke'), [LX - 7, 4.8, 5.2], PI - 0.25, PI - 0.05, 0.05, 0.02, 3.6, 2.6, 34, 30), aperture: 0.002, focus: 'hero',
-  actors: { hero: libHero({ faces: [[0, 'shocked']], prop: undefined, prop2: undefined, keys: sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0], Head: [0, 0, 0] }) }), maya: libMaya({ faces: [[0, 'cheer']], prop: undefined }) }, S: (S) => { S.faceNote = true; S.piles = 14; } });
+shot(B('woke'), { set: 'lib', cam: orb(E(26) - B('woke'), [LX - 7, 5.3, 5.2], PI - 0.25, PI - 0.05, 0.28, 0.22, 4.6, 3.8, 36, 32), aperture: 0.002, focus: 'hero',
+  actors: { hero: libHero({ faces: [[0, 'shocked']], prop: undefined, prop2: undefined, keys: sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0], Head: [0, 0, 0] }) }), maya: libMaya({ faces: [[0, 'cheer']], prop: undefined }) }, S: (S) => { S.faceNote = true; S.piles = 7; } });
 // ===== 27. Maya: one more thing. Grimsby grades with his red pen. Nobody's seen him open the answer key =====
-shot(L(27), { set: 'lib', cam: orb(B('grades') - L(27), [MSEAT[0], 4.8, MSEAT[2]], PI + 0.3, PI + 0.1, 0.06, 0.04, 4.2, 3.4, 36, 32), aperture: 0.0016, focus: 'maya',
+shot(L(27), { set: 'lib', cam: orb(B('grades') - L(27), [MSEAT[0], 5.3, MSEAT[2]], PI + 0.3, PI + 0.1, 0.06, 0.04, 5.4, 4.5, 36, 32), aperture: 0.0016, focus: 'maya',
   actors: { maya: libMaya({ faces: [[0, 'determined']], prop: undefined, keys: sitK({ RightArm: [-1.6, 0.3, 0.3], LeftArm: [-1.0, 0, 0], Head: [0, 0.5, 0] }) }), hero: libHero({ prop: undefined, prop2: undefined, faces: [[0, 'curious']], keys: sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0], Head: [0, -0.5, 0] }) }) } });
-shot(B('grades'), { cam: orb(B('keyO') - B('grades'), [0, 5.0, -18.8], -0.4, 0.2, 0.25, 0.2, 6, 4.8, 38, 34), aperture: 0.0012, focus: 'grim', S: (S) => { S.sheets = false; },
+shot(B('grades'), { cam: orb(B('keyO') - B('grades'), [0, 4.6, -18.6], -0.4, 0.2, 0.04, 0.0, 6.5, 5.2, 38, 34), aperture: 0.0012, focus: 'grim', S: (S) => { S.sheets = false; },
   actors: { grim: grimAt([0, 0.2, -18.6], 0, { faces: [[0, 'smug']], prop: 'redpen', keys: [{ t: 0, ...SIT, y: -1.2, RightArm: [-1.25, 0.3, 0], LeftArm: [-1.1, -0.2, 0], Head: [0.45, 0, 0] }], extra: writing(14, 0.1) }) } });
-shot(B('keyO'), { cam: cam(E(27) - B('keyO'), [[-2.2, 6.4, -12.6], [-2.2, 3.85, -15.3]], [[-2.2, 5.4, -13.6], [-2.2, 3.85, -15.3]], 36, 30), aperture: 0.002, focus: [-2.2, 3.85, -15.3], actors: {} });
+shot(B('keyO'), { cam: cam(E(27) - B('keyO'), [[-2.2, 7.4, -11.4], [-2.2, 3.85, -15.3]], [[-2.2, 6.4, -12.4], [-2.2, 3.85, -15.3]], 38, 34), aperture: 0.002, focus: [-2.2, 3.85, -15.3], actors: {} });
 
 // ===== 28. FRIDAY AGAIN: Grimsby had a surprise =====
 shot(L(28), { cam: cam(B('surprise') - L(28), [[-18, 10, 22], [0, 4, -4]], [[-14, 8, 16], [0, 4, -6]], 44, 42), aperture: 0,
   actors: { hero: sitHero({ faces: [[0, 'determined']], extra: undefined, keys: sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0] }) }), maya: sitMaya(), grim: grimAt(GF, 0, { faces: [[0, 'smug']] }) }, extras: classExtras('idle') });
-shot(B('surprise'), { cam: orb(E(28) - B('surprise'), [0, 7.0, -10], 0.4, -0.2, -0.05, 0.0, 6, 4.2, 38, 34), aperture: 0.0015, focus: 'grim',
+shot(B('surprise'), { cam: orb(E(28) - B('surprise'), [0, 6.0, -10], 0.4, -0.2, -0.02, 0.0, 6.5, 5.0, 38, 34), aperture: 0.0015, focus: 'grim',
   actors: { grim: grimAt(GF, 0, { faces: [[0, 'evillaugh']], keys: [{ t: 0, LeftArm: [-1.2, 0.9, 0.3], RightArm: [-1.2, -0.9, -0.3], Head: [0.1, 0, 0] }] }) } });
 // ===== 29. GRIMSBY: one hundred questions, every subject, twenty minutes =====
-shot(L(29), { cam: cam((E(29) - L(29)) * 0.5, [[-3, 9, -12], [0, 8.6, -23.6]], [[-1.5, 9, -15], [0, 8.6, -23.6]], 46, 40), aperture: 0,
+shot(L(29), { cam: cam((E(29) - L(29)) * 0.5, [[-3, 9.5, -4], [0, 9.5, -23.6]], [[-1.5, 9.5, -7], [0, 9.5, -23.6]], 52, 48), aperture: 0,
   actors: { grim: grimAt([-8, 0, -19], 0.7, { faces: [[0, 'evil']], keys: [{ t: 0, RightArm: [-2.2, 1.0, 0.2], Head: [0, 0.6, 0] }] }) } });
-shot(L(29) + (E(29) - L(29)) * 0.5, { cam: cam((E(29) - L(29)) * 0.5 + 0.11, [[6.5, 13, -16], [6.5, 14.4, -23.5]], [[6.5, 13.8, -18.8], [6.5, 14.4, -23.5]], 40, 34), aperture: 0, actors: {} });
+shot(L(29) + (E(29) - L(29)) * 0.5, { cam: cam((E(29) - L(29)) * 0.5 + 0.11, [[6.5, 12.6, -8], [6.5, 14.4, -23.5]], [[6.5, 13.6, -11], [6.5, 14.4, -23.5]], 46, 42), aperture: 0, actors: {} });
 // ===== 30. the class gasped; I just picked up my pencil =====
 shot(L(30), { cam: cam(B('pick') - L(30), [[-8, 7, -14], [-4, 4.5, 8]], [[-6, 6, -12], [-4, 4.5, 8]], 44, 42), aperture: 0,
   actors: { hero: sitHero({ faces: [[0, 'determined']], extra: undefined, prop: undefined, keys: sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0] }) }), maya: sitMaya({ faces: [[0, 'shocked']] }) }, extras: classExtras('gasp', { at: 0.3 }) });
-shot(B('pick'), { cam: orb(E(30) - B('pick'), HEAD_SEAT, PI - 0.3, PI + 0.1, 0.05, 0.08, 3.4, 2.6, 34, 30), aperture: 0.002,
+shot(B('pick'), { cam: orb(E(30) - B('pick'), HEAD_SEAT, PI - 0.3, PI + 0.1, 0.06, 0.08, 5.2, 4.2, 34, 30), aperture: 0.002,
   actors: { hero: sitHero({ faces: [[0, 'determined']], keys: [{ t: 0, ...SIT, RightArm: [-0.6, 0, 0], LeftArm: [-1.0, 0, 0] }, { t: 0.5, ...SIT, RightArm: [-1.7, 0, 0.2], LeftArm: [-1.0, 0, 0], Head: [0.2, 0, 0] }], extra: undefined }) }, S: (S) => { S.paper = 'test'; S.paperP = 0; } });
 // ===== 31. question twenty; the fire alarm; everyone ran =====
 shot(L(31), { cam: cam(B('alarm') - L(31), [[2.0, 6.3, 4.4], [-0.2, 3.2, 2.2]], [[1.6, 5.7, 3.7], [-0.2, 3.2, 2.1]], 40, 36), aperture: 0.002, focus: PAPER,
@@ -312,10 +313,10 @@ shot(B('ran'), { cam: cam(E(31) - B('ran'), [[12, 13, 24], [-8, 3, -4]], [[10, 1
   actors: { hero: sitHero({ faces: [[0, 'shocked']], extra: undefined, keys: sitK({ RightArm: [-1.1, 0, 0], LeftArm: [-1.0, 0, 0], Head: [0, 0.8, 0] }) }), maya: sitMaya({ faces: [[0, 'scared']], keys: sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0], Head: [0, 0.7, 0] }) }) },
   extras: classExtras('run', { at: 0.0 }) });
 // ===== 32. never leave your desk; I stayed; a trick; zeros =====
-shot(L(32), { cam: cam(B('stayed') - L(32), [[-17, 9.5, -1], [-23, 9, -2]], [[-19.5, 9.2, -1.6], [-23, 9, -2]], 40, 34), aperture: 0, actors: {} });
-shot(B('stayed'), { cam: orb(B('trick') - B('stayed'), HEAD_SEAT, PI + 0.2, PI - 0.15, 0.08, 0.05, 4.5, 3.4, 36, 32), aperture: 0.0016,
+shot(L(32), { cam: cam(B('stayed') - L(32), [[-12, 9.5, -1], [-23, 9, -2]], [[-14, 9.2, -1.6], [-23, 9, -2]], 44, 40), aperture: 0, actors: {} });
+shot(B('stayed'), { cam: orb(B('trick') - B('stayed'), HEAD_SEAT, PI + 0.2, PI - 0.15, 0.08, 0.05, 5.8, 4.6, 36, 32), aperture: 0.0016,
   actors: { hero: sitHero({ faces: [[0, 'fierce']], extra: writing(12, 0.06) }) }, extras: () => [], S: (S) => { S.paper = 'test'; S.paperP = 0.4; } });
-shot(B('trick'), { cam: orb(B('stop') - B('trick'), [-20, 6.8, -10], PI / 2 + 0.3, PI / 2 + 0.1, 0.0, 0.05, 6, 4.8, 38, 34), aperture: 0.0014, focus: 'grim',
+shot(B('trick'), { cam: orb(B('stop') - B('trick'), [-20, 5.9, -10], PI / 2 + 0.3, PI / 2 + 0.1, 0.0, 0.05, 6.5, 5.2, 38, 34), aperture: 0.0014, focus: 'grim',
   actors: { grim: grimAt([-20, 0, -10], PI / 2 + 0.3, { faces: [[0, 'evillaugh']], keys: [{ t: 0, RightArm: [-2.7, 0, -0.3], Head: [0.1, 0, 0] }] }) } });
 shot(B('stop'), { cam: cam(E(32) - B('stop'), [[-12, 7, 20], [6, 3, -4]], [[-10, 9, 12], [6, 3, -4]], 44, 46), aperture: 0,
   actors: { hero: sitHero({ faces: [[0, 'determined']], extra: writing(12, 0.06) }) }, S: (S) => { S.paper = 'test'; S.paperP = 0.45; S.zeros = true; } });
@@ -324,33 +325,33 @@ shot(L(33), { cam: cam(B('dark') - L(33), [[8, 15, -10], [0, 3, 6]], [[8, 14, -8
   actors: { hero: sitHero({ extra: writing(16, 0.08) }) } });
 shot(B('dark'), { cam: orb(B('wrote') - B('dark'), HEAD_SEAT, PI + 0.9, PI + 1.1, 0.15, 0.1, 6, 5, 40, 38), aperture: 0.001,
   actors: { hero: sitHero({ faces: [[0, 'scared']], extra: undefined, keys: sitK({ ...writeArms, Head: [-0.4, 0.3, 0] }) }) }, S: (S) => { S.paper = 'test'; S.paperP = 0.6; } });
-shot(B('wrote'), { cam: orb(E(33) - B('wrote'), HEAD_SEAT, PI - 1.2, PI - 0.9, 0.12, 0.08, 4.2, 3.4, 36, 34), aperture: 0.0015,
+shot(B('wrote'), { cam: orb(E(33) - B('wrote'), HEAD_SEAT, PI - 0.6, PI - 0.4, 0.12, 0.08, 5.6, 4.6, 36, 34), aperture: 0.0015,
   actors: { hero: sitHero({ faces: [[0, 'fierce']], extra: writing(18, 0.09) }) }, S: (S) => { S.paper = 'test'; S.paperP = 0.75; } });
 // ===== 34. question ninety-nine; done; three seconds left =====
 shot(L(34), { cam: cam(B('three') - L(34), [[1.8, 6.0, 4.2], [-0.2, 3.2, 2.1]], [[1.3, 5.2, 3.4], [-0.2, 3.2, 2.1]], 40, 36), aperture: 0.002, focus: PAPER,
   actors: { hero: sitHero({ faces: [[0, 'fierce']], extra: writing(20, 0.1) }) }, S: (S) => { S.paper = 'test'; S.paperP = 0.95; } });
-shot(B('three'), { cam: cam(E(34) - B('three'), [[6.5, 13.2, -15], [6.5, 14.4, -23.5]], [[6.5, 14.1, -18.5], [6.5, 14.4, -23.5]], 40, 34), aperture: 0, actors: {} });
+shot(B('three'), { cam: cam(E(34) - B('three'), [[6.5, 12.6, -8], [6.5, 14.4, -23.5]], [[6.5, 13.6, -11], [6.5, 14.4, -23.5]], 46, 42), aperture: 0, actors: {} });
 // ===== 35. question one hundred =====
 shot(L(35), { cam: cam(B('how') - L(35), [[0.6, 6.6, 4.4], [-0.2, 3.2, 2.0]], [[0.4, 5.6, 3.6], [-0.2, 3.2, 1.6]], 36, 32), aperture: 0, actors: {}, S: (S) => { S.paper = 'q100'; } });
-shot(B('how'), { cam: cam(E(35) - B('how'), [[0.0, 4.8, 2.6], [-0.2, 3.2, 1.35]], [[-0.1, 4.2, 2.1], [-0.2, 3.2, 1.35]], 32, 28), aperture: 0, actors: {}, S: (S) => { S.paper = 'q100'; } });
+shot(B('how'), { cam: cam(E(35) - B('how'), [[0.2, 5.6, 3.2], [-0.2, 3.2, 1.35]], [[0.1, 5.0, 2.7], [-0.2, 3.2, 1.35]], 34, 30), aperture: 0, actors: {}, S: (S) => { S.paper = 'q100'; } });
 // ===== 36. I wrote: all of them. And the clock hit zero =====
-shot(L(36), { cam: orb(B('zero2') - L(36), HEAD_SEAT, PI + 0.3, PI + 0.0, 0.06, 0.03, 3.4, 2.4, 34, 30), aperture: 0.002,
+shot(L(36), { cam: orb(B('zero2') - L(36), HEAD_SEAT, PI + 0.3, PI + 0.0, 0.06, 0.03, 5.2, 4.2, 34, 30), aperture: 0.002,
   actors: { hero: sitHero({ faces: [[0, 'fierce']], extra: writing(22, 0.12) }) }, S: (S) => { S.paper = 'all'; } });
-shot(B('zero2'), { cam: cam(E(36) - B('zero2') + 0.14, [[6.5, 14.1, -18.0], [6.5, 14.4, -23.5]], [[6.5, 14.2, -19.6], [6.5, 14.4, -23.5]], 36, 30), aperture: 0, actors: {} });
+shot(B('zero2'), { cam: cam(E(36) - B('zero2') + 0.14, [[6.5, 12.6, -8], [6.5, 14.4, -23.5]], [[6.5, 13.6, -11], [6.5, 14.4, -23.5]], 46, 42), aperture: 0, actors: {} });
 
 // ===== 37. Grimsby picked up my paper; red pen moved fast =====
-shot(L(37), { cam: orb(B('redpen') - L(37), [0.8, 6.5, 0.4], PI - 0.7, PI - 0.4, 0.0, 0.05, 6, 4.8, 38, 34), aperture: 0.0012, focus: 'grim',
+shot(L(37), { cam: orb(B('redpen') - L(37), [0.8, 5.6, 0.4], 0.7, 0.4, 0.05, 0.08, 7.5, 6.0, 40, 36), aperture: 0.0012, focus: 'grim',
   actors: { grim: grimAt([1.2, 0, -0.2], -0.3, { faces: [[0, 'smug']], prop: 'paper', propArm: 'LeftArm', keys: [{ t: 0, LeftArm: [-0.9, 0, 0] }, { t: 0.8, LeftArm: [-1.5, 0, -0.2], Head: [0.3, 0, 0] }] }),
     hero: sitHero({ faces: [[0, 'worried']], prop: undefined, extra: undefined, keys: sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0], Head: [-0.4, 0, 0] }) }), maya: sitMaya({ faces: [[0, 'worried']] }) }, S: (S) => { S.heldPaper = 'all'; } });
-shot(B('redpen'), { cam: cam(E(37) - B('redpen'), [[3.2, 7.2, 0.6], [1.2, 5.2, -1.6]], [[2.6, 6.6, 0.0], [1.2, 5.0, -1.6]], 34, 30), aperture: 0.002, focus: [1.2, 5.2, -1.6],
+shot(B('redpen'), { cam: cam(E(37) - B('redpen'), [[3.0, 7.5, 3.2], [0.9, 4.4, 0.9]], [[2.6, 7.0, 2.8], [0.9, 4.4, 0.9]], 40, 36), aperture: 0.0015, focus: [0.9, 4.4, 0.9],
   actors: { grim: grimAt([1.2, 0, -0.2], -0.3, { faces: [[0, 'evil']], prop: 'redpen', prop2: 'paper', keys: [{ t: 0, LeftArm: [-1.5, 0.3, -0.2], RightArm: [-1.5, -0.3, 0.2], Head: [0.45, 0, 0] }], extra: writing(26, 0.14) }) }, S: (S) => { S.heldPaper = 'all'; } });
 // ===== 38. GRIMSBY: Wrong. Ninety-nine. You stay. =====
-shot(L(38), { cam: orb(E(38) - L(38) + 0.16, [1.2, 6.8, -0.2], PI - 0.3, PI - 0.1, -0.05, -0.08, 5.2, 4.0, 38, 34), aperture: 0.0012, focus: 'grim',
+shot(L(38), { cam: orb(E(38) - L(38) + 0.16, [1.2, 5.9, -0.2], PI - 0.3, PI - 0.1, -0.02, -0.04, 6.2, 5.0, 38, 34), aperture: 0.0012, focus: 'grim',
   actors: { grim: grimAt([1.2, 0, -0.2], -0.3 + PI, { faces: [[0, 'evil']], prop2: 'paper', keys: [{ t: 0, LeftArm: [-2.0, 0, 0.1], Head: [0.1, 0, 0] }] }) }, S: (S) => { S.heldPaper = '99'; } });
 // ===== 39. my heart dropped; then I remembered Maya =====
-shot(L(39), { cam: orb(B('remember') - L(39), HEAD_SEAT, PI, PI, 0.4, -0.05, 3.2, 3.8, 34, 40), aperture: 0.0016,
+shot(L(39), { cam: orb(B('remember') - L(39), HEAD_SEAT, PI, PI, 0.3, 0.0, 4.6, 5.4, 34, 40), aperture: 0.0016,
   actors: { hero: sitHero({ faces: [[0, 'crying']], prop: undefined, extra: undefined, keys: sitK({ RightArm: [-0.3, 0, -0.1], LeftArm: [-0.3, 0, 0.1], Head: [0.4, 0, 0], Torso: [0.2, 0, 0] }) }) } });
-shot(B('remember'), { set: 'lib', cam: orb(E(39) - B('remember'), [MSEAT[0], 4.8, MSEAT[2]], PI - 0.2, PI + 0.1, 0.05, 0.03, 4.2, 3.4, 34, 32), aperture: 0.0016, focus: 'maya',
+shot(B('remember'), { set: 'lib', cam: orb(E(39) - B('remember'), [MSEAT[0], 5.3, MSEAT[2]], PI - 0.2, PI + 0.1, 0.05, 0.03, 5.4, 4.5, 34, 32), aperture: 0.0016, focus: 'maya',
   actors: { maya: libMaya({ faces: [[0, 'determined']], prop: undefined, keys: sitK({ RightArm: [-1.6, 0.3, 0.3], LeftArm: [-1.0, 0, 0], Head: [0, 0.4, 0] }) }) }, S: (S) => { S.night = true; S.tint = [0.95, 0.9, 1.1]; S.sat = 0.7; } });
 // ===== 40. "Open the answer key," I said. Right now. In front of everyone. =====
 const HSTAND = [0.8, 0, 5.8];
@@ -362,53 +363,53 @@ shot(B('front'), { cam: cam(E(40) - B('front') + 0.04, [[16, 14, 26], [0, 3, -2]
   actors: { hero: { pos: HSTAND, rotY: PI - 0.15, faces: [[0, 'fierce']], keys: [{ t: 0, RightArm: [-1.6, 0, 0] }] }, maya: sitMaya({ faces: [[0, 'determined']] }), grim: grimAt([0.5, 0, -12], 0, { faces: [[0, 'shocked']] }) }, extras: classExtras('look', { to: [0, 0, -12] }) });
 // ===== 41. silent; Grimsby's hand started shaking =====
 shot(L(41), { cam: cam(B('shaking') - L(41), [[-10, 4.6, -4], [6, 4.6, 12]], [[-9, 4.8, -1], [8, 4.6, 14]], 40, 40), aperture: 0, actors: { maya: sitMaya({ faces: [[0, 'shocked']] }) }, extras: classExtras('look', { to: [0, 0, -12], face: 'shocked' }) });
-shot(B('shaking'), { cam: cam(E(41) - B('shaking'), [[1.2, 5.2, -9.0], [0.5 - 1.6, 4.0, -12]], [[0.9, 4.8, -9.8], [0.5 - 1.6, 4.0, -12]], 34, 30), aperture: 0.002, focus: [-1.1, 4.0, -12],
+shot(B('shaking'), { cam: orb(E(41) - B('shaking'), [0.5, 4.5, -12], 0.3, 0.1, 0.05, 0.05, 6, 5, 40, 38), aperture: 0.0012, focus: 'grim',
   actors: { grim: grimAt([0.5, 0, -12], 0, { faces: [[0, 'scared']], keys: [{ t: 0, RightArm: [-0.9, 0, -0.1], LeftArm: [-0.4, 0, 0.1] }], extra: (t, p) => { p.RightArm[0] += Math.sin(t * 55) * 0.07; p.RightArm[2] += Math.cos(t * 47) * 0.06; } }) } });
 // ===== 42. Maya grabbed the answer key and tore it open =====
-shot(L(42), { cam: cam(B('tore') - L(42), [[-4, 7, -6], [-2, 4, -15]], [[-3.5, 6.2, -9], [-2.2, 4.2, -15]], 44, 40), aperture: 0, focus: 'maya',
+shot(L(42), { cam: cam(B('tore') - L(42), [[-12, 11, -20], [-1, 3, -8]], [[-11, 10, -18], [-1, 3, -9]], 48, 46), aperture: 0, focus: 'maya',
   actors: { maya: heroWalk([MAYA_D[0] - 1, 0, 4], [-2.2, 0, -12.6], 0, 1.4, { faces: [[0, 'fierce']], keys: [{ t: 0 }, { t: 1.3, RightArm: [-1.6, 0, 0], LeftArm: [-1.6, 0, 0] }], prop: 'folder', propFrom: 1.4, walk: { until: 1.3, cadence: 11 } }), grim: grimAt([0.5, 0, -12], -0.6, { faces: [[0, 'scared']] }) } });
 shot(B('tore'), { cam: orb(E(42) - B('tore') + 0.04, [-2.2, 5.0, -12.6], 0.5, 0.2, 0.0, 0.05, 5, 3.8, 38, 34), aperture: 0.0014, focus: 'maya',
   actors: { maya: { pos: [-2.2, 0, -12.6], rotY: 0.3, faces: [[0, 'fierce']], prop: 'key', keys: [{ t: 0, RightArm: [-1.5, 0, 0.3], LeftArm: [-1.5, 0, -0.3] }, { t: 0.3, RightArm: [-1.6, 0, -0.5], LeftArm: [-1.6, 0, 0.5] }] } } });
 // ===== 43. every single answer matched mine =====
-shot(L(43), { cam: cam(E(43) - L(43) - 0.9, [[-2.0, 6.4, -9.3], [-2.2, 5.5, -11.8]], [[-2.1, 6.1, -10.2], [-2.2, 5.5, -11.8]], 36, 30), aperture: 0, sway: 0.4,
+shot(L(43), { cam: cam(E(43) - L(43) - 0.9, [[-2.2, 5.0, -6.5], [-2.2, 3.6, -11.6]], [[-2.2, 4.8, -7.5], [-2.2, 3.6, -11.6]], 46, 42), aperture: 0, sway: 0.4,
   actors: { maya: { pos: [-2.2, 0, -12.6], rotY: 0, faces: [[0, 'fierce']], prop: 'key', keys: [{ t: 0, RightArm: [-1.6, 0, -0.5], LeftArm: [-1.6, 0, 0.5], Head: [0.3, 0, 0] }] } },
   after: (S, t, lt, { fx }) => { S.keyP = lt / (E(43) - L(43) - 1.0); } });
 shot(E(43) - 0.9, { cam: orb(0.9 + 0.04, [0, 4.5, 2], PI + 0.6, PI + 0.9, 0.3, 0.35, 16, 14, 44, 44), aperture: 0,
   actors: { hero: { pos: HSTAND, rotY: PI - 0.15, faces: [[0, 'cheer']], keys: [{ t: 0, RightArm: [-0.2, 0, -2.6], LeftArm: [-0.2, 0, 2.6] }] }, maya: { pos: [-2.2, 0, -12.6], rotY: 0.2, faces: [[0, 'cheer']], prop: 'key', keys: [{ t: 0, RightArm: [-2.6, 0, -0.3], LeftArm: [-2.6, 0, 0.3] }] } }, extras: classExtras('look', { to: [0, 0, -12], face: 'happy' }) });
 // ===== 44. the badge: STUDENT No. 1 =====
-shot(L(44), { cam: orb(B('student') - L(44), [0.5, 5.6, -12], 0.15, 0.05, 0.05, 0.05, 4.8, 2.6, 38, 32), aperture: 0.0016, focus: 'grim',
+shot(L(44), { cam: orb(B('student') - L(44), [0.5, 5.6, -12], 0.15, 0.05, 0.05, 0.05, 6.0, 4.4, 38, 34), aperture: 0.0016, focus: 'grim',
   actors: { grim: grimAt([0.5, 0, -12], 0, { faces: [[0, 'scared']], keys: [{ t: 0, Head: [0.15, 0.2, 0] }] }) } });
-shot(B('student'), { cam: cam(E(44) - B('student') + 0.04, [[1.5, 6.95, -10.55], [1.08, 6.85, -11.35]], [[1.38, 6.9, -10.75], [1.08, 6.85, -11.35]], 26, 22), aperture: 0, near: 0.02,
+shot(B('student'), { cam: cam(E(44) - B('student') + 0.04, [[1.5, 4.15, -9.2], [1.16, 3.95, -11.36]], [[1.35, 4.05, -9.9], [1.16, 3.95, -11.36]], 34, 30), aperture: 0, near: 0.02,
   actors: { grim: grimAt([0.5, 0, -12], 0, { faces: [[0, 'scared']], breathAmp: 0.005 }) } });
 // ===== 45. he wasn't a principal; the first kid who never passed =====
-shot(L(45), { cam: orb(B('first') - L(45), [0.5, 7.0, -12], 0.05, -0.05, -0.05, -0.08, 3.0, 3.8, 34, 36), aperture: 0.0016, focus: 'grim',
+shot(L(45), { cam: orb(B('first') - L(45), [0.5, 5.9, -12], 0.05, -0.05, -0.02, -0.04, 5.0, 6.0, 34, 36), aperture: 0.0016, focus: 'grim',
   actors: { grim: grimAt([0.5, 0, -12], 0, { faces: [[0, 'sad']], keys: [{ t: 0, Head: [0.25, 0, 0], RightArm: [-0.3, 0, 0], LeftArm: [-0.3, 0, 0] }] }) } });
-shot(B('first'), { cam: cam(B('never') - B('first'), [[-12, 6, -26 + 10], [-14, 3, -15]], [[-11, 5, -19], [-14, 3, -15]], 40, 36), aperture: 0.0012, focus: [-14, 3, -15], actors: {},
+shot(B('first'), { cam: cam(B('never') - B('first'), [[-8, 7, -8], [-14, 2.5, -15]], [[-9, 6, -10], [-14, 2.5, -15]], 40, 38), aperture: 0.0012, focus: [-14, 3, -15], actors: {},
   S: (S) => { S.tint = [1.05, 0.95, 0.85]; S.sat = 0.55; } });
 shot(B('never'), { cam: cam(E(45) - B('never'), [[-6, 3.5, -2], [0.5, 7.3, -12]], [[-4.5, 3.0, -4.5], [0.5, 7.5, -12]], 40, 40), aperture: 0.001, focus: 'grim',
   actors: { grim: grimAt([0.5, 0, -12], -0.6, { faces: [[0, 'fierce']], keys: [{ t: 0, LeftArm: [-1.2, 0.9, 0.4], RightArm: [-1.2, -0.9, -0.4] }] }) }, extras: classExtras('look', { to: [0, 0, -12], face: 'sad' }) });
 
 // ===== 46. the clock on the wall clicked: 3:59... 4:00 =====
-shot(L(46), { cam: cam(B('four') - L(46), [[-6.5, 14.4, -18.5], [-6.5, 14.4, -23.6]], [[-6.5, 14.4, -20.4], [-6.5, 14.4, -23.6]], 40, 36), aperture: 0, actors: {} });
-shot(B('four'), { cam: cam(E(46) - B('four'), [[-6.5, 14.4, -20.6], [-6.5, 14.4, -23.6]], [[-6.5, 13.4, -15], [-6.5, 14.0, -23.6]], 34, 46), aperture: 0, actors: {} });
+shot(L(46), { cam: cam(B('four') - L(46), [[-6.5, 13, -11], [-6.5, 14.4, -23.6]], [[-6.5, 13.6, -13], [-6.5, 14.4, -23.6]], 44, 40), aperture: 0, actors: {} });
+shot(B('four'), { cam: cam(E(46) - B('four'), [[-6.5, 14.0, -15], [-6.5, 14.4, -23.6]], [[-6.5, 13.0, -9], [-6.5, 14.0, -23.6]], 40, 50), aperture: 0, actors: {} });
 // ===== 47. for the first time in seventy years, the final bell rang =====
-shot(L(47), { cam: cam(B('rang') - L(47), [[-18, 11, -14], [-22, 12.5, -18]], [[-19, 11.5, -16], [-22, 12.5, -18]], 40, 34), aperture: 0, actors: {}, S: (S) => { S.alarm = false; } });
+shot(L(47), { cam: cam(B('rang') - L(47), [[-13, 10, -10], [-22, 12.5, -18]], [[-15, 10.8, -12.5], [-22, 12.5, -18]], 42, 38), aperture: 0, actors: {}, S: (S) => { S.alarm = false; } });
 shot(B('rang'), { cam: cam(E(47) - B('rang'), [[14, 12, 22], [0, 3, -2]], [[10, 9, 16], [0, 4, -2]], 46, 46), aperture: 0,
   actors: { hero: { pos: HSTAND, rotY: PI, faces: [[0, 'cheer']], keys: [{ t: 0, RightArm: [-0.2, 0, -2.6], LeftArm: [-0.2, 0, 2.6], Head: [-0.3, 0, 0] }], extra: (t, p) => { p.y = Math.abs(Math.sin(t * 7)) * 0.7; } }, maya: { pos: [-2.2, 0, -12.6], rotY: 0.4, faces: [[0, 'cheer']], keys: [{ t: 0, RightArm: [-0.2, 0, -2.6], LeftArm: [-0.2, 0, 2.6] }], extra: (t, p) => { p.y = Math.abs(Math.sin(t * 7 + 1)) * 0.7; } } },
   extras: classExtras('cheer', { at: i => (i % 6) * 0.1 }) });
 // ===== 48. GRIMSBY: No! Stop! Sit down! =====
-shot(L(48), { cam: orb(E(48) - L(48) + 0.09, [0.5, 6.9, -12], 0.25, -0.2, -0.12, -0.15, 5.2, 3.6, 40, 34), aperture: 0.0014, focus: 'grim', shakeCam: 0.5,
+shot(L(48), { cam: orb(E(48) - L(48) + 0.09, [0.5, 5.9, -12], 0.25, -0.2, -0.06, -0.08, 6.5, 5.0, 40, 36), aperture: 0.0014, focus: 'grim', shakeCam: 0.5,
   actors: { grim: grimAt([0.5, 0, -12], 0, { faces: [[0, 'fierce']], keys: [{ t: 0, LeftArm: [-0.3, 0, 2.6], RightArm: [-0.3, 0, -2.6], Head: [-0.2, 0, 0] }], shudder: 0.04 }) }, S: (S) => { S.shake = 0.4; } });
 
 // ===== 49. the gates burst open; sunlight flooded the hallway =====
-shot(L(49), { set: 'hall', cam: cam(B('sun') - L(49), [[HX + 2, 5, -30], [HX, 6, 0]], [[HX + 1, 5, -24], [HX, 6, 0]], 46, 44), aperture: 0, exposure: 1.0, actors: {}, extras: hallExtras() });
-shot(B('sun'), { set: 'hall', cam: cam(E(49) - B('sun') + 0.04, [[HX - 5, 3, -40], [HX, 5, -2]], [[HX - 3, 4, -28], [HX, 5, -2]], 50, 46), aperture: 0, exposure: 1.0,
+shot(L(49), { set: 'hall', cam: cam(B('sun') - L(49), [[HX + 2, 5, -30], [HX, 6, 0]], [[HX + 1, 5, -24], [HX, 6, 0]], 46, 44), aperture: 0, exposure: 0.8, bloomT: 2.6, actors: {}, extras: hallExtras() });
+shot(B('sun'), { set: 'hall', cam: cam(E(49) - B('sun') + 0.04, [[HX - 4, 4, -46], [HX, 5, -2]], [[HX - 3, 4.5, -40], [HX, 5, -2]], 50, 46), aperture: 0, exposure: 0.8, bloomT: 2.6,
   actors: { hero: heroWalk([HX, 0, -26], [HX, 0, -12], 0, 2.4, { faces: [[0, 'starry']], keys: [{ t: 0 }], walk: { until: 2.4, cadence: 12 }, extra: run(12, 0.8) }) },
   extras: (t, lt) => hallExtras()(t, lt).map((d, i) => d && ({ ...d, rotY: 0, faces: [[0, 'cheer']], keys: [{ t: 0, RightArm: [-0.3, 0, -2.4], LeftArm: [-0.3, 0, 2.4] }] })) });
 // ===== 50. I ran outside; the sun on my face; I was free =====
 shot(L(50), { set: 'ext', cam: cam(B('felt') - L(50), [[XX + 6, 3, 30], [XX, 4, 8]], [[XX + 4, 3.5, 34], [XX, 4.5, 16]], 46, 42), aperture: 0,
   actors: { hero: heroWalk([XX, 0, 4], [XX, 0, 26], 0, 1.8, { faces: [[0, 'cheer']], extra: run(12, 0.9) }) } });
-shot(B('felt'), { set: 'ext', cam: orb(B('free') - B('felt'), [XX, 4.9, 28], 0.3, 0.1, 0.1, 0.05, 4.2, 3.2, 36, 32), aperture: 0.0014, focus: 'hero',
+shot(B('felt'), { set: 'ext', cam: orb(B('free') - B('felt'), [XX, 5.4, 28], 0.3, 0.1, 0.1, 0.05, 5.6, 4.5, 36, 32), aperture: 0.0014, focus: 'hero',
   actors: { hero: { pos: [XX, 0, 28], rotY: 0.2, faces: [[0, 'smug']], keys: [{ t: 0, Head: [-0.4, 0, 0], LeftArm: [0, 0, 0.3], RightArm: [0, 0, -0.3] }] } } });
 shot(B('free'), { set: 'ext', cam: cam(E(50) - B('free'), [[XX + 2, 2, 40], [XX, 6, 28]], [[XX + 8, 7, 48], [XX, 6, 26]], 44, 50), aperture: 0,
   actors: { hero: { pos: [XX, 0, 28], rotY: 0.1, faces: [[0, 'cheer']], keys: [{ t: 0, LeftArm: [-0.2, 0, 2.7], RightArm: [-0.2, 0, -2.7], Head: [-0.4, 0, 0] }], extra: (t, p) => { p.y = Math.abs(Math.sin(t * 6)) * 0.8; } } } });
@@ -418,13 +419,13 @@ shot(L(51), { set: 'ext', cam: cam(B('turned') - L(51), [[XX + 4, 4, GZ + 14], [
 shot(B('turned'), { set: 'ext', cam: cam(E(51) - B('turned'), [[XX - 3, 3.5, GZ + 6], [XX, 6, 0]], [[XX - 2, 4, GZ + 2], [XX, 10, 0]], 46, 46), aperture: 0,
   actors: { hero: heroWalk([XX, 0, GZ - 4], [XX, 0, GZ - 16], 0, 2.4, { faces: [[0, 'determined']], walk: { until: 2.4, cadence: 8 } }) } });
 // ===== 52. Maya was still in there =====
-shot(L(52), { cam: orb(E(52) - L(52) + 0.14, HEAD_MAYA, PI + 0.6, PI + 0.4, 0.08, 0.05, 5, 4, 36, 34), aperture: 0.0016, focus: 'maya',
+shot(L(52), { cam: orb(E(52) - L(52) + 0.14, HEAD_MAYA, PI + 0.6, PI + 0.4, 0.08, 0.05, 6.6, 5.4, 36, 34), aperture: 0.0016, focus: 'maya',
   actors: { maya: sitMaya({ faces: [[0, 'sad']], keys: sitK({ RightArm: [-1.0, 0, 0], LeftArm: [-1.0, 0, 0], Head: [0.1, -0.8, 0] }) }) }, S: (S) => { S.shafts = 0.9; } });
 // ===== 53. for the next month, I taught every student =====
 shot(L(53), { cam: cam(B('trick2') - L(53), [[-10, 7, 6], [0, 6, -22]], [[-8, 7, 2], [0, 6.5, -22]], 44, 42), aperture: 0,
   actors: { hero: { pos: [-4, 0, -21], rotY: 0.3, faces: [[0, 'happy']], keys: [{ t: 0, RightArm: [-2.5, 0.6, 0.3], Head: [0, 0.3, 0] }, { t: 1.0, RightArm: [-2.2, -0.4, 0.3] }, { t: 2, RightArm: [-2.5, 0.6, 0.3] }] }, maya: sitMaya({ faces: [[0, 'curious']] }) }, extras: classExtras('attentive') });
 shot(B('trick2'), { cam: orb(B('lib2') - B('trick2'), [3, 4.6, 8], PI - 0.8, PI - 0.4, 0.2, 0.15, 12, 10, 42, 40), aperture: 0, actors: { maya: sitMaya({ faces: [[0, 'happy']], keys: sitK(writeArms), extra: writing(), prop: 'pencil' }) }, extras: classExtras('attentive') });
-shot(B('lib2'), { set: 'lib', cam: cam(E(53) - B('lib2'), [[LX + 2, 10, 20], [LX, 3, 6]], [[LX + 6, 12, 22], [LX, 3, 6]], 46, 46), aperture: 0,
+shot(B('lib2'), { set: 'lib', cam: cam(E(53) - B('lib2'), [[LX - 2, 9, 16], [LX, 3, 6]], [[LX + 2, 10, 15], [LX, 3, 6]], 48, 46), aperture: 0,
   actors: { hero: { pos: [LX, 0, 8], rotY: 0, faces: [[0, 'happy']], prop: 'book', keys: [{ t: 0, RightArm: [-1.4, 0, 0], LeftArm: [-2.4, 0, 0.3] }] }, maya: libMaya({ prop: 'book', faces: [[0, 'happy']] }) },
   extras: (t, lt) => SEATS.map((_, i) => i < 10 ? { pos: [LX - 9 + (i % 5) * 4.5, 0, 14 + Math.floor(i / 5) * 3.5], rotY: PI + (i % 5 - 2) * 0.15, faces: [[0, i % 2 ? 'curious' : 'happy']], keys: [{ t: 0, RightArm: [-1.2, 0, 0], LeftArm: [-1.2, 0, 0], Head: [0.1, 0, 0] }], prop: 'book', extra: idleHead(0.15) } : null) });
 // ===== 54. one by one, they all scored one hundred: the old men, the teens, Maya last =====
@@ -447,7 +448,7 @@ const TINY = [-14, 0.1, -15 + 2.4];
 const grimTiny = (d = {}) => ({ pos: TINY, rotY: PI, scale: 1.2, faces: [[0, 'sad']], keys: [{ t: 0, ...SIT, y: -1.75, LeftLeg: [-1.2, 0, 0.3], RightLeg: [-1.2, 0, -0.3], RightArm: [-0.9, 0, 0], LeftArm: [-0.9, 0, 0], Head: [0.3, 0, 0] }], ...d });
 shot(L(56), { cam: cam(B('sat') - L(56), [[10, 13, 22], [-12, 3, -12]], [[6, 11, 16], [-12, 3, -12]], 44, 40), aperture: 0, actors: { grim: grimTiny() }, S: (S) => { S.shafts = 0.9; } });
 shot(B('sat'), { cam: orb(B('pencil2') - B('sat'), [-14, 4.5, -12.6], PI - 0.6, PI - 0.3, 0.12, 0.08, 9, 7, 40, 38), aperture: 0.001, focus: 'grim', actors: { grim: grimTiny() }, S: (S) => { S.shafts = 0.9; } });
-shot(B('pencil2'), { cam: orb(B('study') - B('pencil2'), [-14, 3.8, -13.4], PI + 0.5, PI + 0.3, 0.3, 0.25, 4.5, 3.6, 36, 34), aperture: 0.0016, focus: 'grim',
+shot(B('pencil2'), { cam: orb(B('study') - B('pencil2'), [-14, 4.2, -13.4], PI + 0.5, PI + 0.3, 0.25, 0.2, 6.0, 5.0, 36, 34), aperture: 0.0016, focus: 'grim',
   actors: { grim: grimTiny({ prop: 'pencil', faces: [[0, 'curious']], keys: [{ t: 0, ...SIT, y: -1.75, LeftLeg: [-1.2, 0, 0.3], RightLeg: [-1.2, 0, -0.3], RightArm: [-0.9, 0, 0], LeftArm: [-0.9, 0, 0], Head: [0.3, 0, 0] }, { t: 0.7, ...SIT, y: -1.75, LeftLeg: [-1.2, 0, 0.3], RightLeg: [-1.2, 0, -0.3], RightArm: [-1.8, 0, 0.2], LeftArm: [-0.9, 0, 0], Head: [0.1, 0, 0] }] }) }, S: (S) => { S.shafts = 0.9; } });
 shot(B('study'), { cam: cam(DURATION - B('study'), [[-9, 7, -4], [-14, 3.5, -13]], [[-2, 13, 10], [-12, 3, -12]], 40, 46), aperture: 0,
   actors: { grim: grimTiny({ prop: 'pencil', faces: [[0, 'determined']], keys: [{ t: 0, ...SIT, y: -1.75, LeftLeg: [-1.2, 0, 0.3], RightLeg: [-1.2, 0, -0.3], ...writeArms }], extra: writing(10, 0.06) }) }, S: (S) => { S.shafts = 0.9; } });

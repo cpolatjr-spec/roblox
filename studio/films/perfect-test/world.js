@@ -447,8 +447,8 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
     keyFolder.visible = !S.keyTaken; cov.visible = true;
     // hallway doors + sunlight flood
     hallDoors.forEach((d, i) => { d.rotation.y = (i ? -1 : 1) * S.hallDoors * 1.7; });
-    sunBehind.material.color.setScalar(S.hallDoors > 0 ? 1.0 + S.hallSun * 2 : 0); sunBehind.visible = S.hallDoors > 0.01;
-    hallSun.intensity = S.hallSun * 9000; hallShaft.material.opacity = S.hallSun * 0.35;
+    sunBehind.material.color.setScalar(S.hallDoors > 0 ? 0.9 + S.hallSun * 0.8 : 0); sunBehind.visible = S.hallDoors > 0.01;
+    hallSun.intensity = S.hallSun * 400; hallShaft.material.opacity = S.hallSun * 0.07;
     for (const L of hallLights) L.intensity = 70 * (1 - S.hallSun * 0.4);
     // exterior: gates, doors, rule glow, lamps, birds
     gates.forEach((g, i) => { g.rotation.y = (i ? 1 : -1) * S.gateOpen * 1.5; });

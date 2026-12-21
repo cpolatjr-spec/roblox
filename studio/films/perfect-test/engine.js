@@ -311,7 +311,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     scene.background.set(set === 'lib' ? '#04060e' : '#0a0a10');
     const fv = v => typeof v === 'function' ? v(lt) : v;
     bloom.strength = (fv(shot.bloom) ?? 0.5) * 0.5;
-    bloom.threshold = shot.bloomT ?? (set === 'ext' && S.sunny > 0.5 ? 2.2 : 1.0);
+    bloom.threshold = shot.bloomT ?? (set === 'ext' && S.sunny > 0.5 ? 2.2 : set === 'lib' ? 1.3 : 2.0);
     renderer.toneMappingExposure = fv(shot.exposure) ?? (set === 'lib' ? 1.25 : set === 'ext' ? 1.05 : 1.1);
     scene.fog = set === 'ext' ? new THREE.Fog(S.sunny > 0.5 ? '#cfe0f0' : '#4a3a58', 120, 900) : set === 'lib' ? new THREE.FogExp2('#0a1020', 0.008) : null;
     const focusKey = shot.focus === undefined ? (shot.actors.hero ? 'hero' : Object.keys(shot.actors)[0]) : shot.focus;

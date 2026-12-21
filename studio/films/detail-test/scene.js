@@ -90,16 +90,17 @@ export async function createTest(gl, out, W, H) {
   }
 
   // ---- outfits (blender/clothes.py): t = 60 + i ----
-  const OUTFITS = ['hoodie', 'raincoat', 'varsity', 'sweater', 'toggle_coat', 'toy_soldier'];
+  const OUTFITS = ['hoodie', 'raincoat', 'varsity', 'sweater', 'toggle_coat', 'toy_soldier',
+    'ranger', 'elf', 'knight', 'dwarf', 'dark_lord', 'sorceress'];                      // t = 66-71: blender/fantasy.py
   async function outfitScene(i) {
     const S = new THREE.Scene(); S.environment = env; S.environmentIntensity = 0.42; S.background = new THREE.Color('#33506a');
-    const face = new Face({ lashes: OUTFITS[i] === 'sweater' }); face.set(['happy', 'neutral', 'cocky', 'cheer', 'curious', 'determined'][i]);
+    const face = new Face({ lashes: ['sweater', 'elf', 'sorceress'].includes(OUTFITS[i]) }); face.set(['happy', 'neutral', 'cocky', 'cheer', 'curious', 'determined', 'determined', 'happy', 'cheer', 'determined', 'cocky', 'happy'][i]);
     const k = dress(await load('outfit_' + OUTFITS[i]), face); S.add(k); k.rotation.y = -0.5;
     k.traverse(o => { if (o.isMesh && o.material.name.startsWith('vinyl')) { o.material.roughness = 0.2; o.material.envMapIntensity = 1.6; }
       const p = { LeftArm: [-0.15, 0, 0.12], RightArm: [0.12, 0, -0.12], LeftLeg: [0.10, 0, 0], RightLeg: [-0.10, 0, 0] }[o.name]; if (o.isBone && p) o.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...p))); });
     const fl = new THREE.Mesh(new THREE.CircleGeometry(30, 48), std2('#2c465e')); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; S.add(fl);
     spot(S, '#ffe6c8', 78, [-5, 9, 8], [0, 3, 0], 0.55); spot(S, '#9cc0ff', 70, [5.5, 8, -5], [0, 3.2, 0], 0.6); point(S, '#ffd0a0', 5, [4, 3, 6], 16);
-    return { S, cams: [{ p: [0, 3.7, 13.2], l: [0, 2.95, 0], f: 29 }] };
+    return { S, cams: [i < 6 ? { p: [0, 3.7, 13.2], l: [0, 2.95, 0], f: 29 } : { p: [0, 3.7, 14.2], l: [0, 3.15, 0], f: 29 }] };
   }
   const std2 = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
 

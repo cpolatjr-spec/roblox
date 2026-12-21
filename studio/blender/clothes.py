@@ -402,7 +402,7 @@ def finish(b, rig, name):
 
 if __name__ == "__main__":
     looks = dict(hoodie=("anime_storm", "#e8eef8", "#4a7ad0", "#f0c8a0"), raincoat=("anime_ghost", "#7f97a8", "#d8eef4", "#b9c0bd"), varsity=("anime_shadow", "#3a3858", "#d02840", "#c88c64"),
-                 sweater=("anime_buns", "#a8381e", "#fbf4ea", "#f4d0b0"), toggle_coat=("anime_hero", "#c87830", None, "#f0c8a0"), toy_soldier=("curly", "#3a2418", None, "#8a5638"))
+                 sweater=("anime_buns", "#a8381e", "#fbf4ea", "#f4d0b0"), toggle_coat=("anime_hero", "#c87830", None, "#f0c8a0"), toy_soldier=("anime_villain", "#3a2418", None, "#8a5638"))
     for w in sys.argv[1:] or OUTFITS:
         L.reset()
         rig = L.make_rig("OutfitRig")

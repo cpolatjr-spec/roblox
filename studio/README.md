@@ -34,3 +34,6 @@ effects), and the finished 1080x1920 60 fps video, with its soundtrack, is rende
 - `blender/hair.py`: hairstyles made of layered locks (messy, curtain, spiky, ponytail, braids, wavy, curly, puffs; anime_hero, anime_wolf, anime_villain, anime_twintails, anime_hime, anime_bob):
   `hair.add(rig, "messy", L.mat("hair_brown", "#6a3a1c", 0.42), tie=...)` after `b.head(...)`, instead of the hair balls. 40-160k triangles
   each, so use them for main characters and keep the simple hair for crowds. Stills: detail-test at times 20-37.
+
+## Fingerprints
+The signature look every film keeps (hero and villain eyes first of all) is listed in `STYLE_GUIDE.md` under "Fingerprints".

@@ -22,3 +22,17 @@ Lighting / camera
 - Bloom on emissives, shallow depth of field so the background softens, subtle vignette.
 
 Rule for this project: original characters and props only (no copyrighted characters or costumes).
+
+# Fingerprints: what makes our videos ours (user, 2026-12-21)
+
+Every film keeps these. Do not redesign them without asking the user.
+- **Hero eyes** (user: "very unique"): flat, tall black ovals with one white glint at the top left, drawn on the simple round head.
+  The simple faces stay 2D decals, also under detailed or anime hair.
+- **Villain eyes** (user: "very unique"): slanted almonds with a glowing iris, heavy angry brows and a sharp-toothed grin.
+- Both live in `faces.js`. Copy it unchanged from `films/wizard-wand`; new expressions may be added, the eye shapes may not change.
+- Hair must never hide both eyes, and at least one eye stays fully visible in close-ups.
+- Clothes with a visible knit, on blocky bodies.
+- One bold caption word at a time, with key words in colour.
+- The narrator's voice (Adam, as in the latest films) and the evil effect on every villain line.
+- Detailed beasts, doors and rooms around simple people: the contrast is part of the look.
+- Anime-type hair for main characters (user likes anime hair).

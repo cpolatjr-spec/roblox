@@ -155,7 +155,7 @@ def nora():
 
 
 def sam():
-    """Sam: blue and grey baseball jacket, round glasses, blond curtain hair."""
+    """Sam: blue and grey baseball jacket, round glasses, blond side-swept hair."""
     rig, b, skin, face = start("Sam", "#f6d4b4")
     top, slv = L.mat("knit_main", "#2c56a8", 0.85), L.mat("leather_sleeve", "#d8d4c8", 0.6)
     shirt, dk = L.mat("cloth_shirt", "#f0f0ec", 0.8), L.mat("knit_dark", "#1a2c5a", 0.85)
@@ -177,7 +177,7 @@ def sam():
             a = k / 14 * math.tau
             b.box((0.26 * s + math.cos(a) * 0.2, -0.69, 4.72 + math.sin(a) * 0.2), (0.1, 0.05, 0.045), rim, "Head", bevel=0.01, rot=(0, -a - math.pi / 2, 0))
     b.box((0, -0.7, 4.76), (0.12, 0.04, 0.04), rim, "Head", bevel=0.01)
-    finish(b, rig, "sam", ("curtain", hair))
+    finish(b, rig, "sam", ("anime_villain", hair))
 
 
 def ruby():

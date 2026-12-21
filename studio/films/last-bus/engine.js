@@ -61,7 +61,8 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
 
   function dress(m, face) {
     const name = m.name || '', kind = name.split('_')[0], tk = kindFor(name);
-    if (tk) { const t = TEX[tk]; m.map = t.map; m.normalMap = t.normalMap; m.roughnessMap = t.roughnessMap; m.normalScale.setScalar(KINDS[tk].normal); m.roughness = 1; m.metalness = 0; if (KINDS[tk].colored) m.color.set('#ffffff'); }
+    if (tk) { const t = TEX[tk]; m.map = t.map; m.normalMap = t.normalMap; m.roughnessMap = t.roughnessMap; m.normalScale.setScalar(KINDS[tk].normal); m.roughness = 1; m.metalness = 0; if (KINDS[tk].colored) m.color.set('#ffffff');
+      if (name.startsWith('wood_ceil')) { m.map = m.roughnessMap = null; m.roughness = 0.62; m.normalScale.setScalar(0.15); m.color.set('#6a4226').multiplyScalar({ 0: 0.88, 1: 1, 2: 1.12 }[name.slice(-1)] || 1); } }
     if (kind === 'skin') { m.roughness = 0.6; m.metalness = 0; }
     if (kind === 'hair') { m.roughness = 0.4; m.metalness = 0; }
     if (kind === 'metal') { m.metalness = 1; m.roughness = 0.3; }
@@ -115,11 +116,14 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
   addActor('driver', loaded.driver.scene, {}); addActor('walter', loaded.walter.scene, {});
   // the Driver's sculpted head (blender/build_driver_head.py) takes the place of the simple one, on the same bone
   const dv = actors.driver, dHead = dressBeast(loaded.driverhead.scene, { eye: '#ffb828', emberCol: '#ff9a28', ember: 1.6 });
+  // our villains' own eyes on the sculpted head: the whole almond glows gold, with a small dark round pupil (as in faces.js)
+  { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'), gr = g.createRadialGradient(256, 256, 20, 256, 256, 200); gr.addColorStop(0, '#ffc83c'); gr.addColorStop(0.55, '#f0a018'); gr.addColorStop(1, '#a84c04'); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); g.fillStyle = '#2a0a00'; g.beginPath(); g.arc(256, 256, 30, 0, 7); g.fill();
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.flipY = false; tx.anisotropy = 8; for (const m of dHead.eyes) { m.map = m.emissiveMap = tx; m.needsUpdate = true; } }
   dv.mats.skin.visible = dv.mats.face.visible = false; loaded.driverhead.scene.position.y = 4.62; dv.root.add(loaded.driverhead.scene); dv.root.updateMatrixWorld(true); dv.bones.Head.attach(loaded.driverhead.scene);
   const JAW = { baron: 0.02, baronGrin: 0.07, baronMad: 0.12, baronShout: 0.42, baronScared: 0.36 };
   function driverFace(def, t, lt) { const f = def.faces.reduce((x, [ft, n]) => (lt >= ft ? n : x), def.faces[0][1]), says = Object.values(STORY.LINES).some(l => l.speaker === 'E' && t > l.from + 0.05 && t < l.to - 0.25);
     dHead.jaw.rotation.x = (JAW[f] ?? 0.02) + (says ? 0.05 + 0.13 * Math.abs(Math.sin(t * 11)) * (0.6 + 0.4 * Math.sin(t * 4.3)) : 0);
-    dHead.ember.value = (f === 'baronScared' ? 5 : f === 'baronMad' || f === 'baronShout' ? 3.2 : 1.6) * (0.85 + 0.15 * Math.sin(t * 3)); for (const m of dHead.eyes) m.emissiveIntensity = f === 'baronScared' ? 0.8 : 1.7; }
+    dHead.ember.value = (f === 'baronScared' ? 5 : f === 'baronMad' || f === 'baronShout' ? 3.2 : 1.6) * (0.85 + 0.15 * Math.sin(t * 3)); for (const m of dHead.eyes) m.emissiveIntensity = f === 'baronScared' ? 0.7 : 1.15; }
   // the 12 kids of the posters: 4 models of their own, 8 recoloured ones (same colours as their posters)
   const extras = [];
   for (const k of KIDS) { const a = addActor(k.key, loaded[k.model || k.key].scene, { lashes: !!(k.plaits || k.curls) }); if (!k.model) continue;

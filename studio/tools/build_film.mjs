@@ -30,7 +30,7 @@ for (const kind of ['share', 'local']) {
     if (kind === 'local') s = s.replaceAll(CDN, './vendor/three/');
     fs.writeFileSync(path.join(dir, f), s);
   }
-  for (const f of ['recorder.js', 'render.js']) fs.copyFileSync(path.join(root, 'shared', f), path.join(dir, f));
+  for (const f of ['recorder.js', 'render.js', 'beast.js']) fs.copyFileSync(path.join(root, 'shared', f), path.join(dir, f));
   if (kind === 'share' && fs.existsSync(aac)) fs.copyFileSync(aac, path.join(dir, 'audio.aac'));
   fs.copyFileSync(path.join(root, 'node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2'), path.join(dir, 'poppins-800.woff2'));
   fs.cpSync(path.join(root, 'assets/textures'), path.join(dir, 'textures'), { recursive: true });

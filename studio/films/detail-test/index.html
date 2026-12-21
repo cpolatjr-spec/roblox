@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Detail test</title>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script></head>
+<body style="margin:0;background:#111"><canvas id="gl" style="display:none"></canvas><canvas id="out"></canvas>
+<script type="module">
+import { createTest } from './scene.js';
+const [w, h] = window.__renderSize || [540, 960];
+window.app = await createTest(document.getElementById('gl'), document.getElementById('out'), w, h);
+window.app.frame(+(new URLSearchParams(location.search).get('t') || 0)); window.app.ready = true;
+</script></body></html>

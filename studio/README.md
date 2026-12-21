@@ -31,9 +31,16 @@ effects), and the finished 1080x1920 60 fps video, with its soundtrack, is rende
   from `./beast.js` (shared, copied into every build). Only for beasts; people keep the simple Roblox heads.
 - `blender/build_interior.py`: detail kit for doors and rooms (`door`, `casing`, `wall_panels`, `bookshelf`, `rug`, ...).
 - `films/detail-test`: one page with both, for stills: `node tools/build_film.mjs detail-test wiz,dragonhead,interior`, times 0-2 dragon, 10-11 room.
-- `blender/hair.py`: hairstyles made of layered locks (messy, curtain, spiky, ponytail, braids, wavy, curly, puffs; anime_hero, anime_wolf, anime_villain, anime_twintails, anime_hime, anime_bob):
+- `blender/hair.py`: hairstyles made of layered locks (messy, curtain, spiky, ponytail, braids, wavy, curly, puffs; anime_hero, anime_wolf, anime_villain, anime_twintails, anime_hime, anime_bob, anime_shadow, anime_storm, anime_topknot, anime_buns, anime_ghost):
   `hair.add(rig, "messy", L.mat("hair_brown", "#6a3a1c", 0.42), tie=...)` after `b.head(...)`, instead of the hair balls. 40-160k triangles
-  each, so use them for main characters and keep the simple hair for crowds. Stills: detail-test at times 20-37.
+  each, so use them for main characters and keep the simple hair for crowds. Stills: detail-test at times 20-40.
+
+**Outfits** (`blender/clothes.py`): hoodie, raincoat, varsity, sweater, toggle_coat, toy_soldier. In a character builder call
+`C.hoodie(b, skin, main="#3a4a6a")` instead of the body boxes, and `C.finish(b, rig, name)` instead of `b.to_object` (it adds fluffy trim).
+Every colour is an argument. Keep whites near `#d0c8b8`: pure white glows under the film lights. Examples: `films/detail-test` at times 60-65.
+Epic-fantasy outfits (`blender/fantasy.py`, same use): ranger, elf, knight, dwarf, dark_lord, sorceress; also `cloak`, `mantle`, `skirt`,
+`mail`, `scales`, `pauldron` to build more. Examples: times 66-71. Main characters only (100k-200k triangles).
+Rule: outfits follow the theme of the story; hair is always one of the `anime_*` styles.
 
 ## Fingerprints
 The signature look every film keeps (hero and villain eyes first of all) is listed in `STYLE_GUIDE.md` under "Fingerprints".

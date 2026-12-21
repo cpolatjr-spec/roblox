@@ -35,7 +35,12 @@ Every film keeps these. Do not redesign them without asking the user.
 - One bold caption word at a time, with key words in colour.
 - The narrator's voice (Adam, as in the latest films) and the evil effect on every villain line.
 - Detailed beasts, doors and rooms around simple people: the contrast is part of the look.
-- Anime hair for main characters: the six `anime_*` styles of `blender/hair.py` (user approved all six, 2026-12-21: "perfect").
+- Hair of main characters is always an `anime_*` style of `blender/hair.py` (user, 2026-12-21), picked or newly made to suit the character.
+- **New themed outfits in every video** (user, 2026-12-21: "outfits like this for every video and make sure it's in theme"): design the
+  main characters' outfits for the story's theme, as detailed as detail-test times 66-71. Start from `blender/clothes.py` (everyday, rain,
+  school, Christmas, winter, toy soldier) and `blender/fantasy.py` (armour, cloaks, robes, mail) and add new designs to them. List each
+  character's outfit and hairstyle in the script or shot plan, and check them on a still before rendering. Original designs only, no film,
+  game or anime costumes. Crowds keep simple clothes.
 - **The hidden gold crown** (user picked it, 2026-12-21; a nod to kingwizadd): exactly one in every film, always the same model,
   `hiddenCrown()` from `./crown.js` (shared, copied into every build).
   - Hide it in the set as if it belongs there: on a shelf, a branch, a rock, a sign. Not on a character and not in the first 3 seconds.

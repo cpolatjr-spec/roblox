@@ -1,6 +1,6 @@
 """Narrate films/<film>/script.txt with Kokoro (open-source TTS, Apache-2.0).
 
-script.txt lines look like  SPEAKER|text . Speakers and their voices are set in films/<film>/voices.json:
+script.txt lines look like  SPEAKER|text . Lines starting with # are stage notes and are skipped. Speakers and their voices are set in films/<film>/voices.json:
   {"H": {"voice": "am_fenrir", "speed": 0.9, "lang": "en-us", "fx": "none"},
    "E": {"voice": "bm_lewis", "speed": 0.82, "lang": "en-gb", "fx": "evil"},
    "fixes": {"l\u02c8a\u026avz": "l\u02c8\u026avz"}}
@@ -24,7 +24,7 @@ FD = f"{ROOT}/films/{film}"
 cfg = json.load(open(f"{FD}/voices.json"))
 fixes = cfg.get("fixes", {})
 k = Kokoro(f"{ROOT}/models/kokoro-v1.0.onnx", f"{ROOT}/models/voices-v1.0.bin")
-lines = [l.split("|", 1) for l in open(f"{FD}/script.txt").read().strip().split("\n") if l.strip()]
+lines = [l.split("|", 1) for l in open(f"{FD}/script.txt").read().strip().split("\n") if l.strip() and not l.lstrip().startswith("#")]
 if "--phonemes" in sys.argv:
     for i, (sp, text) in enumerate(lines, 1):
         ph = k.tokenizer.phonemize(text, cfg[sp]["lang"])

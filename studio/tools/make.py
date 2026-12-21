@@ -105,7 +105,7 @@ def main():
     models = a.models or (open(mp).read().strip() if os.path.exists(mp) else None)
     if not models: sys.exit("Give --models once (it is remembered in films/<film>/models.txt)")
     cfg = json.load(open(os.path.join(fd, "voices.json")))
-    lines = [l.split("|", 1) for l in open(os.path.join(fd, "script.txt")).read().strip().split("\n") if l.strip()]
+    lines = [l.split("|", 1) for l in open(os.path.join(fd, "script.txt")).read().strip().split("\n") if l.strip() and not l.lstrip().startswith("#")]
     if not a.no_voice:
         step("1/4 voices")
         run([PY if os.path.exists(PY) else sys.executable, "tools/narrate.py", a.film])

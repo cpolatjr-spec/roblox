@@ -63,9 +63,9 @@ const lookOut = () => ({ keys: K({ ...SIT, Head: [0, -1.15, 0] }) });
 { const d = 1.05;                                                                       // hook: LAST BUS thunders out of the fog
   outside(0, { cam: cam(d, [-9.4, 2.7, 31], [LANE, 5.6, 8], [-9.8, 3.0, 36], [LANE, 5.4, 16], 46, 44), minD: 0, focus: [LANE, 5, 14], actors: { driver: driver() }, cast: kids(), S: drive(-7, 8, d) }); }
 { const d = B('every') - 1.05;                                                         // the grey kids in its windows all look at us
-  outside(1.05, { camBus: true, minD: 0, cam: cam(d, [-13.6, 4.6, 6.5], [-3, 4.2, 5.0], [-12.9, 4.4, 0.5], [-3, 4.1, -1], 44), focus: 'nora', actors: { driver: driver() }, cast: kids({ f: lookOut }), S: drive(-14, 8, d) }); }
+  outside(1.05, { camBus: true, minD: 0, cam: cam(d, [-13.6, 4.6, 6.5], [-3, 4.2, 5.0], [-12.9, 4.4, 0.5], [-3, 4.1, -1], 44), focus: 'nora', actors: { driver: driver() }, cast: kids({ f: lookOut }), S: drive(-14, 8, d, { S: { noPole: true } }) }); }
 outside(B('every'), { cam: cam(1.75, [-10.6, 6.6, -7], [WALLX, 6.6, -5.5], [-11.4, 6.4, 0.5], [WALLX, 6.3, 1.0], 58, 56), minD: 0, focus: [WALLX, 6, 0],
-  actors: { hero: hero([-18.6, 0.3, 7.4], -PI / 2, { keys: K({ Head: [-0.3, 0.2, 0] }), faces: [[0, 'sad']] }) }, S: S => { S.noBus = true; S.wind = 1.6; } });
+  actors: { hero: hero([-18.6, 0.3, 7.4], -PI / 2, { keys: K({ Head: [-0.3, 0.2, 0] }), faces: [[0, 'sad']] }) }, S: S => { S.noBus = true; S.noPole = true; S.wind = 1.6; } });
 { const t0 = LINES[2].from, d = B('seconds') - t0;                                      // running after the bus before it
   outside(t0, { cam: cam(d, [-17.6, 5.4, -23], [-9, 4.4, 4], [-17.0, 5.0, -8], [-8.4, 4.4, 20], 50), blur: 3, actors: { hero: hero([0, 0, 0], 0.08, { ...move([-14.6, 0.3, -13], [-13.6, 0.3, 2], 0, d), faces: [[0, 'scared']], extra: run(15) }) }, S: drive(8, 34, d, { S: { brake: 0 } }) }); }
 { const t0 = B('seconds'), d = LINES[3].from - t0;
@@ -92,7 +92,7 @@ inside(B('twelve'), { cam: cam(0.95, [-0.2, 6.0, 11.4], [0, 3.0, -2], [-0.2, 5.3
 { const t0 = B('twelve') + 0.95, d = B('staring') - t0;                                // hands on their knees
   inside(t0, { cam: cam(d, [0.9, 5.3, 11.2], [-3.0, 1.9, 6.4], [0.8, 5.0, 10.2], [-3.0, 1.9, 5.2], 50), focus: [-3, 2, 7], cast: kids() }); }
 { const t0 = B('staring'), d = B('blinked') - t0;
-  inside(t0, { cam: cam(d, [1.4, 4.7, 7.6], [3.2, 3.8, 3], [1.2, 4.4, 3.4], [3.2, 3.8, -1.2], 50), focus: [3, 4, 3], cast: kids() }); }
+  inside(t0, { cam: cam(d, [0.5, 4.8, 7.8], [3.1, 3.8, 2.6], [0.45, 4.7, 6.6], [3.1, 3.8, 0.9], 46), focus: [3, 4, 3], cast: kids() }); }
 { const t0 = B('blinked'), d = B('driver') - t0;                                       // waving a hand in front of Nora's face
   inside(t0, { cam: cam(d, [-0.9, 5.0, 14.6], [-1.7, 3.9, 8], [-1.1, 4.8, 13.9], [-1.75, 3.9, 8], 56, 52), focus: 'nora', actors: { hero: heroB([-0.1, 0, 8.5], -1.45, { faces: [[0, 'worried'], [0.7, 'scared']], keys: K({ RightArm: [-1.65, 0, 0], Head: [0.05, 0.1, 0] }), extra: waveR(17, 0.3) }) }, cast: kids() }); }
 { const t0 = B('driver'), d = B('mirror') - t0;
@@ -170,14 +170,14 @@ inside(B('soon'), { cam: cam(1.0, [0.8, 4.0, 1.6], [0, 5.1, 7.4], [0.5, 4.3, 2.4
 // ===== 20-25. The names =====
 { const t0 = B('wrong'), d = B('walk') - t0;
   inside(t0, { cam: cam(d, [0.9, 4.4, 8.4], [-0.1, 4.5, 2.4], [0.5, 4.5, 7.4], [-0.1, 4.6, 2.4], 40, 36), focus: 'hero', actors: { hero: heroB([-0.1, 0, 2.4], 0.1, { blink: false, grey: lt => 0.9 - 0.3 * ramp(lt, 0.2, 0.7), faces: [[0, 'stare'], [0.35, 'determined']], keys: [{ t: 0, Head: [0.25, 0, 0] }, { t: 0.4, Head: [-0.05, 0, 0] }] }) }, cast: kids() }); }
-const dayS = S => { S.noBus = true; S.dawn = 1; S.wind = 1.4; };
+const dayS = S => { S.noBus = true; S.noPole = true; S.dawn = 1; S.wind = 1.4; };
 { const t0 = B('walk'), d = 0.95;
   outside(t0, { cam: cam(d, [-10.4, 5.8, -4], [-21, 5.4, -4.4], [-10.6, 5.6, 1.6], [-21, 5.4, 1.4], 52), minD: 0, actors: { hero: hero([0, 0, 0], 0, { ...move([-19.2, 0.3, -5], [-19.2, 0.3, 0.8], 0, d), faces: [[0, 'sad']], keys: K({ RightArm: [-0.5, 0, -1.2], Head: [-0.1, -0.7, 0] }), walk: { from: 0, until: 9, cadence: 9, arms: 0.2 } }) }, S: dayS }); }
 { const t0 = B('walk') + 0.95, d = B('know') - t0;
   outside(t0, { cam: cam(d, [-16.2, 4.9, 11.6], [-19.6, 4.6, 3], [-16.6, 4.8, 11.2], [-19.8, 4.6, 4.4], 42, 40), actors: { hero: hero([0, 0, 0], 0.1, { ...move([-19.6, 0.3, 1.5], [-19.6, 0.3, 4.2], 0, d), faces: [[0, 'sad'], [0.5, 'determined']], keys: K({ Head: [-0.1, -0.3, 0] }), walk: { from: 0, until: 9, cadence: 9 } }) }, S: dayS }); }
 const heroCall = { faces: [[0, 'shout']], grey: 0.3 };
 { const t0 = B('know'), d = B('nleo') - t0;
-  inside(t0, { cam: cam(d, [1.1, 3.0, 8.4], [-0.1, 4.4, 2.6], [0.6, 3.1, 7.4], [-0.1, 4.6, 2.8], 48, 44), focus: 'hero', actors: { hero: heroB([-0.1, 0, 2.2], 0.1, { path: { p: [-0.1, 0, 2.9], from: 0.1, to: 0.6 }, grey: lt => 0.6 - 0.45 * ramp(lt, 0, d), faces: [[0, 'determined'], [0.7, 'shout']], keys: [{ t: 0 }, { t: 0.6, LeftArm: [-0.4, 0, 0.5], RightArm: [-0.4, 0, -0.5], Torso: [-0.08, 0, 0] }] }) }, cast: kids(), S: (S, t, lt) => { S.busCol = '#ffeab8'; } }); }
+  inside(t0, { cam: cam(d, [0.7, 3.2, 7.7], [-0.1, 4.4, 2.6], [0.4, 3.3, 7.0], [-0.1, 4.6, 2.8], 48, 44), focus: 'hero', actors: { hero: heroB([-0.1, 0, 2.2], 0.1, { path: { p: [-0.1, 0, 2.9], from: 0.1, to: 0.6 }, grey: lt => 0.6 - 0.45 * ramp(lt, 0, d), faces: [[0, 'determined'], [0.7, 'shout']], keys: [{ t: 0 }, { t: 0.6, LeftArm: [-0.4, 0, 0.5], RightArm: [-0.4, 0, -0.5], Torso: [-0.08, 0, 0] }] }) }, cast: kids(), S: (S, t, lt) => { S.busCol = '#ffeab8'; } }); }
 // a name flies to its kid as a golden light, and the colour comes back
 function wake(beat, end, i, c0, c1, look, from) { const t0 = B(beat), d = B(end) - t0, [r, s] = SEAT[i], hd = [s * SEATX, 3.95, ROWS[r]], hit = beat === 'nleo' ? 0.38 : 0.2, turn = beat === 'sam' ? -0.7 : 0;
   inside(t0, { cam: cam(d, c0, look, c1, look, 46, 40), focus: KIDS[i].key, cast: kids({ f: (j, k, lt) => { const done = j < i ? 1 : j > i ? 0 : ramp(lt, hit, hit + 0.25); return { grey: 0.7 * (1 - done), ...(done ? { blink: j < i, faces: j < i ? [[0, 'happy']] : [[0, 'stare'], [hit, 'blink'], [hit + 0.13, 'curious'], [hit + 0.28, 'happy']] } : {}), ...(j === i ? { keys: [{ t: 0, ...SIT, Head: [0, turn, 0] }, { t: hit, ...SIT, Head: [0, turn, 0] }, { t: hit + 0.2, ...SIT, Head: [-0.15, turn - s * 0.4 * (turn ? 0.3 : 1), 0] }] } : {}) }; } }),

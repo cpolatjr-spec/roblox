@@ -49,7 +49,7 @@ export function buildFx({ scene, world, tm, glowTex }) {
     g.userData = { body, lid, teethT, teethB, eyes, tag, glow, light, bow }; G.add(g); g.visible = false; return g; }
   const box = blackBox();
   function poseBox(g, b, t) { const u = g.userData; g.visible = !!b; if (!b) { u.light.intensity = 0; return; }
-    const f = clamp01(b.fold ?? 0), s = b.scale ?? 1; const st = (a, c) => ease.back(clamp01((f - a) / (c - a))); g.position.set(...b.p); g.rotation.set(b.rx ?? 0, b.ry ?? 0, b.rz ?? 0); g.scale.set(s * lerp(1, 0.34, st(0.3, 0.62)), s * lerp(1, 0.4, st(0, 0.32)), s * lerp(1, 0.34, st(0.62, 0.95)));
+    const f = clamp01(b.fold ?? 0), s = b.scale ?? 1; const st = (a, c) => ease.io(clamp01((f - a) / (c - a))); g.position.set(...b.p); g.rotation.set(b.rx ?? 0, b.ry ?? 0, b.rz ?? 0); g.scale.set(s * lerp(1, 0.34, st(0.3, 0.62)), s * lerp(1, 0.4, st(0, 0.32)), s * lerp(1, 0.34, st(0.62, 0.95)));
     const op = b.open ?? 0; u.lid.rotation.x = -op * 1.2; const tk = clamp01((b.teeth ?? op * 3)); u.teethT.scale.setScalar(1); u.teethB.scale.setScalar(1); u.teethT.scale.y = Math.max(0.001, tk); u.teethB.scale.y = Math.max(0.001, tk); u.teethT.visible = u.teethB.visible = tk > 0.02;
     u.eyes.forEach(e => { e.visible = (b.eyes ?? 0) > 0.02; e.scale.set(1, Math.max(0.05, b.eyes ?? 0), 1); }); u.tag.visible = b.tag !== null; if (b.tag !== null) u.tag.material = tagFor(b.tag || 'YOU'); u.tag.rotation.z = Math.sin(t * 2.4) * 0.09 + 0.08; u.glow.material.opacity = op * 0.22 * (b.glow ?? 1); u.light.intensity = clamp01(op) * 14 * (b.glow ?? 1); u.glow.material.color.set(b.gcol || '#ff40a0'); u.light.color.set(b.gcol || '#ff50a0'); u.bow.visible = !(b.nobow); }
 

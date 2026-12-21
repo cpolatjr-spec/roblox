@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Add the soundtrack to the silent video rendered on the Mac and compress it for delivery.
+# LEGACY: renders now include the soundtrack (shared/render.js). Only for an old silent render:
+# add the soundtrack to the silent video rendered on the Mac and compress it for delivery.
 # Usage: bash finish.sh <film> <silent_video.mp4> <output.mp4>
 set -euo pipefail
 cd "$(dirname "$0")"

@@ -1,0 +1,302 @@
+[
+ {
+  "i": 1,
+  "speaker": "H",
+  "text": "The shell of my crystal fell apart in my hands. And a dragon climbed out.",
+  "phonemes": "\u00f0\u0259 \u0283\u02c8\u025bl \u028cv ma\u026a k\u0279\u02c8\u026ast\u0259l f\u02c8\u025bl \u0250p\u02c8\u0251\u02d0\u0279t \u026an ma\u026a h\u02c8\u00e6ndz. \u00e6nd \u0250 d\u0279\u02c8\u00e6\u0261\u0259n kl\u02c8a\u026amd \u02c8a\u028at.",
+  "dur": 3.502,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 2,
+  "speaker": "H",
+  "text": "She was small. Made of purple crystal, with gold light glowing through her wings.",
+  "phonemes": "\u0283i\u02d0 w\u028cz sm\u02c8\u0254\u02d0l. m\u02cce\u026ad \u028cv p\u02c8\u025c\u02d0\u0279p\u0259l k\u0279\u02c8\u026ast\u0259l, w\u026a\u00f0 \u0261\u02c8o\u028ald l\u02c8a\u026at \u0261l\u02c8o\u028a\u026a\u014b \u03b8\u0279u\u02d0 h\u025c\u02d0 w\u02c8\u026a\u014bz.",
+  "dur": 3.91,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 3,
+  "speaker": "H",
+  "text": "She looked at me and chirped. I named her Shard.",
+  "phonemes": "\u0283i\u02d0 l\u02c8\u028akt \u00e6t m\u02cci\u02d0 \u00e6nd t\u0283\u02c8\u025c\u02d0pt. a\u026a n\u02c8e\u026amd h\u025c\u02d0 \u0283\u02c8\u0251\u02d0\u0279d.",
+  "dur": 2.117,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 4,
+  "speaker": "H",
+  "text": "The golems started moving again. The Baron grabbed Nib and pulled him onto his golem.",
+  "phonemes": "\u00f0\u0259 \u0261\u02c8o\u028al\u0259mz st\u02c8\u0251\u02d0\u0279\u027e\u1d7bd m\u02c8u\u02d0v\u026a\u014b \u0250\u0261\u02c8\u025bn. \u00f0\u0259 b\u02c8\u00e6\u0279\u0259n \u0261\u0279\u02c8\u00e6bd n\u02c8\u026ab \u00e6nd p\u02c8\u028ald h\u02cc\u026am \u02cc\u0251\u02d0nt\u028a h\u026az \u0261\u02c8o\u028al\u0259m.",
+  "dur": 3.301,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 5,
+  "speaker": "E",
+  "text": "Keep the lizard. I have a thousand more.",
+  "phonemes": "k\u02c8i\u02d0p \u00f0\u0259 l\u02c8\u026az\u0259d. a\u026a hav \u0250 \u03b8\u02c8a\u028az\u0259nd m\u02c8\u0254\u02d0.",
+  "dur": 2.904
+ },
+ {
+  "i": 6,
+  "speaker": "H",
+  "text": "And they ran back toward the tower.",
+  "phonemes": "\u00e6nd \u00f0e\u026a \u0279\u02c8\u00e6n b\u02c8\u00e6k t\u0259w\u02c8\u0254\u02d0\u0279d \u00f0\u0259 t\u02c8a\u028a\u025a.",
+  "dur": 1.466,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 7,
+  "speaker": "H",
+  "text": "So Shard and I went after them. With every step, she grew bigger.",
+  "phonemes": "s\u02cco\u028a \u0283\u02c8\u0251\u02d0\u0279d \u00e6nd a\u026a w\u025bnt \u02c8\u00e6ft\u025a \u00f0\u02cc\u025bm. w\u026a\u00f0 \u02c8\u025bv\u0279i st\u02c8\u025bp, \u0283i\u02d0 \u0261\u0279\u02c8u\u02d0 b\u02c8\u026a\u0261\u025a.",
+  "dur": 2.974,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 8,
+  "speaker": "H",
+  "text": "By the time we reached Glimmer Hollow, she was as big as a horse. So I climbed on her back.",
+  "phonemes": "ba\u026a \u00f0\u0259 t\u02c8a\u026am wi\u02d0 \u0279\u02c8i\u02d0t\u0283t \u0261l\u02c8\u026am\u025a h\u02c8\u0251\u02d0lo\u028a, \u0283i\u02d0 w\u028cz \u00e6z b\u02c8\u026a\u0261 \u00e6z \u0250 h\u02c8\u0254\u02d0\u0279s. s\u02cco\u028a a\u026a kl\u02c8a\u026amd \u02cc\u0254n h\u025c\u02d0 b\u02c8\u00e6k.",
+  "dur": 3.691,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 9,
+  "speaker": "H",
+  "text": "The drill machine was waiting at the gate. Still glowing from the lava.",
+  "phonemes": "\u00f0\u0259 d\u0279\u02c8\u026al m\u0259\u0283\u02c8i\u02d0n w\u028cz w\u02c8e\u026a\u027e\u026a\u014b \u00e6t \u00f0\u0259 \u0261\u02c8e\u026at. st\u02c8\u026al \u0261l\u02c8o\u028a\u026a\u014b f\u0279\u028cm\u00f0\u0259 l\u02c8\u0251\u02d0v\u0259.",
+  "dur": 2.695,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 10,
+  "speaker": "H",
+  "text": "It charged straight at us. Shard opened her mouth and breathed. Not fire. Crystal.",
+  "phonemes": "\u026at t\u0283\u02c8\u0251\u02d0\u0279d\u0292d st\u0279\u02c8e\u026at \u00e6\u027e \u02cc\u028cs. \u0283\u02c8\u0251\u02d0\u0279d \u02c8o\u028ap\u0259nd h\u025c\u02d0 m\u02c8a\u028a\u03b8 \u00e6nd b\u0279\u02c8i\u02d0\u00f0d. n\u02cc\u0251\u02d0t f\u02c8a\u026a\u025a. k\u0279\u02c8\u026ast\u0259l.",
+  "dur": 4.268,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 11,
+  "speaker": "H",
+  "text": "Purple crystal spread over the drill and froze it solid. It shattered like glass.",
+  "phonemes": "p\u02c8\u025c\u02d0\u0279p\u0259l k\u0279\u02c8\u026ast\u0259l sp\u0279\u02c8\u025bd \u02cco\u028av\u025a \u00f0\u0259 d\u0279\u02c8\u026al \u00e6nd f\u0279\u02c8o\u028az \u026at s\u02c8\u0251\u02d0l\u026ad. \u026at \u0283\u02c8\u00e6\u027e\u025ad l\u02c8a\u026ak \u0261l\u02c8\u00e6s.",
+  "dur": 3.865,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 12,
+  "speaker": "H",
+  "text": "Then we flew up the side of the tower.",
+  "phonemes": "\u00f0\u02c8\u025bn wi\u02d0 fl\u02c8u\u02d0 \u02cc\u028cp \u00f0\u0259 s\u02c8a\u026ad \u028cv\u00f0\u0259 t\u02c8a\u028a\u025a.",
+  "dur": 1.597,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 13,
+  "speaker": "H",
+  "text": "Up close, I could see it. Every crystal in the walls was an egg. Thousands of them. All with a heartbeat.",
+  "phonemes": "\u02cc\u028cp kl\u02c8o\u028as, a\u026a k\u028ad s\u02c8i\u02d0 \u026at. \u02c8\u025bv\u0279i k\u0279\u02c8\u026ast\u0259l \u026an\u00f0\u0259 w\u02c8\u0254\u02d0lz w\u028cz \u0250n \u02c8\u025b\u0261. \u03b8\u02c8a\u028az\u0259ndz \u028cv \u00f0\u02cc\u025bm. \u02c8\u0254\u02d0l w\u026a\u00f0 \u0250 h\u02c8\u0251\u02d0\u0279tbi\u02d0t.",
+  "dur": 4.932,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 14,
+  "speaker": "H",
+  "text": "At the top, the Baron stood next to Nib, holding his crystal sword.",
+  "phonemes": "\u00e6t \u00f0\u0259 t\u02c8\u0251\u02d0p, \u00f0\u0259 b\u02c8\u00e6\u0279\u0259n st\u02c8\u028ad n\u02c8\u025bkst t\u0259 n\u02c8\u026ab, h\u02c8o\u028ald\u026a\u014b h\u026az k\u0279\u02c8\u026ast\u0259l s\u02c8\u0254\u02d0\u0279d.",
+  "dur": 3.052,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 15,
+  "speaker": "E",
+  "text": "Do you know why my armor glows? Why I never grow old?",
+  "phonemes": "d\u02c8u\u02d0 ju\u02d0 n\u02c8\u0259\u028a w\u02cca\u026a ma\u026a \u02c8\u0251\u02d0m\u0259 \u0261l\u02c8\u0259\u028az? w\u02cca\u026a a\u026a n\u02c8\u025bv\u0259 \u0261\u0279\u02c8\u0259\u028a \u02c8\u0259\u028ald?",
+  "dur": 3.993
+ },
+ {
+  "i": 16,
+  "speaker": "E",
+  "text": "I drink their light. One egg at a time.",
+  "phonemes": "a\u026a d\u0279\u02c8\u026a\u014bk \u00f0e\u0259 l\u02c8a\u026at. w\u02c8\u0252n \u02c8\u025b\u0261 at\u0259 t\u02c8a\u026am.",
+  "dur": 3.007
+ },
+ {
+  "i": 17,
+  "speaker": "H",
+  "text": "He swung his sword. Shard took the hit and fell onto the roof.",
+  "phonemes": "hi\u02d0 sw\u02c8\u028c\u014b h\u026az s\u02c8\u0254\u02d0\u0279d. \u0283\u02c8\u0251\u02d0\u0279d t\u02c8\u028ak \u00f0\u0259 h\u02c8\u026at \u00e6nd f\u02c8\u025bl \u02cc\u0251\u02d0nt\u028a \u00f0\u0259 \u0279\u02c8u\u02d0f.",
+  "dur": 2.88,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 18,
+  "speaker": "H",
+  "text": "Her light started fading. The Baron raised his sword again.",
+  "phonemes": "h\u025c\u02d0 l\u02c8a\u026at st\u02c8\u0251\u02d0\u0279\u027e\u1d7bd f\u02c8e\u026ad\u026a\u014b. \u00f0\u0259 b\u02c8\u00e6\u0279\u0259n \u0279\u02c8e\u026azd h\u026az s\u02c8\u0254\u02d0\u0279d \u0250\u0261\u02c8\u025bn.",
+  "dur": 2.447,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 19,
+  "speaker": "H",
+  "text": "But Nib was already free. He kicked the Baron's legs, and I ran straight at his chest.",
+  "phonemes": "b\u02cc\u028ct n\u02c8\u026ab w\u028cz \u0254\u02d0l\u0279\u02cc\u025bdi f\u0279\u02c8i\u02d0. hi\u02d0 k\u02c8\u026akt \u00f0\u0259 b\u02c8\u00e6\u0279\u0259nz l\u02c8\u025b\u0261z, \u00e6nd a\u026a \u0279\u02c8\u00e6n st\u0279\u02c8e\u026at \u00e6t h\u026az t\u0283\u02c8\u025bst.",
+  "dur": 3.585,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 20,
+  "speaker": "H",
+  "text": "I ripped the crystal coat right off him.",
+  "phonemes": "a\u026a \u0279\u02c8\u026apt \u00f0\u0259 k\u0279\u02c8\u026ast\u0259l k\u02c8o\u028at \u0279\u02c8a\u026at \u02c8\u0254f h\u02cc\u026am.",
+  "dur": 1.776,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 21,
+  "speaker": "H",
+  "text": "Without it, the gold armor went dark. His face went grey. His hair turned white.",
+  "phonemes": "w\u026a\u00f0\u02c8a\u028at \u026at, \u00f0\u0259 \u0261\u02c8o\u028ald \u02c8\u0251\u02d0\u0279m\u025a w\u025bnt d\u02c8\u0251\u02d0\u0279k. h\u026az f\u02c8e\u026as w\u025bnt \u0261\u0279\u02c8e\u026a. h\u026az h\u02c8\u025b\u0279 t\u02c8\u025c\u02d0\u0279nd w\u02c8a\u026at.",
+  "dur": 3.794,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 22,
+  "speaker": "H",
+  "text": "And Shard got up and roared. The loudest sound I've ever heard.",
+  "phonemes": "\u00e6nd \u0283\u02c8\u0251\u02d0\u0279d \u0261\u0251\u02d0t \u02cc\u028cp \u00e6nd \u0279\u02c8\u0254\u02d0\u0279d. \u00f0\u0259 l\u02c8a\u028ad\u026ast s\u02c8a\u028and a\u026av \u02c8\u025bv\u025a h\u02c8\u025c\u02d0d.",
+  "dur": 3.397,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 23,
+  "speaker": "H",
+  "text": "Every egg in the tower answered her. Thump. Thump. Then crack.",
+  "phonemes": "\u02c8\u025bv\u0279i \u02c8\u025b\u0261 \u026an\u00f0\u0259 t\u02c8a\u028a\u025a\u0279 \u02c8\u00e6ns\u025ad h\u025c\u02d0. \u03b8\u02c8\u028cmp. \u03b8\u02c8\u028cmp. \u00f0\u02c8\u025bn k\u0279\u02c8\u00e6k.",
+  "dur": 3.522,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 24,
+  "speaker": "H",
+  "text": "Thousands of baby dragons broke out at once. The whole tower started to fall apart.",
+  "phonemes": "\u03b8\u02c8a\u028az\u0259ndz \u028cv b\u02c8e\u026abi d\u0279\u02c8\u00e6\u0261\u0259nz b\u0279\u02c8o\u028ak \u02c8a\u028at \u0250tw\u02c8\u028cns. \u00f0\u0259 h\u02c8o\u028al t\u02c8a\u028a\u025a st\u02c8\u0251\u02d0\u0279\u027e\u1d7bd t\u0259 f\u02c8\u0254\u02d0l \u0250p\u02c8\u0251\u02d0\u0279t.",
+  "dur": 3.74,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 25,
+  "speaker": "H",
+  "text": "The Baron grabbed the edge as the floor dropped away.",
+  "phonemes": "\u00f0\u0259 b\u02c8\u00e6\u0279\u0259n \u0261\u0279\u02c8\u00e6bd \u00f0\u026a \u02c8\u025bd\u0292 \u00e6z \u00f0\u0259 fl\u02c8\u0254\u02d0\u0279 d\u0279\u02c8\u0251\u02d0pt \u0250w\u02c8e\u026a.",
+  "dur": 2.141,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 26,
+  "speaker": "E",
+  "text": "You don't know what's up there!",
+  "phonemes": "ju\u02d0 d\u02c8\u0259\u028ant n\u02c8\u0259\u028a w\u0252ts \u02cc\u028cp \u00f0\u02c8e\u0259!",
+  "dur": 1.774
+ },
+ {
+  "i": 27,
+  "speaker": "H",
+  "text": "He fell into the dust. And Nib and I jumped onto Shard's back.",
+  "phonemes": "hi\u02d0 f\u02c8\u025bl \u02cc\u026ant\u028a \u00f0\u0259 d\u02c8\u028cst. \u00e6nd n\u02c8\u026ab \u00e6nd a\u026a d\u0292\u02c8\u028cmpt \u02cc\u0251\u02d0nt\u028a \u0283\u02c8\u0251\u02d0\u0279dz b\u02c8\u00e6k.",
+  "dur": 2.851,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 28,
+  "speaker": "H",
+  "text": "Every dragon flew upward at once. They hit the cave ceiling all together.",
+  "phonemes": "\u02c8\u025bv\u0279i d\u0279\u02c8\u00e6\u0261\u0259n fl\u02c8u\u02d0 \u02c8\u028cpw\u025ad \u0250tw\u02c8\u028cns. \u00f0e\u026a h\u02c8\u026at \u00f0\u0259 k\u02c8e\u026av s\u02c8i\u02d0l\u026a\u014b \u02c8\u0254\u02d0l t\u0259\u0261\u02c8\u025b\u00f0\u025a.",
+  "dur": 3.262,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 29,
+  "speaker": "H",
+  "text": "Rock exploded. And then light came pouring in. Real light. Warm. Bright.",
+  "phonemes": "\u0279\u02c8\u0251\u02d0k \u025bkspl\u02c8o\u028ad\u1d7bd. \u00e6nd \u00f0\u02c8\u025bn l\u02c8a\u026at k\u02c8e\u026am p\u02c8\u0254\u02d0\u0279\u026a\u014b \u02c8\u026an. \u0279\u02c8i\u02d0\u0259l l\u02c8a\u026at. w\u02c8\u0254\u02d0\u0279m. b\u0279\u02c8a\u026at.",
+  "dur": 4.206,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 30,
+  "speaker": "H",
+  "text": "We flew through the hole, out into the open.",
+  "phonemes": "wi\u02d0 fl\u02c8u\u02d0 \u03b8\u0279u\u02d0 \u00f0\u0259 h\u02c8o\u028al, \u02c8a\u028at \u02cc\u026ant\u028a \u00f0\u026a \u02c8o\u028ap\u0259n.",
+  "dur": 1.936,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 31,
+  "speaker": "H",
+  "text": "Blue. Everywhere. Clouds. Fresh air rushing past. A huge, burning ball of light hanging in the middle of it.",
+  "phonemes": "bl\u02c8u\u02d0. \u02c8\u025bv\u0279\u026aw\u02cc\u025b\u0279. kl\u02c8a\u028adz. f\u0279\u02c8\u025b\u0283 \u02c8\u025b\u0279 \u0279\u02c8\u028c\u0283\u026a\u014b p\u02c8\u00e6st. \u0250 hj\u02c8u\u02d0d\u0292, b\u02c8\u025c\u02d0\u0279n\u026a\u014b b\u02c8\u0254\u02d0l \u028cv l\u02c8a\u026at h\u02c8\u00e6\u014b\u026a\u014b \u026an\u00f0\u0259 m\u02c8\u026ad\u0259l \u028cv \u026at.",
+  "dur": 5.681,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 32,
+  "speaker": "H",
+  "text": "Nib was crying. I was laughing. Everyone in Glimmer Hollow came climbing out behind us.",
+  "phonemes": "n\u02c8\u026ab w\u028cz k\u0279\u02c8a\u026a\u026a\u014b. a\u026a w\u028cz l\u02c8\u00e6f\u026a\u014b. \u02c8\u025bv\u0279\u026aw\u02cc\u028cn \u026an \u0261l\u02c8\u026am\u025a h\u02c8\u0251\u02d0lo\u028a k\u02c8e\u026am kl\u02c8a\u026am\u026a\u014b \u02c8a\u028at b\u1d7bh\u02c8a\u026and \u02cc\u028cs.",
+  "dur": 3.95,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 33,
+  "speaker": "H",
+  "text": "We had never seen the sky. And it was so much bigger than the cave.",
+  "phonemes": "wi\u02d0 h\u00e6d n\u02c8\u025bv\u025a s\u02c8i\u02d0n \u00f0\u0259 sk\u02c8a\u026a. \u00e6nd \u026at w\u028cz s\u02c8o\u028a m\u02cc\u028ct\u0283 b\u02c8\u026a\u0261\u025a \u00f0\u0250n \u00f0\u0259 k\u02c8e\u026av.",
+  "dur": 3.06,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 34,
+  "speaker": "H",
+  "text": "Then, far away, past the mountains, something roared back.",
+  "phonemes": "\u00f0\u02c8\u025bn, f\u02c8\u0251\u02d0\u0279 \u0250w\u02c8e\u026a, p\u02c8\u00e6st \u00f0\u0259 m\u02c8a\u028ant\u026anz, s\u02c8\u028cm\u03b8\u026a\u014b \u0279\u02c8\u0254\u02d0\u0279d b\u02c8\u00e6k.",
+  "dur": 3.106,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 35,
+  "speaker": "H",
+  "text": "A roar so deep the ground shook. Bigger than all of the dragons together.",
+  "phonemes": "\u0250 \u0279\u02c8\u0254\u02d0\u0279 s\u02cco\u028a d\u02c8i\u02d0p \u00f0\u0259 \u0261\u0279\u02c8a\u028and \u0283\u02c8\u028ak. b\u02c8\u026a\u0261\u025a \u00f0\u0250n \u02c8\u0254\u02d0l \u028cv\u00f0\u0259 d\u0279\u02c8\u00e6\u0261\u0259nz t\u0259\u0261\u02c8\u025b\u00f0\u025a.",
+  "dur": 3.479,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 36,
+  "speaker": "H",
+  "text": "Shard looked up and chirped. Like she knew that voice.",
+  "phonemes": "\u0283\u02c8\u0251\u02d0\u0279d l\u02c8\u028akt \u02cc\u028cp \u00e6nd t\u0283\u02c8\u025c\u02d0pt. l\u02c8a\u026ak \u0283i\u02d0 n\u02c8u\u02d0 \u00f0\u00e6t v\u02c8\u0254\u026as.",
+  "dur": 2.431,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 37,
+  "speaker": "H",
+  "text": "Their mother was coming.",
+  "phonemes": "\u00f0\u025b\u0279 m\u02c8\u028c\u00f0\u025a w\u028cz k\u02c8\u028cm\u026a\u014b.",
+  "dur": 1.187,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 38,
+  "speaker": "H",
+  "text": "THE END?",
+  "phonemes": "\u00f0\u026a \u02c8\u025bnd?",
+  "dur": 0.54,
+  "voice": "elevenlabs-adam"
+ }
+]

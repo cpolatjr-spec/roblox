@@ -1,0 +1,11 @@
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import puppeteer from 'puppeteer-core';
+const dir = path.resolve(process.argv[2]);
+const server = http.createServer((req, res) => { const p = path.join(dir, decodeURIComponent(req.url.split(/[?#]/)[0]).replace(/\/$/, '/index.html'));
+  fs.readFile(p, (err, d) => err ? res.writeHead(404).end() : res.writeHead(200, { 'Content-Type': p.endsWith('.js') ? 'text/javascript' : p.endsWith('.html') ? 'text/html' : 'application/octet-stream' }).end(d)); }).listen(0);
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const page = await browser.newPage(); page.on('pageerror', e => console.log('page error:', e.stack || e.message));
+await page.evaluateOnNewDocument(() => { window.__renderSize = [36, 64]; });
+await page.goto(`http://localhost:${server.address().port}/`); await page.waitForFunction('window.app && window.app.ready', { timeout: 240000 });
+const r = await page.evaluate(() => { const E = window.__film; const h = {}; const secs = {}; const N = Math.floor(E.duration * 60);
+  for (let n = 0; n < N; n++) { const b = E.blurAt(n / 60); h[b] = (h[b] || 0) + 1; if (b > 1) secs[Math.floor(n / 60)] = 1; } return { h, N, secs: Object.keys(secs).join(' ') }; });
+console.log(JSON.stringify(r)); await browser.close(); server.close();

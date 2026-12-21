@@ -15,7 +15,7 @@ import r6lib as L  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets")
 FRONT = (1.5708, 0, 0)
-STYLE = {"sam": "anime_hero", "milo": "anime_villain", "giftboy": "anime_wolf", "teacher": "anime_bob"}      # swap hairstyles here (blender/hair.py)
+STYLE = {"sam": "anime_hero", "milo": "anime_villain", "giftboy": "anime_wolf", "teacher": "anime_buns"}      # swap hairstyles here (blender/hair.py)
 
 
 def start(name, skin="#f0c8a0"):
@@ -140,13 +140,13 @@ def giftmaker():
             b.box((px + 0.27 * j, -0.6, pz), (0.04, 0.03, 0.42), pats[5], "Torso", bevel=0.01, rot=(0, 0.15 * (k % 2 * 2 - 1), 0))
     # the head is the sculpted mask (sculpt_giftmaker.py), attached to the Head bone in Three.js
     hat = L.mat("cloth_hat", "#101014", 0.6)
-    b.cyl((0, 0.06, 5.56), 1.0, 0.1, hat, "Head", seg=36)
-    b.box((0, 0, 6.25), (1.3, 1.3, 1.36), hat, "Head", bevel=0.05)                                     # a gift-box top hat
-    b.box((0, 0, 6.25), (0.3, 1.34, 1.4), red, "Head", bevel=0.02)
-    b.box((0, 0, 6.25), (1.34, 0.3, 1.4), red, "Head", bevel=0.02)
+    b.cyl((0, 0.06, 5.76), 1.0, 0.1, hat, "Head", seg=36)
+    b.box((0, 0, 6.45), (1.3, 1.3, 1.36), hat, "Head", bevel=0.05)                                     # a gift-box top hat
+    b.box((0, 0, 6.45), (0.3, 1.34, 1.4), red, "Head", bevel=0.02)
+    b.box((0, 0, 6.45), (1.34, 0.3, 1.4), red, "Head", bevel=0.02)
     for a in (0.6, 2.54, 3.74, 5.68):
-        b.sphere((math.cos(a) * 0.4, math.sin(a) * 0.34, 6.95), 0.34, red, "Head", scale=(1.2, 0.6, 0.75), seg=14, rot=(0, 0, a))
-    b.sphere((0, 0, 7.12), 0.18, gold, "Head", seg=12)
+        b.sphere((math.cos(a) * 0.4, math.sin(a) * 0.34, 7.15), 0.34, red, "Head", scale=(1.2, 0.6, 0.75), seg=14, rot=(0, 0, a))
+    b.sphere((0, 0, 7.32), 0.18, gold, "Head", seg=12)
     finish(b, rig, "giftmaker")
 
 
@@ -243,7 +243,7 @@ def teacher():
         b.box((x, -0.08, 0.18), (0.9, 1.1, 0.36), shoe, bone, bevel=0.1)
     b.head((0, 0, 4.62), 0.66, 1.24, skin, face)
     hair = L.mat("hair_silver", "#a89c98", 0.5)
-    H.add(rig, STYLE["teacher"], hair, tie=L.mat("cloth_tie", "#c8283a", 0.7))
+    H.add(rig, STYLE["teacher"], hair, streak=L.mat("hair_candy", "#d02a3a", 0.42), tie=L.mat("cloth_tie", "#c8283a", 0.7))
     for s in (1, -1):
         for k in range(14):                                                                              # glasses rims
             a = k / 14 * math.tau

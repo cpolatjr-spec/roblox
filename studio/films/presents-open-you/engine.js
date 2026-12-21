@@ -140,9 +140,9 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
   });
   // the Gift Maker's sculpted head: skull + puppet jaw + veined glowing eyes + hair, on his Head bone
   const GM = { eyes: [] };
-  { const H = new THREE.Group(); actors.gm.bones.Head.add(H); H.position.set(0, 0.68, 0); H.scale.setScalar(1.06); GM.head = H;
+  { const H = new THREE.Group(); actors.gm.bones.Head.add(H); H.position.set(0, 1.04, 0.16); H.rotation.x = -0.3; H.scale.setScalar(1.06); GM.head = H;
     const src = loaded.gmhead.scene; src.updateMatrixWorld(true); const get = n => src.getObjectByName(n);
-    const por = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0, envMapIntensity: 1.1 });
+    const por = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0, envMapIntensity: 1.1 });
     GM.crackU = { value: 0 };
     por.onBeforeCompile = sh => { sh.uniforms.uCr = GM.crackU;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLP = position;');
@@ -151,13 +151,16 @@ varying vec3 vLP; uniform float uCr; vec3 cH(vec3 p){ return fract(sin(vec3(dot(
 float cE(vec3 x){ vec3 n = floor(x), f = fract(x); float a = 8.0, b = 8.0; for (int k = -1; k <= 1; k++) for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec3 g = vec3(float(i), float(j), float(k)); vec3 r = g + cH(n + g) - f; float d = dot(r, r); if (d < a) { b = a; a = d; } else if (d < b) b = d; } return sqrt(b) - sqrt(a); }`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 if (uCr > 0.0) { float e = cE(vLP * 3.2), r = length(vLP - vec3(0.12, 0.35, 0.7)); float on = smoothstep(uCr * 1.9 + 0.02, uCr * 1.9 - 0.12, r); float ln = 1.0 - smoothstep(0.02, 0.05, e); diffuseColor.rgb *= 1.0 - on * ln * 0.95; totalEmissiveRadiance += vec3(1.0, 0.72, 0.3) * on * (1.0 - smoothstep(0.0, 0.03, e)) * 2.2 * uCr; }`); };
-    for (const n of ['skull', 'jaw', 'hair']) { const o = get(n).clone(); o.material = n === 'hair' ? new THREE.MeshStandardMaterial({ color: '#cfc6d8', roughness: 0.5, side: THREE.DoubleSide }) : por; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; if (n === 'jaw') { const J = new THREE.Group(); J.position.set(0, -0.34, -0.1); o.position.set(0, 0.34, 0.1); J.add(o); H.add(J); GM.jaw = J; } else H.add(o); }
+    for (const n of ['skull', 'jaw', 'hair']) { const o = get(n).clone(); if (n !== 'hair') { const ix = o.geometry.index.array; for (let k = 0; k < ix.length; k += 3) { const q = ix[k]; ix[k] = ix[k + 1]; ix[k + 1] = q; } o.geometry.computeVertexNormals();
+      // the painted parts are rosy puppet paint, not raw red
+      const c = o.geometry.attributes.color, m = c.normalized ? (c.array instanceof Uint8Array ? 255 : 65535) : 1; for (let k = 0; k < c.count; k++) { const j = k * c.itemSize, r = c.array[j], g = c.array[j + 1], b = c.array[j + 2], w = clamp01((r - 1.5 * Math.max(g, b)) / (r + 1e-6) * 3); c.array[j] = lerp(r, r * 0.8, w); c.array[j + 1] = lerp(g, Math.max(g, r * 0.16), w); c.array[j + 2] = lerp(b, Math.max(b, r * 0.42), w); } } o.material = n === 'hair' ? new THREE.MeshStandardMaterial({ color: '#cfc6d8', roughness: 0.5, side: THREE.DoubleSide }) : por; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; if (n === 'jaw') { const J = new THREE.Group(); J.position.set(0, -0.34, -0.1); o.position.set(0, 0.34, 0.1); J.add(o); H.add(J); GM.jaw = J; } else H.add(o); }
+    { const c = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 14), new THREE.MeshStandardMaterial({ color: '#1a0208', roughness: 0.9 })); c.scale.set(0.95, 0.8, 0.8); c.position.set(0, -0.42, 0.02); H.add(c); const n = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.5, 1.1, 18), por.clone()); n.material.vertexColors = false; n.material.color.set('#4a2a5a'); n.position.set(0, -0.95, -0.2); H.add(n); }
     const irisT = new THREE.CanvasTexture((() => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#e8c88a'; g.fillRect(0, 0, 512, 256); g.strokeStyle = 'rgba(190,20,30,0.7)'; for (let k = 0; k < 40; k++) { const a = k * 0.157; g.lineWidth = 1.5; g.beginPath(); let x = 128 + Math.cos(a) * 110, y = 128 + Math.sin(a) * 110; g.moveTo(x, y); for (let j = 0; j < 5; j++) { x += (128 - x) * 0.13 + Math.sin(k * 7 + j * 3) * 5; y += (128 - y) * 0.13 + Math.cos(k * 5 + j * 4) * 5; g.lineTo(x, y); } g.stroke(); }
       const gr = g.createRadialGradient(128, 128, 6, 128, 128, 46); gr.addColorStop(0, '#ffd040'); gr.addColorStop(0.45, '#ff3a10'); gr.addColorStop(1, '#8a0408'); g.fillStyle = gr; g.beginPath(); g.arc(128, 128, 58, 0, 7); g.fill(); g.strokeStyle = 'rgba(90,0,0,0.6)'; for (let k = 0; k < 40; k++) { g.beginPath(); g.moveTo(128 + Math.cos(k * 0.157) * 18, 128 + Math.sin(k * 0.157) * 18); g.lineTo(128 + Math.cos(k * 0.157) * 44, 128 + Math.sin(k * 0.157) * 44); g.stroke(); } g.fillStyle = '#080204'; g.beginPath(); g.ellipse(128, 128, 9, 25, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(114, 108, 7, 0, 7); g.fill(); return c; })()); irisT.colorSpace = THREE.SRGBColorSpace;
     const em = new THREE.MeshStandardMaterial({ map: irisT, emissiveMap: irisT, emissive: '#ffffff', emissiveIntensity: 0.3, roughness: 0.12, envMapIntensity: 0.5 }); GM.eyeM = em;
-    for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.SphereGeometry(0.165, 32, 24).rotateY(-Math.PI), em); o.position.set(s * 0.285, 0.1, 0.565); H.add(o); GM.eyes.push(o);
+    for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.SphereGeometry(0.15, 32, 24), em); o.position.set(s * 0.285, 0.1, 0.565); H.add(o); GM.eyes.push(o);
       // heavy slanted lids: the villain's angry almond eyes; they lift when he softens
-      const L2 = new THREE.Group(); L2.position.copy(o.position); H.add(L2); L2.rotation.z = s * 0.42; const lm = new THREE.MeshStandardMaterial({ color: '#a98a94', roughness: 0.4, side: THREE.DoubleSide }); const cap = new THREE.SphereGeometry(0.183, 28, 12, 0, PI * 2, 0, PI * 0.5);
+      const L2 = new THREE.Group(); L2.position.copy(o.position); H.add(L2); L2.rotation.z = s * 0.42; const lm = new THREE.MeshStandardMaterial({ color: '#c4b0ae', roughness: 0.4, side: THREE.DoubleSide }); const cap = new THREE.SphereGeometry(0.164, 28, 12, 0, PI * 2, 0, PI * 0.5);
       const u = new THREE.Mesh(cap, lm), d = new THREE.Mesh(cap, lm); d.scale.y = -1; L2.add(u, d); for (const q of [u, d]) { q.castShadow = false; q.frustumCulled = false; } (GM.lids ||= []).push([u, d, L2, s]); } }
 
   // the detailed wall behind Sam in the shelf hall (blender/build_interior.py kit): carved door, panels, bookshelves, sconces
@@ -166,11 +169,12 @@ if (uCr > 0.0) { float e = cE(vLP * 3.2), r = length(vLP - vec3(0.12, 0.35, 0.7)
 
   // things worn or held: def.scarf, def.key (wind-up key in the back), def.hold / def.holdL (a prop from fx.props in a hand)
   const props = {}, ATT = { scarf: ['Torso', [0, 2.06, 0]], key: ['Torso', [0, 1.1, -0.5]] };
+  const qP = new THREE.Quaternion(), qR = new THREE.Quaternion(), yAx = new THREE.Vector3(0, 1, 0);      // things in a hand hang straight down
   function showProps(key, d, lt) {
     const a = actors[key], on = v => typeof v === 'function' ? v(lt) : v, list = [];
     if (d) { for (const k of ['scarf', 'key']) if (on(d[k])) list.push([k, ...ATT[k]]); const h = on(d.hold), hl = on(d.holdL); if (h) list.push([h, 'RightArm', [0, -1.6, 0.05]]); if (hl) list.push([hl, 'LeftArm', [0, -1.6, 0.05]]); }
     const P = props[key] || (props[key] = {}); const want = new Set(list.map(l => l[0] + l[1]));
-    for (const [k, bone, p] of list) { const id = k + bone; if (!P[id]) { P[id] = fx.props[k](); a.bones[bone].add(P[id]); } P[id].position.set(...p); if (P[id].userData.spin) P[id].userData.spin.rotation.z = (d.spin ?? 5) * lt; }
+    for (const [k, bone, p] of list) { const id = k + bone; if (!P[id]) { P[id] = fx.props[k](); a.bones[bone].add(P[id]); } P[id].position.set(...p); if (bone.endsWith('Arm')) { a.bones[bone].getWorldQuaternion(qP); P[id].quaternion.copy(qP.invert()).multiply(qR.setFromAxisAngle(yAx, a.root.rotation.y)); } if (P[id].userData.spin) P[id].userData.spin.rotation.z = (d.spin ?? 5) * lt; }
     for (const [id, o] of Object.entries(P)) o.visible = want.has(id);
     a.pl.value = d ? (on(d.plastic) ?? -1) : -1; a.ed.value = d ? (on(d.edge) ?? 0) : 0;
   }

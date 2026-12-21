@@ -17,6 +17,7 @@ done
 echo "== Textures"
 python3 tools/make_textures.py >/dev/null
 echo "== Models (Blender)"
-for s in build_characters build_street build_palace build_sets build_crystal; do .venv/bin/python blender/$s.py 2>&1 | grep -E "exported|Error:" | grep -v numpy || true; done
+for s in build_characters build_street build_palace build_sets build_crystal build_presents; do .venv/bin/python blender/$s.py 2>&1 | grep -E "exported|Error:" | grep -v numpy || true; done
+python3 blender/sculpt_giftmaker.py 2>&1 | tail -1   # the Gift Maker's head (needs scikit-image)
 ls assets/*.glb
 echo "== Ready"

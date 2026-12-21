@@ -39,7 +39,7 @@ effects), and the finished 1080x1920 60 fps video, with its soundtrack, is rende
 `C.hoodie(b, skin, main="#3a4a6a")` instead of the body boxes, and `C.finish(b, rig, name)` instead of `b.to_object` (it adds fluffy trim).
 Every colour is an argument. Keep whites near `#d0c8b8`: pure white glows under the film lights. Examples: `films/detail-test` at times 60-65.
 Epic-fantasy outfits (`blender/fantasy.py`, same use): ranger, elf, knight, dwarf, dark_lord, sorceress; also `cloak`, `mantle`, `skirt`,
-`mail`, `scales`, `pauldron` to build more. Examples: times 66-71. Main characters only (60k-200k triangles).
+`mail`, `scales`, `pauldron` to build more. Examples: times 66-71. Main characters only (100k-200k triangles).
 Rule: outfits follow the theme of the story; hair is always one of the `anime_*` styles.
 
 ## Fingerprints

@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 echo "== Python env: Blender (bpy), Kokoro TTS, numpy/scipy/opencv"
 uv venv --python 3.11 .venv >/dev/null
-uv pip install --python .venv/bin/python bpy "kokoro-onnx==0.6.1" soundfile >/dev/null
+uv pip install --python .venv/bin/python bpy "kokoro-onnx==0.6.1" soundfile scipy scikit-image >/dev/null
 python3 -c "import numpy, scipy, cv2" 2>/dev/null || pip install --break-system-packages numpy scipy opencv-python-headless >/dev/null
 echo "== Node packages: three, puppeteer-core, fonts, mp4-muxer"
 npm install --silent >/dev/null

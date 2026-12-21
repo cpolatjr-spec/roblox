@@ -35,7 +35,7 @@ Every film keeps these. Do not redesign them without asking the user.
 - One bold caption word at a time, with key words in colour.
 - The narrator's voice (Adam, as in the latest films) and the evil effect on every villain line.
 - Detailed beasts, doors and rooms around simple people: the contrast is part of the look.
-- Anime-type hair for main characters (user likes anime hair).
+- Anime hair for main characters: the six `anime_*` styles of `blender/hair.py` (user approved all six, 2026-12-21: "perfect").
 - **The hidden gold crown** (user picked it, 2026-12-21; a nod to kingwizadd): exactly one in every film, always the same model,
   `hiddenCrown()` from `./crown.js` (shared, copied into every build).
   - Hide it in the set as if it belongs there: on a shelf, a branch, a rock, a sign. Not on a character and not in the first 3 seconds.

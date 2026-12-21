@@ -4,7 +4,7 @@ In a character builder:   hair.add(rig, "messy", L.mat("hair_brown", "#6a3a1c", 
 Test models without a rig: .venv/bin/python blender/hair.py   -> assets/hair_<style>.glb (origin = head centre)
 Styles: messy, curtain, spiky, ponytail, braids, wavy, curly, puffs, and anime_hero, anime_wolf, anime_villain,
 anime_twintails, anime_hime, anime_bob, anime_shadow, anime_storm,
-anime_topknot, anime_buns, anime_ghost (the last five have streaks in a second colour: streak=material). The vertex colours only shade (dark roots, light tips), so
+anime_topknot, anime_buns, anime_ghost, anime_samurai, anime_hanabun (the last seven have streaks in a second colour: streak=material). The vertex colours only shade (dark roots, light tips), so
 recolouring the material works as before. The space is sculpt.py's: x = side, f = forward, z = up, 0 = head centre.
 """
 import math
@@ -638,12 +638,57 @@ def anime_ghost(h):
     h.bangs(((-0.2, -0.88, -0.10, 0.24), (-0.15, -0.62, 0.10, 0.20), (-0.05, -0.40, 0.20, 0.22), (0.0, -0.10, 0.03, 0.17), (0.05, 0.14, 0.22, 0.22), (0.1, 0.36, 0.14, 0.18), (0.2, 0.66, 0.06, 0.22), (0.2, 0.90, -0.14, 0.22)), off=0.08)
 
 
+def anime_samurai(h):
+    """Samurai theme: a high warrior ponytail that streams out behind, swept bangs, long strands framing the face."""
+    line = hairline(0.40, 0.04, -0.34)
+    h.cap(line)
+    pulled(h, math.pi, 0.30, 24, line)
+    p = scalp(math.pi, 0.30, 0.16)
+    for i in range(15):
+        a = 2 * math.pi * i / 15
+        q = 0.16 * math.sqrt((i % 5 + 1) / 5)
+        t = np.linspace(0, 1, 18)
+        ln = h.u(1.35, 1.75)
+        out = np.stack([np.cos(a) * q * (0.5 + 2.3 * t) + 0.10 * np.sin(t * 5 + a), -0.95 * np.sin(np.clip(t * 1.5, 0, 1) * math.pi / 2) * (0.75 + 0.25 * np.sin(a)) - 0.35 * t, 0.36 * np.sin(t * math.pi * 0.9) - ln * t ** 1.7 + np.sin(a) * q], -1)
+        go = lambda P=p + out: h.lock(P, h.u(0.26, 0.36), th=0.18, root=0.4, full=0.35, centre=p + [0, -0.4, -0.4])
+        h.streak(go) if i % 5 == 1 else go()
+    for s in (1, -1):
+        h.over(0.80 * s, 0.30, z_to_s(-0.62), 0.09, 0.07, sw=0.14 * s, lift=0.06, flick=0.10, w=0.24)
+        h.over(1.12 * s, 0.38, z_to_s(-0.30), 0.08, 0.05, sw=0.06 * s, lift=0.04, flick=0.10, w=0.22)
+    h.bangs(((0.15, -0.62, 0.02, 0.26), (0.1, -0.36, 0.16, 0.26), (0.05, -0.12, 0.10, 0.22), (-0.1, 0.20, 0.24, 0.26), (-0.15, 0.48, 0.12, 0.26)), s0=0.20)
+
+
+def anime_hanabun(h):
+    """Samurai theme: round side bun wrapped by a braid, straight princess bangs and long side locks."""
+    line = hairline(0.40, 0.0, -0.36)
+    h.cap(line, off=0.05)
+    pulled(h, 2.35, 0.55, 26, line)
+    c = scalp(2.35, 0.55, 0.26)
+    ax = c / np.linalg.norm(c)
+    a = np.cross(ax, [0, 0, 1.0]); a /= np.linalg.norm(a)
+    b = np.cross(ax, a)
+    for k in range(5):
+        t = np.linspace(0, 1, 50)
+        g = 2 * math.pi * 1.2 * t + k * 2 * math.pi / 5
+        r = 0.36 * np.sqrt(np.clip(1 - (t * 1.02 - 0.15) ** 2, 0, 1)) * (1 - 0.6 * t ** 3)
+        P = c + a * (np.cos(g) * r)[:, None] + b * (np.sin(g) * r)[:, None] + ax * (-0.18 + 0.48 * t)[:, None]
+        go = lambda P=P: h.lock(P, 0.24, th=0.22, n=50, root=0.8, full=0.1, tip=0.35, grooves=3, centre=c)
+        h.streak(go) if k == 0 else go()
+    g = np.linspace(0, 2 * math.pi, 40)
+    h.braid(c - ax * 0.10 + a * np.cos(g)[:, None] * 0.40 + b * np.sin(g)[:, None] * 0.40, 0.20, 7, taper=0.0)
+    for s in (1, -1):
+        h.over(0.95 * s, 0.28, z_to_s(-0.72), 0.08, 0.06, sw=0.05 * s, lift=0.03, flick=0.05, w=0.28)
+        h.over(1.18 * s, 0.34, z_to_s(-0.58), 0.07, 0.05, sw=0.05 * s, lift=0.03, flick=0.06, w=0.24)
+    anime_bangs(h)
+
+
 STYLES = dict(messy=messy, curtain=curtain, spiky=spiky, ponytail=ponytail, braids=braids, wavy=wavy, curly=curly, puffs=puffs, anime_hero=anime_hero, anime_wolf=anime_wolf,
               anime_villain=anime_villain, anime_twintails=anime_twintails, anime_hime=anime_hime, anime_bob=anime_bob,
               anime_shadow=anime_shadow, anime_storm=anime_storm, anime_topknot=anime_topknot,
-              anime_buns=anime_buns, anime_ghost=anime_ghost)
+              anime_buns=anime_buns, anime_ghost=anime_ghost,
+              anime_samurai=anime_samurai, anime_hanabun=anime_hanabun)
 # hair ties: (points, colour name) added as rings by add()
-TIES = {"ponytail": [scalp(math.pi, 0.42, 0.07)], "anime_topknot": [scalp(math.pi, 0.16, 0.11)], "anime_shadow": [], "braids": [np.array([0.66, 0.72, -1.72]), np.array([-0.66, 0.72, -1.72])],
+TIES = {"ponytail": [scalp(math.pi, 0.42, 0.07)], "anime_topknot": [scalp(math.pi, 0.16, 0.11)], "anime_samurai": [scalp(math.pi, 0.30, 0.13)], "anime_shadow": [], "braids": [np.array([0.66, 0.72, -1.72]), np.array([-0.66, 0.72, -1.72])],
         "anime_twintails": [scalp(1.95, 0.52, 0.10), scalp(-1.95, 0.52, 0.10)],
         "puffs": [scalp(1.7, 0.60, 0.06), scalp(-1.7, 0.60, 0.06)]}
 
@@ -663,7 +708,7 @@ def add(rig, style, mt, cz=4.62, tie=None, scale=1.0, seed=3, streak=None):
             for k in range(3):
                 g = np.linspace(0, 2 * math.pi, 26)
                 flat = style != "ponytail"
-                r = {"puffs": 0.2, "anime_twintails": 0.17, "anime_topknot": 0.15}.get(style, 0.115)
+                r = {"puffs": 0.2, "anime_twintails": 0.17, "anime_topknot": 0.15, "anime_samurai": 0.18}.get(style, 0.115)
                 ax = np.array(p) * [1, 1, 0] if style != "braids" else np.array([0, 0, 1.0])
                 ax = ax + ([0, 0, 0.5] if style != "braids" else [0, 0, 0])
                 ax = ax / np.linalg.norm(ax)

@@ -264,8 +264,8 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
   mesh(wcyl(9, 12, TOWER[2], 24), MAT.stoneDk, GT, 0, TOWER[2] / 2, 0);
   for (let k = 0; k < 6; k++) mesh(new THREE.CylinderGeometry(12.6 - k * 0.5, 12.6 - k * 0.5, 1, 24), MAT.stone, GT, 0, 20 + k * 26, 0);
   mesh(new THREE.CylinderGeometry(14, 12, 2, 24), MAT.stone, GT, 0, TOWER[2] - 8, 0);                            // the top balcony
-  for (let k = 0; k < 24; k++) { const a = k / 24 * PI * 2; mesh(new THREE.CylinderGeometry(0.2, 0.2, 2.6, 5), MAT.iron, GT, Math.cos(a) * 13.4, TOWER[2] - 5.8, Math.sin(a) * 13.4); }
-  mesh(new THREE.TorusGeometry(13.4, 0.18, 6, 48).rotateX(PI / 2), MAT.iron, GT, 0, TOWER[2] - 4.5, 0);
+  for (let k = 0; k < 24; k++) { const a = k / 24 * PI * 2; mesh(new THREE.CylinderGeometry(0.2, 0.2, 1.3, 5), MAT.iron, GT, Math.cos(a) * 13.6, TOWER[2] - 6.35, Math.sin(a) * 13.6); }
+  mesh(new THREE.TorusGeometry(13.6, 0.18, 6, 48).rotateX(PI / 2), MAT.iron, GT, 0, TOWER[2] - 5.7, 0);
   mesh(new THREE.ConeGeometry(12, 40, 24), MAT.roofG, GT, 0, TOWER[2] + 20, 0); mesh(new THREE.ConeGeometry(1, 8, 6), MAT.gold, GT, 0, TOWER[2] + 43, 0);
   const gWinM = glowM('#ff3a30', 2.4); const gWin = mesh(new THREE.PlaneGeometry(4, 7), gWinM, GT, 0, TOWER[2] - 3.5, 9.06, false);
   mesh(new THREE.CircleGeometry(2, 12, 0, PI), gWinM, GT, 0, TOWER[2], 9.06, false);

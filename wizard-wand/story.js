@@ -238,7 +238,7 @@ shot(B('stairs'), { set: 'city', cam: cam(L(15) - B('stairs'), [[CX + 70, 30, 60
 const GT = [TOWER[0], TOWER[2] - 7, TOWER[1] + 11];
 shot(L(15), { set: 'city', cam: cam(B('lives') - L(15), [[TOWER[0] + 30, 40, TOWER[1] + 90], [TOWER[0], 70, TOWER[1]]], [[TOWER[0] + 25, 90, TOWER[1] + 75], [TOWER[0], 175, TOWER[1]]], 50, 54), aperture: 0, bloom: 0.8 });
 shot(B('lives'), { set: 'city', cam: cam(B('powerful') - B('lives'), [[GT[0] + 6, GT[1] + 2, GT[2] + 26], [GT[0], GT[1] + 5, GT[2]]], [[GT[0] + 4, GT[1] + 3, GT[2] + 18], [GT[0], GT[1] + 6, GT[2]]], 42, 40), aperture: 0, bloom: 0.9,
-  actors: { grim: grim([GT[0], TOWER[2] - 7, GT[2]], 0, { faces: [[0, 'smug']], keys: K({ RightArm: [-0.4, 0, 0.1], LeftArm: [-0.3, 0, 0.1], Head: [0.25, 0, 0] }) }) } });
+  actors: { grim: grim([GT[0], TOWER[2] - 7, GT[2]], 0, { faces: [[0, 'smug']], keys: K({ RightArm: [-0.4, 0, 0.1], LeftArm: [-0.3, 0, 0.1], Head: [0.25, 0, 0] }), propRot: [1.3, 0, 0] }) } });
 shot(B('powerful'), { set: 'city', cam: orb(L(16) - B('powerful'), [GT[0], GT[1] + 7.2, GT[2]], -0.3, 0.2, -0.15, -0.05, 6.5, 5.2, 38, 34), aperture: 0.0014, focus: 'grim', bloom: 0.9,
   actors: { grim: grim([GT[0], TOWER[2] - 7, GT[2]], 0, { faces: [[0, 'evil']], keys: K({ RightArm: [-1.7, 0, -0.1], Head: [0.1, 0, 0] }) }) },
   S: (S, t, lt) => { S.arcs = [0, 1, 2].map(i => ({ from: add3(GT, [-1.9, 8.2, 2.2]), to: add3(GT, [-1.9 + Math.cos(i * 2 + lt * 3) * 1.6, 8.2 + Math.sin(i * 2 + lt * 3) * 1.6, 2.6]), seed: i, jag: 1 })); } });

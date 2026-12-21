@@ -90,7 +90,7 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
   }
   function rockIsland(parent, x, y, z, rad, depth, seed, { top = MAT.grass, crystals = 4, ci = 0, grassTop = true } = {}) {
     const r = rnd(seed), G = new THREE.Group(); G.position.set(x, y, z); parent.add(G);
-    const g = new THREE.ConeGeometry(rad, depth, 18, 6, false); g.rotateX(PI); g.translate(0, -depth / 2, 0);
+    const g = new THREE.ConeGeometry(rad * 0.99, depth, 18, 6, true); g.rotateX(PI); g.translate(0, -depth / 2 - 1.0, 0);
     const p = g.attributes.position;
     for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i); const n = noise2(px * 0.08 + seed, pz * 0.08 + py * 0.05) - 0.5; const k = py > -0.5 ? 0 : 1; p.setXYZ(i, px * (1 + n * 0.35 * k), py * (1 + n * 0.25), pz * (1 + n * 0.35 * k)); }
     g.computeVertexNormals(); mesh(g, MAT.stoneP, G);
@@ -114,7 +114,7 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
     for (let k = 0; k < 10; k++) { const a = k / 10 * PI * 2; mesh(wbox(1.2, 1.4, 1.2), MAT.stoneDk, T, Math.cos(a) * rad * 1.15, h + 1.9, Math.sin(a) * rad * 1.15); }
     const rh = rad * 2.6; mesh(new THREE.ConeGeometry(rad * 1.35, rh, 20), roof, T, 0, h + 1.2 + rh / 2, 0);
     mesh(new THREE.ConeGeometry(rad * 0.1, rad * 0.9, 6), MAT.gold, T, 0, h + 1.2 + rh + rad * 0.4, 0);
-    for (let k = 0; k < win; k++) { const a = r() * PI * 2, wy = h * (0.25 + 0.65 * r()); const wm = mesh(new THREE.PlaneGeometry(rad * 0.32, rad * 0.55), r() > 0.25 ? MAT.winWarm : MAT.winBlue, T, Math.cos(a) * (rad + 0.08), wy, Math.sin(a) * (rad + 0.08), false); wm.lookAt(T.position.x + Math.cos(a) * rad * 10, y + wy, T.position.z + Math.sin(a) * rad * 10); }
+    for (let k = 0; k < win; k++) { const a = r() * PI * 2, wy = h * (0.25 + 0.65 * r()); const wm = mesh(new THREE.PlaneGeometry(rad * 0.32, rad * 0.55), r() > 0.25 ? MAT.winWarm : MAT.winBlue, T, Math.cos(a) * (rad * (1.08 - 0.08 * wy / h) + 0.15), wy, Math.sin(a) * (rad * (1.08 - 0.08 * wy / h) + 0.15), false); wm.lookAt(T.position.x + Math.cos(a) * rad * 10, y + wy, T.position.z + Math.sin(a) * rad * 10); }
     if (balcony) { const by = h * 0.7; mesh(new THREE.CylinderGeometry(rad * 1.35, rad * 1.2, 0.6, 20, 1, false, 0, PI), MAT.stoneDk, T, 0, by, 0); }
     if (flag) { const pole = mesh(new THREE.CylinderGeometry(0.08, 0.08, rad * 1.5, 5), MAT.iron, T, 0, h + 1.2 + rh + rad * 0.9, 0);
       const fl = mesh(new THREE.PlaneGeometry(rad * 0.9, rad * 0.45, 8, 1).translate(rad * 0.45, 0, 0), new THREE.MeshStandardMaterial({ color: ['#c83a3a', '#3a5ac8', '#d8a83c', '#7a3ac8'][Math.floor(r() * 4)], side: THREE.DoubleSide, roughness: 0.8 }), T, 0, h + 1.2 + rh + rad * 1.4, 0, false);
@@ -256,8 +256,8 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
     if (Math.abs(a - PI * 1.5) < 0.5) continue;
     const H = new THREE.Group(); H.position.set(x, 0, z); H.rotation.y = -a + PI / 2; CT.add(H);
     mesh(wbox(8, 9, 7), R() > 0.5 ? MAT.plaster : MAT.plasterB, H, 0, 4.5, 0); const rf = mesh(new THREE.ConeGeometry(6.4, 6, 4), roofs[k % 4], H, 0, 12, 0); rf.rotation.y = PI / 4; rf.scale.set(1, 1, 0.85);
-    for (const s of [-1, 1]) mesh(new THREE.PlaneGeometry(1.4, 2), MAT.winWarm, H, s * 2, 5.5, 3.52, false);
-    mesh(new THREE.PlaneGeometry(2, 3.4), MAT.woodDk, H, 0, 1.7, 3.52, false); }
+    for (const s of [-1, 1]) mesh(new THREE.PlaneGeometry(1.4, 2), MAT.winWarm, H, s * 2, 5.5, 3.6, false);
+    mesh(new THREE.PlaneGeometry(2, 3.4), MAT.woodDk, H, 0, 1.7, 3.6, false); }
   // Grimvale's tower: the tallest, dark with a red-lit window and a balcony at the top
   const GT = new THREE.Group(); GT.position.set(TOWER[0], 0, TOWER[1]); CT.add(GT);
   rockIsland(CT, TOWER[0], 0, TOWER[1], 26, 60, 9, { crystals: 5, ci: 2 });
@@ -290,6 +290,24 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
   for (let k = 0; k < 6; k++) { const o = flight(CT, 14, 4, [0, 1, 1.4], k % 2 ? MAT.stone : MAT.woodP); o.userData = { p: [CX + (k - 2.5) * 22, 10 + (k % 3) * 14, CZ - 30 + (k % 2) * 50], ph: k * 1.7 }; cityStairs.push(o); }
   // broom riders (simple figures) and owls with letters
   const robeCols = ['#5a2a8a', '#2a4a9a', '#8a2a3a', '#2a7a6a', '#a06a1a', '#3a3a5a'];
+  // blocky Roblox-style crowd (R6 proportions like the cast): instanced robe (torso + arms), legs, skin (head with a face + hands), hair
+  const faceT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#1a1414'; for (const ex of [88, 168]) { g.beginPath(); g.ellipse(ex, 112, 13, 19, 0, 0, PI * 2); g.fill(); }
+    g.fillStyle = '#ffffff'; for (const ex of [92, 172]) { g.beginPath(); g.arc(ex, 104, 5, 0, PI * 2); g.fill(); }
+    g.strokeStyle = '#1a1414'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.arc(128, 150, 34, 0.2 * PI, 0.8 * PI); g.stroke(); });
+  const boxUV = (geo, front) => { const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) { const face = Math.floor(i / 4); if (face === 4 && front) continue; uv.setXY(i, 0.02, 0.98); } return geo; };
+  const cB = (w, hh, d, x, y, z, front = false) => boxUV(new THREE.BoxGeometry(w, hh, d), front).translate(x, y, z);
+  const robeGeo = mergeGeometries([cB(1.9, 2.0, 1.0, 0, 3.0, 0), cB(0.85, 1.7, 0.9, -1.4, 3.15, 0), cB(0.85, 1.7, 0.9, 1.4, 3.15, 0), cB(2.0, 0.5, 1.05, 0, 2.15, 0)]);
+  const legGeo = mergeGeometries([cB(0.9, 2.0, 0.92, -0.48, 1.0, 0), cB(0.9, 2.0, 0.92, 0.48, 1.0, 0)]);
+  const skinGeo = mergeGeometries([cB(1.25, 1.2, 1.15, 0, 4.62, 0, true), cB(0.8, 0.45, 0.85, -1.4, 2.08, 0), cB(0.8, 0.45, 0.85, 1.4, 2.08, 0)]);
+  const hairGeo = mergeGeometries([cB(1.38, 0.42, 1.28, 0, 5.3, -0.02), cB(1.38, 0.8, 0.3, 0, 4.95, -0.52)]);
+  const skinCols = ['#f0c8a0', '#c89070', '#8a5a3a', '#e0b090', '#f8d8b8'], hairCols = ['#2a1a10', '#5a3418', '#c88a3a', '#1a1a1a', '#8a2a1a', '#e0c070'], legCols = ['#2a2a3a', '#3a2a1a', '#1a2a4a', '#4a4a4a'];
+  function blockCrowd(parent, N, seed) {
+    const r = rnd(seed), ms = [[robeGeo, robeCols, 0.8, null], [legGeo, legCols, 0.85, null], [skinGeo, skinCols, 0.6, faceT], [hairGeo, hairCols, 0.7, null]].map(([g, cols, ro, map]) => {
+      const m = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ roughness: ro, map }), N); m.frustumCulled = false; parent.add(m);
+      for (let k = 0; k < N; k++) m.setColorAt(k, new THREE.Color(cols[Math.floor(r() * cols.length)])); return m; });
+    return { meshes: ms, set(k, mtx) { for (const m of ms) m.setMatrixAt(k, mtx); }, done() { for (const m of ms) m.instanceMatrix.needsUpdate = true; }, set visible(v) { for (const m of ms) m.visible = v; } };
+  }
   function broomRider(parent, col, seed) {
     const r = rnd(seed), B = new THREE.Group(); parent.add(B);
     mesh(new THREE.CylinderGeometry(0.12, 0.12, 6, 6).rotateX(PI / 2), MAT.wood, B, 0, 0, 0);
@@ -314,11 +332,10 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
   // the street crowd for the ending (instanced simple figures, coloured robes)
   const NCR = 260, crowdG = mergeGeometries([new THREE.BoxGeometry(1.6, 2.2, 1).translate(0, 2.2, 0), new THREE.BoxGeometry(1.5, 1.4, 1).translate(0, 0.7, 0)]);
   const crowdHG = new THREE.SphereGeometry(0.62, 10, 8).translate(0, 3.9, 0);
-  const crowdB = new THREE.InstancedMesh(crowdG, new THREE.MeshStandardMaterial({ roughness: 0.8 }), NCR), crowdH = new THREE.InstancedMesh(crowdHG, new THREE.MeshStandardMaterial({ roughness: 0.6 }), NCR);
+  const crowdX = blockCrowd(CT, NCR, 81);
   const cdat = [];
   { const r = rnd(81); let n = 0; while (n < NCR) { const a = r() * PI * 2, d = 10 + r() * 46; const x = Math.cos(a) * d, z = Math.sin(a) * d + 18; if (Math.hypot(x, z + 12) < 17 || (Math.abs(x) < 6 && z > -12 && z < 40) || Math.hypot(x, z - 10) < 9) continue;
-    cdat.push({ x: CX + x, z: CZ + z, ph: r() * 6, ry: Math.atan2(-x, -z + 10) }); crowdB.setColorAt(n, new THREE.Color(robeCols[n % 6])); crowdH.setColorAt(n, new THREE.Color(['#f0c8a0', '#c89070', '#8a5a3a', '#e0b090'][n % 4])); n++; } }
-  CT.add(crowdB, crowdH); crowdB.frustumCulled = crowdH.frustumCulled = false;
+    cdat.push({ x: CX + x, z: CZ + z, ph: r() * 6, ry: Math.atan2(-x, -z + 10) }); n++; } }
   const confettiN = 600, confP = new Float32Array(confettiN * 3), confC = new Float32Array(confettiN * 3);
   for (let k = 0; k < confettiN; k++) { const c = new THREE.Color(['#ff5a5a', '#ffd040', '#50d0ff', '#6aff7a', '#ff70d0', '#c070ff'][k % 6]); confC.set([c.r, c.g, c.b], k * 3); }
   const confG = new THREE.BufferGeometry(); confG.setAttribute('position', new THREE.BufferAttribute(confP, 3)); confG.setAttribute('color', new THREE.BufferAttribute(confC, 3));
@@ -338,7 +355,7 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
     for (let k = 0; k < 24; k++) { const a = k / 24 * PI * 2; g.beginPath(); g.moveTo(c + Math.cos(a) * 60, c + Math.sin(a) * 60); g.lineTo(c + Math.cos(a) * 512, c + Math.sin(a) * 512); g.stroke(); }
     g.strokeStyle = '#d8a83c'; g.lineWidth = 14; g.beginPath(); g.arc(c, c, 470, 0, 7); g.stroke(); g.beginPath(); g.moveTo(c, 120); g.lineTo(c, w - 120); g.stroke();
     g.fillStyle = '#d8a83c'; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -PI / 2 + k * PI / 5, rr = k % 2 ? 26 : 60; g.lineTo(c + Math.cos(a) * rr, c + Math.sin(a) * rr); } g.fill(); });
-  const arenaFloor = mesh(new THREE.CircleGeometry(AR_, 64), new THREE.MeshStandardMaterial({ map: arenaT, roughness: 0.85 }), AR, AX, 0.05, AZ, false); arenaFloor.rotation.x = -PI / 2; arenaFloor.receiveShadow = true;
+  const arenaFloor = mesh(new THREE.CircleGeometry(AR_, 64), new THREE.MeshStandardMaterial({ map: arenaT, roughness: 0.85 }), AR, AX, 0.12, AZ, false); arenaFloor.rotation.x = -PI / 2; arenaFloor.receiveShadow = true;
   mesh(new THREE.TorusGeometry(AR_ + 0.5, 0.6, 8, 64).rotateX(PI / 2), MAT.stone, AR, AX, 0.6, AZ);
   // stands: tiers of stone benches in a ring, with an opening on each side (for the duelists)
   const tierG = []; for (let k = 0; k < 6; k++) { const r0 = AR_ + 4 + k * 3; tierG.push(new THREE.CylinderGeometry(r0 + 3, r0 + 3, 1.6 + k * 1.6, 48, 1, true, 0.25, PI - 0.5).translate(0, (1.6 + k * 1.6) / 2, 0)); tierG.push(new THREE.CylinderGeometry(r0 + 3, r0 + 3, 1.6 + k * 1.6, 48, 1, true, PI + 0.25, PI - 0.5).translate(0, (1.6 + k * 1.6) / 2, 0)); }
@@ -346,12 +363,11 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
   const stands = mesh(mergeGeometries(tierG.map(g => g.toNonIndexed())), new THREE.MeshStandardMaterial({ map: TEX.rock?.map, color: '#8a8478', roughness: 0.9, side: THREE.DoubleSide }), AR, AX, 0, AZ);
   stands.material.map = MAT.stone.map; stands.material.normalMap = MAT.stone.normalMap;
   // the crowd in the stands (instanced figures), Grimvale's box with a canopy
-  const NS = 420, sB = new THREE.InstancedMesh(crowdG, new THREE.MeshStandardMaterial({ roughness: 0.8 }), NS), sH = new THREE.InstancedMesh(crowdHG, new THREE.MeshStandardMaterial({ roughness: 0.6 }), NS);
+  const NS = 420, standX = blockCrowd(AR, NS, 91);
   const sdat = [];
   { const r = rnd(91); let n = 0; while (n < NS) { const k = Math.floor(r() * 6), a0 = r() > 0.5 ? 0.3 : PI + 0.3, a = a0 + r() * (PI - 0.6); const rr = AR_ + 5.5 + k * 3;
     sdat.push({ x: AX + Math.cos(a) * rr, y: 1.6 + k * 1.6, z: AZ + Math.sin(a) * rr, ph: r() * 6, ry: Math.atan2(-Math.cos(a), -Math.sin(a)) });
-    sB.setColorAt(n, new THREE.Color(robeCols[Math.floor(r() * 6)])); sH.setColorAt(n, new THREE.Color(['#f0c8a0', '#c89070', '#8a5a3a', '#e0b090'][n % 4])); n++; } }
-  AR.add(sB, sH); sB.frustumCulled = sH.frustumCulled = false;
+    n++; } }
   const boxA = PI / 2, gbox = new THREE.Group(); gbox.position.set(AX + Math.cos(boxA) * (AR_ + 20), 10, AZ + Math.sin(boxA) * (AR_ + 20)); gbox.rotation.y = PI; AR.add(gbox);
   mesh(wbox(14, 10, 8), MAT.stoneDk, gbox, 0, -5, 0); mesh(wbox(14, 0.6, 8), MAT.carpet, gbox, 0, 0.3, 0); mesh(wbox(15, 0.6, 9), new THREE.MeshStandardMaterial({ color: '#5a1a7a', roughness: 0.8, side: THREE.DoubleSide }), gbox, 0, 9, 0);
   for (const s of [-1, 1]) for (const z of [-1, 1]) mesh(new THREE.CylinderGeometry(0.3, 0.3, 9, 8), MAT.gold, gbox, s * 6.6, 4.5, z * 3.6);
@@ -448,6 +464,7 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
   }
 
   function update(t, S, camera) {
+    const cpos = camera ? camera.position : null; const camNear = (x, y, z, a0, a1) => { if (!cpos) return 1; const d = Math.hypot(x - cpos.x, y - cpos.y, z - cpos.z); return Math.min(1, Math.max(0.001, (d - a0) / (a1 - a0))); };
     for (const [k, g] of Object.entries(SETS)) g.visible = S.set === k;
     const outside = S.set === 'city' || S.set === 'arena';
     sky.visible = outside; sky.position.copy(camera.position); skyU.time.value = t; skyU.mode.value = S.morning ?? 0;
@@ -457,9 +474,9 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
     if (S.set === 'hall') {
       // the wands swirl; the circle glows when a wand is chosen
       for (let k = 0; k < NW; k++) { const d = wData[k], a = d.a + t * d.sp; const x = Math.cos(a) * d.rr, z = d.z + Math.sin(a) * d.rr * 0.5, y = d.y + Math.sin(t * 0.8 + d.ph) * 0.8;
-        dm.position.set(x, y, z); dm.rotation.set(Math.sin(t * 0.5 + d.ph) * 0.4, a + d.spin, Math.sin(t * 0.7 + d.spin) * 0.3); dm.scale.setScalar(1); dm.updateMatrix(); wandsI.setMatrixAt(k, dm.matrix); wGlowP.set([x, y, z], k * 3); }
+        dm.position.set(x, y, z); dm.rotation.set(Math.sin(t * 0.5 + d.ph) * 0.4, a + d.spin, Math.sin(t * 0.7 + d.spin) * 0.3); dm.scale.setScalar(camNear(x, y, z, 3, 7)); dm.updateMatrix(); wandsI.setMatrixAt(k, dm.matrix); wGlowP.set([x, y, z], k * 3); }
       wandsI.instanceMatrix.needsUpdate = true; wGlowG.attributes.position.needsUpdate = true; wGlow.material.opacity = 0.9;
-      for (let k = 0; k < NC; k++) { const c = cData[k]; const y = c[1] + Math.sin(t * 0.9 + c[3]) * 0.4; dm.position.set(c[0], y, c[2]); dm.rotation.set(0, 0, 0); dm.updateMatrix(); candles.setMatrixAt(k, dm.matrix); flameP.set([c[0], y + 1.1 + Math.sin(t * 13 + c[3]) * 0.03, c[2]], k * 3); }
+      for (let k = 0; k < NC; k++) { const c = cData[k]; const y = c[1] + Math.sin(t * 0.9 + c[3]) * 0.4; dm.position.set(c[0], y, c[2]); dm.rotation.set(0, 0, 0); dm.scale.setScalar(camNear(c[0], y, c[2], 5, 12)); dm.updateMatrix(); candles.setMatrixAt(k, dm.matrix); dm.scale.setScalar(1); flameP.set([c[0], y + 1.1 + Math.sin(t * 13 + c[3]) * 0.03, c[2]], k * 3); }
       candles.instanceMatrix.needsUpdate = true; flameG.attributes.position.needsUpdate = true;
       for (const L of candleL) L.intensity = 120 * (S.hallLights ?? 1);
       for (const b of braziers) { const f = 0.85 + Math.sin(t * 11 + b.L.position.x) * 0.08 + Math.sin(t * 23) * 0.05; b.L.intensity = 260 * f; b.sp.scale.setScalar(8 * f); }
@@ -479,9 +496,9 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
       for (const I of isles) I.I.position.y = I.y + Math.sin(t * 0.4 + I.ph) * 1.5;
       cryL.intensity = 900 * (1 - 0.5 * (S.morning ?? 0));
       gWinM.emissiveIntensity = 2.4 * (1 + Math.sin(t * 3) * 0.2); gWinL.intensity = S.grimWin ?? 50; bars.visible = !!S.bars;
-      const crowdOn = !!S.streetCrowd; crowdB.visible = crowdH.visible = crowdOn;
-      if (crowdOn) { for (let k = 0; k < NCR; k++) { const d = cdat[k], j = Math.max(0, Math.sin(t * 8 + d.ph)) * (S.cheer ?? 0) * 0.8; dm.position.set(d.x, j, d.z); dm.rotation.set(0, d.ry, 0); dm.updateMatrix(); crowdB.setMatrixAt(k, dm.matrix); crowdH.setMatrixAt(k, dm.matrix); }
-        crowdB.instanceMatrix.needsUpdate = crowdH.instanceMatrix.needsUpdate = true; }
+      const crowdOn = !!S.streetCrowd; crowdX.visible = crowdOn;
+      if (crowdOn) { for (let k = 0; k < NCR; k++) { const d = cdat[k], j = Math.max(0, Math.sin(t * 8 + d.ph)) * (S.cheer ?? 0) * 0.8; dm.position.set(d.x, j, d.z); dm.rotation.set(0, d.ry, 0); dm.updateMatrix(); crowdX.set(k, dm.matrix); }
+        crowdX.done(); }
       confetti.visible = (S.confetti ?? 0) > 0;
       if (confetti.visible) { const k0 = S.confetti; for (let k = 0; k < confettiN; k++) { const ph = k * 0.618, x = ((ph * 97) % 1 - 0.5) * 70, z = ((ph * 61) % 1 - 0.5) * 70 + 15; const fall = (k0 * (2 + (k % 5) * 0.4) + (k % 37)) % 40;
         confP.set([CX + x + Math.sin(t * 2 + k) * 1.5, 40 - fall, CZ + z + Math.cos(t * 1.7 + k) * 1.5], k * 3); } confG.attributes.position.needsUpdate = true; }
@@ -489,8 +506,8 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
     }
     if (S.set === 'arena') {
       waveCloth(aBanners, t, 0.4);
-      for (let k = 0; k < NS; k++) { const d = sdat[k], j = Math.max(0, Math.sin(t * 9 + d.ph)) * (S.cheer ?? 0) * 0.7; dm.position.set(d.x, d.y + j, d.z); dm.rotation.set(0, d.ry, 0); dm.updateMatrix(); sB.setMatrixAt(k, dm.matrix); sH.setMatrixAt(k, dm.matrix); }
-      sB.instanceMatrix.needsUpdate = sH.instanceMatrix.needsUpdate = true;
+      for (let k = 0; k < NS; k++) { const d = sdat[k], j = Math.max(0, Math.sin(t * 9 + d.ph)) * (S.cheer ?? 0) * 0.7; dm.position.set(d.x, d.y + j, d.z); dm.rotation.set(0, d.ry, 0); dm.updateMatrix(); standX.set(k, dm.matrix); }
+      standX.done();
       for (const sp of aFires) sp.scale.setScalar(6 * (0.9 + Math.sin(t * 12 + sp.position.x) * 0.1));
       for (const c of arenaClouds) { const d = c.userData, a = d.a + t * d.sp; c.position.set(d.cx + Math.cos(a) * d.d, d.y, d.cz + Math.sin(a) * d.d); c.material.color.set('#ffffff'); c.material.opacity = 0.85; }
     }

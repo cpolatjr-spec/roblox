@@ -593,7 +593,7 @@ const plazaCrowd = (t, lt) => Array.from({ length: 20 }, (_, i) => { const a = -
 shot(L(59), { set: 'city', cam: cam(B('kid') - L(59), [[CX + 4, 1.5, 6], [CX, 9, -4]], [[CX + 5, 1.8, 7.5], [CX, 11, -4]], 50, 54), aperture: 0, bloom: 1.1,
   actors: { hero: hero(HP, 0, { prop: 'staff', faces: [[0, 'proud']], keys: K({ RightArm: [-2.7, 0, 0.1], Head: [-0.2, 0, 0] }) }) }, extras: plazaCrowd,
   S: (S, t, lt) => { S.streetCrowd = true; S.cheer = 1; S.confetti = lt + 6; S.staffGlow = 1.8; S.dragon = { p: [CX, 0, -22], ry: 0, scale: 4.2, neck: 0.8, eyes: 1, glow: 1, wing: 0.6, jaw: 0.2 }; S.bursts = [{ p: [CX - 0.6, 12, -4.3], k: (lt * 0.7) % 1, n: 200, col: '#ffd060', spread: 6, up: 2 }]; } });
-shot(B('kid'), { set: 'city', cam: orb(L(60) - B('kid'), [CX, 5, -4], 0.5, -0.4, 0.12, 0.08, 14, 12, 50, 48), aperture: 0, bloom: 1.0,
+shot(B('kid'), { set: 'city', cam: orb(L(60) - B('kid'), [CX, 5, -4], 0.5, -0.4, 0.42, 0.36, 22, 19, 50, 48), aperture: 0, bloom: 1.0,
   actors: { hero: hero(HP, 0, { prop: 'staff', faces: [[0, 'cheer']], keys: K({ RightArm: [-2.7, 0, 0.1] }) }), pip: { pos: [CX + 3, 0, -5], rotY: 0.2, faces: [[0, 'cheer']], prop: 'silverWand', keys: K(ARMS_UP), extra: jumping(6) }, draven: { pos: [CX - 3, 0, -5], rotY: -0.2, faces: [[0, 'happy']], prop: 'blackWand', keys: K({ RightArm: [-0.2, 0, -2.5] }) } }, extras: plazaCrowd,
   S: (S, t, lt) => { S.streetCrowd = true; S.cheer = 1; S.confetti = lt + 8; S.staffGlow = 1.6; S.dragon = { p: [CX, 0, -22], ry: 0, scale: 4.2, neck: 0.8, eyes: 1, glow: 1, wing: 0.7, jaw: 0.3 }; } });
 

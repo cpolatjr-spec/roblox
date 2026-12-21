@@ -307,25 +307,26 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     if (shot.lookAt) { actors[shot.lookAt].bones.Head.getWorldPosition(tmp2); const k = shot.lookK ?? 1; cam.look = cam.look.map((x, i) => lerp(x, tmp2.getComponent(i), k)); }
     tmp.set(...cam.pos); look.set(...cam.look);
     // keep the lens out of heads and bodies: push the camera back along its view line
-    if (shot.minD !== 0) for (let it = 0; it < 30; it++) { let worst = 0;
+    if (shot.minD !== 0) for (let it = 0; it < 60; it++) { let worst = 0;
       for (const [key, a] of Object.entries(actors)) { if (!defs[key] || !a.root.visible) continue; const sc = a.root.scale.x;
         for (const [bn, r] of [['Head', 3.4], ['Torso', 2.6]]) { const b = a.bones[bn]; if (!b) continue; b.getWorldPosition(tmp2); const need = r * sc * (shot.minD ?? 1) - tmp.distanceTo(tmp2); if (need > worst) worst = need; }
         // a face near the middle of the frame always shows the whole head and some shoulders (no hair cut off)
         a.bones.Head.getWorldPosition(tmp2); tmp2.y += 0.6 * sc; const dh = tmp.distanceTo(tmp2); const vA = tmp2.clone().sub(tmp).normalize(), vL = look.clone().sub(tmp).normalize();
-        if (vA.dot(vL) > Math.cos(cam.fov * PI / 180 * 0.45)) { const need = (shot.frameH ?? 5.2) * sc / (2 * Math.tan(cam.fov * PI / 360)) - dh; if (need > worst) worst = need; } }
+        const c0 = Math.cos(cam.fov * PI / 180 * 0.55), c1 = Math.cos(cam.fov * PI / 180 * 0.3), w = Math.min(1, Math.max(0, (vA.dot(vL) - c0) / (c1 - c0)));
+        if (w > 0) { const need = w * ((shot.frameH ?? 5.2) * sc / (2 * Math.tan(cam.fov * PI / 360)) - dh); if (need > worst) worst = need; } }
       if (S.dragon && fx.dragon && fx.dragon.D.visible) { const sc = (S.dragon.scale || 4.2) / 4.2;
         for (const [o, r] of [[fx.dragon.head, 8], [fx.dragon.root, 15]]) { o.getWorldPosition(tmp2); if (o === fx.dragon.root) tmp2.y += 8 * sc; const need = r * sc * (shot.minD ?? 1) - tmp.distanceTo(tmp2); if (need > worst) worst = need; } }
-      if (worst <= 0.01) break; tmp2.copy(tmp).sub(look); if (tmp2.lengthSq() < 1e-6) tmp2.set(0, 0, 1); tmp.addScaledVector(tmp2.normalize(), Math.min(0.5, worst + 0.05)); }
+      if (worst <= 0.01) break; tmp2.copy(tmp).sub(look); if (tmp2.lengthSq() < 1e-6) tmp2.set(0, 0, 1); tmp.addScaledVector(tmp2.normalize(), Math.min(1.0, worst + 0.02)); }
     const shk = (S.shake || 0) * (shot.shakeCam ?? 0.35);
     if (shk > 0) { tmp.x += Math.sin(t * 61) * shk; tmp.y += Math.cos(t * 53) * shk * 0.7; look.x += Math.sin(t * 47) * shk * 0.6; }
     // crowd extras never block the lens: hide any extra right next to the camera or standing in the line of sight
     { const dir = look.clone().sub(tmp), dl = dir.length(); dir.normalize();
       for (const [key, a] of Object.entries(actors)) { if (!key.startsWith('x') || !a.root.visible) continue; a.bones.Torso.getWorldPosition(tmp2); tmp2.y += 1;
         const rel = tmp2.clone().sub(tmp), along = rel.dot(dir), lat = rel.addScaledVector(dir, -along).length();
-        if (tmp.distanceTo(tmp2) < 5 || (along > 0 && along < dl - 1.5 && lat < 1.8)) a.root.visible = false; } }
+        if (tmp.distanceTo(tmp2) < 5 || (along > 0 && along < Math.min(dl - 1.5, 9) && lat < 1.8)) a.root.visible = false; } }
     camera.position.copy(tmp); camera.up.set(0, 1, 0); camera.lookAt(look);
     if (shot.roll) camera.rotateZ(typeof shot.roll === 'number' ? shot.roll : lerp(shot.roll[0], shot.roll[1], ease.io(ramp(lt, 0, shot.to - shot.from))));
-    camera.fov = cam.fov; camera.near = shot.near ?? Math.min(0.5, Math.max(0.05, tmp.distanceTo(look) * 0.03)); camera.far = shot.far ?? 4000;
+    camera.fov = cam.fov; camera.near = shot.near ?? Math.min(2.5, Math.max(0.05, tmp.distanceTo(look) * 0.03)); camera.far = shot.far ?? 4000;
     { const co = typeof window !== 'undefined' && window.__camOverride; if (co) { camera.position.set(...co.pos); camera.lookAt(...co.look); camera.fov = co.fov || camera.fov; } }
     camera.updateProjectionMatrix();
     world.update(t, S, camera);

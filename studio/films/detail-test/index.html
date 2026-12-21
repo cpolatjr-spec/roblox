@@ -8,5 +8,5 @@
 import { createTest } from './scene.js';
 const [w, h] = window.__renderSize || [540, 960];
 window.app = await createTest(document.getElementById('gl'), document.getElementById('out'), w, h);
-window.app.frame(+(new URLSearchParams(location.search).get('t') || 0)); window.app.ready = true;
+window.app.ready = true;
 </script></body></html>

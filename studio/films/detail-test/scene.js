@@ -71,9 +71,24 @@ export async function createTest(gl, out, W, H) {
     return { S, cams: [{ p: [1.0, 5.4, 9.5], l: [0.1, 4.7, -4], f: 58 }, { p: [2.6, 5.0, 5.2], l: [-2.3, 4.0, -5], f: 58 }] };
   }
 
+  // ---- hairstyles (blender/hair.py): t = 20 + i shows person i; the first three are the current hair ----
+  const PEOPLE = [['kid', null, '#6a3a1c'], ['maya', null, '#1c1418', null, -1.0], ['icegirl', null, '#b8301c'], ['kid', 'messy', '#8a4a22'], ['maya', 'ponytail', '#3a2a34', null, -1.0], ['icegirl', 'braids', '#d0401e'],
+    ['wiz', 'curtain', '#d8a24a'], ['kid', 'spiky', '#30405e'], ['maya', 'wavy', '#a8602c'], ['wiz', 'curly', '#4a2a1a', '#8a5638'], ['pip', 'puffs', '#38221c', '#a06a44'], ['maya', 'ponytail', '#c89048', null, 2.4],
+    ['kid', 'anime_hero', '#f0b030'], ['wiz', 'anime_wolf', '#e8eef8'], ['kid', 'anime_villain', '#5a2a9a'], ['maya', 'anime_twintails', '#ff7ab8'], ['icegirl', 'anime_hime', '#3a3a68'], ['maya', 'anime_bob', '#38b8c8']];
+  async function hairScene(i) {
+    const [model, style, col, skin, turn] = PEOPLE[i], S = new THREE.Scene(); S.environment = env; S.environmentIntensity = 0.35; S.background = new THREE.Color(style ? '#33506a' : '#4a4650');
+    const face = new Face({ lashes: ['maya', 'icegirl', 'pip'].includes(model) }); face.set(i % 2 ? 'happy' : 'curious');
+    const k = dress(await load(model), face); S.add(k); k.rotation.y = turn ?? (style ? -0.45 : -0.45); let head = null;
+    k.traverse(o => { if (o.isBone && o.name === 'Head') head = o; if (o.isMesh && skin && o.material.name === 'skin') o.material.color.set(skin);
+      if (o.isMesh && style && (o.material.name.startsWith('hair') || /band|ribbon|tie_|trimwhite/.test(o.material.name) && model !== 'wiz')) o.visible = false; });
+    if (style) { const h = dress(await load('hair_' + style)); head.add(h); h.position.set(0, 0.62, 0); h.traverse(o => { if (o.isMesh && o.material.name.startsWith('hair')) { o.material.color.set(col); o.material.vertexColors = true; o.material.roughness = 0.42; } }); }
+    spot(S, '#ffe6c8', 48, [-4.5, 8.5, 7], [0, 4.4, 0], 0.5); spot(S, '#9cc0ff', 70, [5, 7.5, -5], [0, 4.6, 0], 0.5); point(S, '#ffd0a0', 3, [3.5, 4, 5], 14);
+    return { S, cams: [style?.startsWith('anime') ? { p: [0, 4.9, 8.6], l: [0, 4.45, 0], f: 29 } : { p: [0, 4.85, 8.2], l: [0, 4.35, 0], f: 26 }] };
+  }
+
   const cache = {};
-  const app = { duration: 20, async prepare() { cache.d ||= await dragonScene(); try { cache.r ||= await roomScene(); } catch (e) { console.log('room: ' + e); } }, frame(t) {
-    const sc = t < 10 ? cache.d : cache.r, c = sc.cams[Math.floor(t % 10)] || sc.cams[0];
+  const app = { duration: 20, async prepare() { for (let i = +(new URLSearchParams(location.search).get('from') || 0); i < PEOPLE.length; i++) try { cache['h' + i] = await hairScene(i); } catch (e) { console.log('hair ' + i + ': ' + e); } if (!cache.h3) console.log('no hair models'); try { cache.d ||= await dragonScene(); } catch (e) { console.log('dragon: ' + e); } try { cache.r ||= await roomScene(); } catch (e) { console.log('room: ' + e); } }, frame(t) {
+    const sc = t >= 20 ? cache['h' + Math.floor(t - 20)] : t < 10 ? cache.d : cache.r, c = (t < 20 && sc.cams[Math.floor(t % 10)]) || sc.cams[0];
     cam.position.set(...c.p); cam.fov = c.f; cam.lookAt(...c.l); cam.updateProjectionMatrix();
     const comp = new EffectComposer(R, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }));
     comp.addPass(new RenderPass(sc.S, cam)); const ao = new GTAOPass(sc.S, cam, W, H); ao.updateGtaoMaterial({ radius: 0.7, samples: 16 }); ao.blendIntensity = 0.7; comp.addPass(ao);

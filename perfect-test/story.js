@@ -92,7 +92,7 @@ export function baseState(t) {
   S.hallDoors = ease.out(ramp(t, B('burst') + 0.05, B('burst') + 0.5));
   S.hallSun = ramp(t, B('burst') + 0.1, B('sun') + 0.6);
   S.gateOpen = t < B('slam') + 0.05 ? 1 : t < B('burst') + 0.2 ? Math.max(0, 1 - ease.in(ramp(t, B('slam') + 0.05, B('slam') + 0.35)) * 1) : ease.out(ramp(t, B('burst') + 0.2, B('burst') + 1.0));
-  S.extDoors = t > B('burst') ? 1 : 0;
+  S.extDoors = ease.out(ramp(t, B('burst') + 0.1, B('burst') + 0.9));
   S.ruleGlow = bump(t, B('rule') - 0.2, E(5) + 0.3) * 0.8;
   S.sunny = t >= B('burst') ? 1 : 0;
   const fz = Math.sin(t * 23) * Math.sin(t * 7.3) + Math.sin(t * 51) * 0.3;

@@ -2,7 +2,8 @@
 
 In a character builder:   hair.add(rig, "messy", L.mat("hair_brown", "#6a3a1c", 0.42))    # after b.head(...)
 Test models without a rig: .venv/bin/python blender/hair.py   -> assets/hair_<style>.glb (origin = head centre)
-Styles: messy, curtain, spiky, ponytail, braids, wavy, curly, puffs. The vertex colours only shade (dark roots, light tips), so
+Styles: messy, curtain, spiky, ponytail, braids, wavy, curly, puffs, and anime_hero, anime_wolf, anime_villain,
+anime_twintails, anime_hime, anime_bob. The vertex colours only shade (dark roots, light tips), so
 recolouring the material works as before. The space is sculpt.py's: x = side, f = forward, z = up, 0 = head centre.
 """
 import math
@@ -355,15 +356,185 @@ def puffs(h):
         h.curl(scalp(az, z_to_s(0.42), 0.02), [math.sin(az) * 0.5, 0.5, -0.8], 0.04, 0.13, 1.6, w=0.045)
 
 
-STYLES = dict(messy=messy, curtain=curtain, spiky=spiky, ponytail=ponytail, braids=braids, wavy=wavy, curly=curly, puffs=puffs)
+# ---------------------------------------------------------------- anime styles: few, big, sharp locks with a shine band
+class Anime(Hair):
+    """Same tools, but every lock is thick with a crisp centre ridge, and a light band runs around the top of the head."""
+
+    def lock(self, P, w, **k):
+        k.setdefault("grooves", 2)
+        k.setdefault("th", w * 0.5)
+        k.setdefault("shade", self.u(0.62, 0.74))
+        k.setdefault("n", 30)
+        super().lock(P, w, **k)
+        x = self.v[-1]
+        out = np.hypot(x[:, 0], x[:, 1])
+        band = np.exp(-((x[:, 2] - 0.47 - 0.05 * np.sin(np.arctan2(x[:, 0], x[:, 1]) * 9)) / 0.045) ** 2) * S.ss(0.50, 0.62, out) * S.ss(1.2, 0.95, out)
+        self.c[-1] = np.clip(self.c[-1] * (1 + 0.75 * band[:, None]), 0, 1)
+
+    def spike(self, az, s0, d, ln, w, bend=(0, 0, 0), **k):
+        """A free spike from the head at (az, s0) along d, curving by bend."""
+        d = np.asarray(d, float) / np.linalg.norm(d)
+        t = np.linspace(0, 1, 14)[:, None]
+        self.lock(scalp(az, s0, -0.05) + d * ln * t + np.asarray(bend, float) * t ** 2 * ln, w, root=0.92, full=0.18, **k)
+
+    def bangs(self, spec, s0=0.10, off=0.10):
+        """spec = (start azimuth, end azimuth, end height, width)."""
+        for a, b, z, w in spec:
+            t = np.linspace(0, 1, 16)
+            self.lock(scalp(a + (b - a) * t ** 1.4, s0 + (z_to_s(z) - s0) * t, off - 0.03 * t + 0.07 * np.sin(t * math.pi) + 0.03 * t ** 4), w, root=0.5, full=0.45)
+
+
+def rad(az, up=0.0, out=1.0, back=0.0):
+    return np.array([math.sin(az) * out, math.cos(az) * out - back, up])
+
+
+def sides(h, zs, line, w=0.34, sw=0.12):
+    """Pointed locks all around the sides and back; zs = how far below the hairline the tips reach."""
+    for ring, (s0, cnt, dz) in enumerate(((0.40, 13, 0.0), (0.15, 11, 0.20))):
+        for i in range(cnt):
+            az = 0.95 + (2 * math.pi - 1.9) * (i + 0.5 * (ring == 0)) / (cnt - 0.5)
+            az = az - 2 * math.pi if az > math.pi else az
+            h.over(az, s0, z_to_s(line(az) - zs * h.u(0.6, 1.2) + dz), 0.07 + 0.05 * ring, 0.05 + 0.03 * ring, sw=sw * (1 if az > 0 else -1), lift=0.05,
+                   flick=h.u(0.05, 0.16), w=w * h.u(0.9, 1.1))
+
+
+def anime_hero(h):
+    """Main character: huge windswept spikes to one side and up, sharp fringe between the eyes."""
+    line = hairline(0.40, 0.02, -0.40)
+    h.cap(line, off=0.07)
+    sides(h, 0.10, line)
+    for az, s0, up, ln, w in ((-2.8, 0.50, 0.25, 0.62, 0.58), (2.8, 0.50, 0.20, 0.62, 0.58), (-2.1, 0.55, 0.30, 0.60, 0.56), (2.1, 0.55, 0.30, 0.66, 0.58), (-1.45, 0.55, 0.50, 0.56, 0.54), (1.45, 0.55, 0.45, 0.68, 0.58),
+                              (3.1, 0.30, 0.9, 0.70, 0.60), (-2.2, 0.32, 1.0, 0.70, 0.60), (2.2, 0.32, 1.0, 0.78, 0.62), (-1.3, 0.34, 1.2, 0.68, 0.58), (1.3, 0.34, 1.0, 0.80, 0.60),
+                              (0.55, 0.30, 1.5, 0.66, 0.54), (-0.45, 0.30, 1.8, 0.62, 0.54), (1.6, 0.06, 2.4, 0.86, 0.60)):
+        h.spike(az, s0, rad(az, up) + [0.12, 0, 0], ln, w, bend=(0.22, -0.08, 0.10), th=w * 0.62)
+    h.bangs(((-0.2, -0.95, 0.10, 0.34), (-0.1, -0.56, 0.17, 0.36), (0.1, -0.14, 0.08, 0.36), (0.2, 0.30, 0.20, 0.36), (0.3, 0.68, 0.13, 0.36), (0.5, 1.02, -0.02, 0.32)))
+
+
+def anime_wolf(h):
+    """Shaggy wolf cut: layered spikes on top, long sharp locks in the neck."""
+    line = hairline(0.40, -0.10, -0.48)
+    h.cap(line, off=0.07)
+    sides(h, 0.22, line, w=0.36)
+    for i in range(9):                                                                  # neck locks, behind the shoulders
+        az = math.pi + (i - 4) * 0.27
+        t = np.linspace(0, 1, 18)
+        q = scalp(az, 0.45 + (z_to_s(-1.02 + 0.09 * abs(i - 4)) - 0.45) * t, 0.10 + 0.05 * np.sin(t * 3) + 0.08 * t ** 3)
+        h.lock(shoulders(q, front=False), 0.36, full=0.5)
+    for i in range(12):
+        az = -math.pi + 2 * math.pi * i / 12
+        h.spike(az, 0.42, rad(az, 0.75), 0.58 * h.u(0.85, 1.15), 0.44, bend=(0, 0, -0.60))
+    for i in range(6):
+        az = -math.pi + 2 * math.pi * (i + 0.5) / 6
+        h.spike(az, 0.18, rad(az, 1.6), 0.56, 0.44, bend=(0, 0, -0.45))
+    for s in (1, -1):                                                                   # long locks in front of the shoulders
+        for a, z in ((1.12, -1.05), (1.38, -0.90)):
+            t = np.linspace(0, 1, 18)
+            h.lock(shoulders(scalp(a * s, 0.4 + (z_to_s(z) - 0.4) * t, 0.10 + 0.04 * np.sin(t * 6)), front=True), 0.27, full=0.4)
+    h.bangs(((-0.3, -1.05, -0.12, 0.32), (-0.2, -0.70, 0.12, 0.34), (-0.05, -0.32, 0.20, 0.34), (0.05, 0.04, 0.09, 0.34), (0.15, 0.40, 0.19, 0.34), (0.3, 0.74, 0.10, 0.34), (0.35, 1.08, -0.15, 0.32)))
+
+
+def anime_villain(h):
+    """Rival: sleek hair swept over one eye, long points at the jaw and swept back like blades."""
+    line = hairline(0.42, 0.0, -0.44)
+    h.cap(line, off=0.06)
+    for i in range(15):                                                                 # blades to the back
+        az = 0.9 + (2 * math.pi - 1.8) * i / 14
+        az = az - 2 * math.pi if az > math.pi else az
+        s = 1 if az > 0 else -1
+        t = np.linspace(0, 1, 16)
+        h.lock(scalp(az * 0.8 + (s * 2.7 - az * 0.8) * 0.55 * t, 0.22 + (z_to_s(line(az) - 0.08) - 0.22) * t, 0.08 + 0.05 * np.sin(t * math.pi) + 0.30 * np.clip(t - 0.6, 0, 1) ** 1.3), 0.38, full=0.4)
+    for az, up, ln in ((2.5, 0.25, 0.72), (-2.5, 0.25, 0.72), (3.1, 0.4, 0.86), (2.0, 0.35, 0.56), (-2.0, 0.35, 0.56)):
+        h.spike(az, 0.42, rad(az, up), ln, 0.40, bend=(0, -0.25, 0.10))
+    h.bangs(((0.9, 0.95, -0.36, 0.30), (0.9, 0.62, -0.10, 0.38), (1.0, 0.36, -0.02, 0.40), (1.1, 0.10, 0.06, 0.38), (1.2, -0.22, 0.17, 0.36), (1.0, -0.50, 0.26, 0.34)), s0=0.20, off=0.12)
+    h.bangs(((0.6, -0.72, 0.18, 0.34), (0.2, -0.95, 0.02, 0.34), (-0.4, -1.12, -0.22, 0.32), (-0.9, -1.35, -0.34, 0.32)), s0=0.12, off=0.09)
+
+
+def tails(h, s, p, d, ln, cnt=9, w=0.36):
+    """One big twin tail: rises from the tie, arcs out and falls to a sharp end."""
+    p = np.asarray(p, float)
+    for i in range(cnt):
+        a = 2 * math.pi * i / cnt
+        rr = 0.15 * (0.3 if i == 0 else 1)
+        t = np.linspace(0, 1, 26)
+        l_ = ln * (1 if i == 0 else h.u(0.72, 0.98))
+        bulge = np.sin(np.clip(t * 1.15, 0, 1) * math.pi) ** 0.8
+        q = np.stack([p[0] + s * (0.52 * np.sin(np.clip(t * 1.5, 0, 1) * math.pi / 2) - 0.20 * t ** 2 + 0.07 * np.sin(t * 7)) + math.cos(a) * rr * bulge,
+                      p[1] + d * np.sin(np.clip(t * 1.4, 0, 1) * math.pi / 2) + math.sin(a) * rr * bulge,
+                      p[2] + 0.26 * np.sin(np.clip(t * 3.2, 0, 1) * math.pi) - l_ * t ** 1.35], -1)
+        q = shoulders(q, front=True, gap=0.16 + 0.12 * math.sin(a))
+        h.lock(q, w, root=0.45, full=0.4, n=40, centre=(p[0] + s * 0.4, p[1] + d, p[2] - ln * 0.5))
+
+
+def anime_twintails(h):
+    """Two huge high twin tails, sharp bangs, side locks and one loose strand on top."""
+    line = hairline(0.40, 0.0, -0.36)
+    h.cap(line, off=0.05)
+    for s in (1, -1):
+        for i in range(12):
+            az = s * (0.85 + 2.25 * i / 11)
+            t = np.linspace(0, 1, 14)
+            h.lock(scalp(az + (s * 1.95 - az) * t ** 1.3, z_to_s(line(az)) + (0.52 - z_to_s(line(az))) * t, 0.03 + 0.05 * np.sin(t * 2.4)), 0.25, tip=0.55, root=0.75, grooves=4)
+        tails(h, s, scalp(s * 1.95, 0.52, 0.12), -0.05, 2.35)
+        h.over(1.05 * s, 0.25, z_to_s(-0.50), 0.09, 0.05, sw=0.04 * s, lift=0.03, flick=0.06, w=0.24)
+    anime_bangs(h)
+    ahoge(h)
+
+
+def anime_bangs(h):
+    h.bangs(((-0.35, -0.86, 0.10, 0.32), (-0.2, -0.54, 0.19, 0.33), (-0.08, -0.22, 0.12, 0.33), (0.08, 0.10, 0.20, 0.33), (0.2, 0.42, 0.13, 0.33), (0.35, 0.80, 0.10, 0.32)))
+
+
+def ahoge(h):
+    t = np.linspace(0, 1, 16)
+    h.lock(np.stack([0.03 + 0.42 * t ** 1.6, 0.06 + 0.12 * t, HH + 0.10 + 0.46 * np.sin(t * 2.3)], -1), 0.13, root=0.8, centre=(0.4, 0, 0.6), full=0.3, shade=0.8)
+
+
+def anime_hime(h):
+    """Long straight hair, bangs in a clean row, cheek-length side locks, a ribbon-smooth back."""
+    line = hairline(0.40, -0.25, -0.55)
+    h.cap(line, off=0.06)
+    for ring in range(2):
+        for i in range(15):
+            az = 1.35 + (2 * math.pi - 2.7) * (i + 0.5 * ring) / 14.5
+            az = az - 2 * math.pi if az > math.pi else az
+            t = np.linspace(0, 1, 26)
+            s0 = 0.14 + 0.12 * ring
+            q = scalp(az, s0 + (z_to_s(-1.75 + h.u(0, 0.22)) - s0) * t, 0.13 - 0.05 * ring + 0.04 * np.sin(t * 5))
+            h.lock(shoulders(q, front=False, gap=0.05 * (1 - ring)), 0.36, full=0.3, tip=0.0, n=40, grooves=3)
+    for s in (1, -1):
+        for k, (a, z, w) in enumerate(((0.98, -0.40, 0.26), (1.22, -0.52, 0.28))):
+            h.over(a * s, 0.22, z_to_s(z), 0.10, 0.05, sw=0.03 * s, lift=0.03, w=w, tip=0.35)
+    for i in range(8):
+        az = -0.80 + 1.6 * i / 7
+        h.over(az * 0.8, 0.12, z_to_s(0.20 + 0.02 * (i % 2) - 0.05 * abs(az)), 0.10, 0.05, sw=az * 0.2, lift=0.06, w=0.27, tip=0.30)
+
+
+def anime_bob(h):
+    """Fluffy bob that curls in at the jaw, side-swept bangs and a loose strand on top."""
+    line = hairline(0.40, -0.15, -0.45)
+    h.cap(line, off=0.07)
+    for ring, (s0, dz, off) in enumerate(((0.35, 0.0, 0.10), (0.10, 0.18, 0.17))):
+        for i in range(14):
+            az = 0.98 + (2 * math.pi - 1.96) * (i + 0.5 * ring) / 13.5
+            az = az - 2 * math.pi if az > math.pi else az
+            t = np.linspace(0, 1, 20)
+            o = off + 0.07 * np.sin(np.clip(t * 1.05, 0, 1) * math.pi) ** 1.2 - 0.09 * t ** 6
+            h.lock(scalp(az + 0.12 * np.sin(t * 4) * (1 if i % 2 else -1), s0 + (z_to_s(-0.50 + dz + h.u(-0.04, 0.05)) - s0) * t, o), 0.38, full=0.5, tip=0.05)
+    h.bangs(((0.2, -1.12, -0.16, 0.34), (0.4, -0.88, 0.03, 0.34), (0.45, -0.58, 0.13, 0.36), (0.5, -0.22, 0.18, 0.36), (0.55, 0.16, 0.19, 0.36), (0.6, 0.55, 0.13, 0.36), (0.7, 0.95, -0.02, 0.34)))
+    ahoge(h)
+
+
+STYLES = dict(messy=messy, curtain=curtain, spiky=spiky, ponytail=ponytail, braids=braids, wavy=wavy, curly=curly, puffs=puffs, anime_hero=anime_hero, anime_wolf=anime_wolf,
+              anime_villain=anime_villain, anime_twintails=anime_twintails, anime_hime=anime_hime, anime_bob=anime_bob)
 # hair ties: (points, colour name) added as rings by add()
 TIES = {"ponytail": [scalp(math.pi, 0.42, 0.07)], "braids": [np.array([0.66, 0.72, -1.72]), np.array([-0.66, 0.72, -1.72])],
+        "anime_twintails": [scalp(1.95, 0.52, 0.10), scalp(-1.95, 0.52, 0.10)],
         "puffs": [scalp(1.7, 0.60, 0.06), scalp(-1.7, 0.60, 0.06)]}
 
 
 def add(rig, style, mt, cz=4.62, tie=None, scale=1.0, seed=3):
     """Put a hairstyle on a rigged character whose head (r6lib Builder.head, radius 0.66, height 1.24) is centred at cz."""
-    h = Hair(seed)
+    h = (Anime if style.startswith("anime") else Hair)(seed)
     STYLES[style](h)
     v, f, c = h.mesh()
     obs = [S.add_mesh("Hair_" + style, v * scale + [0, 0, cz], f, mt, c)]
@@ -373,7 +544,7 @@ def add(rig, style, mt, cz=4.62, tie=None, scale=1.0, seed=3):
             for k in range(3):
                 g = np.linspace(0, 2 * math.pi, 26)
                 flat = style != "ponytail"
-                r = 0.115 if style != "puffs" else 0.2
+                r = {"puffs": 0.2, "anime_twintails": 0.17}.get(style, 0.115)
                 ax = np.array(p) * [1, 1, 0] if style != "braids" else np.array([0, 0, 1.0])
                 ax = ax + ([0, 0, 0.5] if style != "braids" else [0, 0, 0])
                 ax = ax / np.linalg.norm(ax)

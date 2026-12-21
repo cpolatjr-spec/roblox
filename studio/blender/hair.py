@@ -4,7 +4,7 @@ In a character builder:   hair.add(rig, "messy", L.mat("hair_brown", "#6a3a1c", 
 Test models without a rig: .venv/bin/python blender/hair.py   -> assets/hair_<style>.glb (origin = head centre)
 Styles: messy, curtain, spiky, ponytail, braids, wavy, curly, puffs, and anime_hero, anime_wolf, anime_villain,
 anime_twintails, anime_hime, anime_bob, anime_shadow, anime_storm,
-anime_topknot (the last three have streaks in a second colour: streak=material). The vertex colours only shade (dark roots, light tips), so
+anime_topknot, anime_buns, anime_ghost (the last five have streaks in a second colour: streak=material). The vertex colours only shade (dark roots, light tips), so
 recolouring the material works as before. The space is sculpt.py's: x = side, f = forward, z = up, 0 = head centre.
 """
 import math
@@ -595,9 +595,53 @@ def anime_topknot(h):
     h.bangs(((0.3, -0.18, 0.12, 0.24),), s0=0.22)
 
 
+def anime_buns(h):
+    """Christmas theme: two swirled buns like sweets, with a second-colour stripe in every swirl, bangs and side locks."""
+    line = hairline(0.40, 0.0, -0.36)
+    h.cap(line, off=0.05)
+    for s in (1, -1):
+        for i in range(12):
+            az = s * (0.80 + 2.3 * i / 11)
+            t = np.linspace(0, 1, 14)
+            h.lock(scalp(az + (s * 1.55 - az) * t ** 1.3, z_to_s(line(az)) + (0.36 - z_to_s(line(az))) * t, 0.03 + 0.05 * np.sin(t * 2.4)), 0.25, tip=0.55, root=0.75, grooves=4)
+        c = scalp(s * 1.55, 0.44, 0.24)
+        ax = np.array([0.55 * s, 0.10, 0.83])
+
+        def coil(ph):                                                                  # a rope winding up into the bun
+            t = np.linspace(0, 1, 60)
+            g = 2 * math.pi * 1.6 * t + ph
+            a = np.cross(ax, [0, 1.0, 0]); a /= np.linalg.norm(a)
+            b = np.cross(ax, a)
+            r = 0.30 * np.sqrt(np.clip(1 - (t * 1.02 - 0.12) ** 2, 0, 1)) * (1 - 0.55 * t ** 3)
+            P = c + a * (np.cos(g) * r)[:, None] + b * (np.sin(g) * r)[:, None] + ax * (-0.16 + 0.44 * t)[:, None]
+            h.lock(P, 0.21, th=0.20, n=60, root=0.8, full=0.1, tip=0.35, grooves=2, centre=c, shade=0.8)
+        for k in range(4):
+            (h.streak if k == 0 else (lambda f: f()))(lambda k=k: coil(k * math.pi / 2))
+        h.over(1.08 * s, 0.25, z_to_s(-0.40), 0.08, 0.05, sw=0.05 * s, lift=0.03, flick=0.07, w=0.24)
+    anime_bangs(h)
+    ahoge(h)
+
+
+def anime_ghost(h):
+    """Last Bus theme: limp, rain-wet hair of a missing kid, hanging in separate strands, a few of them pale."""
+    line = hairline(0.40, -0.25, -0.50)
+    h.cap(line, off=0.04, shade=0.5)
+    for ring in range(2):
+        for i in range(21):
+            az = 0.92 + (2 * math.pi - 1.84) * (i + 0.5 * ring) / 20.5
+            az = az - 2 * math.pi if az > math.pi else az
+            t = np.linspace(0, 1, 22)
+            end = z_to_s(-0.82 + h.u(-0.12, 0.25))
+            q = shoulders(scalp(az + 0.05 * np.sin(t * 6 + i), 0.10 + (end - 0.10) * t, 0.07 + 0.03 * ring + 0.02 * np.sin(t * 8 + i)), front=abs(az) < 1.6)
+            go = lambda q=q: h.lock(q, h.u(0.17, 0.27), full=0.25, root=0.5, grooves=3)
+            h.streak(go) if i % 9 == 2 and ring else go()
+    h.bangs(((-0.2, -0.88, -0.10, 0.24), (-0.15, -0.62, 0.10, 0.20), (-0.05, -0.40, 0.20, 0.22), (0.0, -0.10, 0.03, 0.17), (0.05, 0.14, 0.22, 0.22), (0.1, 0.36, 0.14, 0.18), (0.2, 0.66, 0.06, 0.22), (0.2, 0.90, -0.14, 0.22)), off=0.08)
+
+
 STYLES = dict(messy=messy, curtain=curtain, spiky=spiky, ponytail=ponytail, braids=braids, wavy=wavy, curly=curly, puffs=puffs, anime_hero=anime_hero, anime_wolf=anime_wolf,
               anime_villain=anime_villain, anime_twintails=anime_twintails, anime_hime=anime_hime, anime_bob=anime_bob,
-              anime_shadow=anime_shadow, anime_storm=anime_storm, anime_topknot=anime_topknot)
+              anime_shadow=anime_shadow, anime_storm=anime_storm, anime_topknot=anime_topknot,
+              anime_buns=anime_buns, anime_ghost=anime_ghost)
 # hair ties: (points, colour name) added as rings by add()
 TIES = {"ponytail": [scalp(math.pi, 0.42, 0.07)], "anime_topknot": [scalp(math.pi, 0.16, 0.11)], "anime_shadow": [], "braids": [np.array([0.66, 0.72, -1.72]), np.array([-0.66, 0.72, -1.72])],
         "anime_twintails": [scalp(1.95, 0.52, 0.10), scalp(-1.95, 0.52, 0.10)],

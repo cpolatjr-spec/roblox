@@ -89,9 +89,24 @@ export async function createTest(gl, out, W, H) {
     return { S, cams: [style?.startsWith('anime') ? { p: [0, 4.9, 8.6], l: [0, 4.45, 0], f: 29 } : { p: [0, 4.85, 8.2], l: [0, 4.35, 0], f: 26 }] };
   }
 
+  // ---- outfits (blender/clothes.py): t = 60 + i ----
+  const OUTFITS = ['hoodie', 'raincoat', 'varsity', 'sweater', 'toggle_coat', 'toy_soldier'];
+  async function outfitScene(i) {
+    const S = new THREE.Scene(); S.environment = env; S.environmentIntensity = 0.42; S.background = new THREE.Color('#33506a');
+    const face = new Face({ lashes: OUTFITS[i] === 'sweater' }); face.set(['happy', 'neutral', 'cocky', 'cheer', 'curious', 'determined'][i]);
+    const k = dress(await load('outfit_' + OUTFITS[i]), face); S.add(k); k.rotation.y = -0.5;
+    k.traverse(o => { if (o.isMesh && o.material.name.startsWith('vinyl')) { o.material.roughness = 0.2; o.material.envMapIntensity = 1.6; }
+      const p = { LeftArm: [-0.15, 0, 0.12], RightArm: [0.12, 0, -0.12], LeftLeg: [0.10, 0, 0], RightLeg: [-0.10, 0, 0] }[o.name]; if (o.isBone && p) o.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...p))); });
+    const fl = new THREE.Mesh(new THREE.CircleGeometry(30, 48), std2('#2c465e')); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; S.add(fl);
+    spot(S, '#ffe6c8', 78, [-5, 9, 8], [0, 3, 0], 0.55); spot(S, '#9cc0ff', 70, [5.5, 8, -5], [0, 3.2, 0], 0.6); point(S, '#ffd0a0', 5, [4, 3, 6], 16);
+    return { S, cams: [{ p: [0, 3.7, 13.2], l: [0, 2.95, 0], f: 29 }] };
+  }
+  const std2 = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
+
   const cache = {};
-  const app = { duration: 20, async prepare() { for (let i = +(new URLSearchParams(location.search).get('from') || 0); i < PEOPLE.length; i++) try { cache['h' + i] = await hairScene(i); } catch (e) { console.log('hair ' + i + ': ' + e); } if (!cache.h3) console.log('no hair models'); try { cache.d ||= await dragonScene(); } catch (e) { console.log('dragon: ' + e); } try { cache.r ||= await roomScene(); } catch (e) { console.log('room: ' + e); } }, frame(t) {
-    const sc = t >= 20 ? cache['h' + Math.floor(t - 20)] : t < 10 ? cache.d : cache.r, c = (t < 20 && sc.cams[Math.floor(t % 10)]) || sc.cams[0];
+  const app = { duration: 20, async prepare() { for (let i = 0; i < OUTFITS.length; i++) try { cache['o' + i] = await outfitScene(i); } catch (e) { console.log('outfit ' + i + ': ' + e); }
+    for (let i = +(new URLSearchParams(location.search).get('from') || 0); i < PEOPLE.length; i++) try { cache['h' + i] = await hairScene(i); } catch (e) { console.log('hair ' + i + ': ' + e); } if (!cache.h3) console.log('no hair models'); try { cache.d ||= await dragonScene(); } catch (e) { console.log('dragon: ' + e); } try { cache.r ||= await roomScene(); } catch (e) { console.log('room: ' + e); } }, frame(t) {
+    const sc = t >= 60 ? cache['o' + Math.floor(t - 60)] : t >= 20 ? cache['h' + Math.floor(t - 20)] : t < 10 ? cache.d : cache.r, c = (t < 20 && sc.cams[Math.floor(t % 10)]) || sc.cams[0];
     cam.position.set(...c.p); cam.fov = c.f; cam.lookAt(...c.l); cam.updateProjectionMatrix();
     const comp = new EffectComposer(R, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }));
     comp.addPass(new RenderPass(sc.S, cam)); const ao = new GTAOPass(sc.S, cam, W, H); ao.updateGtaoMaterial({ radius: 0.7, samples: 16 }); ao.blendIntensity = 0.7; comp.addPass(ao);

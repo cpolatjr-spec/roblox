@@ -59,7 +59,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
 
   // ---------------- assets ----------------
   const loader = new GLTFLoader();
-  const files = ['sam', 'milo', 'giftmaker', 'giftboy', 'gmhead', 'mailman', 'teacher', 'baker', 'townie', 'townie2'];
+  const files = ['sam', 'milo', 'giftmaker', 'giftboy', 'gmhead', 'mailman', 'teacher', 'baker', 'townie', 'townie2', 'giftwall'];
   const loaded = {}; let done = 0; const total = files.length + 1;
   const texP = loadTextureSets(Object.keys(KINDS), renderer.capabilities.getMaxAnisotropy()).then(t => { onProgress(++done / total); return t; });
   await Promise.all(files.map(f => new Promise((res, rej) => loader.load(`./${f}.json`, g => { loaded[f] = g; onProgress(++done / total); res(); }, undefined, rej))));
@@ -152,10 +152,17 @@ float cE(vec3 x){ vec3 n = floor(x), f = fract(x); float a = 8.0, b = 8.0; for (
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 if (uCr > 0.0) { float e = cE(vLP * 3.2), r = length(vLP - vec3(0.12, 0.35, 0.7)); float on = smoothstep(uCr * 1.9 + 0.02, uCr * 1.9 - 0.12, r); float ln = 1.0 - smoothstep(0.02, 0.05, e); diffuseColor.rgb *= 1.0 - on * ln * 0.95; totalEmissiveRadiance += vec3(1.0, 0.72, 0.3) * on * (1.0 - smoothstep(0.0, 0.03, e)) * 2.2 * uCr; }`); };
     for (const n of ['skull', 'jaw', 'hair']) { const o = get(n).clone(); o.material = n === 'hair' ? new THREE.MeshStandardMaterial({ color: '#cfc6d8', roughness: 0.5, side: THREE.DoubleSide }) : por; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; if (n === 'jaw') { const J = new THREE.Group(); J.position.set(0, -0.34, -0.1); o.position.set(0, 0.34, 0.1); J.add(o); H.add(J); GM.jaw = J; } else H.add(o); }
-    const irisT = new THREE.CanvasTexture((() => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#f4e8c8'; g.fillRect(0, 0, 512, 256); g.strokeStyle = 'rgba(190,20,30,0.7)'; for (let k = 0; k < 40; k++) { const a = k * 0.157; g.lineWidth = 1.5; g.beginPath(); let x = 128 + Math.cos(a) * 110, y = 128 + Math.sin(a) * 110; g.moveTo(x, y); for (let j = 0; j < 5; j++) { x += (128 - x) * 0.13 + Math.sin(k * 7 + j * 3) * 5; y += (128 - y) * 0.13 + Math.cos(k * 5 + j * 4) * 5; g.lineTo(x, y); } g.stroke(); }
-      const gr = g.createRadialGradient(128, 128, 6, 128, 128, 46); gr.addColorStop(0, '#ffe060'); gr.addColorStop(0.55, '#ff5a10'); gr.addColorStop(1, '#7a0a08'); g.fillStyle = gr; g.beginPath(); g.arc(128, 128, 46, 0, 7); g.fill(); g.strokeStyle = 'rgba(90,0,0,0.6)'; for (let k = 0; k < 40; k++) { g.beginPath(); g.moveTo(128 + Math.cos(k * 0.157) * 18, 128 + Math.sin(k * 0.157) * 18); g.lineTo(128 + Math.cos(k * 0.157) * 44, 128 + Math.sin(k * 0.157) * 44); g.stroke(); } g.fillStyle = '#080204'; g.beginPath(); g.ellipse(128, 128, 9, 25, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(114, 108, 7, 0, 7); g.fill(); return c; })()); irisT.colorSpace = THREE.SRGBColorSpace;
-    const em = new THREE.MeshStandardMaterial({ map: irisT, emissiveMap: irisT, emissive: '#ffffff', emissiveIntensity: 0.8, roughness: 0.08 }); GM.eyeM = em;
-    for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.SphereGeometry(0.165, 32, 24).rotateY(-Math.PI), em); o.position.set(s * 0.285, 0.1, 0.585); H.add(o); GM.eyes.push(o); } }
+    const irisT = new THREE.CanvasTexture((() => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#e8c88a'; g.fillRect(0, 0, 512, 256); g.strokeStyle = 'rgba(190,20,30,0.7)'; for (let k = 0; k < 40; k++) { const a = k * 0.157; g.lineWidth = 1.5; g.beginPath(); let x = 128 + Math.cos(a) * 110, y = 128 + Math.sin(a) * 110; g.moveTo(x, y); for (let j = 0; j < 5; j++) { x += (128 - x) * 0.13 + Math.sin(k * 7 + j * 3) * 5; y += (128 - y) * 0.13 + Math.cos(k * 5 + j * 4) * 5; g.lineTo(x, y); } g.stroke(); }
+      const gr = g.createRadialGradient(128, 128, 6, 128, 128, 46); gr.addColorStop(0, '#ffd040'); gr.addColorStop(0.45, '#ff3a10'); gr.addColorStop(1, '#8a0408'); g.fillStyle = gr; g.beginPath(); g.arc(128, 128, 58, 0, 7); g.fill(); g.strokeStyle = 'rgba(90,0,0,0.6)'; for (let k = 0; k < 40; k++) { g.beginPath(); g.moveTo(128 + Math.cos(k * 0.157) * 18, 128 + Math.sin(k * 0.157) * 18); g.lineTo(128 + Math.cos(k * 0.157) * 44, 128 + Math.sin(k * 0.157) * 44); g.stroke(); } g.fillStyle = '#080204'; g.beginPath(); g.ellipse(128, 128, 9, 25, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(114, 108, 7, 0, 7); g.fill(); return c; })()); irisT.colorSpace = THREE.SRGBColorSpace;
+    const em = new THREE.MeshStandardMaterial({ map: irisT, emissiveMap: irisT, emissive: '#ffffff', emissiveIntensity: 0.3, roughness: 0.12, envMapIntensity: 0.5 }); GM.eyeM = em;
+    for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.SphereGeometry(0.165, 32, 24).rotateY(-Math.PI), em); o.position.set(s * 0.285, 0.1, 0.565); H.add(o); GM.eyes.push(o);
+      // heavy slanted lids: the villain's angry almond eyes; they lift when he softens
+      const L2 = new THREE.Group(); L2.position.copy(o.position); H.add(L2); L2.rotation.z = s * 0.42; const lm = new THREE.MeshStandardMaterial({ color: '#a98a94', roughness: 0.4, side: THREE.DoubleSide }); const cap = new THREE.SphereGeometry(0.183, 28, 12, 0, PI * 2, 0, PI * 0.5);
+      const u = new THREE.Mesh(cap, lm), d = new THREE.Mesh(cap, lm); d.scale.y = -1; L2.add(u, d); for (const q of [u, d]) { q.castShadow = false; q.frustumCulled = false; } (GM.lids ||= []).push([u, d, L2, s]); } }
+
+  // the detailed wall behind Sam in the shelf hall (blender/build_interior.py kit): carved door, panels, bookshelves, sconces
+  { const wall = loaded.giftwall.scene; prep(wall, null, { value: -1 }, { value: 0 }); wall.scale.setScalar(2.3); wall.rotation.y = PI; wall.position.set(6000, 0, 27); world.SETS.shelf.add(wall);
+    const l = new THREE.PointLight('#ffc890', 420, 60, 1.6); l.position.set(6000, 15, 27); world.SETS.shelf.add(l); }
 
   // things worn or held: def.scarf, def.key (wind-up key in the back), def.hold / def.holdL (a prop from fx.props in a hand)
   const props = {}, ATT = { scarf: ['Torso', [0, 2.06, 0]], key: ['Torso', [0, 1.1, -0.5]] };
@@ -356,7 +363,7 @@ if (uCr > 0.0) { float e = cE(vLP * 3.2), r = length(vLP - vec3(0.12, 0.35, 0.7)
     scene.updateMatrixWorld(true);
     if (shot.after) shot.after(S, t, lt, { actors, fx, world });
     fx.update(t, S, { actors });
-    { GM.head.visible = !S.noHead; { let u = GM.crackU; u.value = S.cracks ?? 0; } const f = S.gm || {}; GM.jaw.rotation.x = (f.jaw ?? 0) * 0.42; const e = f.look || [0, 0]; for (const o of GM.eyes) o.rotation.set(-e[1], e[0], 0); GM.eyeM.emissiveIntensity = f.eyes ?? 0.8; }
+    { GM.head.visible = !S.noHead; { let u = GM.crackU; u.value = S.cracks ?? 0; } const f = S.gm || {}; GM.jaw.rotation.x = (f.jaw ?? 0) * 0.42; const e = f.look || [0, 0]; for (const o of GM.eyes) o.rotation.set(-e[1], e[0], 0); GM.eyeM.emissiveIntensity = 0.12 + (f.eyes ?? 0.8) * 0.33; const sf = f.soft ?? 0; for (const [u, d, g, s] of GM.lids) { u.rotation.x = -lerp(0.2, 0.75, sf); d.rotation.x = lerp(0.42, 0.55, sf); g.rotation.z = s * lerp(0.42, -0.3, sf); } }
     if (shot.after2) shot.after2(S, t, lt, { actors, fx, world, props });
 
     // ---- camera ----
@@ -401,7 +408,7 @@ if (uCr > 0.0) { float e = cE(vLP * 3.2), r = length(vLP - vec3(0.12, 0.35, 0.7)
       tunnel: { hemi: 1.0, hc: '#fff0e0', hg: '#8a4a5a', env: 0.4, bg: '#200810', bt: 2.2, ex: 1.05, fog: new THREE.Fog('#3a0c1c', 20, 120), key: 9, kc: '#ffe8d0' },
       factory: { hemi: 0.95, hc: '#ffd8b8', hg: '#5a2a3a', env: 0.34, bg: '#1a0a14', bt: 2.1, ex: 1.08, fog: new THREE.Fog('#3a1a2c', 70, 330), key: 9, kc: '#ffe4c8' },
       shelf: { hemi: 0.62 * (S.dim ?? 1), hc: '#c8a8e8', hg: '#3a1a2a', env: 0.3, bg: '#10060e', bt: 2.0, ex: 1.1, fog: new THREE.Fog('#1c0c20', 50, 190), key: 9, kc: '#ffe0c8' },
-      home: { hemi: 0.75, hc: '#ffe8d0', hg: '#6a3a2a', env: 0.32, bg: '#100808', bt: 2.0, ex: 1.05, fog: null, key: 7, kc: '#ffe4c8' },
+      home: { hemi: 0.75, hc: '#ffe8d0', hg: '#6a3a2a', env: 0.32, bg: '#100808', bt: 2.0, ex: 0.95, fog: null, key: 7, kc: '#ffe4c8' },
     }[set] || {};
     hemi.intensity = L_.hemi * (shot.hemi ?? 1); hemi.color.set(L_.hc); hemi.groundColor.set(L_.hg);
     scene.environmentIntensity = L_.env * (shot.env ?? 1); scene.background.set(L_.bg);

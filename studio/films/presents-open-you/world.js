@@ -6,6 +6,7 @@
 //  'home'    - the dining room at the end
 // Everything animates from t and the state S only (update(t, S, camera)). Static parts are merged per material (Batch).
 import * as THREE from 'three';
+import { hiddenCrown } from './crown.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rnd, lerp, clamp01, ramp, ease, TREE, BAKERY, TOYSHOP, SCHOOL, POST, BAY, TUN, FAC, BELT, MACHZ, ARMZ, SH, COLS, ROWS, EMPTY, cub, TINY, HM } from './util.js';
 
@@ -160,7 +161,7 @@ export function buildWorld({ scene, tm, std, glowTex }) {
     for (let k = 0; k < 3; k++) present(tb, x - 3.6 + k * 0.9, by + 0.1 + (k === 1 ? 1.35 : 0), z1 - 1.6 - (k % 2) * 0.6, 1.3, k + 1, 0.3 * k); present(tb, x + 0.2, by + 0.1, z0 + 1.2, 1.6, 4); 
     tb.add(sph(0.7), papers[3], x + 0.6, by + 0.8, z1 - 1.0); tb.add(cyl(0.8, 0.8, 1.0, 20), papers[2], x - 1.2, by + 0.6, z1 - 1.1); tb.add(new THREE.TorusGeometry(0.8, 0.06, 6, 20), MAT.gold, x - 1.2, by + 1.1, z1 - 1.1, PI / 2);
     for (let k = 0; k < 15; k++) addBulbs([new THREE.Vector3(x - w / 2 + k * w / 14, by + H - 0.55 - Math.sin(k * 1.35) * 0.2, z1 + 0.2)]);
-    TN.userData.bayL = plight('#ffd890', 60, 18, TN, [x + 1, by + H - 1.2, z1 - 1]); }
+    TN.userData.bayL = plight('#ffd890', 16, 18, TN, [x + 1, by + H - 1.2, z1 - 1]); }
   // the big tree in the middle of the square
   { const [x, z] = TREE; tb.add(cyl(1.3, 1.7, 5), MAT.woodDk, x, 2.5, z);
     for (let k = 0; k < 7; k++) { const r = 11 - k * 1.45, y = 6 + k * 4.0; const g = new THREE.ConeGeometry(r, 7.2, 22, 3), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getZ(i), p.getX(i)); const q = 1 + 0.13 * Math.sin(a * 9 + k) * (p.getY(i) < 0 ? 1 : 0.3); p.setX(i, p.getX(i) * q); p.setZ(i, p.getZ(i) * q); } g.computeVertexNormals();
@@ -189,7 +190,7 @@ export function buildWorld({ scene, tm, std, glowTex }) {
   tunT.wrapS = tunT.wrapT = THREE.RepeatWrapping; tunT.repeat.set(1, 5);
   const tun = mesh(new THREE.CylinderGeometry(9, 9, 260, 40, 1, true), new THREE.MeshStandardMaterial({ map: tunT, side: THREE.BackSide, roughness: 0.45, emissive: '#ffffff', emissiveMap: tunT, emissiveIntensity: 0.22 }), TU, TUN.x, 0, 0, false);
   const tunB = new Batch(TU); const tunP = []; for (let k = 0; k < 26; k++) { const g = new THREE.Group(); TU.add(g); const b = new Batch(g); present(b, 0, -0.6, 0, 1 + R(), k); b.flush(false); g.userData = { a: R() * 6.3, r: 4.5 + R() * 3, y: R(), k }; tunP.push(g); }
-  const tunL = plight('#ffe0b0', 260, 60, TU, [TUN.x, 6, 0]);
+  const tunL = plight('#ffe0b0', 110, 60, TU, [TUN.x, 6, 0]);
 
   // =====================================================================================================  FACTORY
   const FC = new THREE.Group(); W.add(FC); const fb = new Batch(FC); const FX = FAC.x;
@@ -265,7 +266,7 @@ export function buildWorld({ scene, tm, std, glowTex }) {
   const blade = (sg) => { const s = new THREE.Shape(); s.moveTo(-0.32, 0); s.lineTo(0.32, 0); s.lineTo(sg * 0.32, 5.2); s.lineTo(-0.32, 0); return new THREE.ExtrudeGeometry(s, { depth: 0.12, bevelEnabled: false }); };
   const handleG = mergeGeometries([new THREE.TorusGeometry(0.75, 0.17, 8, 20).translate(0, -1.4, 0.06).toNonIndexed()]);
   const bearsI = { fur: inst(furG, bearF, NBR, FC, true), tan: inst(tanG, bearT, NBR, FC), blk: inst(blkG, MAT.black, NBR, FC), bow: inst(bowG, MAT.red, NBR, FC), leg: inst(legB, bearF, NBR * 2, FC, true), arm: inst(armB, bearF, NBR * 2, FC, true), bl: inst(blade(-1), MAT.steel, NBR, FC, true), br: inst(blade(1), MAT.steel, NBR, FC, true), hl: inst(handleG, MAT.red, NBR, FC), hr: inst(handleG, MAT.red, NBR, FC) };
-  const bm = new THREE.Matrix4(); const pj = (o, k, base, x, y, z, rx = 0, ry = 0, rz = 0) => { bm.multiplyMatrices(base, M4(x, y, z, rx, ry, rz)); o.setMatrixAt(k, bm); };
+  const bm = new THREE.Matrix4(), toyMx = new THREE.Matrix4(); const pj = (o, k, base, x, y, z, rx = 0, ry = 0, rz = 0) => { bm.multiplyMatrices(base, M4(x, y, z, rx, ry, rz)); o.setMatrixAt(k, bm); };
   const facL = [[0, 38, 50, '#ffd0a0', 700], [0, 38, 5, '#ffc890', 700], [-28, 30, -30, '#ff9ad0', 420], [28, 30, 20, '#a0c8ff', 420], [0, 24, -45, '#ffb070', 420]].map(([x, y, z, c, i]) => plight(c, i, 120, FC, [FX + x, y, z]));
   fb.flush();
 
@@ -297,7 +298,7 @@ export function buildWorld({ scene, tm, std, glowTex }) {
     sb.add(sph(0.16), MAT.red, 0.6, 2.7, 0.35); sb.add(sph(0.15), MAT.gold, -0.4, 3.1, 0.35); sb.add(sph(0.13), papers[3], 0.35, 3.6, 0.2); sb.add(new THREE.OctahedronGeometry(0.22), MAT.gold, 0.25, 4.4, 0, 0, 0, 0.3); sb.at(SX, 0, 0); }
   const tinyL = plight('#ffe0a0', 30, 16, SF, [TINY[0] - 1, 6.5, TINY[2] + 3]); const tinyG = sprite('#ffd890', 4, SF, [TINY[0], 3.2, TINY[2]], 0.18);
   const dustT = canvasTex(256, 256, (g, w) => { const gr = g.createRadialGradient(128, 128, 20, 128, 128, 128); gr.addColorStop(0, 'rgba(200,190,180,0.55)'); gr.addColorStop(1, 'rgba(200,190,180,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); g.clearRect(84, 92, 60, 60); }); { const o = mesh(new THREE.PlaneGeometry(6, 6).rotateX(-PI / 2), new THREE.MeshStandardMaterial({ map: dustT, transparent: true, depthWrite: false, roughness: 1 }), SF, TINY[0], 0.07, TINY[2] + 1, false); o.receiveShadow = true; }
-  const shelfL = [[0, 24, 16, '#ffc890', 420], [-20, 50, 14, '#b080ff', 420], [20, 80, 14, '#ff90b0', 420], [0, 9, 20, '#ffd8b0', 160]].map(([x, y, z, c, i]) => plight(c, i, 80, SF, [SX + x, y, z])); sb.at(0, 0, 0); sb.flush();
+  const shelfL = [[0, 24, 16, '#ffc890', 420], [-20, 50, 14, '#b080ff', 420], [20, 80, 14, '#ff90b0', 420], [0, 18, 26, '#ffd8b0', 160]].map(([x, y, z, c, i]) => plight(c, i, 80, SF, [SX + x, y, z])); sb.at(0, 0, 0); sb.flush();
   // the people on the shelf: blocky toys with glossy skin, painted smiles, wind-up keys and eyes that follow
   const faceT = canvasTex(256, 256, (g, w) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, w); g.strokeStyle = '#201418'; g.lineCap = 'round'; g.lineWidth = 9; g.beginPath(); g.arc(128, 150, 44, 0.12 * PI, 0.88 * PI); g.stroke(); g.fillStyle = 'rgba(235,80,90,0.75)'; for (const x of [52, 204]) { g.beginPath(); g.arc(x, 165, 20, 0, 7); g.fill(); } g.lineWidth = 8; for (const x of [84, 172]) { g.beginPath(); g.arc(x, 76, 26, 1.2 * PI, 1.8 * PI); g.stroke(); } });
   const boxUV = (geo, front) => { const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) { if (Math.floor(i / 4) === 4 && front) continue; uv.setXY(i, 0.02, 0.98); } return geo; }, cB = (w, h, d, x, y, z, f = false) => boxUV(new THREE.BoxGeometry(w, h, d), f).translate(x, y, z);
@@ -317,7 +318,7 @@ export function buildWorld({ scene, tm, std, glowTex }) {
     hb.add(wbox(8.6, 8, 2), MAT.brick, 0, 4, RZ0 + 1.1); hb.add(wbox(5, 4.6, 0.4), MAT.black, 0, 2.8, RZ0 + 2.0); hb.add(wbox(9.6, 0.6, 2.9), MAT.woodWhite, 0, 8.2, RZ0 + 1.4); hb.add(wbox(9.0, 0.4, 2.5), MAT.woodWhite, 0, 7.75, RZ0 + 1.3); for (const s of [-1, 1]) { hb.add(wbox(1.3, 7.6, 0.6), MAT.woodWhite, s * 3.6, 3.8, RZ0 + 2.2); hb.add(wbox(0.8, 5.6, 0.2), MAT.plCream, s * 3.6, 4, RZ0 + 2.55); } hb.add(wbox(6, 7, 1.4), MAT.brick, 0, 12, RZ0 + 0.8); hb.add(wbox(9, 0.3, 3.4), MAT.rock, 0, 0.15, RZ0 + 2.8);
     for (let k = 0; k < 4; k++) hb.add(cyl(0.3, 0.3, 3.2, 10), MAT.woodDk, 0, 0.7 + (k > 2 ? 0.5 : 0), RZ0 + 2.0 + (k % 3) * 0.3, 0, 0.2 * k, PI / 2);
     for (let k = 0; k < 5; k++) { const x = -2.8 + k * 1.4; hb.add(wbox(0.6, 1.5, 0.35), k % 2 ? MAT.green : MAT.red, x, 6.7, RZ0 + 2.95); hb.add(wbox(0.95, 0.5, 0.4), k % 2 ? MAT.green : MAT.red, x + 0.2, 5.95, RZ0 + 2.95); hb.add(wbox(0.75, 0.4, 0.45), MAT.white, x, 7.4, RZ0 + 2.95); }
-    for (const x of [-3.6, -2.9, 2.9, 3.6]) { hb.add(cyl(0.16, 0.16, 1.1, 10), MAT.white, x, 9.05, RZ0 + 1.6); hb.add(sph(0.12, 8, 6), MAT.warm, x, 9.75, RZ0 + 1.6, 0, 0, 0, [1, 1.7, 1]); } hb.add(cyl(1.1, 1.1, 0.4, 24), MAT.gold, 0, 9.8, RZ0 + 1.7, PI / 2); hb.add(cyl(0.95, 0.95, 0.45, 24), MAT.white, 0, 9.8, RZ0 + 1.71, PI / 2); hb.add(wbox(0.08, 0.7, 0.05), MAT.black, 0, 10.1, RZ0 + 1.97); hb.add(wbox(0.5, 0.08, 0.05), MAT.black, 0.2, 9.8, RZ0 + 1.97); hb.add(wbox(2.8, 0.5, 1), MAT.woodDk, 0, 8.7, RZ0 + 1.6);
+    for (const x of [-3.6, -2.9, 2.9, 3.6]) { hb.add(cyl(0.16, 0.16, 1.1, 10), MAT.white, x, 9.05, RZ0 + 1.6); hb.add(sph(0.12, 8, 6), MAT.warm, x, 9.75, RZ0 + 1.6, 0, 0, 0, [1, 1.7, 1]); } hb.add(cyl(1.1, 1.1, 0.4, 24), MAT.gold, 0, 9.8, RZ0 + 1.7, PI / 2); hb.add(cyl(0.95, 0.95, 0.45, 24), MAT.woodLt, 0, 9.8, RZ0 + 1.71, PI / 2); hb.add(wbox(0.08, 0.7, 0.05), MAT.black, 0, 10.1, RZ0 + 1.97); hb.add(wbox(0.5, 0.08, 0.05), MAT.black, 0.2, 9.8, RZ0 + 1.97); hb.add(wbox(2.8, 0.5, 1), MAT.woodDk, 0, 8.7, RZ0 + 1.6);
     // window on the left with the snowy town behind it, bookshelf, door on the right, pictures
     windowP(hb, -11, 8, RZ0 + 0.3, 5, 5.6, { snow: false }); for (const s of [-1, 1]) for (let k = 0; k < 4; k++) hb.add(cyl(0.34, 0.42, 8, 8), MAT.red, -11 + s * (2.5 + k * 0.45), 7.8, RZ0 + 0.9); hb.add(cyl(0.14, 0.14, 8.6, 8), MAT.gold, -11, 11.8, RZ0 + 0.95, 0, 0, PI / 2);
     door(hb, MAT.woodRed, 11, 0, RZ0 + 0.45, 4.4, 8.6); for (const [x, y, k] of [[6.4, 11, 2], [15, 10.6, 5]]) { hb.add(wbox(2.4, 3, 0.2), MAT.gold, x, y, RZ0 + 0.4); hb.add(new THREE.PlaneGeometry(1.9, 2.5), papers[k], x, y, RZ0 + 0.52); }
@@ -333,8 +334,9 @@ export function buildWorld({ scene, tm, std, glowTex }) {
     for (let k = 0; k < 9; k++) present(hb, tx - 3 + (k % 5) * 1.1 - (k > 4 ? 0.6 : 0), 0, tz + 2.4 + (k > 4 ? 1.7 : 0), 1.3 + (k % 3) * 0.3, k, k * 0.5, 0.8);
     for (let k = 0; k < 40; k++) { const x = -16 + k * 0.82, y = 13.3 - Math.abs(Math.sin(k * 0.196)) * 1.1; hb.add(sph(0.32, 7, 5), k % 2 ? MAT.pine : MAT.pine2, x, y, RZ0 + 0.9); if (k % 2) hb.add(sph(0.15, 8, 6), bulbM[k % 5], x, y - 0.3, RZ0 + 1.15); }
     const bk = -15.2; hb.add(wbox(3, 9, 6), MAT.woodDk, bk, 4.5, 2); for (let r = 0; r < 4; r++) for (let k = 0; k < 12; k++) hb.add(wbox(0.7, 1.4 + (k * 7 % 3) * 0.15, 0.36), [MAT.red, MAT.green, papers[3], MAT.woodLt, MAT.gold][(k * 3 + r) % 5], bk + 1.3, 1.5 + r * 2.15, -0.5 + k * 0.44); }
+  { const c = hiddenCrown(0.62); c.position.set(HX + 1.95, 8.5, -8.6); HO.add(c); }                              // the hidden gold crown of every film: on the mantel
   const fireS = Array.from({ length: 9 }, (_, k) => { const s = sprite(['#ff7a20', '#ffb030', '#ff4a10'][k % 3], 2, HO, [HX, 1.5, -8.6], 0.7); s.userData.k = k; return s; });
-  const homeL = [[0, 3.2, -7.4, '#ff8a40', 90], [0, 12.5, 6, '#ffe0b0', 260], [13, 7, 0, '#ffc080', 60], [-10, 9, 2, '#ffd0a0', 90]].map(([x, y, z, c, i]) => plight(c, i, 40, HO, [HX + x, y, z])); hb.at(0, 0, 0); hb.flush();
+  const homeL = [[0, 3.2, -7.4, '#ff8a40', 40], [0, 12.5, 8, '#ffe0b0', 95], [13, 7, 0, '#ffc080', 25], [-10, 9, 2, '#ffd0a0', 35]].map(([x, y, z, c, i]) => plight(c, i, 40, HO, [HX + x, y, z])); hb.at(0, 0, 0); hb.flush();
 
   const SETS = { town: TN, tunnel: TU, factory: FC, shelf: SF, home: HO };
   const tgt = new THREE.Vector3(), ev = new THREE.Vector3();
@@ -358,10 +360,10 @@ export function buildWorld({ scene, tm, std, glowTex }) {
       const bt = S.beltT ?? t; rivU.time.value = t; beltT.offset.y = -bt * 2.0; for (const o of rolls) o.rotation.x = -bt * 9;
       for (let k = 0; k < NG; k++) { const d = gD[k], u = (d[2] + t * (0.25 + d[1] * 0.3)) % 1; gP.set([FX + d[0] + Math.sin(t + d[3]) * 0.8, -0.4 + u * 7 * (0.3 + d[1]), ((d[1] * 230 - t * 7) % 230 + 230) % 230 - 110], k * 3); } gG.attributes.position.needsUpdate = true;
       beltP.forEach((g, k) => { const z = 68 - ((k * 14.5 + bt * 8.0) % 128); g.position.set(FX + Math.sin(k * 2.3) * 1.2, BELT, z); g.visible = !(S.beltClear && Math.abs(z - S.beltClear[0]) < S.beltClear[1]); });
-      armO.forEach((G, k) => { const u = S.arms?.[k] ?? (() => { const p = (t * 0.55 + k * 0.23) % 1; return p < 0.08 ? p / 0.08 : p < 0.3 ? 1 : Math.max(0, 1 - (p - 0.3) / 0.4); })(); G.position.y = lerp(17, BELT, clamp01(u)); });
+      armO.forEach((G, k) => { const u = S.arms?.[k] ?? (() => { const p = (t * 0.55 + k * 0.23) % 1; return p < 0.08 ? p / 0.08 : p < 0.3 ? 1 : Math.max(0, 1 - (p - 0.3) / 0.4); })(); G.position.y = S.clearView ? 40 : lerp(17, BELT, clamp01(u)); });
       const ch = 0.5 + 0.5 * Math.sin(t * 5.2); mTeeth.position.y = lerp(14.6, 11.8, ch); mTeeth2.position.y = lerp(4.6, 5.8, ch); machIn.color.setRGB(1.3 + ch * 0.6, 0.26 + ch * 0.1, 0.08); machL.intensity = 130 + ch * 110; machEye.emissiveIntensity = 1.4 + ch * 0.8; mEyes.forEach((g, i) => { g.userData.p.position.set(Math.sin(t * 1.3) * 1.5, -1.4, 0.1); });
       paperRoll.forEach((o, i) => { o.rotation.y = t * 3 * (i ? 1 : -1); }); gears.forEach(o => { o.rotation.z = t * o.userData.v; });
-      cranes.forEach((c, i) => { c.G.rotation.y = c.x + Math.sin(t * 0.55 + c.ph) * 0.9; c.C.rotation.set(Math.sin(t * 1.5 + c.ph) * 0.1, 0, Math.cos(t * 1.2 + c.ph) * 0.12); });
+      cranes.forEach((c, i) => { c.C.visible = !(S.clearView && [2, 3, 4].includes(i)); c.G.rotation.y = c.x + Math.sin(t * 0.55 + c.ph) * 0.9; c.C.rotation.set(Math.sin(t * 1.5 + c.ph) * 0.1, 0, Math.cos(t * 1.2 + c.ph) * 0.12); });
       for (let k = 0; k < NBR; k++) { const s = k % 2 ? 1 : -1, ph = t * 7.2 + (s > 0 ? 0 : 0.4); const z = (((k >> 1) * 11.5 + t * 6.0) % 126 + 126) % 126; const x = FX + s * 11.8, zz = 66 - z; const base = M4(x, Math.abs(Math.sin(ph)) * 0.35, zz, 0, PI, Math.sin(ph) * 0.07, S.bearS ?? 0.95);
         const B_ = bearsI; for (const n of ['fur', 'tan', 'blk', 'bow']) pj(B_[n], k, base, 0, 0, 0); pj(B_.leg, k * 2, base, -0.95, 2.6, 0, Math.sin(ph) * 0.75); pj(B_.leg, k * 2 + 1, base, 0.95, 2.6, 0, -Math.sin(ph) * 0.75);
         const sn = 0.12 + 0.3 * Math.abs(Math.sin(t * 7.5 + k)); pj(B_.arm, k * 2, base, -1.75, 4.9, 0.3, -1.15, 0, 0.45); pj(B_.arm, k * 2 + 1, base, 1.75, 4.9, 0.3, -1.15, 0, -0.45); pj(B_.bl, k, base, 0, 5.3, 2.7, 0.18, 0, sn); pj(B_.br, k, base, 0, 5.3, 2.85, 0.18, 0, -sn); pj(B_.hl, k, base, 0, 5.3, 2.7, 0.18, 0, sn + 0.45); pj(B_.hr, k, base, 0, 5.3, 2.85, 0.18, 0, -sn - 0.45); }
@@ -371,13 +373,13 @@ export function buildWorld({ scene, tm, std, glowTex }) {
       for (const m of toyM) m.roughness = lerp(0.16, 0.7, alive);
       slots.forEach(([c, r], k) => { const [x, y, z] = cub(c, r); const w = br < 0 ? 0 : Math.max(0, Math.sin(clamp01((br - r * 0.06) / 0.7) * PI)); const f = fl > 0 ? Math.max(0, fl - ((k * 7) % 11) * 0.06) : 0;
         const px = x + (f ? Math.sin(k * 2.4 + f * 3) * f * 3 : 0), py = y + 0.02 + f * f * 40 + (alive > 0.5 && !f ? Math.abs(Math.sin(t * 7 + k)) * 0.35 : 0), pz = z + f * 9 + (f ? Math.cos(k * 1.7 + f * 3) * f * 3 : 0); const ry = Math.sin(k * 3.7) * 0.14 + f * 2; const s = 1.16, sy = s * (1 + w * 0.07);
-        dm.position.set(px, py, pz); dm.rotation.set(0, ry, 0); dm.scale.set(s * (1 + w * 0.06), sy, s * (1 + w * 0.1)); dm.updateMatrix(); for (const o of toys) o.setMatrixAt(k, dm.matrix);
-        for (let e = 0; e < 2; e++) { ev.set((e ? 1 : -1) * 0.3, 4.72, 0.52).applyMatrix4(dm.matrix); put(eyeW, k * 2 + e, ev.x, ev.y, ev.z, 0, 0, 0, [s, s * (alive > 0.5 ? 1 : 1.05), s * 0.7]); const d = tgt.clone().sub(ev).normalize(); put(eyeB, k * 2 + e, ev.x + d.x * 0.2 * s, ev.y + d.y * 0.2 * s, ev.z + 0.1 + Math.max(0.05, d.z) * 0.1 * s, 0, 0, 0, 1.05); }
+        dm.position.set(px, py, pz); dm.rotation.set(0, ry, 0); dm.scale.set(s * (1 + w * 0.06), sy, s * (1 + w * 0.1)); dm.updateMatrix(); toyMx.copy(dm.matrix); for (const o of toys) o.setMatrixAt(k, toyMx);
+        for (let e = 0; e < 2; e++) { ev.set((e ? 1 : -1) * 0.3, 4.72, 0.52).applyMatrix4(toyMx); put(eyeW, k * 2 + e, ev.x, ev.y, ev.z, 0, 0, 0, [s, s * (alive > 0.5 ? 1 : 1.05), s * 0.7]); const d = tgt.clone().sub(ev).normalize(); put(eyeB, k * 2 + e, ev.x + d.x * 0.2 * s, ev.y + d.y * 0.2 * s, ev.z + 0.1 + Math.max(0.05, d.z) * 0.1 * s, 0, 0, 0, 1.05); }
         put(keyI, k, px + 1.35, py + 5.0 * s, pz - 0.9, 0, 0, t * 2 + k, alive > 0.5 ? 0.001 : 0.9); });
       for (const o of [...toys, eyeW, eyeB, keyI]) o.instanceMatrix.needsUpdate = true;
       rowL.forEach((m, r) => { const w = br < 0 ? 0 : Math.max(0, Math.sin(clamp01((br - r * 0.06) / 0.7) * PI)); m.emissiveIntensity = (S.dim ?? 1) * 1.1 + w * 2.2 + alive * 0.5; });
-      shelfL.forEach((L, i) => { L.intensity = [420, 420, 420, 160][i] * (S.dim ?? 1) * (1 + alive * 0.4); }); emptyL.intensity = (S.emptyL ?? 0.35) * 90; samT.emissiveIntensity = 0.2 + (S.emptyL ?? 0.35) * 0.4; tinyL.intensity = 26 * (S.tiny ?? 1); tinyG.material.opacity = 0.18 * (S.tiny ?? 1); }
-    if (S.set === 'home') { fireS.forEach(s => { const k = s.userData.k, u = (t * 1.3 + k / 9) % 1; s.position.set(HX + Math.sin(k * 2.3) * 1.3 * (1 - u * 0.5), 1.1 + u * 2.3, -8.5); s.scale.setScalar(1.8 * (1 - u * 0.7)); s.material.opacity = 0.75 * (1 - u); }); homeL[0].intensity = 90 * (0.85 + Math.sin(t * 13) * 0.08 + Math.sin(t * 21) * 0.06); }
+      shelfL.forEach((L, i) => { L.intensity = [420, 420, 420, 160][i] * (S.dim ?? 1) * (1 + alive * 0.4); }); emptyL.intensity = (S.emptyL ?? 0.35) * 14; samT.emissiveIntensity = 0.2 + (S.emptyL ?? 0.35) * 0.4; tinyL.intensity = 11 * (S.tiny ?? 1); tinyG.material.opacity = 0.18 * (S.tiny ?? 1); }
+    if (S.set === 'home') { fireS.forEach(s => { const k = s.userData.k, u = (t * 1.3 + k / 9) % 1; s.position.set(HX + Math.sin(k * 2.3) * 1.3 * (1 - u * 0.5), 1.1 + u * 2.3, -8.5); s.scale.setScalar(1.8 * (1 - u * 0.7)); s.material.opacity = 0.75 * (1 - u); }); homeL[0].intensity = 40 * (0.85 + Math.sin(t * 13) * 0.08 + Math.sin(t * 21) * 0.06); }
   }
   return { group: W, update, SETS, sky, sun, papers, MAT, present, Batch, canvasTex };
 }

@@ -10,10 +10,12 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
+import hair as H  # noqa: E402
 import r6lib as L  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets")
 FRONT = (1.5708, 0, 0)
+STYLE = {"sam": "anime_hero", "milo": "anime_villain", "giftboy": "anime_wolf", "teacher": "anime_bob"}      # swap hairstyles here (blender/hair.py)
 
 
 def start(name, skin="#f0c8a0"):
@@ -81,12 +83,7 @@ def sam():
            L.mat("denim_jeans", "#3a4e7a", 0.85), L.mat("leather_boot", "#7a4a26", 0.5), L.mat("cloth_fur", "#f2ece0", 0.9),
            L.mat("knit_glove", "#f0b030", 0.85), skin)
     b.head((0, 0, 4.62), 0.66, 1.24, skin, face)
-    hair, rnd = L.mat("hair_chestnut", "#7a4420", 0.45), random.Random(3)
-    b.sphere((0, 0.06, 5.12), 0.7, hair, "Head", scale=(1.0, 1.0, 0.62), seg=28, cut_below=0.0)
-    tufts(b, hair, rnd, 18, 5.42)
-    fringe(b, hair)
-    for s in (1, -1):
-        b.sphere((0.66 * s, 0.0, 4.92), 0.16, hair, "Head", scale=(0.5, 0.9, 1.3), seg=10)
+    H.add(rig, STYLE["sam"], L.mat("hair_chestnut", "#8a4a20", 0.42))
     finish(b, rig, "sam")
 
 
@@ -97,14 +94,7 @@ def milo():
            L.mat("denim_dark", "#3a3440", 0.85), L.mat("leather_boot", "#2c2430", 0.5), L.mat("cloth_fur", "#f2ece0", 0.9),
            L.mat("knit_glove", "#e8483a", 0.85), skin)
     b.head((0, 0, 4.62), 0.66, 1.24, skin, face)
-    hair = L.mat("hair_black", "#17120f", 0.5)
-    for k in range(18):
-        a = k / 18 * math.tau
-        if math.sin(a) < -0.55:
-            continue
-        b.sphere((math.cos(a) * 0.68, math.sin(a) * 0.68 + 0.04, 4.98 - (k % 2) * 0.1), 0.17, hair, "Head", seg=10)
-    fringe(b, hair, 5.04, r=0.13)
-    beanie(b, L.mat("knit_beanie", "#ffc21a", 0.85), L.mat("knit_beanieband", "#ff7a1a", 0.85), L.mat("cloth_pom", "#ffffff", 0.9))
+    H.add(rig, STYLE["milo"], L.mat("hair_black", "#2a1a14", 0.5))
     finish(b, rig, "milo")
 
 
@@ -150,13 +140,13 @@ def giftmaker():
             b.box((px + 0.27 * j, -0.6, pz), (0.04, 0.03, 0.42), pats[5], "Torso", bevel=0.01, rot=(0, 0.15 * (k % 2 * 2 - 1), 0))
     # the head is the sculpted mask (sculpt_giftmaker.py), attached to the Head bone in Three.js
     hat = L.mat("cloth_hat", "#101014", 0.6)
-    b.cyl((0, 0, 5.36), 1.12, 0.1, hat, "Head", seg=36)
-    b.box((0, 0, 6.05), (1.3, 1.3, 1.36), hat, "Head", bevel=0.05)                                     # a gift-box top hat
-    b.box((0, 0, 6.05), (0.3, 1.34, 1.4), red, "Head", bevel=0.02)
-    b.box((0, 0, 6.05), (1.34, 0.3, 1.4), red, "Head", bevel=0.02)
+    b.cyl((0, 0.06, 5.56), 1.0, 0.1, hat, "Head", seg=36)
+    b.box((0, 0, 6.25), (1.3, 1.3, 1.36), hat, "Head", bevel=0.05)                                     # a gift-box top hat
+    b.box((0, 0, 6.25), (0.3, 1.34, 1.4), red, "Head", bevel=0.02)
+    b.box((0, 0, 6.25), (1.34, 0.3, 1.4), red, "Head", bevel=0.02)
     for a in (0.6, 2.54, 3.74, 5.68):
         b.sphere((math.cos(a) * 0.4, math.sin(a) * 0.34, 6.95), 0.34, red, "Head", scale=(1.2, 0.6, 0.75), seg=14, rot=(0, 0, a))
-    b.sphere((0, 0, 6.92), 0.18, gold, "Head", seg=12)
+    b.sphere((0, 0, 7.12), 0.18, gold, "Head", seg=12)
     finish(b, rig, "giftmaker")
 
 
@@ -185,12 +175,7 @@ def giftboy():
         b.box((x, -0.08, 0.2), (0.86, 1.06, 0.4), skin, bone, bevel=0.12)
     b.box((-0.5, -0.52, 1.0), (0.44, 0.04, 0.4), patch, "RightLeg", bevel=0.02)
     b.head((0, 0, 4.62), 0.66, 1.24, skin, face)
-    hair, rnd = L.mat("hair_pale", "#e8d8a8", 0.5), random.Random(9)
-    b.sphere((0, 0.06, 5.1), 0.71, hair, "Head", scale=(1.0, 1.0, 0.64), seg=28, cut_below=0.0)
-    tufts(b, hair, rnd, 22, 5.42, size=0.24)
-    fringe(b, hair, 5.08, r=0.19)
-    for s in (1, -1):
-        b.sphere((0.66 * s, 0.02, 4.9), 0.19, hair, "Head", scale=(0.5, 0.9, 1.3), seg=10)
+    H.add(rig, STYLE["giftboy"], L.mat("hair_pale", "#e8d8a8", 0.5))
     finish(b, rig, "giftboy")
 
 
@@ -258,12 +243,8 @@ def teacher():
         b.box((x, -0.08, 0.18), (0.9, 1.1, 0.36), shoe, bone, bevel=0.1)
     b.head((0, 0, 4.62), 0.66, 1.24, skin, face)
     hair = L.mat("hair_silver", "#a89c98", 0.5)
-    b.sphere((0, 0.08, 5.08), 0.72, hair, "Head", scale=(1.0, 1.0, 0.66), seg=28, cut_below=0.0)
-    b.sphere((0, 0.25, 5.74), 0.38, hair, "Head", seg=18)
-    b.cyl((0.1, 0.25, 5.8), 0.05, 1.3, L.mat("wood_pencil", "#f0b020", 0.6), "Head", rot=(0, 1.2, 0), seg=8)
-    fringe(b, hair, 5.14, (-0.44, -0.2, 0.2, 0.44), 0.2)
+    H.add(rig, STYLE["teacher"], hair, tie=L.mat("cloth_tie", "#c8283a", 0.7))
     for s in (1, -1):
-        b.sphere((0.66 * s, 0.05, 4.95), 0.18, hair, "Head", scale=(0.5, 1.0, 1.3), seg=10)
         for k in range(14):                                                                              # glasses rims
             a = k / 14 * math.tau
             b.sphere((0.27 * s + math.cos(a) * 0.23, -0.66 + abs(0.27 * s + math.cos(a) * 0.23) * 0.16, 4.69 + math.sin(a) * 0.23), 0.032, gold, "Head", seg=6)
@@ -299,8 +280,32 @@ def townie2():
     _townie("townie2", True)
 
 
+def giftwall():
+    """The wall behind Sam in the shelf hall: the detail kit's carved door, panelling, bookshelves, pictures and sconces."""
+    import build_interior as K
+    L.reset()
+    m, b, half = K.mats(), K.Kit(grime=True), 9.0
+    y, w = K.WALL + 0.2, half - K.DW / 2
+    for s in (1, -1):
+        b.box((s * (half + K.DW / 2) / 2, y, K.H / 2), (w, 0.4, K.H), m.paper, bevel=0)
+    b.box((0, y, (K.H + K.DH) / 2), (K.DW, 0.4, K.H - K.DH), m.paper, bevel=0)
+    b.box((0, K.WALL + 0.5, K.H / 2), (K.DW + 1, 0.1, K.H), m.black, bevel=0)
+    K.wall_panels(b, m, -half, -K.DW / 2 - 0.6)
+    K.wall_panels(b, m, K.DW / 2 + 0.6, half)
+    K.casing(b, m)
+    for x in (-3.3, 3.3, -7.6, 7.6):
+        K.sconce(b, m, x, 6.3)
+    K.bookshelf(b, m, -6.5, -4.2, h=6.5)
+    K.bookshelf(b, m, 4.2, 6.5, h=6.5)
+    K.picture(b, m, -5.4, 8.2, 1.6, 1.0, 1)
+    K.picture(b, m, 5.4, 8.2, 1.5, 1.0, 3)
+    b.to_object("Wall")
+    K.door(m)
+    L.export_glb(os.path.join(OUT, "giftwall.glb"))
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for w in sys.argv[1:] or ["sam", "milo", "giftmaker", "giftboy", "mailman", "teacher", "townie", "townie2"]:
+    for w in sys.argv[1:] or ["sam", "milo", "giftmaker", "giftboy", "mailman", "teacher", "townie", "townie2", "giftwall"]:
         globals()[w]()
     print("presents characters exported")

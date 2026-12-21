@@ -1,0 +1,212 @@
+[
+ {
+  "i": 1,
+  "speaker": "H",
+  "text": "In this town, you never take the last bus. Every kid on these missing posters did.",
+  "dur": 3.763,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 2,
+  "speaker": "H",
+  "text": "And tonight, I missed the one before it. By two seconds.",
+  "dur": 2.785,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 3,
+  "speaker": "H",
+  "text": "So I started walking. Then the last bus rolled past me.",
+  "dur": 2.475,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 4,
+  "speaker": "H",
+  "text": "And in the back window sat my best friend, Leo. Missing for three weeks.",
+  "dur": 3.443,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 5,
+  "speaker": "H",
+  "text": "I got on.",
+  "dur": 0.716,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 6,
+  "speaker": "H",
+  "text": "The doors locked behind me. Leo didn't turn around. Nobody did.",
+  "dur": 2.845,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 7,
+  "speaker": "H",
+  "text": "Twelve kids, hands on their knees, staring straight ahead. Not one of them blinked.",
+  "dur": 3.833,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 8,
+  "speaker": "H",
+  "text": "The driver was sitting right there. But in his mirror, the seat was empty.",
+  "dur": 2.957,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 9,
+  "speaker": "E",
+  "text": "Sit down. You're letting the cold in.",
+  "phonemes": "s\u02c8\u026at d\u02c8a\u028an. j\u0254\u02d0 l\u02c8\u025bt\u026a\u014b \u00f0\u0259 k\u02c8\u0259\u028ald \u02c8\u026an.",
+  "dur": 1.989
+ },
+ {
+  "i": 10,
+  "speaker": "H",
+  "text": "First stop: a school, deep underwater, with the lights still on.",
+  "dur": 2.98,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 11,
+  "speaker": "H",
+  "text": "Second stop: a playground, where the swings moved all by themselves.",
+  "dur": 3.161,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 12,
+  "speaker": "H",
+  "text": "Third stop: my own house. And in the window, I was already home, waving at me.",
+  "dur": 3.7,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 13,
+  "speaker": "E",
+  "text": "Your stop, kid. Don't you want to go home?",
+  "phonemes": "j\u0254\u02d0 st\u02c8\u0252p, k\u02c8\u026ad. d\u02c8\u0259\u028ant ju\u02d0 w\u02c8\u0252nt t\u0259 \u0261\u02cc\u0259\u028a h\u02c8\u0259\u028am?",
+  "dur": 2.277
+ },
+ {
+  "i": 14,
+  "speaker": "H",
+  "text": "My foot was over the step. Then I noticed. The other me wasn't blinking either.",
+  "dur": 3.283,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 15,
+  "speaker": "H",
+  "text": "I jumped back and pulled the stop cord. Nothing. I pulled it again. Nothing.",
+  "dur": 3.171,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 16,
+  "speaker": "H",
+  "text": "Then I saw the tiny sign above it. All passengers must pull.",
+  "dur": 2.933,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 17,
+  "speaker": "H",
+  "text": "Behind me, a machine started printing. A new missing poster. With my face on it.",
+  "dur": 3.611,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 18,
+  "speaker": "H",
+  "text": "My fingers turned grey. My eyes wouldn't shut.",
+  "dur": 2.231,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 19,
+  "speaker": "E",
+  "text": "Nobody remembers them. Soon, nobody will remember you.",
+  "phonemes": "n\u02c8\u0259\u028ab\u0252di \u0279\u026am\u02c8\u025bmb\u0259z \u00f0\u02cc\u025bm. s\u02c8u\u02d0n, n\u02c8\u0259\u028ab\u0252di w\u026al \u0279\u026am\u02c8\u025bmb\u0259 ju\u02d0.",
+  "dur": 3.268
+ },
+ {
+  "i": 20,
+  "speaker": "H",
+  "text": "But he was wrong. I walk past those posters every single day. I know every name.",
+  "dur": 3.724,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 21,
+  "speaker": "H",
+  "text": "Leo! He blinked. Nora! Sam! Ruby!",
+  "dur": 2.66,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 22,
+  "speaker": "H",
+  "text": "One by one, the color came back to their faces.",
+  "dur": 2.16,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 23,
+  "speaker": "H",
+  "text": "Twelve names. Twelve hands on the cord. And mine.",
+  "dur": 2.795,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 24,
+  "speaker": "E",
+  "text": "No! Nobody gets off!",
+  "phonemes": "n\u02c8\u0259\u028a! n\u02c8\u0259\u028ab\u0252di \u0261\u02c8\u025bts \u02c8\u0252f!",
+  "dur": 1.305
+ },
+ {
+  "i": 25,
+  "speaker": "H",
+  "text": "Everybody got off.",
+  "dur": 1.013,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 26,
+  "speaker": "H",
+  "text": "By morning, the posters were blank. All except one. The oldest one, hidden under all the others.",
+  "dur": 4.293,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 27,
+  "speaker": "H",
+  "text": "A boy in a driver's cap. The very first kid who took the last bus.",
+  "dur": 3.312,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 28,
+  "speaker": "H",
+  "text": "So that night, I waited at the stop. And when it came, I said his name. Walter.",
+  "dur": 3.617,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 29,
+  "speaker": "H",
+  "text": "The engine went quiet. The doors opened.",
+  "dur": 1.725,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 30,
+  "speaker": "H",
+  "text": "And a little boy stepped off, and asked me the way home.",
+  "dur": 2.246,
+  "voice": "elevenlabs-adam"
+ }
+]

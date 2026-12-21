@@ -3,7 +3,8 @@
 In a character builder:   hair.add(rig, "messy", L.mat("hair_brown", "#6a3a1c", 0.42))    # after b.head(...)
 Test models without a rig: .venv/bin/python blender/hair.py   -> assets/hair_<style>.glb (origin = head centre)
 Styles: messy, curtain, spiky, ponytail, braids, wavy, curly, puffs, and anime_hero, anime_wolf, anime_villain,
-anime_twintails, anime_hime, anime_bob. The vertex colours only shade (dark roots, light tips), so
+anime_twintails, anime_hime, anime_bob, anime_shadow, anime_storm,
+anime_topknot (the last three have streaks in a second colour: streak=material). The vertex colours only shade (dark roots, light tips), so
 recolouring the material works as before. The space is sculpt.py's: x = side, f = forward, z = up, 0 = head centre.
 """
 import math
@@ -42,6 +43,7 @@ class Hair:
     def __init__(self, seed=1):
         self.v, self.f, self.c, self.n = [], [], [], 0
         self.r = np.random.default_rng(seed)
+        self.alt = []                                  # indices of the pieces in the second colour (streaks)
 
     def u(self, a, b):
         return self.r.uniform(a, b)
@@ -135,8 +137,19 @@ class Hair:
         P = np.asarray(p) + d * (t * ln)[:, None] + a * (np.cos(g) * rr)[:, None] + b * (np.sin(g) * rr)[:, None]
         self.lock(P, w, th=w * 0.8, tip=0.35, root=0.7, grooves=2, seg=8, n=len(t), centre=np.asarray(p) + d * ln / 2, shade=shade, full=0.15)
 
-    def mesh(self):
-        return np.concatenate(self.v), np.concatenate(self.f), np.concatenate(self.c)
+    def streak(self, fn):
+        """Every lock made inside fn() gets the second colour."""
+        a = len(self.v)
+        fn()
+        self.alt += range(a, len(self.v))
+
+    def mesh(self, alt=False):
+        ids = [i for i in range(len(self.v)) if (i in self.alt) == alt]
+        v, f, c, n = [], [], [], 0
+        start = np.cumsum([0] + [len(x) for x in self.v])
+        for i in ids:
+            v.append(self.v[i]); f.append(self.f[i] - start[i] + n); c.append(self.c[i]); n += len(self.v[i])
+        return np.concatenate(v), np.concatenate(f), np.concatenate(c)
 
 
 def hairline(front=0.36, side=0.02, back=-0.42):
@@ -524,27 +537,89 @@ def anime_bob(h):
     ahoge(h)
 
 
+def anime_shadow(h):
+    """Brooding ninja type, our own design: short dark blades swept back and down, one long bang and one short, coloured streaks
+    and a thin wrapped tail in the neck."""
+    line = hairline(0.40, 0.0, -0.42)
+    h.cap(line, off=0.07)
+    sides(h, 0.10, line, w=0.36, sw=0.3)
+    for az, s0, up, ln in ((3.1, 0.55, 0.25, 0.72), (2.4, 0.55, 0.30, 0.76), (-2.4, 0.55, 0.30, 0.76), (1.7, 0.56, 0.25, 0.60), (-1.7, 0.56, 0.25, 0.60),
+                           (2.7, 0.34, 0.75, 0.86), (-2.7, 0.34, 0.75, 0.86), (1.9, 0.36, 0.80, 0.72), (-1.9, 0.36, 0.80, 0.72), (3.1, 0.12, 1.1, 0.84), (1.2, 0.16, 1.2, 0.60), (-1.2, 0.16, 1.2, 0.60)):
+        h.spike(az, s0, rad(az, up, back=0.35), ln, 0.52, bend=(0, -0.20, -0.22), th=0.30)
+    h.bangs(((0.10, -0.42, 0.21, 0.32), (0.0, -0.72, 0.10, 0.32), (0.15, 0.02, 0.26, 0.30), (0.30, 0.38, 0.22, 0.32), (0.35, 0.70, 0.12, 0.30)))
+    h.streak(lambda: h.bangs(((0.0, -1.02, -0.50, 0.30), (0.4, 1.0, -0.08, 0.28)), off=0.13))
+    h.streak(lambda: h.spike(2.2, 0.30, rad(2.2, 0.75, back=0.3), 0.94, 0.36, bend=(0, -0.2, -0.2), th=0.3))
+    e = scalp(math.pi, z_to_s(-0.38), 0.06)
+    for k in range(5):
+        a = k * 1.26
+        o = np.array([math.cos(a) * 0.05, math.sin(a) * 0.04, 0])
+        h.lock([e + o, e + o * 1.6 + [0.0, -0.22, -0.16], e + o * 1.8 + [0.05, -0.26, -0.62], e + [0.10, -0.22, -1.15 + 0.08 * k]], 0.15, full=0.3, centre=e + [0, 0.1, -0.5])
+
+
+def anime_storm(h):
+    """Fast hero type, our own design: a lifted crest of split spikes, long flat bangs framing the face and a small braid."""
+    line = hairline(0.40, -0.02, -0.40)
+    h.cap(line, off=0.07)
+    sides(h, 0.16, line, w=0.36)
+    for az, s0, up, ln in ((-2.9, 0.5, 0.2, 0.55), (2.9, 0.5, 0.2, 0.55), (-2.0, 0.55, 0.2, 0.50), (2.0, 0.55, 0.2, 0.50), (-1.4, 0.52, 0.55, 0.48), (1.4, 0.52, 0.55, 0.48)):
+        h.spike(az, s0, rad(az, up), ln, 0.50, bend=(0, -0.1, 0.18), th=0.30)
+    for k, (f, ln) in enumerate(((0.34, 0.66), (0.14, 0.84), (-0.08, 0.94), (-0.30, 0.90), (-0.50, 0.74))):                     # split crest along the middle
+        for s in (1, -1):
+            az, s0 = math.atan2(0.13 * s, f), math.hypot(0.13, f)
+            h.spike(az, s0, [0.42 * s, -0.25 - 0.12 * k, 1.0 - 0.10 * k], ln, 0.42, bend=(0.10 * s, -0.30, 0.0), th=0.28)
+    h.streak(lambda: [h.spike(math.atan2(0.02, f), abs(f), [0.0, -0.35 - 0.1 * k, 1.0], 1.02 - 0.05 * k, 0.34, bend=(0, -0.3, 0), th=0.24) for k, f in enumerate((0.24, 0.02, -0.22))])
+    h.bangs(((-0.1, -0.44, 0.22, 0.30), (0.0, -0.12, 0.13, 0.32), (0.05, 0.20, 0.24, 0.30), (0.15, 0.50, 0.17, 0.32), (0.3, 0.76, 0.06, 0.30)))
+    for s in (1, -1):
+        h.over(0.80 * s, 0.22, z_to_s(-0.34), 0.11, 0.06, sw=0.14 * s, lift=0.05, flick=0.06, w=0.27)
+    p = scalp(1.12, z_to_s(0.05), 0.09)
+    h.streak(lambda: h.braid([p + [-0.04, 0, 0.22], p, p + [0.05, 0.10, -0.32], p + [0.06, 0.34, -0.62], p + [0.02, 0.40, -1.05]], 0.17, 4.5, taper=0.5))
+
+
+def anime_topknot(h):
+    """Wild topknot: hair pulled up tight and bursting out of the tie like a pineapple, loose strands at the temples."""
+    line = hairline(0.42, 0.08, -0.30)
+    h.cap(line)
+    pulled(h, math.pi, 0.16, 26, line)
+    top = scalp(math.pi, 0.16, 0.10)
+    for ring, (cnt, tilt, ln, w) in enumerate(((9, 0.95, 0.72, 0.38), (7, 0.55, 0.92, 0.38), (4, 0.22, 1.05, 0.34))):
+        def burst():
+            for i in range(cnt):
+                a = 2 * math.pi * (i + 0.5 * ring) / cnt
+                d = np.array([math.sin(a) * math.sin(tilt), math.cos(a) * math.sin(tilt) - 0.22, math.cos(tilt)])
+                t = np.linspace(0, 1, 14)[:, None]
+                h.lock(top + [0, 0, 0.06] + d * ln * h.u(0.88, 1.1) * t + np.array([0, 0, -0.10 if ring == 0 else -0.05]) * t ** 2 * ln, w, th=0.22, root=0.35, full=0.4, centre=top - [0, 0, 0.3])
+        h.streak(burst) if ring == 2 else burst()
+    for s in (1, -1):
+        h.over(0.72 * s, 0.34, z_to_s(-0.22 if s > 0 else 0.02), 0.09, 0.05, sw=0.20 * s, lift=0.06, flick=0.08, w=0.21)
+        h.over(1.25 * s, 0.45, z_to_s(-0.30), 0.07, 0.05, sw=0.06 * s, lift=0.03, flick=0.09, w=0.18)
+    h.bangs(((0.3, -0.18, 0.12, 0.24),), s0=0.22)
+
+
 STYLES = dict(messy=messy, curtain=curtain, spiky=spiky, ponytail=ponytail, braids=braids, wavy=wavy, curly=curly, puffs=puffs, anime_hero=anime_hero, anime_wolf=anime_wolf,
-              anime_villain=anime_villain, anime_twintails=anime_twintails, anime_hime=anime_hime, anime_bob=anime_bob)
+              anime_villain=anime_villain, anime_twintails=anime_twintails, anime_hime=anime_hime, anime_bob=anime_bob,
+              anime_shadow=anime_shadow, anime_storm=anime_storm, anime_topknot=anime_topknot)
 # hair ties: (points, colour name) added as rings by add()
-TIES = {"ponytail": [scalp(math.pi, 0.42, 0.07)], "braids": [np.array([0.66, 0.72, -1.72]), np.array([-0.66, 0.72, -1.72])],
+TIES = {"ponytail": [scalp(math.pi, 0.42, 0.07)], "anime_topknot": [scalp(math.pi, 0.16, 0.11)], "anime_shadow": [], "braids": [np.array([0.66, 0.72, -1.72]), np.array([-0.66, 0.72, -1.72])],
         "anime_twintails": [scalp(1.95, 0.52, 0.10), scalp(-1.95, 0.52, 0.10)],
         "puffs": [scalp(1.7, 0.60, 0.06), scalp(-1.7, 0.60, 0.06)]}
 
 
-def add(rig, style, mt, cz=4.62, tie=None, scale=1.0, seed=3):
+def add(rig, style, mt, cz=4.62, tie=None, scale=1.0, seed=3, streak=None):
     """Put a hairstyle on a rigged character whose head (r6lib Builder.head, radius 0.66, height 1.24) is centred at cz."""
     h = (Anime if style.startswith("anime") else Hair)(seed)
     STYLES[style](h)
     v, f, c = h.mesh()
     obs = [S.add_mesh("Hair_" + style, v * scale + [0, 0, cz], f, mt, c)]
-    if tie and style in TIES:
+    if h.alt:                                          # the second colour: pass streak=L.mat("streak_...", ...), else the same hair
+        v2, f2, c2 = h.mesh(alt=True)
+        obs.append(S.add_mesh("Streak_" + style, v2 * scale + [0, 0, cz], f2, streak or mt, c2))
+    if tie and TIES.get(style):
         T = S.Tubes()
         for p in TIES[style]:
             for k in range(3):
                 g = np.linspace(0, 2 * math.pi, 26)
                 flat = style != "ponytail"
-                r = {"puffs": 0.2, "anime_twintails": 0.17}.get(style, 0.115)
+                r = {"puffs": 0.2, "anime_twintails": 0.17, "anime_topknot": 0.15}.get(style, 0.115)
                 ax = np.array(p) * [1, 1, 0] if style != "braids" else np.array([0, 0, 1.0])
                 ax = ax + ([0, 0, 0.5] if style != "braids" else [0, 0, 0])
                 ax = ax / np.linalg.norm(ax)
@@ -569,5 +644,5 @@ if __name__ == "__main__":
     out = os.path.join(os.path.dirname(__file__), "..", "assets")
     for st in sys.argv[1:] or STYLES:
         L.reset()
-        add(None, st, L.mat("hair_base", "#ffffff", 0.42), cz=0, tie=L.mat("cloth_tie", "#c8283a", 0.7))
+        add(None, st, L.mat("hair_base", "#ffffff", 0.42), cz=0, tie=L.mat("cloth_tie", "#c8283a", 0.7), streak=L.mat("streak_base", "#ffffff", 0.42))
         L.export_glb(os.path.join(out, f"hair_{st}.glb"))

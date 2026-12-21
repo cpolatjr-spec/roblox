@@ -580,14 +580,25 @@ def obi(b, main, z=2.26, h=0.34, knot=None, cord=None):
             tube(b, [(0.04 * q, -0.68, z), (0.14 * q, -0.74, z - 0.28), (0.10 * q, -0.74, z - 0.62)], 0.06, kn, "Torso", seg=8, flat=0.5)
 
 
-def worn(b, tier, x=1.10):
-    """Katana in its sheath through the belt on the character's left side, grip pointing forward and up."""
+def worn(b, tier, x=1.10, rig=None):
+    """Katana in its sheath through the belt on the character's left side, grip pointing forward and up.
+    With a rig the grip and the sheath become their own objects (WornGrip, WornSaya), so a film can hide them."""
+    if rig:
+        g, y = L.Builder(L.BONES), L.Builder(L.BONES)
+        _worn(y, g, tier, x)
+        g.to_object("WornGrip", rig)
+        y.to_object("WornSaya", rig)
+    else:
+        _worn(b, b, tier, x)
+
+
+def _worn(sh, b, tier, x):
     k, a = 0.50, 1.02
     ca, sa = math.cos(a), math.sin(a)
     p0 = A([x, -0.62, 2.52])
     # local z (sheath runs down -z) turned so the sheath points back and down; the curve bends in the same plane
     at = lambda p: tuple(p0 + A([p[1], -p[2] * sa - p[0] * ca, p[2] * ca - p[0] * sa]))
-    saya(b, tier, at, "Torso", k=k)
+    saya(sh, tier, at, "Torso", k=k)
     lac, fit, cord, gl = SAYA[tier]
     fi, co, un = m("metal", fit, 0.3, 1.0), m("cloth", cord, 0.85), m("leather", shade(lac, 1.6), 0.6)
     line = lambda a_, z_, n=8: [at(A([0, 0, v * k])) for v in np.linspace(a_, z_, n)]
@@ -638,7 +649,7 @@ def wanderer(b, skin, rig=None, main="#6f6552", hat="#c9a45c"):
         tube(b, [(math.sin(a) * f(u)[0], -math.cos(a) * f(u)[0], f(u)[1] + 0.03) for u in np.linspace(0.05, 1, 9)], 0.014, sc[(k + 1) % 3], "Head", seg=5)
     for s in (1, -1):
         tube(b, [(0.69 * s, -0.10, 5.25), (0.68 * s, -0.22, 4.6), (0.45 * s, -0.55, 4.02), (0, -0.70, 3.92)], 0.025, m("cloth", "#8c1c1c", 0.8), "Head", seg=6)
-    worn(b, "common")
+    worn(b, "common", rig=rig)
     C.hands(b, skin)
 
 
@@ -659,7 +670,7 @@ def tide(b, skin, rig=None):
         tube(b, np.r_[[[x - r * 1.0, -0.71, z - r * 1.25], [x + r * 0.6, -0.71, z - r * 1.0]], spiral((x, -0.71, z), r, 1.2, a0=-0.7)], lambda u, r=r: r * 0.24 * (1 - 0.6 * u), la, "Torso", seg=8)
     for s, arm, leg in SIDES:
         waves(b, 0.5 * s - 0.36, 0.5 * s + 0.38, 0.62, 1.05, -0.735, 0.18, m("cloth", "#8fd0ee", 0.8), leg)
-    worn(b, "rare")
+    worn(b, "rare", rig=rig)
     C.hands(b, skin)
 
 
@@ -694,7 +705,7 @@ def storm(b, skin, rig=None):
         for k in range(3):                                                                                          # three swirling commas
             g = k * 2 * PI / 3
             tube(b, [(c[0] + math.cos(g + t * 1.7) * (0.06 + 0.14 * t), 0.665, c[2] + math.sin(g + t * 1.7) * (0.06 + 0.14 * t)) for t in np.linspace(0, 1, 9)], lambda u: 0.045 * (1 - u) + 0.006, gl, "Torso", seg=6)
-    worn(b, "epic")
+    worn(b, "epic", rig=rig)
     C.hands(b, skin)
 
 
@@ -723,7 +734,7 @@ def ronin(b, skin, rig=None, main="#cfc8b8", navy="#1c2a4c", red="#b3221f", gold
         a = -1.0 + 2.0 * i / 23
         b.sphere((math.sin(a) * 0.52, -0.655, 3.96 - 0.62 * math.cos(a) * 0.9), 0.030, m("wood", "#4a2a18", 0.6), "Torso", seg=8)
     half_charm(b, (0.02, -0.72, 3.22), 1, "Torso")
-    worn(b, "legendary")
+    worn(b, "legendary", rig=rig)
     C.hands(b, skin)
 
 

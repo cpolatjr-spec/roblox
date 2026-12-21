@@ -36,3 +36,10 @@ Every film keeps these. Do not redesign them without asking the user.
 - The narrator's voice (Adam, as in the latest films) and the evil effect on every villain line.
 - Detailed beasts, doors and rooms around simple people: the contrast is part of the look.
 - Anime-type hair for main characters (user likes anime hair).
+- **The hidden gold crown** (user picked it, 2026-12-21; a nod to kingwizadd): exactly one in every film, always the same model,
+  `hiddenCrown()` from `./crown.js` (shared, copied into every build).
+  - Hide it in the set as if it belongs there: on a shelf, a branch, a rock, a sign. Not on a character and not in the first 3 seconds.
+  - Findable, not obvious: fully in view and in focus for at least 1.5 s, about 3-6% of the frame width, away from the captions and
+    from the edges (Shorts buttons cover the right side and the bottom).
+  - The narrator never mentions it. Check it on a still, and report the time and place to the user with the finished film, so they can
+    ask "Did you find the crown?" in the comments.

@@ -464,7 +464,7 @@ for k in range(4): place(sfx, noise_burst(.09, 2500, 10, .16), E_["bears"] + .25
 ratchet(E_["belt"], E_["grab"], 14, .06); growl(E_["machine"], 1.6, .3); place(sfx, boom(.5, 60, 30, 1.5), E_["machine"] + .1); hiss(sfx, E_["machine"] + .4, 1.0, .1)
 steps(sfx, E_["ran"], E_["slide"], .17, .3)
 for x, g in ((E_["steel"] + .28, .55), (E_["slam"] + .08, .8), (E_["around"] + .12, .65), (E_["around"] + .5, .65)): snap(x, g); clang(sfx, x, g * .4); hiss(sfx, x + .08, .4, .08)
-whoosh(sfx, E_["slide"] + .4, .22); hiss(sfx, E_["slide"] + .1, .8, .1); snap(E_["slide"] + .85, .7); clang(sfx, E_["slide"] + .85, .25)
+whoosh(sfx, E_["slide"] + .4, .22); hiss(sfx, E_["slide"] + .1, .8, .1); snap(E_["slide"] + .42, .5); clang(sfx, E_["slide"] + .42, .2); snap(E_["slide"] + 1.03, .7); clang(sfx, E_["slide"] + 1.03, .25)
 clatter(sfx, E_["grab"] + .3, 2, .02, .25); tick_plastic(E_["plastic"], .35); place(sfx, boom(.6, 50, 28, 1.8), E_["plastic"] + .15)
 # 14: the shelf
 whoosh(sfx, E_["shelf"] + .5, .12); place(sfx, sweep(120, 420, 1.6, .04), E_["shelf"]); squeak(E_["vanished"] + .3, .03); tick_plastic(E_["toys"], .6, .06); creak(sfx, E_["toys"] + .4, .05)

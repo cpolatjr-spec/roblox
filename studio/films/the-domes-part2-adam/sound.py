@@ -268,7 +268,7 @@ sfx = reverb(sfx, 1.6, 0.25)
 
 voice = np.zeros(N, np.float32)
 for i, ln in lines.items():
-    place(voice, load(f"{FD}/voice/l{i}.wav"), ln["from"])
+    place(voice, load(f"{FD}/voice/l{i}.wav"), ln["from"] + META[i].get("off", 0.0))  # off: recut_lines.py
 
 gain = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
 norm = lambda x, p: x / (np.abs(x).max() + 1e-9) * p

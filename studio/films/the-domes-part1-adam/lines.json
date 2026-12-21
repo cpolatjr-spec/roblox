@@ -4,259 +4,296 @@
   "speaker": "H",
   "text": "In this world, every city lives inside a bubble.",
   "phonemes": "\u026an \u00f0\u026as w\u02c8\u025c\u02d0ld, \u02c8\u025bv\u0279i s\u02c8\u026a\u027ei l\u02c8\u026avz \u026ans\u02c8a\u026ad \u0250 b\u02c8\u028cb\u0259l.",
-  "dur": 2.181
+  "dur": 2.181,
+  "off": 0.0
  },
  {
   "i": 2,
   "speaker": "H",
   "text": "Not to keep us safe...",
   "phonemes": "n\u02cc\u0251\u02d0t t\u0259 k\u02c8i\u02d0p \u02cc\u028cs s\u02c8e\u026af...",
-  "dur": 0.857
+  "dur": 0.857,
+  "off": -0.0646
  },
  {
   "i": 3,
   "speaker": "H",
   "text": "but because the evil Emperor put us there.",
   "phonemes": "b\u02cc\u028ct b\u026ak\u02c8\u028cz \u00f0\u026a \u02c8i\u02d0v\u0259l \u02c8\u025bmp\u025a\u0279\u025a p\u02cc\u028at \u02cc\u028cs \u00f0\u02c8\u025b\u0279.",
-  "dur": 1.684
+  "dur": 1.684,
+  "off": -0.0447
  },
  {
   "i": 4,
   "speaker": "H",
   "text": "One by one, he sealed them shut.",
   "phonemes": "w\u02c8\u028cn ba\u026a w\u02cc\u028cn, hi\u02d0 s\u02c8i\u02d0ld \u00f0\u02cc\u025bm \u0283\u02c8\u028ct.",
-  "dur": 1.628
+  "dur": 1.628,
+  "off": -0.0496
  },
  {
   "i": 5,
   "speaker": "H",
   "text": "No one gets in. No one gets out.",
   "phonemes": "n\u02c8o\u028aw\u02c8\u028cn \u0261\u02c8\u025bts \u02c8\u026an. n\u02c8o\u028aw\u02c8\u028cn \u0261\u02c8\u025bts \u02c8a\u028at.",
-  "dur": 1.558
+  "dur": 1.558,
+  "off": -0.0474
  },
  {
   "i": 6,
   "speaker": "H",
   "text": "Food comes in on his carts. News comes in on his posters.",
   "phonemes": "f\u02c8u\u02d0d k\u02c8\u028cmz \u026an \u02cc\u0254n h\u026az k\u02c8\u0251\u02d0\u0279ts. n\u02c8u\u02d0z k\u02c8\u028cmz \u026an \u02cc\u0254n h\u026az p\u02c8o\u028ast\u025az.",
-  "dur": 2.557
+  "dur": 2.557,
+  "off": -0.0624
  },
  {
   "i": 7,
   "speaker": "H",
   "text": "And nobody has seen the sky without glass in front of it for twenty years.",
   "phonemes": "\u00e6nd n\u02c8o\u028ab\u0251\u02d0di h\u0250z s\u02c8i\u02d0n \u00f0\u0259 sk\u02c8a\u026a w\u026a\u00f0\u02cca\u028at \u0261l\u02c8\u00e6s \u026an f\u0279\u02c8\u028cnt \u028cv \u026at f\u0254\u02d0\u0279 tw\u02c8\u025bnti j\u02c8\u026a\u0279z.",
-  "dur": 2.942
+  "dur": 2.942,
+  "off": -0.0468
  },
  {
   "i": 8,
   "speaker": "H",
   "text": "Except me.",
   "phonemes": "\u025bks\u02c8\u025bpt m\u02cci\u02d0.",
-  "dur": 0.502
+  "dur": 0.502,
+  "off": -0.1037
  },
  {
   "i": 9,
   "speaker": "H",
   "text": "I was born with a hand that glows.",
   "phonemes": "a\u026a w\u028cz b\u02c8\u0254\u02d0\u0279n w\u026a\u00f0 \u0250 h\u02c8\u00e6nd \u00f0\u00e6t \u0261l\u02c8o\u028az.",
-  "dur": 1.513
+  "dur": 1.513,
+  "off": -0.0302
  },
  {
   "i": 10,
   "speaker": "H",
   "text": "My mom made me hide it my whole life. She said it was dangerous.",
   "phonemes": "ma\u026a m\u02c8\u0251\u02d0m m\u02cce\u026ad m\u02cci\u02d0 h\u02c8a\u026ad \u026at ma\u026a h\u02c8o\u028al l\u02c8a\u026af. \u0283i\u02d0 s\u02c8\u025bd \u026at w\u028cz d\u02c8e\u026and\u0292\u025a\u0279\u0259s.",
-  "dur": 2.436
+  "dur": 2.436,
+  "off": -0.0398
  },
  {
   "i": 11,
   "speaker": "H",
   "text": "She never said why.",
   "phonemes": "\u0283i\u02d0 n\u02c8\u025bv\u025a s\u02c8\u025bd w\u02c8a\u026a.",
-  "dur": 0.809
+  "dur": 0.809,
+  "off": -0.0408
  },
  {
   "i": 12,
   "speaker": "H",
   "text": "Then one night, I touched the dome by accident...",
   "phonemes": "\u00f0\u02c8\u025bn w\u02c8\u028cn n\u02c8a\u026at, a\u026a t\u02c8\u028ct\u0283t \u00f0\u0259 d\u02c8o\u028am ba\u026a \u02c8\u00e6ks\u026ad\u0259nt...",
-  "dur": 1.88
+  "dur": 1.88,
+  "off": -0.0446
  },
  {
   "i": 13,
   "speaker": "H",
   "text": "and the glass broke.",
   "phonemes": "\u00e6nd \u00f0\u0259 \u0261l\u02c8\u00e6s b\u0279\u02c8o\u028ak.",
-  "dur": 0.829
+  "dur": 0.829,
+  "off": -0.0346
  },
  {
   "i": 14,
   "speaker": "H",
   "text": "Turns out I'm the only one in the world whose touch can break them.",
   "phonemes": "t\u02c8\u025c\u02d0nz \u02c8a\u028at a\u026am \u00f0\u026a \u02c8o\u028anli w\u02c8\u028cn \u026an\u00f0\u0259 w\u02c8\u025c\u02d0ld h\u02ccu\u02d0z t\u02c8\u028ct\u0283 k\u00e6n b\u0279\u02c8e\u026ak \u00f0\u02cc\u025bm.",
-  "dur": 2.467
+  "dur": 2.467,
+  "off": 0.006
  },
  {
   "i": 15,
   "speaker": "H",
   "text": "And now... I'm coming for his.",
   "phonemes": "\u00e6nd n\u02c8a\u028a... a\u026am k\u02c8\u028cm\u026a\u014b f\u0254\u02d0\u0279 h\u02c8\u026az.",
-  "dur": 1.386
+  "dur": 1.386,
+  "off": -0.045
  },
  {
   "i": 16,
   "speaker": "H",
   "text": "The palace was three days' walk.",
   "phonemes": "\u00f0\u0259 p\u02c8\u00e6l\u026as w\u028cz \u03b8\u0279\u02c8i\u02d0 d\u02c8e\u026az w\u02c8\u0254\u02d0k.",
-  "dur": 1.29
+  "dur": 1.29,
+  "off": 0.0058
  },
  {
   "i": 17,
   "speaker": "H",
   "text": "Every town I passed looked the same.",
   "phonemes": "\u02c8\u025bv\u0279i t\u02c8a\u028an a\u026a p\u02c8\u00e6st l\u02c8\u028akt \u00f0\u0259 s\u02c8e\u026am.",
-  "dur": 1.513
+  "dur": 1.513,
+  "off": -0.0005
  },
  {
   "i": 18,
   "speaker": "H",
   "text": "Glass walls. Grey faces. People who'd stopped looking up.",
   "phonemes": "\u0261l\u02c8\u00e6s w\u02c8\u0254\u02d0lz. \u0261\u0279\u02c8e\u026a f\u02c8e\u026as\u1d7bz. p\u02c8i\u02d0p\u0259l h\u02ccu\u02d0d st\u02c8\u0251\u02d0pt l\u02c8\u028ak\u026a\u014b \u02c8\u028cp.",
-  "dur": 2.481
+  "dur": 2.481,
+  "off": 0.0041
  },
  {
   "i": 19,
   "speaker": "H",
   "text": "So I broke every dome on my way.",
   "phonemes": "s\u02cco\u028a a\u026a b\u0279\u02c8o\u028ak \u02c8\u025bv\u0279i d\u02c8o\u028am \u02cc\u0254n ma\u026a w\u02c8e\u026a.",
-  "dur": 1.513
+  "dur": 1.513,
+  "off": -0.0285
  },
  {
   "i": 20,
   "speaker": "H",
   "text": "The first town cried. The second one threw a party.",
   "phonemes": "\u00f0\u0259 f\u02c8\u025c\u02d0st t\u02c8a\u028an k\u0279\u02c8a\u026ad. \u00f0\u0259 s\u02c8\u025bk\u0259nd w\u02c8\u028cn \u03b8\u0279\u02c8u\u02d0 \u0250 p\u02c8\u0251\u02d0\u0279\u027ei.",
-  "dur": 2.097
+  "dur": 2.097,
+  "off": 0.0096
  },
  {
   "i": 21,
   "speaker": "H",
   "text": "The third one tried to carry me on their shoulders.",
   "phonemes": "\u00f0\u0259 \u03b8\u02c8\u025c\u02d0d w\u02c8\u028cn t\u0279\u02c8a\u026ad t\u0259 k\u02c8\u00e6\u0279i m\u02cci\u02d0 \u02cc\u0254n \u00f0\u025b\u0279 \u0283\u02c8o\u028ald\u025az.",
-  "dur": 1.693
+  "dur": 1.693,
+  "off": -0.0596
  },
  {
   "i": 22,
   "speaker": "H",
   "text": "By the time I reached the palace, the whole kingdom was talking about the kid with the glowing hand.",
   "phonemes": "ba\u026a \u00f0\u0259 t\u02c8a\u026am a\u026a \u0279\u02c8i\u02d0t\u0283t \u00f0\u0259 p\u02c8\u00e6l\u026as, \u00f0\u0259 h\u02c8o\u028al k\u02c8\u026a\u014bd\u0259m w\u028cz t\u02c8\u0254\u02d0k\u026a\u014b \u0250b\u02cca\u028at \u00f0\u0259 k\u02c8\u026ad w\u026a\u00f0\u00f0\u0259 \u0261l\u02c8o\u028a\u026a\u014b h\u02c8\u00e6nd.",
-  "dur": 3.648
+  "dur": 3.648,
+  "off": -0.0014
  },
  {
   "i": 23,
   "speaker": "H",
   "text": "Which meant he knew I was coming.",
   "phonemes": "w\u02cc\u026at\u0283 m\u02c8\u025bnt hi\u02d0 n\u02c8u\u02d0 a\u026a w\u028cz k\u02c8\u028cm\u026a\u014b.",
-  "dur": 1.222
+  "dur": 1.222,
+  "off": -0.066
  },
  {
   "i": 24,
   "speaker": "H",
   "text": "The first thing he sent was a wall. Glass, a mile high, right across the road.",
   "phonemes": "\u00f0\u0259 f\u02c8\u025c\u02d0st \u03b8\u02c8\u026a\u014b hi\u02d0 s\u02c8\u025bnt w\u028cz\u0250 w\u02c8\u0254\u02d0l. \u0261l\u02c8\u00e6s, \u0250 m\u02c8a\u026al h\u02c8a\u026a, \u0279\u02c8a\u026at \u0259k\u0279\u02cc\u0251\u02d0s \u00f0\u0259 \u0279\u02c8o\u028ad.",
-  "dur": 3.463
+  "dur": 3.463,
+  "off": -0.055
  },
  {
   "i": 25,
   "speaker": "H",
   "text": "I cracked it... and it healed itself, right in front of me.",
   "phonemes": "a\u026a k\u0279\u02c8\u00e6kt \u026at... \u00e6nd \u026at h\u02c8i\u02d0ld \u026ats\u02c8\u025blf, \u0279\u02c8a\u026at \u026an f\u0279\u02c8\u028cnt \u028cv m\u02cci\u02d0.",
-  "dur": 2.121
+  "dur": 2.121,
+  "off": -0.0669
  },
  {
   "i": 26,
   "speaker": "H",
   "text": "So I didn't just touch it. I hit it with everything I had.",
   "phonemes": "s\u02cco\u028a a\u026a d\u02c8\u026adnt d\u0292\u02c8\u028cst t\u02c8\u028ct\u0283 \u026at. a\u026a h\u02c8\u026at \u026at w\u026a\u00f0 \u02c8\u025bv\u0279\u026a\u03b8\u02cc\u026a\u014b a\u026a h\u02c8\u00e6d.",
-  "dur": 2.347
+  "dur": 2.347,
+  "off": -0.0701
  },
  {
   "i": 27,
   "speaker": "H",
   "text": "The second thing he sent was his Dome Guards. They don't fight. They trap.",
   "phonemes": "\u00f0\u0259 s\u02c8\u025bk\u0259nd \u03b8\u02c8\u026a\u014b hi\u02d0 s\u02c8\u025bnt w\u028cz h\u026az d\u02c8o\u028am \u0261\u02c8\u0251\u02d0\u0279dz. \u00f0e\u026a d\u02c8o\u028ant f\u02c8a\u026at. \u00f0e\u026a t\u0279\u02c8\u00e6p.",
-  "dur": 2.971
+  "dur": 2.971,
+  "off": -0.0389
  },
  {
   "i": 28,
   "speaker": "H",
   "text": "One flash, and I was stuck inside a bubble the size of a closet.",
   "phonemes": "w\u02c8\u028cn fl\u02c8\u00e6\u0283, \u00e6nd a\u026a w\u028cz st\u02c8\u028ck \u026ans\u02c8a\u026ad \u0250 b\u02c8\u028cb\u0259l \u00f0\u0259 s\u02c8a\u026az \u0259v\u0259 kl\u02c8\u0251\u02d0z\u026at.",
-  "dur": 2.665
+  "dur": 2.665,
+  "off": -0.1217
  },
  {
   "i": 29,
   "speaker": "H",
   "text": "Which, for me... is just a door.",
   "phonemes": "w\u02c8\u026at\u0283, f\u0254\u02d0\u0279 m\u02cci\u02d0... \u026az d\u0292\u02c8\u028cst \u0250 d\u02c8\u0254\u02d0\u0279.",
-  "dur": 1.384
+  "dur": 1.384,
+  "off": -0.0771
  },
  {
   "i": 30,
   "speaker": "H",
   "text": "The last thing was his own dome. Black glass. Red light. The first dome that fought back.",
   "phonemes": "\u00f0\u0259 l\u02c8\u00e6st \u03b8\u02c8\u026a\u014b w\u028cz h\u026az \u02c8o\u028an d\u02c8o\u028am. bl\u02c8\u00e6k \u0261l\u02c8\u00e6s. \u0279\u02c8\u025bd l\u02c8a\u026at. \u00f0\u0259 f\u02c8\u025c\u02d0st d\u02c8o\u028am \u00f0\u00e6t f\u02c8\u0254\u02d0t b\u02c8\u00e6k.",
-  "dur": 4.057
+  "dur": 4.057,
+  "off": 0.0049
  },
  {
   "i": 31,
   "speaker": "H",
   "text": "It burned. My hand went dark. For a second, I thought that was it.",
   "phonemes": "\u026at b\u02c8\u025c\u02d0nd. ma\u026a h\u02c8\u00e6nd w\u025bnt d\u02c8\u0251\u02d0\u0279k. f\u025a\u0279\u0259 s\u02c8\u025bk\u0259nd, a\u026a \u03b8\u02c8\u0254\u02d0t \u00f0\u02c8\u00e6t w\u028cz \u026at.",
-  "dur": 2.964
+  "dur": 2.964,
+  "off": -0.0271
  },
  {
   "i": 32,
   "speaker": "H",
   "text": "Then I thought about every town still waiting behind glass...",
   "phonemes": "\u00f0\u02c8\u025bn a\u026a \u03b8\u02c8\u0254\u02d0t \u0250b\u02cca\u028at \u02c8\u025bv\u0279i t\u02c8a\u028an st\u02c8\u026al w\u02c8e\u026a\u027e\u026a\u014b b\u1d7bh\u02cca\u026and \u0261l\u02c8\u00e6s...",
-  "dur": 2.417
+  "dur": 2.417,
+  "off": -0.0057
  },
  {
   "i": 33,
   "speaker": "H",
   "text": "and I pushed.",
   "phonemes": "\u00e6nd a\u026a p\u02c8\u028a\u0283t.",
-  "dur": 0.59
+  "dur": 0.59,
+  "off": -0.0512
  },
  {
   "i": 34,
   "speaker": "H",
   "text": "It didn't shatter. It opened. Like a door made just for me.",
   "phonemes": "\u026at d\u02c8\u026adnt \u0283\u02c8\u00e6\u027e\u025a. \u026a\u027e \u02c8o\u028ap\u0259nd. l\u02c8a\u026ak \u0250 d\u02c8\u0254\u02d0\u0279 m\u02cce\u026ad d\u0292\u02c8\u028cst f\u0254\u02d0\u0279 m\u02cci\u02d0.",
-  "dur": 2.615
+  "dur": 2.615,
+  "off": -0.0112
  },
  {
   "i": 35,
   "speaker": "H",
   "text": "Inside, nobody tried to stop me. The guards just stepped aside, and the doors opened on their own.",
   "phonemes": "\u026ans\u02c8a\u026ad, n\u02c8o\u028ab\u0251\u02d0di t\u0279\u02c8a\u026ad t\u0259 st\u02c8\u0251\u02d0p m\u02cci\u02d0. \u00f0\u0259 \u0261\u02c8\u0251\u02d0\u0279dz d\u0292\u02c8\u028cst st\u02c8\u025bpt \u0250s\u02c8a\u026ad, \u00e6nd \u00f0\u0259 d\u02c8\u0254\u02d0\u0279z \u02c8o\u028ap\u0259nd \u02cc\u0254n \u00f0\u025b\u0279 \u02c8o\u028an.",
-  "dur": 4.147
+  "dur": 4.147,
+  "off": -0.0397
  },
  {
   "i": 36,
   "speaker": "H",
   "text": "Like he wanted me there.",
   "phonemes": "l\u02c8a\u026ak hi\u02d0 w\u02c8\u0254nt\u1d7bd m\u02cci\u02d0 \u00f0\u02c8\u025b\u0279.",
-  "dur": 0.911
+  "dur": 0.911,
+  "off": -0.0249
  },
  {
   "i": 37,
   "speaker": "H",
   "text": "At the end of the hall, he was waiting.",
   "phonemes": "\u00e6t \u00f0\u026a \u02c8\u025bnd \u028cv\u00f0\u0259 h\u02c8\u0254\u02d0l, hi\u02d0 w\u028cz w\u02c8e\u026a\u027e\u026a\u014b.",
-  "dur": 1.367
+  "dur": 1.367,
+  "off": -0.0091
  },
  {
   "i": 38,
@@ -270,7 +307,8 @@
   "speaker": "H",
   "text": "I raised my hand. One touch, and his dome would fall, like all the others.",
   "phonemes": "a\u026a \u0279\u02c8e\u026azd ma\u026a h\u02c8\u00e6nd. w\u02c8\u028cn t\u02c8\u028ct\u0283, \u00e6nd h\u026az d\u02c8o\u028am w\u028ad f\u02c8\u0254\u02d0l, l\u02c8a\u026ak \u02c8\u0254\u02d0l \u00f0\u026a \u02c8\u028c\u00f0\u025az.",
-  "dur": 3.392
+  "dur": 3.392,
+  "off": 0.0076
  },
  {
   "i": 40,
@@ -298,7 +336,8 @@
   "speaker": "H",
   "text": "I didn't have an answer.",
   "phonemes": "a\u026a d\u02c8\u026adnt h\u00e6v \u0250n \u02c8\u00e6ns\u025a.",
-  "dur": 0.76
+  "dur": 0.76,
+  "off": -0.0543
  },
  {
   "i": 44,
@@ -312,28 +351,32 @@
   "speaker": "H",
   "text": "He took off his mask.",
   "phonemes": "hi\u02d0 t\u02c8\u028ak \u02c8\u0254f h\u026az m\u02c8\u00e6sk.",
-  "dur": 0.888
+  "dur": 0.888,
+  "off": -0.0025
  },
  {
   "i": 46,
   "speaker": "H",
   "text": "And I was looking at my own face.",
   "phonemes": "\u00e6nd a\u026a w\u028cz l\u02c8\u028ak\u026a\u014b \u00e6t ma\u026a \u02c8o\u028an f\u02c8e\u026as.",
-  "dur": 1.342
+  "dur": 1.342,
+  "off": -0.0059
  },
  {
   "i": 47,
   "speaker": "H",
   "text": "Twenty years older.",
   "phonemes": "tw\u02c8\u025bnti j\u02c8\u026a\u0279z \u02c8o\u028ald\u025a.",
-  "dur": 1.0
+  "dur": 1.0,
+  "off": -0.0382
  },
  {
   "i": 48,
   "speaker": "H",
   "text": "Suddenly I knew why my mom never talked about my father.",
   "phonemes": "s\u02c8\u028cd\u0259nli a\u026a n\u02c8u\u02d0 w\u02cca\u026a ma\u026a m\u02c8\u0251\u02d0m n\u02c8\u025bv\u025a t\u02c8\u0254\u02d0kt \u0250b\u02cca\u028at ma\u026a f\u02c8\u0251\u02d0\u00f0\u025a.",
-  "dur": 2.258
+  "dur": 2.258,
+  "off": -0.0523
  },
  {
   "i": 49,

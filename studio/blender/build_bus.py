@@ -9,6 +9,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
+import hair as H  # noqa: E402
 import r6lib as L  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "assets")
@@ -20,8 +21,17 @@ def start(name, skin="#f0c8a0"):
     return rig, L.Builder(L.BONES), L.mat("skin", skin, 0.55), L.mat("face", "#ffffff", 0.6)
 
 
-def finish(b, rig, name):
+def finish(b, rig, name, style=None, clip=None):
     b.to_object(name.capitalize(), rig)
+    if style:                                                                  # hair from the kit; clip = cut off above this height (under a cap)
+        ob = H.add(rig, style[0], style[1], tie=style[2] if len(style) > 2 else None)[0]
+        if clip is not None:
+            import bmesh
+            bm = bmesh.new()
+            bm.from_mesh(ob.data)
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > 4.62 + clip], context="VERTS")
+            bm.to_mesh(ob.data)
+            bm.free()
     L.export_glb(os.path.join(OUT, name + ".glb"))
 
 
@@ -97,38 +107,29 @@ def theo():
     sleeves(b, red, dk, skin)
     legs(b, jean, shoe, white)
     b.head((0, 0, 4.62), 0.66, 1.24, skin, face)
-    cap_hair(b, hair)
-    fringe(b, hair)
-    finish(b, rig, "theo")
+    finish(b, rig, "theo", ("anime_hero", hair))
 
 
 def leo():
-    """Leo, the best friend: green and white striped shirt, orange cap worn backwards, black curls, tan shorts."""
+    """Leo, the best friend: green and white striped shirt, an orange scarf, black wolf-cut hair, tan shorts."""
     rig, b, skin, face = start("Leo", "#9a6844")
     top, stripe = L.mat("knit_main", "#2f9e5a", 0.85), L.mat("knit_stripe", "#f0f0e4", 0.85)
     shorts, sock = L.mat("cloth_shorts", "#c8a468", 0.8), L.mat("knit_sock", "#f0f0ea", 0.9)
     shoe, sole = L.mat("leather_shoe", "#c23a2a", 0.4), L.mat("cloth_sole", "#f0eee6", 0.7)
-    cap, capd, hair = L.mat("cloth_cap", "#f07a1e", 0.75), L.mat("cloth_capdark", "#b4520e", 0.75), L.mat("hair_black", "#17120f", 0.5)
+    hair, band = L.mat("hair_black", "#2a201c", 0.45), L.mat("cloth_cap", "#f07a1e", 0.75)
     b.box((0, 0, 3.0), (2.0, 1.0, 2.0), top, "Torso", bevel=0.08)
     for z in (2.35, 2.8, 3.25, 3.7):
         b.box((0, 0, z), (2.03, 1.03, 0.2), stripe, "Torso", bevel=0.02)
     sleeves(b, top, stripe, skin, short=True, stripe=stripe)
     legs(b, None, shoe, sole, sock=sock, shorts=shorts, skin=skin)
     b.head((0, 0, 4.62), 0.66, 1.24, skin, face)
-    rnd = random.Random(8)
-    for k in range(22):                                                                          # curls under the cap
-        a = k / 22 * math.tau
-        if math.sin(a) < -0.75:
-            continue
-        b.sphere((math.cos(a) * 0.64, math.sin(a) * 0.64 + 0.04, 4.98 + rnd.uniform(-0.12, 0.06)), 0.19, hair, "Head", seg=10)
-    b.sphere((0, 0.03, 5.14), 0.72, cap, "Head", scale=(1.0, 1.0, 0.68), seg=28, cut_below=0.0)
-    b.box((0, 0.84, 5.14), (1.05, 0.6, 0.08), capd, "Head", bevel=0.03, rot=(-0.15, 0, 0))    # peak at the back
-    b.sphere((0, 0.03, 5.62), 0.09, capd, "Head", seg=10)
-    finish(b, rig, "leo")
+    b.box((0, 0, 3.98), (1.5, 1.12, 0.26), band, "Torso", bevel=0.1)                          # orange scarf
+    b.box((0.45, -0.58, 3.5), (0.34, 0.1, 0.9), band, "Torso", bevel=0.04, rot=(0, 0.12, 0))
+    finish(b, rig, "leo", ("anime_wolf", hair))
 
 
 def nora():
-    """Nora: purple dungaree dress over a yellow shirt, two long brown plaits with ribbons."""
+    """Nora: purple dungaree dress over a yellow shirt, two big brown twin tails with ribbons."""
     rig, b, skin, face = start("Nora", "#f2ceb0")
     top, dress = L.mat("knit_main", "#f2c63c", 0.85), L.mat("denim_dress", "#7a4ab4", 0.8)
     dk, btn = L.mat("denim_dressdark", "#543084", 0.8), L.mat("metal_button", "#e8c860", 0.3, 1.0)
@@ -150,18 +151,11 @@ def nora():
         b.box((0.5 * side, 0, 0.55), (0.98, 0.98, 0.5), sock, bone, bevel=0.05)
         b.box((0.5 * side, -0.06, 0.2), (1.05, 1.18, 0.36), shoe, bone, bevel=0.09)
     b.head((0, 0, 4.62), 0.66, 1.24, skin, face)
-    b.sphere((0, 0.05, 5.1), 0.71, hair, "Head", scale=(1.0, 1.0, 0.66), seg=28, cut_below=0.0)
-    fringe(b, hair, 0.3, 5.08)
-    for s in (1, -1):
-        b.sphere((0.68 * s, 0.05, 4.8), 0.2, hair, "Head", scale=(0.6, 1.0, 1.5), seg=12)
-        for k in range(4):
-            b.sphere(((0.78 + k * 0.02) * s, 0.1, 4.45 - k * 0.27), 0.19 - k * 0.015, hair, "Head", seg=12)
-        b.box((0.84 * s, 0.1, 3.5), (0.36, 0.14, 0.18), rib, "Head", bevel=0.05, rot=(0, 0.3 * s, 0))
-    finish(b, rig, "nora")
+    finish(b, rig, "nora", ("anime_twintails", hair, rib))
 
 
 def sam():
-    """Sam: blue and grey baseball jacket, round glasses, blond bowl cut."""
+    """Sam: blue and grey baseball jacket, round glasses, blond curtain hair."""
     rig, b, skin, face = start("Sam", "#f6d4b4")
     top, slv = L.mat("knit_main", "#2c56a8", 0.85), L.mat("leather_sleeve", "#d8d4c8", 0.6)
     shirt, dk = L.mat("cloth_shirt", "#f0f0ec", 0.8), L.mat("knit_dark", "#1a2c5a", 0.85)
@@ -178,20 +172,16 @@ def sam():
     sleeves(b, slv, dk, skin)
     legs(b, pants, shoe, sole)
     b.head((0, 0, 4.62), 0.66, 1.24, skin, face)
-    b.sphere((0, 0.04, 5.02), 0.74, hair, "Head", scale=(1.0, 1.0, 0.72), seg=30, cut_below=0.0)
-    for k in range(13):                                                                          # straight fringe all round
-        a = math.pi + (k / 12) * math.pi
-        b.box((math.cos(a) * 0.67, math.sin(a) * 0.67, 5.02), (0.2, 0.1, 0.34), hair, "Head", bevel=0.04, rot=(0, 0, a + math.pi / 2))
     for s in (1, -1):
         for k in range(14):                                                                      # round glasses
             a = k / 14 * math.tau
             b.box((0.26 * s + math.cos(a) * 0.2, -0.69, 4.72 + math.sin(a) * 0.2), (0.1, 0.05, 0.045), rim, "Head", bevel=0.01, rot=(0, -a - math.pi / 2, 0))
     b.box((0, -0.7, 4.76), (0.12, 0.04, 0.04), rim, "Head", bevel=0.01)
-    finish(b, rig, "sam")
+    finish(b, rig, "sam", ("curtain", hair))
 
 
 def ruby():
-    """Ruby: teal raincoat with a white collar, big curly red hair, freckly pale skin, yellow boots."""
+    """Ruby: teal raincoat with a white collar, a big red bob, freckly pale skin, yellow boots."""
     rig, b, skin, face = start("Ruby", "#f8dcc8")
     top, dk = L.mat("plastic_main", "#1a9aa0", 0.35), L.mat("plastic_dark", "#0e6468", 0.35)
     white, boot, sole = L.mat("cloth_white", "#f6f4ee", 0.7), L.mat("plastic_boot", "#f4c020", 0.3), L.mat("cloth_sole", "#6a5418", 0.7)
@@ -210,15 +200,7 @@ def ruby():
         b.box((0.5 * side, -0.08, 0.17), (1.1, 1.28, 0.32), boot, bone, bevel=0.1)
         b.box((0.5 * side, -0.08, 0.05), (1.13, 1.31, 0.1), sole, bone, bevel=0.03)
     b.head((0, 0, 4.62), 0.66, 1.24, skin, face)
-    b.sphere((0, 0.08, 5.1), 0.72, hair, "Head", scale=(1.0, 1.0, 0.66), seg=28, cut_below=0.0)
-    rnd = random.Random(4)
-    for k in range(46):
-        a = rnd.uniform(-0.35, math.pi + 0.35)
-        z = rnd.uniform(4.1, 5.5)
-        r = 0.78 if z < 5.1 else 0.55
-        b.sphere((math.cos(a) * r, math.sin(a) * r * 0.9 + 0.1, z), rnd.uniform(0.18, 0.27), hair, "Head", seg=10)
-    fringe(b, hair, 0.6, 5.2)
-    finish(b, rig, "ruby")
+    finish(b, rig, "ruby", ("anime_bob", hair))
 
 
 def uniform(b, coat, coat_d, brass, skin_or_glove, white, tie):
@@ -262,8 +244,6 @@ def driver():
         b.box((1.0 * side, 0, 1.17), (0.05, 0.16, 1.66), brass, bone, bevel=0.01)
         b.box((0.5 * side, -0.08, 0.17), (1.04, 1.24, 0.34), shoe, bone, bevel=0.09)
     b.head((0, 0, 4.62), 0.66, 1.24, skin, face)
-    for s in (1, -1):
-        b.sphere((0.66 * s, 0.05, 4.85), 0.17, hair, "Head", scale=(0.5, 1.1, 1.6), seg=10)
     b.sphere((0, 0.5, 4.8), 0.3, hair, "Head", scale=(1.6, 0.6, 1.1), seg=12)
     peaked_cap(b, coat, cd, brass)
     finish(b, rig, "driver")
@@ -287,12 +267,8 @@ def walter():
     sleeves(b, shirt, shirt, skin, short=True)
     legs(b, None, shoe, sole, sock=sock, shorts=shorts, skin=skin)
     b.head((0, 0, 4.62), 0.66, 1.24, skin, face)
-    b.sphere((0, 0.08, 5.0), 0.71, hair, "Head", scale=(1.0, 1.0, 0.55), seg=26, cut_below=0.0)
-    for s in (1, -1):
-        b.sphere((0.66 * s, 0.0, 4.85), 0.18, hair, "Head", scale=(0.5, 1.0, 1.4), seg=10)
-    fringe(b, hair, 0.8, 5.02)
     peaked_cap(b, cap, cd, brass, z=5.2, big=1.14)
-    finish(b, rig, "walter")
+    finish(b, rig, "walter", ("messy", hair), clip=0.40)
 
 
 if __name__ == "__main__":

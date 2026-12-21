@@ -18,6 +18,7 @@ import * as STORY from './story.js';
 import { ease, clamp01, ramp, lerp, bump, v3, rnd, KIDS } from './util.js';
 import { buildWorld } from './world.js';
 import { buildFx } from './fx.js';
+import { dressBeast } from './beast.js';
 
 const BONES = ['Torso', 'Head', 'LeftArm', 'RightArm', 'LeftLeg', 'RightLeg'];
 const ROOT = ['x', 'y', 'z', 'rotY', 'rotZ', 'rotX'];
@@ -52,7 +53,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
 
   // ---------------- assets ----------------
   const loader = new GLTFLoader();
-  const files = ['theo', 'leo', 'nora', 'sam', 'ruby', 'driver', 'walter'];
+  const files = ['theo', 'leo', 'nora', 'sam', 'ruby', 'driver', 'walter', 'businterior', 'driverhead'];
   const loaded = {}; let done = 0; const total = files.length + 1;
   const texP = loadTextureSets(Object.keys(KINDS), renderer.capabilities.getMaxAnisotropy()).then(t => { onProgress(++done / total); return t; });
   await Promise.all(files.map(f => new Promise((res, rej) => loader.load(`./${f}.json`, g => { loaded[f] = g; onProgress(++done / total); res(); }, undefined, rej))));
@@ -91,7 +92,8 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
   const softTex = radTex([[0, 'rgba(255,255,255,0.85)'], [0.5, 'rgba(255,255,255,0.4)'], [1, 'rgba(255,255,255,0)']]);
 
   // ---------------- world + effects ----------------
-  const world = buildWorld({ scene, tm, std, TEX, glowTex, softTex });
+  prep(loaded.businterior.scene, null);
+  const world = buildWorld({ scene, tm, std, TEX, glowTex, softTex, kit: loaded.businterior.scene });
   const fx = buildFx({ scene, glowTex, softTex });
   const wsTmp = new THREE.Vector3(); const glowSprites = []; scene.traverse(o => { if (o.isSprite && o.material.blending === THREE.AdditiveBlending) glowSprites.push(o); });
   // glow points never grow past ~6% of the frame height (a spark next to the lens used to white out the whole frame)
@@ -111,6 +113,13 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
   }
   addActor('hero', loaded.theo.scene, {}); addActor('me', loaded.theo.scene, {});            // the hero, and the "me" already at home
   addActor('driver', loaded.driver.scene, {}); addActor('walter', loaded.walter.scene, {});
+  // the Driver's sculpted head (blender/build_driver_head.py) takes the place of the simple one, on the same bone
+  const dv = actors.driver, dHead = dressBeast(loaded.driverhead.scene, { eye: '#ffb828', emberCol: '#ff9a28', ember: 1.6 });
+  dv.mats.skin.visible = dv.mats.face.visible = false; loaded.driverhead.scene.position.y = 4.62; dv.root.add(loaded.driverhead.scene); dv.root.updateMatrixWorld(true); dv.bones.Head.attach(loaded.driverhead.scene);
+  const JAW = { baron: 0.02, baronGrin: 0.07, baronMad: 0.12, baronShout: 0.42, baronScared: 0.36 };
+  function driverFace(def, t, lt) { const f = def.faces.reduce((x, [ft, n]) => (lt >= ft ? n : x), def.faces[0][1]), says = Object.values(STORY.LINES).some(l => l.speaker === 'E' && t > l.from + 0.05 && t < l.to - 0.25);
+    dHead.jaw.rotation.x = (JAW[f] ?? 0.02) + (says ? 0.05 + 0.13 * Math.abs(Math.sin(t * 11)) * (0.6 + 0.4 * Math.sin(t * 4.3)) : 0);
+    dHead.ember.value = (f === 'baronScared' ? 5 : f === 'baronMad' || f === 'baronShout' ? 3.2 : 1.6) * (0.85 + 0.15 * Math.sin(t * 3)); for (const m of dHead.eyes) m.emissiveIntensity = f === 'baronScared' ? 0.8 : 1.7; }
   // the 12 kids of the posters: 4 models of their own, 8 recoloured ones (same colours as their posters)
   const extras = [];
   for (const k of KIDS) { const a = addActor(k.key, loaded[k.model || k.key].scene, { lashes: !!(k.plaits || k.curls) }); if (!k.model) continue;
@@ -301,6 +310,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
       const p = rootPos(def, lt);
       a.root.position.set(...p); a.root.scale.setScalar(def.scaleF ? def.scaleF(lt) : (def.scale || 1));
       poseActor(a, def, lt); drain(a, typeof def.grey === 'function' ? def.grey(lt) : def.grey || 0);
+      if (key === 'driver') driverFace(def, t, lt);
       if (def.shudder) { a.root.position.x += Math.sin(t * 47) * def.shudder; }
       if (def.inBus) { world.BUS.localToWorld(a.root.position); a.root.quaternion.premultiply(busQ); }      // passengers live in the bus's own space
       a.root.updateMatrixWorld(true);
@@ -345,12 +355,12 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     world.update(t, S, camera);
 
     // ---- lights ----
-    const dn = S.dawn ?? 0, night = shot.camBus ? 0.75 : 1;
-    const L_ = S.set === 'street' ? { hemi: lerp(1.15, 1.7, dn), hc: dn > 0.5 ? '#ffe4cc' : '#8a9ae8', hg: '#3a3230', env: lerp(0.3, 0.45, dn), bg: '#000000', bt: 2.3, ex: lerp(1.2, 1.0, dn), fog: new THREE.FogExp2(dn > 0.5 ? '#f0c0a8' : '#1c2350', dn > 0.5 ? 0.0035 : 0.0075), key: 9, kc: '#fff0dd' } : {
-      road: { hemi: 0.95 * night, hc: '#7a90d8', hg: '#3a3028', env: 0.28, bg: '#000000', bt: 2.4, ex: 1.15, fog: new THREE.FogExp2('#141c38', 0.011), key: 8, kc: '#f4ffe0' },
-      under: { hemi: 1.15 * night, hc: '#50d8d8', hg: '#1a4040', env: 0.3, bg: '#000000', bt: 2.3, ex: 1.2, fog: new THREE.FogExp2('#0c4a54', 0.0125), key: 8, kc: '#d0fff0' },
-      play: { hemi: 1.15 * night, hc: '#a890e8', hg: '#3a2c40', env: 0.3, bg: '#000000', bt: 2.3, ex: 1.2, fog: new THREE.FogExp2('#2c2050', 0.0085), key: 8, kc: '#f0e4ff' },
-      house: { hemi: 1.05 * night, hc: '#8a98e0', hg: '#40302a', env: 0.3, bg: '#000000', bt: 2.3, ex: 1.2, fog: new THREE.FogExp2('#1e2650', 0.0075), key: 8, kc: '#ffeed8' },
+    const dn = S.dawn ?? 0, night = shot.camBus ? 0.9 : 1;
+    const L_ = S.set === 'street' ? { hemi: lerp(1.15, 1.7, dn), hc: dn > 0.5 ? '#ffe4cc' : '#8a9ae8', hg: '#3a3230', env: lerp(0.3, 0.45, dn), bg: '#000000', bt: 2.3, ex: lerp(1.2, 1.0, dn), fog: new THREE.FogExp2(dn > 0.5 ? '#f0c0a8' : '#1c2350', dn > 0.5 ? 0.0035 : 0.0075), key: 4.5, kc: '#fff0dd' } : {
+      road: { hemi: 0.95 * night, hc: '#7a90d8', hg: '#3a3028', env: 0.28, bg: '#000000', bt: 2.4, ex: 1.15, fog: new THREE.FogExp2('#141c38', 0.011), key: 3.2, kc: '#fff4e0' },
+      under: { hemi: 1.15 * night, hc: '#50d8d8', hg: '#1a4040', env: 0.3, bg: '#000000', bt: 2.3, ex: 1.2, fog: new THREE.FogExp2('#0c4a54', 0.0125), key: 3.5, kc: '#d0fff0' },
+      play: { hemi: 1.15 * night, hc: '#a890e8', hg: '#3a2c40', env: 0.3, bg: '#000000', bt: 2.3, ex: 1.2, fog: new THREE.FogExp2('#2c2050', 0.0085), key: 3.5, kc: '#f0e4ff' },
+      house: { hemi: 1.05 * night, hc: '#8a98e0', hg: '#40302a', env: 0.3, bg: '#000000', bt: 2.3, ex: 1.2, fog: new THREE.FogExp2('#1e2650', 0.0075), key: 3.5, kc: '#ffeed8' },
     }[S.env] || {};
     hemi.intensity = L_.hemi * (shot.hemi ?? 1); hemi.color.set(L_.hc); hemi.groundColor.set(L_.hg);
     scene.environmentIntensity = L_.env * (shot.env ?? 1); scene.background.set(L_.bg);

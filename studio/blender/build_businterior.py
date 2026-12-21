@@ -150,7 +150,7 @@ def trim(m):
             for xx in (x - 0.5, x + 0.5):
                 b.bb(xx, 2.27, 15.84 - dd / 2, ww, 1.05, dd, m.lite)
     # coat hooks, a fire bucket, an old suitcase on the front shelf
-    b.cc(-2.2, 0.45, 9.9 - 20.8, 0.38, 0.75, m.iron, seg=20, r2=0.46)
+    b.cc(4.3, 0.45, -11.6, 0.38, 0.75, m.iron, seg=20, r2=0.46)
     for x, w, h, mt in ((-1.6, 1.7, 0.75, m.mid), (-1.5, 1.2, 0.5, m.dark)):
         y = 3.2 + h / 2 + (0.75 if h < 0.6 else 0)
         b.bb(x, y, 16.35, w, h, 0.7, mt, bevel=0.06, seg=2)

@@ -29,18 +29,18 @@ export const CORDX = 1.9, CORDY = 5.75;
 export const HOME = { x: -34, z: 13, win: [-35.6, 1.0, 19.5] };
 // the kids on the posters, in poster order (4 named models + 8 recoloured extras)
 export const KIDS = [
-  { key: 'leo', name: 'LEO', skin: '#9a6844', hair: '#17120f', top: '#2f9e5a', cap: '#f07a1e' },
-  { key: 'nora', name: 'NORA', skin: '#f2ceb0', hair: '#7a4420', top: '#7a4ab4', plaits: 1 },
-  { key: 'sam', name: 'SAM', skin: '#f6d4b4', hair: '#e0b54e', top: '#2c56a8', glasses: 1 },
-  { key: 'ruby', name: 'RUBY', skin: '#f8dcc8', hair: '#d2481c', top: '#1a9aa0', curls: 1 },
-  { key: 'x0', name: 'MAX', model: 'leo', skin: '#f0c8a0', hair: '#8a5a2a', top: '#d8443a', cap: '#2a5ac0' },
-  { key: 'x1', name: 'IVY', model: 'nora', skin: '#8a5a3a', hair: '#1a1210', top: '#2f9e7a', plaits: 1, main: '#f4f0e0' },
-  { key: 'x2', name: 'BEN', model: 'sam', skin: '#c89070', hair: '#2a1a10', top: '#c8641e' , glasses: 1 },
-  { key: 'x3', name: 'ZOE', model: 'ruby', skin: '#6a4430', hair: '#120e0c', top: '#e8508a', curls: 1 },
-  { key: 'x4', name: 'FINN', model: 'leo', skin: '#f6d4b4', hair: '#d2581c', top: '#6a4ab8', cap: '#e8c030' },
-  { key: 'x5', name: 'MIA', model: 'nora', skin: '#e8b890', hair: '#e0b850', top: '#d84a4a', plaits: 1, main: '#d8ecff' },
-  { key: 'x6', name: 'JACK', model: 'sam', skin: '#7a4e34', hair: '#141010', top: '#2a7a3a', glasses: 1 },
-  { key: 'x7', name: 'LILY', model: 'ruby', skin: '#f2c8a4', hair: '#5a2c14', top: '#f0a020', curls: 1 },
+  { key: 'leo', hs: 'wolf', name: 'LEO', skin: '#9a6844', hair: '#2a201c', top: '#2f9e5a', cap: '#f07a1e' },
+  { key: 'nora', hs: 'tails', name: 'NORA', skin: '#f2ceb0', hair: '#7a4420', top: '#7a4ab4', plaits: 1 },
+  { key: 'sam', hs: 'curtain', name: 'SAM', skin: '#f6d4b4', hair: '#e0b54e', top: '#2c56a8', glasses: 1 },
+  { key: 'ruby', hs: 'bob', name: 'RUBY', skin: '#f8dcc8', hair: '#d2481c', top: '#1a9aa0', curls: 1 },
+  { key: 'x0', hs: 'wolf', name: 'MAX', model: 'leo', skin: '#f0c8a0', hair: '#8a5a2a', top: '#d8443a', cap: '#2a5ac0' },
+  { key: 'x1', hs: 'tails', name: 'IVY', model: 'nora', skin: '#8a5a3a', hair: '#1a1210', top: '#2f9e7a', plaits: 1, main: '#f4f0e0' },
+  { key: 'x2', hs: 'curtain', name: 'BEN', model: 'sam', skin: '#c89070', hair: '#2a1a10', top: '#c8641e' , glasses: 1 },
+  { key: 'x3', hs: 'bob', name: 'ZOE', model: 'ruby', skin: '#6a4430', hair: '#120e0c', top: '#e8508a', curls: 1 },
+  { key: 'x4', hs: 'wolf', name: 'FINN', model: 'leo', skin: '#f6d4b4', hair: '#d2581c', top: '#6a4ab8', cap: '#e8c030' },
+  { key: 'x5', hs: 'tails', name: 'MIA', model: 'nora', skin: '#e8b890', hair: '#e0b850', top: '#d84a4a', plaits: 1, main: '#d8ecff' },
+  { key: 'x6', hs: 'curtain', name: 'JACK', model: 'sam', skin: '#7a4e34', hair: '#141010', top: '#2a7a3a', glasses: 1 },
+  { key: 'x7', hs: 'bob', name: 'LILY', model: 'ruby', skin: '#f2c8a4', hair: '#5a2c14', top: '#f0a020', curls: 1 },
 ];
 // seat of kid i: Leo at the back on the kerb side, the others filling the bus
 export const SEAT = [[0, -1], [5, -1], [5, 1], [4, -1], [4, 1], [3, -1], [3, 1], [2, -1], [2, 1], [1, -1], [1, 1], [0, 1]];

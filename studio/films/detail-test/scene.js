@@ -12,6 +12,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { loadTextureSets, kindFor, KINDS } from './textures.js';
 import { Face } from './faces.js';
 import { dressBeast } from './beast.js';
+import { hiddenCrown } from './crown.js';
 
 export async function createTest(gl, out, W, H) {
   const R = new THREE.WebGLRenderer({ canvas: gl, preserveDrawingBuffer: true }); R.setSize(W, H, false);
@@ -65,10 +66,11 @@ export async function createTest(gl, out, W, H) {
   async function roomScene() {
     const S = new THREE.Scene(); S.environment = env; S.environmentIntensity = 0.4; S.background = new THREE.Color('#0c0a12');
     S.add(dress(await load('interior')));
+    const crown = hiddenCrown(0.36); crown.position.set(-4.72, 2.92, -4.22); S.add(crown);                       // on the third shelf
     await kid(S, [0.75, 0, -1.7], Math.PI + 0.25, 0.72, 'worried', {});
     spot(S, '#ffcf96', 420, [5.5, 11, 9], [0, 3.5, -3], 0.75); spot(S, '#8fa8ff', 420, [-9, 9, 3], [2, 1, -3], 0.5);
     point(S, '#ffa850', 34, [-3.35, 6.6, -3.6], 14); point(S, '#ffa850', 34, [3.35, 6.6, -3.6], 14); point(S, '#ffb060', 14, [4.35, 4.4, -2.7], 9); point(S, '#8dff9a', 3, [0, 0.35, -3.6], 5);
-    return { S, cams: [{ p: [1.0, 5.4, 9.5], l: [0.1, 4.7, -4], f: 58 }, { p: [2.6, 5.0, 5.2], l: [-2.3, 4.0, -5], f: 58 }] };
+    return { S, cams: [{ p: [1.0, 5.4, 9.5], l: [0.1, 4.7, -4], f: 58 }, { p: [2.6, 5.0, 5.2], l: [-2.3, 4.0, -5], f: 58 }, { p: [-3.4, 3.7, -1.6], l: [-4.75, 3.15, -4.4], f: 34 }] };
   }
 
   // ---- hairstyles (blender/hair.py): t = 20 + i shows person i; the first three are the current hair ----

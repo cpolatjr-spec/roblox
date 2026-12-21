@@ -3,7 +3,7 @@
 # Usage: bash final_check.sh <film> [video.mp4]
 #   video: defaults to the newest ~/mnt/Downloads/<film>-*.mp4 that the render page downloaded.
 # Does: stream/duration check, loudness (-14 to -15 LUFS wanted), clipping and dropout scan, ONE contact sheet
-# (a frame every few seconds, from keyframes only, so it is fast), and copies the video to
+# (a frame every few seconds, from keyframes only, so it is fast), a one-frame glitch scan, and copies the video to
 # Movies/roblox-anim/finished/<film>-final.mp4 (-v2, -v3... if that name is taken). Look only at the sheet.
 set -uo pipefail
 FILM=$1; M=$HOME/mnt
@@ -26,6 +26,9 @@ ffmpeg -nostdin -v error -y -skip_frame nokey -i "$V" -an -vf "select='not(mod(n
 ffmpeg -nostdin -v error -y -skip_frame nokey -i "$V" -an -vf "select='not(mod(n\,$EVERY))',scale=180:320$LABEL,tile=${COLS}x${ROWS}:padding=2" \
   -vsync vfr -frames:v 1 -q:v 4 "$SHEET"
 echo "sheet: $SHEET (a frame every ${EVERY}s, left to right, top to bottom)"
+# one-frame glitch scan (camera snaps, objects flashing, z-fighting, ghost frames): rate + worst moments as a strip
+PS=$(dirname "$0")/pop_scan.py
+[ -f "$PS" ] && python3 "$PS" "$V" "$OUT/checks/$FILM-pops.jpg"
 [ -n "${NOCOPY:-}" ] && exit 0      # NOCOPY=1: check only
 DEST=$OUT/finished/$FILM-final.mp4; k=2
 while [ -e "$DEST" ] && ! cmp -s "$V" "$DEST"; do DEST=$OUT/finished/$FILM-final-v$k.mp4; k=$((k+1)); done

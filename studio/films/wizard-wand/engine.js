@@ -268,8 +268,48 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
   }
 
   const qTmp = new THREE.Quaternion(), eTmp = new THREE.Euler();
-  function renderAt(t, { captions = true } = {}) {
+  // ---- steady camera (anti-glitch) ----
+  // The lens guards (push-back from heads/bodies, hiding crowd extras in the line of sight) and cameras tied to live
+  // bones (relLive, lookAt) used to be solved per frame, so the camera could jump 1-8 units in one frame and extras
+  // popped in and out. Now each shot is probed at 30 Hz first (layout only, no drawing): the push-back follows a smooth
+  // envelope of the probes (never closer than any nearby probe needed), bone-tied cameras are lightly smoothed, and an
+  // extra that would block the lens at any moment of the shot stays hidden for the whole shot. Still a pure function of t.
+  const camCache = new Map(), PROBE_HZ = 30;
+  function camPlan(shot) {
+    let C = camCache.get(shot); if (C) return C;
+    const dur = Math.max(0, shot.to - shot.from), n = Math.max(2, Math.ceil(dur * PROBE_HZ) + 1), P = [];
+    for (let i = 0; i < n; i++) P.push(drawAt(shot.from + Math.min(dur - 1e-4, i / PROBE_HZ), { probe: true }));
+    const at = (arr, lt, sig, win = 0) => {             // gaussian-smoothed (optionally running-max) sample at lt
+      const f = lt * PROBE_HZ, r = Math.ceil(3 * sig * PROBE_HZ) + Math.ceil(win * PROBE_HZ); let w = 0, acc = null;
+      for (let i = Math.max(0, Math.floor(f) - r); i <= Math.min(arr.length - 1, Math.ceil(f) + r); i++) {
+        let v = arr[i];
+        if (win > 0) { v = -Infinity; const k = Math.ceil(win * PROBE_HZ); for (let j = Math.max(0, i - k); j <= Math.min(arr.length - 1, i + k); j++) v = Math.max(v, arr[j]); }
+        const g = sig > 0 ? Math.exp(-0.5 * ((i - f) / (sig * PROBE_HZ)) ** 2) : (Math.abs(i - f) < 0.5 ? 1 : 0); if (g < 1e-4) continue;
+        if (typeof v === 'number') acc = (acc ?? 0) + v * g; else { acc = acc || v.map(() => 0); v.forEach((x, j) => acc[j] += x * g); }
+        w += g; }
+      return w ? (typeof acc === 'number' ? acc / w : acc.map(x => x / w)) : arr[Math.min(arr.length - 1, Math.round(f))]; };
+    // cameras that follow live bones or a custom camF (which may step, e.g. stair by stair) get smoothed; plain key cameras stay exact
+    const sig = shot.camF ? 0.08 : (shot.lookAt || shot.cam?.[0]?.relLive) ? 0.05 : 0;
+    const hide = new Set(P.flatMap(p => p.hid)), B_ = P.map(p => p.base), K_ = P.map(p => p.look), D_ = P.map(p => p.d);
+    C = { hide, push: lt => at(D_, lt, 0.12, 0.25),
+      base: sig ? lt => at(B_, lt, sig) : null, look: sig ? lt => at(K_, lt, sig) : null };
+    // motion blur where the picture moves fast (60 fps alone strobes: floors racing past, whip pans): how far the image
+    // slides per frame, as a share of the frame height, from the probes' view direction turn + parallax
+    const fast = P.map((p, i) => { const q = P[Math.min(P.length - 1, i + 1)], r = P[Math.max(0, i - 1)]; if (q === r) return 0;
+      const dir = x => { const v = x.look.map((l, j) => l - x.base[j]); const n = Math.hypot(...v) || 1; return v.map(c => c / n); };
+      const a = dir(q), b = dir(r), ang = Math.acos(Math.min(1, a.reduce((s_, c, j) => s_ + c * b[j], 0)));
+      const pos = x => { const v = x.look.map((l, j) => l - x.base[j]); const n = Math.hypot(...v) || 1; return x.base.map((c, j) => c - v[j] / n * x.d); };
+      const pq = pos(q), pr = pos(r), dist = Math.max(1, Math.hypot(...p.look.map((l, j) => l - p.base[j])) + p.d);
+      const mv = Math.hypot(...pq.map((c, j) => c - pr[j])) / dist;
+      return (ang + mv) / ((P.indexOf(q) - P.indexOf(r)) / PROBE_HZ * 60) / (p.fov * PI / 180); });
+    C.blur = lt => { if (typeof shot.blur === 'number') return shot.blur; if (shot.blur === false) return 1;
+      const i = Math.min(fast.length - 1, Math.max(0, Math.round(lt * PROBE_HZ))), f = fast[i]; return f > 0.04 || P[i].fly ? 5 : f > 0.015 ? 3 : 1; };   // a flying wand whips across the lens
+    camCache.set(shot, C); return C;
+  }
+
+  function drawAt(t, { captions = true, probe = false, alpha = 1 } = {}) {
     const shot = shotAt(t);
+    const plan = probe || shot.steady === false ? null : camPlan(shot);   // probes first: they move the actors around
     const lt = t - shot.from;
     const S = state(t, shot, lt);
     // ---- actors ----
@@ -306,6 +346,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     const cam = camAt(shot, lt);
     if (shot.lookAt) { actors[shot.lookAt].bones.Head.getWorldPosition(tmp2); const k = shot.lookK ?? 1; cam.look = cam.look.map((x, i) => lerp(x, tmp2.getComponent(i), k)); }
     tmp.set(...cam.pos); look.set(...cam.look);
+    const base = tmp.clone();
     // keep the lens out of heads and bodies: push the camera back along its view line
     if (shot.minD !== 0) for (let it = 0; it < 60; it++) { let worst = 0;
       for (const [key, a] of Object.entries(actors)) { if (!defs[key] || !a.root.visible) continue; const sc = a.root.scale.x;
@@ -317,13 +358,20 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
       if (S.dragon && fx.dragon && fx.dragon.D.visible) { const sc = (S.dragon.scale || 4.2) / 4.2;
         for (const [o, r] of [[fx.dragon.head, 8], [fx.dragon.root, 15]]) { o.getWorldPosition(tmp2); if (o === fx.dragon.root) tmp2.y += 8 * sc; const need = r * sc * (shot.minD ?? 1) - tmp.distanceTo(tmp2); if (need > worst) worst = need; } }
       if (worst <= 0.01) break; tmp2.copy(tmp).sub(look); if (tmp2.lengthSq() < 1e-6) tmp2.set(0, 0, 1); tmp.addScaledVector(tmp2.normalize(), Math.min(1.0, worst + 0.02)); }
-    const shk = (S.shake || 0) * (shot.shakeCam ?? 0.35);
-    if (shk > 0) { tmp.x += Math.sin(t * 61) * shk; tmp.y += Math.cos(t * 53) * shk * 0.7; look.x += Math.sin(t * 47) * shk * 0.6; }
     // crowd extras never block the lens: hide any extra right next to the camera or standing in the line of sight
+    const hid = [];
     { const dir = look.clone().sub(tmp), dl = dir.length(); dir.normalize();
       for (const [key, a] of Object.entries(actors)) { if (!key.startsWith('x') || !a.root.visible) continue; a.bones.Torso.getWorldPosition(tmp2); tmp2.y += 1;
         const rel = tmp2.clone().sub(tmp), along = rel.dot(dir), lat = rel.addScaledVector(dir, -along).length();
-        if (tmp.distanceTo(tmp2) < 5 || (along > 0 && along < Math.min(dl - 1.5, 9) && lat < 1.8)) a.root.visible = false; } }
+        if (tmp.distanceTo(tmp2) < 5 || (along > 0 && along < Math.min(dl - 1.5, 9) && lat < 1.8)) { if (!plan) a.root.visible = false; hid.push(key); } } }
+    if (probe) return { base: base.toArray(), look: look.toArray(), d: tmp.distanceTo(base), hid, fov: cam.fov, fly: !!(S.fly && S.fly.k > 0 && S.fly.k < 1) };
+    if (plan) {   // steady camera: smooth push-back envelope, smoothed bone-tied cameras, extras hidden for the whole shot
+      if (plan.base) base.fromArray(plan.base(lt)); if (plan.look) look.fromArray(plan.look(lt));
+      tmp2.copy(base).sub(look); if (tmp2.lengthSq() < 1e-6) tmp2.set(0, 0, 1);
+      tmp.copy(base).addScaledVector(tmp2.normalize(), plan.push(lt));
+      for (const key of plan.hide) if (actors[key]) actors[key].root.visible = false; }
+    const shk = (S.shake || 0) * (shot.shakeCam ?? 0.35);
+    if (shk > 0) { tmp.x += Math.sin(t * 61) * shk; tmp.y += Math.cos(t * 53) * shk * 0.7; look.x += Math.sin(t * 47) * shk * 0.6; }
     camera.position.copy(tmp); camera.up.set(0, 1, 0); camera.lookAt(look);
     if (shot.roll) camera.rotateZ(typeof shot.roll === 'number' ? shot.roll : lerp(shot.roll[0], shot.roll[1], ease.io(ramp(lt, 0, shot.to - shot.from))));
     camera.fov = cam.fov; camera.near = shot.near ?? Math.min(2.5, Math.max(0.05, tmp.distanceTo(look) * 0.03)); camera.far = shot.far ?? 4000;
@@ -371,16 +419,34 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     composer.render();
     for (const [sp, o] of faded) sp.material.opacity = o;
     const gl = renderer.getContext(); gl.finish();
+    // motion-blur subframes after the first go through a scratch canvas and are blended into the running average
+    const C2 = alpha === 1 ? out : (scratch.width !== outCanvas.width || scratch.height !== outCanvas.height ? (scratch.width = outCanvas.width, scratch.height = outCanvas.height, sctx) : sctx);
     for (let k = 0; k < 4; k++) {
-      out.globalAlpha = 1; out.fillStyle = '#000'; out.fillRect(0, 0, outCanvas.width, outCanvas.height); out.drawImage(glCanvas, 0, 0, outCanvas.width, outCanvas.height);
+      C2.globalAlpha = 1; C2.fillStyle = '#000'; C2.fillRect(0, 0, outCanvas.width, outCanvas.height); C2.drawImage(glCanvas, 0, 0, outCanvas.width, outCanvas.height);
       const W = outCanvas.width, H = outCanvas.height; let sum = 0;
-      for (const [fx_, fy] of [[0.5, 0.2], [0.2, 0.8], [0.8, 0.5], [0.5, 0.95]]) { const p = out.getImageData(Math.floor(W * fx_), Math.floor(H * fy), 1, 1).data; sum += p[0] + p[1] + p[2]; }
+      for (const [fx_, fy] of [[0.5, 0.2], [0.2, 0.8], [0.8, 0.5], [0.5, 0.95]]) { const p = C2.getImageData(Math.floor(W * fx_), Math.floor(H * fy), 1, 1).data; sum += p[0] + p[1] + p[2]; }
       if (sum > 0) break;
       gl.finish(); composer.render(); gl.finish();
     }
+    if (C2 !== out) { out.globalAlpha = alpha; out.drawImage(scratch, 0, 0); out.globalAlpha = 1; }
     if (captions) drawCaption(t);
     out.getImageData(0, 0, 1, 1);   // sync point: the frame is complete before the recorder takes it
   }
 
-  return { renderAt, setSize, duration: STORY.DURATION, renderer, dbg: { scene, camera, world, fx, actors, extras, bloom, bokeh, gtao, renderer, grade, THREE } };
+  // a frame = 1 render, or 3-5 subframes over half a frame interval (180 degree shutter) where the picture moves fast;
+  // subframes never cross a cut, and captions are drawn once on top
+  const scratch = document.createElement('canvas'), sctx = scratch.getContext('2d');
+  function renderAt(t, { captions = true } = {}) {
+    const shot = shotAt(t), plan = shot.steady === false ? null : camPlan(shot);
+    const n = plan ? plan.blur(t - shot.from) : (typeof shot.blur === 'number' ? shot.blur : 1);
+    if (n <= 1) return drawAt(t, { captions });
+    for (let k = 0; k < n; k++) {
+      const tk = Math.min(shot.to - 1e-4, Math.max(shot.from, t + (k / (n - 1) - 0.5) * 0.5 / 60));
+      drawAt(tk, { captions: false, alpha: 1 / (k + 1) }); }
+    if (captions) drawCaption(t);
+    out.getImageData(0, 0, 1, 1);
+  }
+  const blurAt = t => { const shot = shotAt(t); return shot.steady === false ? 1 : camPlan(shot).blur(t - shot.from); };
+
+  return { renderAt, blurAt, setSize, duration: STORY.DURATION, renderer, dbg: { scene, camera, world, fx, actors, extras, bloom, bokeh, gtao, renderer, grade, THREE } };
 }

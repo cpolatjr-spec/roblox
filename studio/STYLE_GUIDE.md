@@ -55,9 +55,12 @@ Every film keeps these. Do not redesign them without asking the user.
 # Neon battle look (studied from a viral picture the user sent, 2026-12-22)
 
 For power moments, boss fights and thumbnails. Kit: `blender/neon.py` (models), `shared/neon.js` (materials, bursts, beams), stills:
-`films/neon-test`. Technique only: every film gets its own designs and colours, and the fingerprints above (eyes, faces, crown) stay.
+`films/neon-test`. **Style only (user, 2026-12-22: "dont copy the exact things but just copy the style its made"):** take how it is made (points 1, 7, 8: dark
+bodies, bright edges, flat light steps, coloured edge light, few real glows), never the picture's things (one giant wing plus claw arm, torn cape
+seen from behind, zigzag beam through bursts). Design the characters for the story first, then put the style on them with
+`dressNeon(root, { map })`; example with our samurai: `films/neon-samurai`. The fingerprints above (eyes, faces, crown) stay.
 
-How the characters are built
+How the picture's characters are built (building tricks to pick from, never all together)
 1. Dark plates, bright outline. Bodies are nearly black; a thin bright bar runs along the plate edges, so the outline draws the shape (`framed`).
 2. Uneven body. One huge shoulder block turned on its corner, the other arm in overlapping boards (`gem_block`, `slats`). Never mirror both sides.
 3. Torn cape in panels, big zigzag hem, bright band along hem and seams, painted brush strokes, wind (`torn_cape`). Scarf tails show the wind (`streamers`).

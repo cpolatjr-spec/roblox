@@ -1,1 +1,331 @@
-[{"i": 1, "speaker": "H", "text": "In this town, the moon is a prison.", "dur": 2.185}, {"i": 2, "speaker": "H", "text": "A thousand monsters are locked inside. And every full moon, one of them gets out.", "dur": 4.071}, {"i": 3, "speaker": "H", "text": "Crescent class. It eats your sheep.", "dur": 2.185}, {"i": 4, "speaker": "H", "text": "Half moon class. It eats your house.", "dur": 2.226}, {"i": 5, "speaker": "H", "text": "Full moon class. You don't fight it. You run.", "dur": 2.595}, {"i": 6, "speaker": "H", "text": "But we have the Moon Hunters. They catch the monsters with silver chains, and throw them right back up.", "dur": 4.973}, {"i": 7, "speaker": "H", "text": "My mom was the best one. Three years ago, she chased a monster all the way into the moon. And she never came down.", "dur": 5.424}, {"i": 8, "speaker": "H", "text": "All I have left is half of her chain. And the numbers she carved on our door, every time I got taller.", "dur": 4.932}, {"i": 9, "speaker": "H", "text": "Then the monsters started coming every night. And every one had a number scratched into its back.", "dur": 4.727}, {"i": 10, "speaker": "H", "text": "Five. Four. Nobody knew why.", "dur": 1.898}, {"i": 11, "speaker": "H", "text": "Number three was a bat with wings like ship sails. It picked up the bakery. With the baker still in it.", "dur": 4.973}, {"i": 12, "speaker": "H", "text": "I threw my mom's hook. The chain lit up blue, and wrapped around its leg.", "dur": 3.743}, {"i": 13, "speaker": "H", "text": "I spun it around once. Twice. And I threw it back into the moon.", "dur": 3.374}, {"i": 14, "speaker": "H", "text": "The baker gave me free bread for life.", "dur": 2.308}, {"i": 15, "speaker": "H", "text": "Number two was a crab, with a whole castle growing on its back.", "dur": 3.333}, {"i": 16, "speaker": "H", "text": "It snapped the hunters' spears like toothpicks. It walked straight through the town wall.", "dur": 4.399}, {"i": 17, "speaker": "H", "text": "So I hooked its biggest tower, swung under its belly, and pulled all eight legs together.", "dur": 4.399}, {"i": 18, "speaker": "H", "text": "It crashed down right in front of me. And I saw the number up close.", "dur": 3.538}, {"i": 19, "speaker": "H", "text": "I knew that two. It had a little curl at the end.", "dur": 2.759}, {"i": 20, "speaker": "H", "text": "It was my mom's handwriting.", "dur": 1.898}, {"i": 21, "speaker": "H", "text": "She was alive. And she was counting down.", "dur": 2.431}, {"i": 22, "speaker": "H", "text": "Number one came the next night. A giant white moth. It didn't attack anybody. It just landed, and looked at me.", "dur": 5.301}, {"i": 23, "speaker": "H", "text": "Everybody ran away. I climbed on.", "dur": 2.103}, {"i": 24, "speaker": "H", "text": "Inside the moon, there were a thousand cells. And every door was open.", "dur": 3.62}, {"i": 25, "speaker": "H", "text": "And in the very middle, there she was. Holding one last chain, with her bare hands. She'd been holding it for three years.", "dur": 5.752}, {"i": 26, "speaker": "H", "text": "She said, those numbers meant run away.", "dur": 2.349}, {"i": 27, "speaker": "H", "text": "I said, I know. That's why I came.", "dur": 2.144}, {"i": 28, "speaker": "H", "text": "Then something moved, at the other end of the chain.", "dur": 2.882}, {"i": 29, "speaker": "E", "text": "Three years, little hunter. And now you're tired.", "dur": 2.759}, {"i": 30, "speaker": "H", "text": "The Eclipse King. The first prisoner. The moon was built just for him.", "dur": 3.62}, {"i": 31, "speaker": "H", "text": "He opened his mouth, and he ate the moonlight. The whole world went black.", "dur": 3.784}, {"i": 32, "speaker": "E", "text": "No more moon. No more morning.", "dur": 1.98}, {"i": 33, "speaker": "H", "text": "I threw my hook. He caught it, and laughed.", "dur": 2.513}, {"i": 34, "speaker": "E", "text": "Half a chain? For me?", "dur": 1.611}, {"i": 35, "speaker": "H", "text": "Then my mom reached into her coat. And she pulled out the other half.", "dur": 3.579}, {"i": 36, "speaker": "H", "text": "We ran in circles around him. We pulled as hard as we could. But he was dragging us both across the floor.", "dur": 5.096}, {"i": 37, "speaker": "H", "text": "So I threw the end of the chain out of the window. All the way down to my town.", "dur": 3.989}, {"i": 38, "speaker": "H", "text": "The baker grabbed it first. Then the hunters. Then everybody.", "dur": 3.251}, {"i": 39, "speaker": "H", "text": "A whole town, pulling on the moon.", "dur": 2.144}, {"i": 40, "speaker": "H", "text": "He slid back. One step. Ten steps. Right into his cell.", "dur": 3.005}, {"i": 41, "speaker": "E", "text": "You can't hold me forever!", "dur": 1.816}, {"i": 42, "speaker": "H", "text": "I said, I don't have to. We take turns.", "dur": 2.349}, {"i": 43, "speaker": "H", "text": "And the door slammed shut.", "dur": 1.816}, {"i": 44, "speaker": "H", "text": "The moth flew us home. And my mom walked straight to that old door, and carved a new number.", "dur": 4.522}, {"i": 45, "speaker": "H", "text": "I'd grown a lot.", "dur": 1.406}, {"i": 46, "speaker": "H", "text": "So tonight, look up at the moon. If you see an angry face on it, don't worry.", "dur": 3.907}, {"i": 47, "speaker": "H", "text": "It's our turn to hold the chain.", "dur": 2.062}]
+[
+ {
+  "i": 1,
+  "speaker": "H",
+  "text": "In this town, the moon is a prison.",
+  "dur": 1.973,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 2,
+  "speaker": "H",
+  "text": "A thousand monsters are locked inside. And every full moon, one of them gets out.",
+  "dur": 3.747,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 3,
+  "speaker": "H",
+  "text": "Crescent class. It eats your sheep.",
+  "dur": 1.483,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 4,
+  "speaker": "H",
+  "text": "Half moon class. It eats your house.",
+  "dur": 1.892,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 5,
+  "speaker": "H",
+  "text": "Full moon class. You don't fight it. You run.",
+  "dur": 2.38,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 6,
+  "speaker": "H",
+  "text": "But we have the Moon Hunters. They catch the monsters with silver chains, and throw them right back up.",
+  "dur": 4.062,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 7,
+  "speaker": "H",
+  "text": "My mom was the best one. Three years ago, she chased a monster all the way into the moon. And she never came down.",
+  "dur": 4.762,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 8,
+  "speaker": "H",
+  "text": "All I have left is half of her chain. And the numbers she carved on our door, every time I got taller.",
+  "dur": 4.024,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 9,
+  "speaker": "H",
+  "text": "Then the monsters started coming every night. And every one had a number scratched into its back.",
+  "dur": 3.775,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 10,
+  "speaker": "H",
+  "text": "Five. Four. Nobody knew why.",
+  "dur": 2.021,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 11,
+  "speaker": "H",
+  "text": "Number three was a bat with wings like ship sails. It picked up the bakery. With the baker still in it.",
+  "dur": 4.367,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 12,
+  "speaker": "H",
+  "text": "I threw my mom's hook. The chain lit up blue, and wrapped around its leg.",
+  "dur": 3.145,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 13,
+  "speaker": "H",
+  "text": "I spun it around once. Twice. And I threw it back into the moon.",
+  "dur": 3.03,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 14,
+  "speaker": "H",
+  "text": "The baker gave me free bread for life.",
+  "dur": 1.908,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 15,
+  "speaker": "H",
+  "text": "Number two was a crab, with a whole castle growing on its back.",
+  "dur": 2.688,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 16,
+  "speaker": "H",
+  "text": "It snapped the hunters' spears like toothpicks. It walked straight through the town wall.",
+  "dur": 3.448,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 17,
+  "speaker": "H",
+  "text": "So I hooked its biggest tower, swung under its belly, and pulled all eight legs together.",
+  "dur": 3.76,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 18,
+  "speaker": "H",
+  "text": "It crashed down right in front of me. And I saw the number up close.",
+  "dur": 2.862,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 19,
+  "speaker": "H",
+  "text": "I knew that two. It had a little curl at the end.",
+  "dur": 2.29,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 20,
+  "speaker": "H",
+  "text": "It was my mom's handwriting.",
+  "dur": 1.246,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 21,
+  "speaker": "H",
+  "text": "She was alive. And she was counting down.",
+  "dur": 2.026,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 22,
+  "speaker": "H",
+  "text": "Number one came the next night. A giant white moth. It didn't attack anybody. It just landed, and looked at me.",
+  "dur": 4.956,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 23,
+  "speaker": "H",
+  "text": "Everybody ran away. I climbed on.",
+  "dur": 1.893,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 24,
+  "speaker": "H",
+  "text": "Inside the moon, there were a thousand cells. And every door was open.",
+  "dur": 3.374,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 25,
+  "speaker": "H",
+  "text": "And in the very middle, there she was. Holding one last chain, with her bare hands. She'd been holding it for three years.",
+  "dur": 5.575,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 26,
+  "speaker": "H",
+  "text": "She said, those numbers meant run away.",
+  "dur": 1.881,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 27,
+  "speaker": "H",
+  "text": "I said, I know. That's why I came.",
+  "dur": 1.873,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 28,
+  "speaker": "H",
+  "text": "Then something moved, at the other end of the chain.",
+  "dur": 2.108,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 29,
+  "speaker": "E",
+  "text": "Three years, little hunter. And now you're tired.",
+  "dur": 3.565,
+  "voice": "lord-nyx"
+ },
+ {
+  "i": 30,
+  "speaker": "H",
+  "text": "The Eclipse King. The first prisoner. The moon was built just for him.",
+  "dur": 3.244,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 31,
+  "speaker": "H",
+  "text": "He opened his mouth, and he ate the moonlight. The whole world went black.",
+  "dur": 3.254,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 32,
+  "speaker": "E",
+  "text": "No more moon. No more morning.",
+  "dur": 2.928,
+  "voice": "lord-nyx"
+ },
+ {
+  "i": 33,
+  "speaker": "H",
+  "text": "I threw my hook. He caught it, and laughed.",
+  "dur": 2.165,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 34,
+  "speaker": "E",
+  "text": "Half a chain? For me?",
+  "dur": 2.191,
+  "voice": "lord-nyx"
+ },
+ {
+  "i": 35,
+  "speaker": "H",
+  "text": "Then my mom reached into her coat. And she pulled out the other half.",
+  "dur": 2.669,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 36,
+  "speaker": "H",
+  "text": "We ran in circles around him. We pulled as hard as we could. But he was dragging us both across the floor.",
+  "dur": 4.447,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 37,
+  "speaker": "H",
+  "text": "So I threw the end of the chain out of the window. All the way down to my town.",
+  "dur": 3.235,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 38,
+  "speaker": "H",
+  "text": "The baker grabbed it first. Then the hunters. Then everybody.",
+  "dur": 2.677,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 39,
+  "speaker": "H",
+  "text": "A whole town, pulling on the moon.",
+  "dur": 1.944,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 40,
+  "speaker": "H",
+  "text": "He slid back. One step. Ten steps. Right into his cell.",
+  "dur": 3.022,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 41,
+  "speaker": "E",
+  "text": "You can't hold me forever!",
+  "dur": 2.195,
+  "voice": "lord-nyx"
+ },
+ {
+  "i": 42,
+  "speaker": "H",
+  "text": "I said, I don't have to. We take turns.",
+  "dur": 2.021,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 43,
+  "speaker": "H",
+  "text": "And the door slammed shut.",
+  "dur": 1.397,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 44,
+  "speaker": "H",
+  "text": "The moth flew us home. And my mom walked straight to that old door, and carved a new number.",
+  "dur": 3.973,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 45,
+  "speaker": "H",
+  "text": "I'd grown a lot.",
+  "dur": 0.949,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 46,
+  "speaker": "H",
+  "text": "So tonight, look up at the moon. If you see an angry face on it, don't worry.",
+  "dur": 3.245,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 47,
+  "speaker": "H",
+  "text": "It's our turn to hold the chain.",
+  "dur": 1.424,
+  "voice": "elevenlabs-adam"
+ }
+]

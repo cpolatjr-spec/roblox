@@ -21,6 +21,24 @@ def lufs(x):
     return float([l for l in e.splitlines() if 'I:' in l][-1].split()[1])
 
 
+def ff(x, af):
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', af, '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-'],
+                       input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(r.stdout, np.float32).copy()
+
+
+def level(z, target=-14.0):
+    """Level to `target` LUFS. A deep acted voice has quiet lines with sharp peaks: compress and limit those instead of leaving them quiet."""
+    z = z * 10 ** ((target - lufs(z)) / 20)
+    if np.abs(z).max() <= .95: return z
+    n = len(z); z = ff(z, 'acompressor=threshold=-18dB:ratio=3:attack=4:release=120:knee=6')
+    for _ in range(4):
+        d = target - lufs(z)
+        if abs(d) < .3: break
+        z = ff(z * 10 ** (d / 20), 'alimiter=limit=0.95:attack=3:release=60:level=false:latency=true')
+    return np.pad(z, (0, max(0, n - len(z))))[:n]
+
+
 def main(fd):
     cfg = json.load(open(f'{fd}/voices.json')); meta = json.load(open(f'{fd}/lines.json'))
     mine = [m for m in meta if cfg[m['speaker']].get('engine') == 'elevenlabs-take']
@@ -50,7 +68,7 @@ def main(fd):
         tmp = f'{fd}/voice/_v.wav'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', af, tmp], input=y.astype(np.float32).tobytes(), check=True)
         z = pcm(tmp); os.remove(tmp)
-        g = min(10 ** ((-14 - lufs(z)) / 20), .95 / np.abs(z).max()); z = z * g
+        z = level(z)
         wavfile.write(f'{fd}/voice/l{m["i"]}.wav', SR, z.astype(np.float32))
         st = []
         for w in ws:                                                   # raw time -> time in the finished line

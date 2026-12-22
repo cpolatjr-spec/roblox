@@ -1,0 +1,1 @@
+year_hero,year_finn,year_nana,year_sister,year_king,year_folka,year_folkb,year_mane,year_beard,year_shorthair,year_finnhair,year_staff,year_scythe,year_wolf,year_serpent,dragonhead

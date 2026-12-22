@@ -100,7 +100,6 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
   // ---------------- world + effects ----------------
   const world = buildWorld({ scene, tm, std, TEX, glowTex, softTex });
   const fx = buildFx({ scene, glowTex, softTex, dragonHead: loaded.dragonhead.scene, serpentHead: loaded.year_serpent.scene });
-  const ticks = [];
   const wsTmp = new THREE.Vector3(); const glowSprites = []; scene.traverse(o => { if (o.isSprite && o.material.blending === THREE.AdditiveBlending) glowSprites.push(o); });
   // glow points never grow past ~6% of the frame height (a spark next to the lens used to white out the whole frame)
   scene.traverse(o => { if (o.isPoints && o.material && o.material.sizeAttenuation !== false) { o.material.onBeforeCompile = sh => {
@@ -344,7 +343,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
       a.root.position.set(...p); a.root.scale.setScalar((L ? L.s : 1) * (fv0(def.scale) ?? 1)); a.hunch = (L ? L.hunch : 0) + (def.hunch || 0); if (L) grow(a, L, S.tFreeze ?? t, def.wind ?? S.hairWind ?? 1);
       poseActor(a, def, lt); drain(a, typeof def.grey === 'function' ? def.grey(lt) : def.grey || 0);
       if (def.mat) for (const [n, c] of Object.entries(def.mat)) a.mats[n]?.color.set(c);
-      if (!a.long) { a.face.age = def.wr === undefined ? (key === 'nana' ? 2 : 0) : fv0(def.wr); if (a.kb) { const b = fv0(def.beard) || 0; growTo(a.kb, -0.55, Math.max(0.03, b), t, 1, b > 0.02); } if (def.hairGrey !== undefined) for (const n of ['hair_main', 'streak_main']) if (a.mats[n]) a.mats[n].color.copy(a.mats[n].userData.c0).lerp(GREY[0], fv0(def.hairGrey)); }
+      if (!a.long) { a.face.age = def.wr === undefined ? (key === 'nana' ? 2 : 0) : fv0(def.wr); if (a.kb) { const b = fv0(def.beard) || 0; growTo(a.kb, -0.55, Math.max(0.03, b), t, 1, b > 0.02); } for (const n of ['hair_main', 'streak_main']) if (a.mats[n]) a.mats[n].color.copy(a.mats[n].userData.c0).lerp(GREY[0], def.hairGrey === undefined ? 0 : fv0(def.hairGrey)); }
       if (def.gone) a.root.visible = !(fv0(def.gone) > 0);
       if (def.staff) { hold(a, staff, def.staff.hand || 'R', (def.staff.s || 0.9), fv0(def.staff.up) || 0, 0); staff.visible = true; staff.userData.g.emissiveIntensity = fv0(def.staff.glow) ?? 1.5; staff.userData.g.emissive.set(def.staff.col || '#5fe0ff'); }
       if (def.scythe) { hold(a, scythe, def.scythe.hand || 'R', (def.scythe.s || 1), fv0(def.scythe.up) || 0, PI + (fv0(def.scythe.roll) || 0)); scythe.visible = true; }

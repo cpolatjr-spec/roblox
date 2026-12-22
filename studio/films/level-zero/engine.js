@@ -163,7 +163,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
             vec3 a = texture2D(tDiffuse, vUv + o * tx).rgb; if (!bad(a)) m = max(m, a); }
           float lc = max(c.r, max(c.g, c.b)), lm = max(m.r, max(m.g, m.b));
           if (lc > 3.0 && lc > lm * 3.0 + 1.0) c = c * ((lm * 3.0 + 1.0) / lc); }
-        gl_FragColor = vec4(c * min(1.0, 9.0 / max(9.0, max(c.r, max(c.g, c.b)))), 1.0); }` });
+        c = clamp(c, vec3(0.0), vec3(64.0)); gl_FragColor = vec4(c * min(1.0, 9.0 / max(9.0, max(c.r, max(c.g, c.b)))), 1.0); }` });
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(sanitize());
   const gtao = new GTAOPass(scene, camera, width, height);
@@ -402,7 +402,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     if (Array.isArray(focusKey)) tmp.set(focusKey[0] + X0, focusKey[1], focusKey[2]);
     else if (focusKey && actors[focusKey] && defs[focusKey]) actors[focusKey].bones.Head.getWorldPosition(tmp); else tmp.copy(look);
     keyL.position.copy(tmp).add(v3(0, 2.5, 0).add(camera.position.clone().sub(tmp).normalize().multiplyScalar(3)));
-    keyL.intensity = shot.key ?? (focusKey === 'voss' || focusKey === 'knight' ? 0.3 : 1) * L_.key;       // polished armour glares in the fill light
+    keyL.intensity = shot.key ?? (focusKey === 'voss' || focusKey === 'knight' ? 0.3 : 1) * L_.key * (shot.keyK ?? 1);       // polished armour glares in the fill light
     keyL.color.set(L_.kc);
     // the sun: shadow box fixed per shot (snapped to a grid) so shadows never crawl
     { const c = shot.shadow ? sunAt.set(shot.shadow[0] + X0, 0, shot.shadow[1]) : (sunShot !== shot ? sunAt.copy(tmp).setY(0).multiplyScalar(0.25).round().multiplyScalar(4) : sunAt); sunShot = shot; const r = shot.shadowR ?? 26, d = shot.sunD || L_.sunD;

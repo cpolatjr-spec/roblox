@@ -51,3 +51,22 @@ Every film keeps these. Do not redesign them without asking the user.
     never spoken or captioned. If the crown moves during production, update the note.
   - The narrator never mentions it. Check it on a still, and report the time and place to the user with the finished film, so they can
     ask "Did you find the crown?" in the comments.
+
+# Neon battle look (studied from a viral picture the user sent, 2026-12-22)
+
+For power moments, boss fights and thumbnails. Kit: `blender/neon.py` (models), `shared/neon.js` (materials, bursts, beams), stills:
+`films/neon-test`. Technique only: every film gets its own designs and colours, and the fingerprints above (eyes, faces, crown) stay.
+
+How the characters are built
+1. Dark plates, bright outline. Bodies are nearly black; a thin bright bar runs along the plate edges, so the outline draws the shape (`framed`).
+2. Uneven body. One huge shoulder block turned on its corner, the other arm in overlapping boards (`gem_block`, `slats`). Never mirror both sides.
+3. Torn cape in panels, big zigzag hem, bright band along hem and seams, painted brush strokes, wind (`torn_cape`). Scarf tails show the wind (`streamers`).
+4. Hair in thick flat blades with a few light ones (`anime_rift`), lit from behind.
+5. Villain: pale armour cracked into uneven pieces over a burning core, so light leaks out of the gaps (`shatter`), shards hanging in the air.
+6. Villain is half monster: one lava claw arm and ONE giant wing (`claw_arm`, `wing`). Horns, claws and spikes are stepped dark segments with a glowing tip (`horn`).
+How it is lit
+7. Background almost black, light in flat steps, coloured light on the edges from both sides (`dressNeon`: rimA, rimB).
+8. One colour per side (hero blue + gold, villain red). Only tips, gems and bursts really glow (`glow_*`); outlines are strong flat colour (`edge_*`).
+   If everything glows the shapes wash out.
+9. Power = white-hot core, broken ring, four long needles, lightning halo (`starburst`), joined by beams with two hard edges (`beam`).
+10. Camera low behind the hero, villain above.

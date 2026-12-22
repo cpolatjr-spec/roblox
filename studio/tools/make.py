@@ -110,6 +110,8 @@ def main():
         step("1/4 voices")
         run([PY if os.path.exists(PY) else sys.executable, "tools/narrate.py", a.film])
         adam(fd, cfg, lines)
+        if any(c.get("engine") == "elevenlabs-take" for c in cfg.values() if isinstance(c, dict)):
+            run([sys.executable, os.path.join(EV, "villain_lines.py"), fd])
     step(f"2/4 sound mix (target {a.target} LUFS)")
     lufs, gain = mix(a.film, fd, a.target)
     step("3/4 build")

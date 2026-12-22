@@ -38,6 +38,7 @@ COLORS = {1: {"moon": SV, "prison": Y_}, 2: {"thousand": Y_, "monsters": R_, "fu
 
 _js = lambda p: json.load(open(p)) if os.path.exists(p) else {}
 RAWW = _js(f"{FD}/adam-words.json")
+VILW = _js(f"{FD}/villain-words.json")
 WMAP = _js(f"{FD}/voice/wordmap.json")
 def rawmap(i, x):
     """raw-take time x (seconds) of a word in narrator line i -> seconds from the start of the processed line"""
@@ -59,6 +60,7 @@ for kind, v, pause in SEQ:
         w = [0.35 + sum(c.isalpha() for c in x) * 0.11 for x in words]
         s, tt = sum(w), t
         starts = [rawmap(v, x) for x in RAWW[str(v)]] if str(v) in RAWW else None
+        if str(v) in VILW: starts = VILW[str(v)]
         for k, word in enumerate(words):
             d = m["dur"] * w[k] / s
             if starts:

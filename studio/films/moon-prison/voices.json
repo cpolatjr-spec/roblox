@@ -5,10 +5,13 @@
   "note": "ElevenLabs Adam pNInz6obpgDQGcFmaJgB, eleven_v4, chipmunk x1.3 + even pauses (tools/eleven_voice)"
  },
  "E": {
-  "voice": "bm_lewis",
-  "speed": 1.12,
-  "lang": "en-gb",
-  "fx": "evil"
+  "engine": "elevenlabs-take",
+  "voice": "lord-nyx",
+  "wps": 3.0,
+  "max_tempo": 1.35,
+  "cap": 0.18,
+  "echo": true,
+  "note": "ElevenLabs Lord Nyx KjuWmOt9t4c5YfNrJTvn, eleven_v4, one take, pitch kept (tools/eleven_voice/villain_lines.py)"
  },
  "fixes": {
   "lˈaɪvz": "lˈɪvz",

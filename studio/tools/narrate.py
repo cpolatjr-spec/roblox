@@ -66,6 +66,10 @@ for i, (sp, text) in enumerate(lines, 1):
         same = o.get("text") == text and o.get("voice") == "elevenlabs-adam"
         meta.append({"i": i, "speaker": sp, "text": text, "dur": o.get("dur", 0) if same else 0, **({"voice": "elevenlabs-adam"} if same else {})})
         continue
+    if v.get("engine") == "elevenlabs-take":        # a villain take, cut by tools/eleven_voice/villain_lines.py
+        o = old.get(i, {}); same = o.get("text") == text and o.get("voice") == v["voice"]
+        meta.append({"i": i, "speaker": sp, "text": text, "dur": o.get("dur", 0) if same else 0, **({"voice": v["voice"]} if same else {})})
+        continue
     key = json.dumps([text, v, fixes], sort_keys=True, ensure_ascii=False)
     if cache.get(str(i)) == key and os.path.exists(f"{FD}/voice/l{i}.wav") and i in old:
         meta.append(old[i]); continue
@@ -105,6 +109,6 @@ for i, (sp, text) in enumerate(lines, 1):
     print(f"{i:2} {sp} {d:5.2f}s {text}")
     cache[str(i)] = key
 json.dump(cache, open(CACHE, "w"))
-print(f"{made} line(s) synthesized, {sum(1 for m in meta if m['speaker'] in cfg and cfg[m['speaker']].get('engine') != 'elevenlabs') - made} reused")
+print(f"{made} line(s) synthesized, {sum(1 for m in meta if m['speaker'] in cfg and not cfg[m['speaker']].get('engine', '').startswith('elevenlabs')) - made} reused")
 json.dump(meta, open(f"{FD}/lines.json", "w"), indent=1)
 print("total speech", round(sum(m["dur"] for m in meta), 1), "s")

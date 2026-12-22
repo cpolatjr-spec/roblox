@@ -1,0 +1,1 @@
+z_baker,z_boy,z_broom,z_dragonhead,z_dragonwing,z_dwarf,z_elf,z_gobhead,z_goblin,z_hammer,z_horse,z_iceclub,z_mom,z_ogre,z_ogrehead,z_rusty,z_steelk,z_villa,z_villb,z_voss,z_vossplain,z_witch

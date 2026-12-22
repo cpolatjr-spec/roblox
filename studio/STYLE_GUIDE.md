@@ -54,7 +54,8 @@ Every film keeps these. Do not redesign them without asking the user.
 
 # Neon battle look (studied from a viral picture the user sent, 2026-12-22)
 
-For power moments, boss fights and thumbnails. Kit: `blender/neon.py` (models), `shared/neon.js` (materials, bursts, beams), stills:
+**Optional, NOT the default: use it only when the user asks for it** (user, 2026-12-22: "still think samurai one was peak"). New films use the
+samurai look (`films/samurai`), including fights and power moments. Kit: `blender/neon.py` (models), `shared/neon.js` (materials, bursts, beams), stills:
 `films/neon-test`. **Style only (user, 2026-12-22: "dont copy the exact things but just copy the style its made"):** take how it is made (points 1, 7, 8: dark
 bodies, bright edges, flat light steps, coloured edge light, few real glows), never the picture's things (one giant wing plus claw arm, torn cape
 seen from behind, zigzag beam through bursts). Design the characters for the story first, then put the style on them with

@@ -1,0 +1,1 @@
+sp_hero,sp_zuri,sp_teacher,sp_folka,sp_folkb,sn_bronze,sn_silver,sn_king,sp_cat,sp_camel

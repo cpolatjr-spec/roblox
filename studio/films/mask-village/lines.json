@@ -116,7 +116,7 @@
   "speaker": "E",
   "text": "Bring me that white mask!",
   "dur": 2.206,
-  "voice": "lord-nyx"
+  "voice": "elevenlabs-adam"
  },
  {
   "i": 18,
@@ -221,7 +221,7 @@
   "speaker": "E",
   "text": "Do you know why that mask was empty, boy?",
   "dur": 3.127,
-  "voice": "lord-nyx"
+  "voice": "elevenlabs-adam"
  },
  {
   "i": 33,
@@ -242,7 +242,7 @@
   "speaker": "E",
   "text": "I opened it myself. But I could never break it. So I hung it where nobody would ever want it.",
   "dur": 7.231,
-  "voice": "lord-nyx"
+  "voice": "elevenlabs-adam"
  },
  {
   "i": 36,
@@ -263,7 +263,7 @@
   "speaker": "E",
   "text": "Three of my ninjas are in there with you. Soon, there won't be any you left.",
   "dur": 5.771,
-  "voice": "lord-nyx"
+  "voice": "elevenlabs-adam"
  },
  {
   "i": 39,
@@ -319,7 +319,7 @@
   "speaker": "E",
   "text": "No. Not back in there!",
   "dur": 2.138,
-  "voice": "lord-nyx"
+  "voice": "elevenlabs-adam"
  },
  {
   "i": 47,

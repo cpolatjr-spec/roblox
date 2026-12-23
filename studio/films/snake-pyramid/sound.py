@@ -642,8 +642,12 @@ def meow(t0, g=.1):
 meow(e("cat") + .15, .12); mew(e("noodle") + .4, .16); pop(e("noodle") + .45, .1); gull(sfx, e("sleeps") + .2, .03)
 place(sfx, boom(.7, 60, 26, 2), e("last")); mew(e("last") + .1, .07); gulp(e("ldrink") + .1, .28); ting(sfx, W(49, "drop") + .35, .16); snake(W(49, "drop") + .75, .7, .1); place(sfx, boom(.8, 58, 24, 2.2), W(49, "drop") + .4)
 voice = np.zeros(N, np.float32)
+takes = {i: load(f"{FD}/voice/l{i}.wav") for i in lines}
+# The take was cut just after the "I" of "I poured it over Zuri", so that "I" sat at the end of line 28. Give it back to line 29.
+cut = int(2.82 * SR); stray = takes[28][cut:]; takes[28] = takes[28][:cut]
+place(voice, stray, lines[29]["from"] - .13 - .05)      # its sound starts .05 s into the piece, .20 s before the vowel of "poured", as he spoke it
 for i, ln in lines.items():
-    place(voice, load(f"{FD}/voice/l{i}.wav") * (1.8 if i == 15 else 1), ln["from"])      # "Drip." stands alone in the silence, so it is lifted
+    place(voice, takes[i] * (1.8 if i == 15 else 1), ln["from"])      # "Drip." stands alone in the silence, so it is lifted
 
 gain = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
 norm = lambda x, p: x / (np.abs(x).max() + 1e-9) * p

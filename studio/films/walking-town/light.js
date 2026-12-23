@@ -1,6 +1,6 @@
 // Light, fog and exposure per mood (S.sky).
 const day = { sunD: [0.55, 0.75, -0.45], sunC: '#fff0d2', sun: 3.1, rimC: '#fff0d8', rim: 1.3, hemi: 1.1, hc: '#c8e4ff', hg: '#6a7058', env: 0.34, ex: 0.94, fog: ['#bcdcec', 0.00044], key: 2.6, kc: '#fff4e6', bt: 2.6 };
-const night = { sunD: [-0.45, 0.75, -0.40], sunC: '#b8ccff', sun: 1.9, rimC: '#90b8ff', rim: 2.4, hemi: 0.85, hc: '#7a94e0', hg: '#3a4048', env: 0.30, ex: 1.18, fog: ['#24386a', 0.00052], key: 6, kc: '#ffe0b8', bt: 1.8 };
+const night = { sunD: [-0.45, 0.75, -0.40], sunC: '#b8ccff', sun: 1.15, rimC: '#90b8ff', rim: 2.2, hemi: 0.42, hc: '#7a94e0', hg: '#3a4048', env: 0.30, ex: 1.05, fog: ['#1c2c5c', 0.00052], key: 6, kc: '#ffe0b8', bt: 1.8 };
 export const LIGHT = {
   day, hook: { ...day, sunC: '#ffe2b4', hc: '#b8e4ec', fog: ['#f2d8b8', 0.00036], ex: 0.98 },
   desert: { ...day, sunC: '#ffe6bc', hg: '#c08a5a', fog: ['#f4d8b0', 0.00044] }, snow: { ...day, sunC: '#fff2e4', hc: '#cfe4ff', hg: '#a8b8d0', fog: ['#dce8f4', 0.00073], ex: 0.88 },

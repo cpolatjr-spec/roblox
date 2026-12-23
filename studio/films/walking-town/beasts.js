@@ -31,7 +31,8 @@ export function buildTurtle(model, tex) {
   const neck = new THREE.Group(), sk = new THREE.SkinnedMesh(g, skull.material); sk.castShadow = sk.receiveShadow = true; sk.frustumCulled = false; neck.add(sk, bones[0]); neck.updateMatrixWorld(true); sk.bind(new THREE.Skeleton(bones));
   const end = bones[bones.length - 1], off = new THREE.Group(); off.position.set(0, -ny(NZ[6]), -NZ[6]); end.add(off); const headKids = [jaw, ...skull.children.filter(c => c !== jaw)]; for (const c of headKids) off.add(c);
   // eyelids: skin-coloured half shells that roll down over the eye
-  const lids = [1, -1].map(s => { const L = new THREE.Group(); L.position.set(0.63 * s, 0.30, 0.60); const o = new THREE.Mesh(new THREE.SphereGeometry(0.392, 28, 14, 0, PI * 2, 0, PI / 2), new THREE.MeshStandardMaterial({ color: '#4f8a66', roughness: 0.6, side: THREE.DoubleSide })); o.castShadow = true; L.rotation.y = 0.72 * s; L.add(o); off.add(L); return o; });
+  const rimM = new THREE.MeshStandardMaterial({ color: '#3c7a58', roughness: 0.6 });
+  const lids = [1, -1].map(s => { const L = new THREE.Group(); L.position.set(0.63 * s, 0.30, 0.60); const o = new THREE.Mesh(new THREE.SphereGeometry(0.382, 36, 18, 0, PI * 2, 0, PI / 2), new THREE.MeshStandardMaterial({ color: '#427d5c', roughness: 0.6, side: THREE.DoubleSide })); o.castShadow = true; L.rotation.y = 0.72 * s; L.scale.z = 1.10; L.add(o); off.add(L); const rim = new THREE.Mesh(new THREE.TorusGeometry(0.360, 0.074, 14, 40), rimM); rim.position.z = 0.125; rim.castShadow = true; L.add(rim); return o; });
   neck.scale.setScalar(HS); neck.position.set(...NECK).add(v3(0, 0, 4 * HS)); root.add(neck);
   const legs = LEGS.map(([x, z]) => { const L = SkeletonUtils.clone(leg0); L.position.set(x, -29, z); L.scale.set(HS * (x < 0 ? -1 : 1), HS, HS); if (x < 0) L.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.side = THREE.DoubleSide; } }); L.rotation.order = 'YXZ'; root.add(L); return L; });
   tail.position.set(0, -26, -70); tail.scale.setScalar(HS * 0.9); root.add(tail);
@@ -40,7 +41,7 @@ export function buildTurtle(model, tex) {
     const { yaw = 0, np = 0.25, hp = 0, roll = 0, jaw: jw = 0, lid = 0, wink = 0, pull = 0, phase = null, sw = 0.34, lift = 9, legsOut = 1, tailA = 0, t = 0 } = o;
     bones.forEach((b, i) => { b.rotation.set(0, i < 6 ? yaw / 6 : 0, i === 6 ? roll : 0); if (i < 3) b.rotation.x = -np / 3; if (i > 3) b.rotation.x = (np - hp) / 3; });
     neck.position.set(NECK[0], NECK[1], NECK[2] + 4 * HS - pull * 66); neck.scale.setScalar(HS * (1 - 0.12 * pull)); d.jaw && (d.jaw.rotation.x = jw);
-    lids.forEach((l, i) => { l.rotation.x = lerp(-1.05, 0.62, clamp01(Math.max(lid, i ? 0 : wink))) + PI * 0.12; });
+    lids.forEach((l, i) => { l.rotation.x = lerp(-1.05, 1.10, clamp01(Math.max(lid, i ? 0 : wink)) ** 1.25) + PI * 0.12; });
     legs.forEach((L, i) => { const u = phase === null ? null : phase + LEGS[i][2]; const a = u === null ? 0 : Math.cos(u * PI * 2), up = u === null ? 0 : Math.max(0, -Math.sin(u * PI * 2)); L.rotation.x = -a * sw - 0.25 * up; L.position.y = -29 + up * lift; L.scale.set(HS * Math.sign(LEGS[i][0]) * Math.max(0.02, legsOut), HS * Math.max(0.02, legsOut), HS * Math.max(0.02, legsOut)); L.visible = legsOut > 0.03; });
     tail.rotation.set(0.1, tailA + 0.25 * Math.sin(t * 2.2), 0); tail.visible = legsOut > 0.03; }
   const inMouth = (o = v3(0, -0.20, 0.55)) => off.localToWorld(o.clone());
@@ -55,11 +56,12 @@ const SLOTS = [['MTorso', [0, 3.0, -0.75], [0, 0.45, -1], [0, 1, 0.4]], ['MTorso
   ['MArmL', [1.55, 2.6, 0], [1, 0.55, 0], [0, 0.3, 1]], ['MArmR', [-1.55, 2.6, 0], [-1, 0.55, 0], [0, 0.3, 1]], ['MForeL', [1.65, -0.3, 0], [1, 0.05, 0.15], [0, 1, 0]], ['MForeR', [-1.65, -0.3, 0], [-1, 0.05, 0.15], [0, 1, 0]], ['MThighL', [0.80, -0.9, 0.25], [0.6, 0.1, 1], [0, -1, 0.2]], ['MThighR', [-0.80, -0.9, 0.25], [-0.6, 0.1, 1], [0, -1, 0.2]]];
 export const MPOSE = {
   stand: {}, // a mountain: it sits with its arms round its knees and its head down
+  hill: { torso: [0.72, 0, 0], head: [1.25, 0, 0], thigh: [-1.95, 0.10], shin: 2.35, arm: [-1.0, 0.18], fore: [-1.25, -0.25], y: 0.95 },
   sit: { torso: [0.62, 0, 0], head: [0.55, 0, 0], thigh: [-1.95, 0.10], shin: 2.35, arm: [-1.0, 0.18], fore: [-1.25, -0.25], y: 0.95 },
   loom: { torso: [0.42, 0, 0], head: [-0.15, 0, 0], thigh: [-0.75, 0.16], shin: 0.95, arm: [-0.75, 0.42], fore: [-0.95, -0.2], y: 3.1 },
   reach: { torso: [0.70, 0, 0], head: [-0.42, 0, 0], thigh: [-0.85, 0.16], shin: 1.05, arm: [-1.9, 0.35], fore: [-0.5, -0.1], y: 3.0 },
   scream: { torso: [-0.10, 0, 0], head: [-0.35, 0, 0], thigh: [-0.35, 0.2], shin: 0.5, arm: [-2.55, 0.55], fore: [-1.5, -0.4], y: 3.4 },
-  hug: { torso: [0.35, 0, 0], head: [0.18, 0, 0], thigh: [-0.55, -0.12], shin: 0.85, arm: [-0.95, -0.38], fore: [-1.45, -0.95], y: 3.35 },
+  hug: { torso: [0.30, 0, 0], head: [0.10, 0, 0], thigh: [-0.45, -0.10], shin: 0.75, arm: [-0.55, 0.06], fore: [-1.25, -1.25], y: 3.4 },
   run: { torso: [0.30, 0, 0], head: [-0.2, 0, 0], thigh: [0, 0.05], shin: 0.7, arm: [-2.6, 0.5], fore: [-0.6, 0], y: 3.6 },
 };
 export const mixPose = (a, b, k) => { const o = {}; for (const n of ['torso', 'head', 'thigh', 'shin', 'arm', 'fore', 'y']) { const z = { torso: [0, 0, 0], head: [0, 0, 0], thigh: [0, 0], arm: [0, 0], fore: [0, 0], shin: 0, y: 3.73 }[n], p = a[n] ?? z, q = b[n] ?? z; o[n] = Array.isArray(p) ? p.map((v, i) => lerp(v, q[i], k)) : lerp(p, q, k); } return o; };
@@ -68,13 +70,17 @@ export function buildMonster(model, tex) {
   const inner = new THREE.Group(); inner.add(src); root.add(inner); root.updateMatrixWorld(true);
   const J0 = v3(0, 4.15, 0.35), lids = [1, -1].map(s => { const L = new THREE.Group(); L.position.set(0.50 * s, 0.18, 0.80).add(J0); L.rotation.y = 0.16 * s; const o = new THREE.Mesh(new THREE.SphereGeometry(0.335, 28, 14, 0, PI * 2, 0, PI / 2), new THREE.MeshStandardMaterial({ color: '#8a7896', roughness: 0.55, side: THREE.DoubleSide })); L.add(o); root.add(L); L.updateMatrixWorld(true); N.MHead.attach(L); return o; });
   const slots = SLOTS.map(([j, p, n, f]) => { const S = new THREE.Group(), y = v3(...n).normalize(), z = v3(...f).addScaledVector(y, -v3(...f).dot(y)).normalize(), x = y.clone().cross(z); S.matrix.makeBasis(x, y, z).setPosition(...p); S.matrix.decompose(S.position, S.quaternion, S.scale); root.add(S); S.updateMatrixWorld(true); N[j].attach(S); S.scale.setScalar(1 / MS); return S; });
+  // the shells on the arms always turn their dome outwards and a little forwards, whatever the arm does
+  const OUT = { 5: [0.72, 0.42, 0.55], 6: [-0.72, 0.42, 0.55], 7: [0.62, 0.05, 0.78], 8: [-0.62, 0.05, 0.78] }, qp = new THREE.Quaternion(), qr = new THREE.Quaternion(), mb = new THREE.Matrix4();
+  for (const i in OUT) { const y = v3(...OUT[i]).normalize(), z = v3(0, 1, 0).addScaledVector(y, -y.y).normalize(); OUT[i] = new THREE.Quaternion().setFromRotationMatrix(mb.makeBasis(y.clone().cross(z), y, z)); }
+  const turnShells = () => { root.updateMatrixWorld(true); root.getWorldQuaternion(qr); for (const i in OUT) slots[i].quaternion.copy(slots[i].parent.getWorldQuaternion(qp).invert()).multiply(qr).multiply(OUT[i]); };
   const rest = {}; for (const [k, o] of Object.entries(N)) rest[k] = o.quaternion.clone(); const e = new THREE.Euler(), q = new THREE.Quaternion(); const set = (n, x, y = 0, z = 0) => N[n]?.quaternion.copy(rest[n]).multiply(q.setFromEuler(e.set(x, y, z, 'YXZ')));
   // o: { p, ry, s, pose, jaw, lid, look: [yaw, pitch], run: phase, shiver, eye }
   function pose(o, t) {
-    root.position.set(...o.p); root.rotation.set(0, o.ry || 0, 0); root.scale.setScalar(o.s || MS); const P = mixPose(o.pose || MPOSE.stand, MPOSE.stand, 0), r = o.run, br = Math.sin(t * 1.4) * 0.02, sh = (o.shiver || 0) * Math.sin(t * 58), a = r === undefined ? 0 : Math.sin(r * PI * 2);
+    root.position.set(...o.p); root.rotation.set(0, o.ry || 0, 0); root.scale.setScalar(o.s || 42); const P = mixPose(o.pose || MPOSE.stand, MPOSE.stand, 0), r = o.run, br = Math.sin(t * 1.4) * 0.02, sh = (o.shiver || 0) * Math.sin(t * 58), a = r === undefined ? 0 : Math.sin(r * PI * 2);
     inner.position.set(sh * 0.03, P.y + (r === undefined ? 0 : Math.abs(Math.cos(r * PI * 2)) * 0.25), 0); set('MTorso', P.torso[0] + br, P.torso[1] + a * 0.12, P.torso[2]); const L = o.look || [0, 0]; set('MHead', P.head[0] - br - L[1], P.head[1] + L[0], P.head[2] + sh * 0.05); set('DragonJaw', (o.jaw || 0) + (o.shiver ? Math.abs(Math.sin(t * 34)) * 0.10 : 0));
     for (const [s, k] of [['L', 1], ['R', -1]]) { set('MThigh' + s, P.thigh[0] - a * 0.85 * k, 0, P.thigh[1] * k); set('MShin' + s, P.shin + (r === undefined ? 0 : 0.7 * Math.max(0, a * k)), 0, 0); const w = o.wave ? o.wave * Math.sin(t * 13 + k) * 0.3 : 0; set('MArm' + s, P.arm[0] + (r === undefined ? 0 : 0.35 * Math.sin(t * 17 + k)) + sh * 0.03 + w, 0, P.arm[1] * k); set('MFore' + s, P.fore[0], 0, P.fore[1] * k); }
-    lids.forEach(l => { l.rotation.x = lerp(-1.15, 0.80, clamp01(o.lid || 0)) + PI * 0.1; l.visible = true; }); eyes.forEach(m => { m.emissiveIntensity = o.eye ?? 0.7; }); }
+    lids.forEach(l => { l.rotation.x = lerp(-1.15, 0.80, clamp01(o.lid || 0)) + PI * 0.1; l.visible = true; }); eyes.forEach(m => { m.emissiveIntensity = o.eye ?? 0.7; }); turnShells(); }
   return { root, N, slots, pose, mouth: () => N.MHead.localToWorld(v3(0, 0.4, 1.2)) };
 }
 
@@ -83,7 +89,7 @@ export function buildBeasts({ parent, monsterParent, loaded, shellLo, spots }) {
   const pebble = buildTurtle(loaded.tw_turtle.scene, pt); parent.add(pebble.root);
   const others = Array.from({ length: 11 }, (_, i) => { const T = buildTurtle(loaded.tw_turtlelo.scene, pt), s = shellLo(i); T.root.add(s.g); T.shell = s; monsterParent.add(T.root); return T; });
   const mon = buildMonster(loaded.tw_monster.scene, mt); monsterParent.add(mon.root);
-  const tooth = new THREE.Group(); { const s = SkeletonUtils.clone(loaded.tw_tooth.scene); dressBeast(s, { ember: 0 }); s.scale.setScalar(5.4); tooth.add(s); monsterParent.add(tooth); }
+  const tooth = new THREE.Group(); { const s = SkeletonUtils.clone(loaded.tw_tooth.scene); dressBeast(s, { ember: 0 }); s.traverse(o => { if (o.isMesh) { o.material.clearcoat = 0.2; o.material.roughness = Math.max(0.6, o.material.roughness); o.material.color.multiplyScalar(0.8); } }); s.scale.setScalar(5.4); tooth.add(s); monsterParent.add(tooth); }
   const monkey = new THREE.Group(); { const s = SkeletonUtils.clone(loaded.tw_monkey.scene); const kt = eyeTex({ iris: '#6a3a14', dark: '#200c04', ri: 210, pr: 120, hl: 1 }); dressBeast(s, { eye: '#6a3a10', ember: 0 }); s.traverse(o => { if (o.isMesh && o.material.name.startsWith('eye')) { o.material.map = kt; o.material.emissiveIntensity = 0; } else if (o.isMesh) { o.material.clearcoat = 0; o.material.roughness = 0.9; } }); monkey.add(s); monkey.userData.arm = s.getObjectByName('MkArm'); monkey.userData.head = s.getObjectByName('MkHead'); monkey.scale.setScalar(1.55); monsterParent.add(monkey); }
   function update(t, S) {
     const P = S.peb || {}; pebble.root.visible = S.set === 'town' && !P.hide; if (pebble.root.visible) { pebble.pose({ t, ...P }); }

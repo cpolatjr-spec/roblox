@@ -1,8 +1,8 @@
-"""Timeline + soundtrack for "In This Town, Nobody Is Ever SAD".
+"""Timeline + soundtrack for "My Magic Sword Is a COWARD".
 
 Places the narration lines with pauses, writes timeline.js (line times, the start of every word, captions) and
 renders the score + sound effects + voice mix to audio.wav.
-Run: python3 films/nobody-sad/sound.py [master_gain_dB] [--timeline]   (aim for about -14.5 LUFS; it prints the loudness)
+Run: python3 films/coward-sword/sound.py [master_gain_dB] [--timeline]   (aim for about -14.5 LUFS; it prints the loudness)
 Without a voice take the line lengths are estimated, so shots can be planned before the voice exists.
 """
 import json
@@ -30,11 +30,10 @@ _PAUSE = {1: .2, 2: .2, 3: .2, 4: .3, 5: .5, 6: .4, 7: .45, 8: .35, 9: .3, 10: .
           27: .4, 28: 1.2, 29: .5, 30: .9, 31: .5, 32: 3.7, 33: 1.2, 34: .45, 35: .45, 36: .35, 37: .35, 38: .5, 39: 1.0, 40: 1.0}
 SEQ = [("P", 0.05, 0)] + [("L", i, _PAUSE.get(i, 0.2)) for i in range(1, len(TXT) + 1)]
 
-G_, T_, R_, M_, Y_, P_ = "#ffd23f", "#7dffb0", "#ff5a4a", "#c8a0ff", "#ffb050", "#ff9ac8"      # bell gold, turtle, danger, monster, warm, funny
-BL, YE, RE, GO = "#5ac8ff", "#ffd84a", "#ff6a5a", "#ffc850"
-COLORS = {1: {"nobody": YE, "sad": BL}, 2: {"sad": BL, "bottle": BL, "gone": YE}, 3: {"bottle": BL}, 4: {"smile": YE, "police": YE, "rulers": YE, "sneezing": RE}, 5: {"never": RE}, 6: {"higher": BL, "lovely": YE}, 7: {"salt": BL}, 8: {"grandpa": GO, "bouncy": YE, "castle": YE}, 9: {"joke": GO, "sad": BL, "blue": BL}, 10: {"terrible": GO}, 11: {"bottle": BL, "sad": BL, "mine": GO},
-          12: {"tear": BL, "public": RE}, 13: {"fainted": RE, "smiling": YE}, 14: {"smile": YE, "police": YE, "you": RE}, 15: {"dark": RE, "hand": BL}, 16: {"smiling": YE, "knees": RE}, 17: {"bottle": BL, "both": RE}, 18: {"bottles": BL, "giant": RE, "eyes": RE}, 19: {"red": RE, "wet": BL, "salt": BL}, 20: {"cried": BL}, 21: {"rule": RE, "wrong": GO}, 22: {"nobody": BL}, 23: {"kid": GO, "crying": BL}, 24: {"cried": BL, "bigger": RE},
-          25: {"water": BL, "under": BL}, 26: {"hand": BL, "mine": GO}, 27: {"no": RE, "mine": GO}, 28: {"cried": BL, "loud": GO}, 29: {"stopped": GO}, 30: {"sad": BL, "whale": GO}, 31: {"laughed": YE, "every": BL, "bottle": BL}, 32: {"sadness": BL}, 33: {"one": YE, "tissue": YE}, 34: {"sandwich": GO, "thursday": YE}, 35: {"boy": GO}, 36: {"olly": BL, "broccoli": "#7ae07a"}, 37: {"sad": BL, "wrong": GO}, 38: {"joke": GO, "terrible": GO}, 39: {"angry": RE}}
+YE, RE, GO, TE = "#ffd84a", "#ff6a5a", "#ffc850", "#5fe0d0"      # gold, danger, bell, Kevin
+COLORS = {1: {"sword": YE, "screamed": RE}, 2: {"sings": TE, "fire": RE, "toast": YE}, 3: {"run": RE}, 4: {"ran": YE}, 5: {"soup": YE, "greasy": YE, "kevin": TE}, 6: {"giant": RE, "stomps": RE}, 7: {"bell": GO}, 8: {"backpack": YE, "sandwich": YE, "third": YE}, 9: {"tooth": YE, "fainted": TE}, 10: {"teeth": RE}, 11: {"troll": RE, "run": RE}, 12: {"time": YE}, 13: {"three": RE, "screamed": RE}, 14: {"six": YE, "four": YE},
+          15: {"medal": GO, "running": YE}, 16: {"giant": RE}, 17: {"windmill": YE}, 18: {"foot": RE}, 19: {"run": YE}, 20: {"kevin": TE}, 21: {"run": RE, "no": YE}, 22: {"toothpick": YE}, 23: {"kevin": TE}, 24: {"meatball": YE, "hugged": YE}, 25: {"teeth": RE}, 26: {"bell": GO}, 27: {"stuck": YE}, 28: {"together": YE}, 29: {"teeth": RE}, 30: {"bell": GO, "twitch": RE}, 31: {"run": RE}, 32: {"charge": YE},
+          33: {"bell": GO, "tower": GO}, 34: {"one": GO}, 35: {"smiled": YE, "fainted": TE}, 36: {"upside": YE}, 37: {"cleaning": TE, "screams": RE}, 38: {"never": YE}, 39: {"sword": YE}, 40: {"four": RE, "laughing": RE}}
 _js = lambda p: json.load(open(p)) if os.path.exists(p) else {}
 RAWW = _js(f"{FD}/adam-words.json")
 WMAP = _js(f"{FD}/voice/wordmap.json")
@@ -316,18 +315,21 @@ with open(f"{FD}/timeline.js", "w") as f:
 if "--timeline" in sys.argv:            # only write timeline.js (quick, before the voice or the mix is ready)
     sys.exit()
 
-# ---------------- score: a music-box waltz in F that smiles a little too hard; harp, low choir and slow bells under water; the same tune comes back warm when the laugh breaks the lake ----------------
-T_ = {"hook": 0.0, "nob": W(1, "nobody"), "whis": L0(2), "throw": W(2, "and"), "gone": W(2, "gone"), "ice": L0(3), "pol": L0(4), "gran": W(4, "grandma"), "rule": L0(5), "never": W(5, "never"), "high": L0(6), "mayor": W(6, "mayor"), "salt": L0(7), "weird": W(7, "which"), "gpa": L0(8), "castle": W(8, "they"), "joke": L0(9), "whale": W(9, "what"), "blue": W(9, "blue"), "terr": L0(10), "bot": L0(11), "but": W(11, "but"), "mine": W(11, "but", 1), "morn": L0(12), "tear": W(12, "one"), "pub": W(12, "in"),
-      "faint": L0(13), "chase": L0(14), "may2": W(14, "the", 2), "thr2": W(14, "or"), "dark": L0(15), "hand": W(15, "and"), "knees": L0(16), "reach": L0(17), "took": W(17, "so"), "sank": L0(18), "eyes": W(18, "two"), "red": L0(19), "cried": L0(20), "ask": L0(21), "quiet": L1(21), "tiny": L0(22), "kid": L0(23), "else": W(23, "so"), "every": L0(24), "bigger": W(24, "every", 1), "water": L0(25), "more": W(25, "one"), "held": L0(26), "no": L0(27), "open": L0(28), "loud": W(28, "out"), "stopped": L0(29), "tell": L0(30), "wait": L1(30),
-      "laugh": L0(31), "burst": W(31, "so"), "ride": W(31, "every"), "rain": L0(32), "all": W(32, "and"), "tissue": L0(33), "sand": L0(34), "thu": W(34, "he"), "shrink": L0(35), "boy": W(35, "until"), "olly": L0(36), "brocc": W(36, "he", 1), "now": L0(37), "sits": W(37, "and"), "tells": L0(38), "still": W(38, "its"), "next": L0(39), "angry": W(39, "nobody")}
+# ---------------- score: a cheeky village band (squeeze box, nylon strings, wood clops) that trips over itself whenever Kevin yells; brass and big drums for the giant; harp when Kevin tells the truth ----------------
+T_ = {"hook": 0.0, "pull": W(1, "pulls"), "mine": W(1, "mine"), "swords": L0(2), "eye": L0(3), "run1": W(3, "run"), "ran": L0(4), "sharp": L0(5), "kev": W(5, "i"), "giant": L0(6), "comes": W(6, "every"), "roar": W(6, "roars"), "stomp": W(6, "stomps"), "bell": L0(7), "scared": L0(8), "practice": W(8, "at"), "sand": W(8, "so"), "third": W(8, "i", 1), "tooth": L0(9), "faint": W(9, "kevin"), "glass": L0(10), "garden": W(10, "he", 1),
+      "troll": L0(11), "smile": W(11, "and"), "run2": W(11, "run"), "time": L0(12), "wolf": L0(13), "mouths": W(13, "kevin"), "scr": W(13, "screamed"), "ears": L0(14), "left": W(14, "so"), "medal": L0(15), "shook": L0(16), "early": W(16, "the", 1), "kick": L0(17), "out": W(17, "the", 1), "words": W(17, "my"), "cart": L0(18), "foot": W(18, "and"), "legs": L0(19), "stood": L0(20), "held": W(20, "and"), "run3": L0(21), "no": W(21, "i"), "not": W(21, "not"), "stop": W(21, "time"),
+      "bent": L0(22), "squint": W(22, "he"), "whis": W(22, "and", 1), "pick": W(22, "toothpick"), "look": L0(23), "never": L0(24), "meat": W(24, "it"), "hug": W(24, "and", 1), "teeth": L0(25), "work": W(25, "he", 1), "open": L0(26), "there": W(26, "between"), "angry": L0(27), "hand": L0(28), "cant": W(28, "i"), "tog": W(28, "i", 1), "climb": L0(29), "lip": W(29, "and"), "push": L0(30), "pulled": W(30, "i", 1), "nose": W(30, "and"), "town": L0(31), "run4": W(31, "run"),
+      "decide": L0(32), "first": W(32, "and"), "charge": W(32, "charge"), "slow": L1(32) - .05, "sneeze": L1(32) + 1.20, "fly": L1(32) + 2.25, "flew": L0(33), "land": W(33, "and"), "ding": L1(33) - .12, "ontroll": L0(34), "one": W(34, "i", 1), "smiles": L0(35), "smiled": W(35, "the", 1), "faint2": W(35, "kevin"), "mill": L0(36), "ups": W(36, "its"), "nob": W(36, "nobody"), "clean": L0(37), "screams": W(37, "kevin"), "norun": L0(38), "next": L0(39), "pulls2": W(39, "and"), "four": L0(40), "laugh": W(40, "and")}
 music = np.zeros(N, np.float32)
-F_, BB, C7, DM, AM = [41, 53, 57, 60, 65], [46, 53, 58, 62, 65], [48, 52, 58, 60, 64], [38, 50, 53, 57, 62], [45, 52, 57, 60, 64]
-DEEPA, DEEPB, FEAR, FEAR2 = [38, 45, 50, 53, 57], [34, 46, 50, 53, 58], [36, 42, 48, 51, 54], [37, 43, 49, 52, 55]
-BIG, BIGB = [41, 48, 53, 57, 60, 65, 69], [46, 53, 58, 62, 65, 70, 74]
-cues = [("hook", "nob", FEAR, .12, 1300), ("nob", "whis", FEAR2, .13, 1500), ("whis", "ice", F_, .10, 2200), ("ice", "pol", BB, .10, 2200), ("pol", "gran", C7, .10, 2000), ("gran", "rule", F_, .10, 2200), ("rule", "high", FEAR, .11, 900), ("high", "salt", C7, .09, 2000), ("salt", "gpa", DM, .10, 1500), ("gpa", "castle", DM, .11, 1200), ("castle", "joke", F_, .10, 2400), ("joke", "whale", BB, .11, 1800), ("whale", "blue", C7, .10, 1800), ("blue", "bot", F_, .11, 2000), ("bot", "but", DM, .11, 1300), ("but", "mine", BB, .11, 1400), ("mine", "morn", AM, .11, 1500),
-        ("morn", "tear", F_, .08, 1800), ("tear", "pub", DM, .10, 1000), ("faint", "chase", C7, .07, 1500), ("chase", "may2", FEAR2, .13, 1900), ("may2", "thr2", C7, .10, 1500), ("thr2", "dark", FEAR, .13, 1700), ("dark", "hand", FEAR, .12, 700), ("hand", "knees", FEAR2, .17, 1800), ("knees", "reach", FEAR, .09, 900), ("reach", "took", FEAR2, .14, 1500), ("took", "sank", FEAR, .17, 2000), ("sank", "eyes", DEEPA, .13, 1000), ("eyes", "red", FEAR, .16, 1300), ("red", "cried", DEEPA, .13, 1100), ("cried", "ask", DEEPB, .14, 1300), ("ask", "quiet", AM, .09, 900),
-        ("tiny", "kid", DEEPB, .09, 900), ("kid", "else", BB, .12, 1500), ("else", "every", DM, .12, 1400), ("every", "bigger", DEEPA, .13, 1400), ("bigger", "water", FEAR, .16, 1900), ("water", "more", FEAR2, .15, 1900), ("more", "held", FEAR, .12, 1200), ("held", "no", DEEPB, .13, 1500), ("no", "open", AM, .10, 1300), ("open", "loud", DM, .12, 1500), ("loud", "stopped", BB, .15, 2200), ("stopped", "tell", C7, .11, 1500), ("tell", "wait", F_, .08, 1600),
-        ("laugh", "burst", C7, .13, 2600), ("burst", "ride", BIGB, .18, 3400), ("ride", "rain", BIG, .20, 3800), ("rain", "all", BIGB, .14, 2600), ("all", "tissue", DM, .13, 2200), ("tissue", "sand", BB, .10, 2000), ("sand", "shrink", C7, .10, 2000), ("shrink", "boy", BIG, .14, 2800), ("boy", "olly", BB, .13, 2200), ("olly", "brocc", F_, .10, 2200), ("brocc", "now", C7, .09, 2000), ("now", "sits", DM, .11, 1700), ("sits", "tells", BB, .12, 2100), ("tells", "still", F_, .12, 2300), ("still", "next", BIG, .13, 2500), ("next", "angry", FEAR, .13, 1300), ("angry", None, FEAR2, .18, 2000)]
+GG, CC, DD, EM, AM = [43, 55, 59, 62, 67], [48, 55, 60, 64, 67], [50, 54, 57, 60, 66], [40, 52, 55, 59, 64], [45, 52, 57, 60, 64]
+FEAR, FEAR2 = [40, 46, 52, 55, 58], [41, 47, 53, 56, 59]
+BIG, BIGC = [43, 50, 55, 59, 62, 67, 71], [48, 55, 60, 64, 67, 72, 76]
+SEC = [("hook", FEAR, .14, 1700), ("pull", GG, .11, 2600), ("mine", FEAR2, .10, 1500), ("swords", CC, .10, 2200), ("eye", GG, .08, 1600), ("run1", FEAR, .13, 1900), ("ran", DD, .11, 2200), ("sharp", GG, .09, 1800), ("kev", CC, .10, 2200), ("giant", EM, .12, 1200), ("comes", FEAR, .14, 1400), ("roar", FEAR2, .18, 2200), ("bell", EM, .11, 1100), ("scared", CC, .09, 2000), ("practice", GG, .09, 2200), ("sand", DD, .10, 2200), ("third", GG, .11, 2600),
+       ("tooth", CC, .08, 2200), ("faint", DD, .06, 1500), ("glass", EM, .09, 1000), ("garden", AM, .09, 1200), ("troll", FEAR, .12, 1200), ("smile", FEAR2, .13, 1700), ("run2", DD, .12, 2200), ("time", AM, .08, 1400), ("wolf", FEAR, .13, 1300), ("mouths", FEAR2, .15, 1800), ("ears", CC, .08, 1800), ("left", GG, .09, 2000), ("medal", CC, .12, 2800), ("shook", FEAR, .11, 900), ("early", FEAR2, .16, 1700), ("kick", FEAR, .16, 2000), ("out", EM, .09, 1200),
+       ("cart", EM, .12, 1200), ("foot", FEAR, .15, 1500), ("legs", AM, .08, 1500), ("stood", EM, .13, 1700), ("held", BIG, .15, 2200), ("no", EM, .11, 1200), ("not", FEAR2, .17, 2000), ("bent", FEAR, .09, 800), ("whis", FEAR2, .05, 700), ("look", AM, .06, 1200), ("never", CC, .10, 1700), ("meat", GG, .08, 2000), ("hug", CC, .08, 2000), ("teeth", AM, .09, 1300), ("work", EM, .11, 1500), ("open", AM, .11, 1300), ("there", GG, .14, 2400), ("angry", EM, .11, 1200),
+       ("hand", CC, .11, 1500), ("cant", AM, .09, 1100), ("tog", CC, .13, 2000), ("climb", DD, .13, 2000), ("lip", EM, .13, 1500), ("push", AM, .12, 1700), ("pulled", DD, .13, 2000), ("nose", FEAR, .12, 1400), ("town", FEAR2, .15, 2000), ("decide", EM, .10, 1000), ("first", DD, .14, 1900), ("charge", BIG, .18, 3000), ("sneeze", BIGC, .20, 3600), ("fly", BIG, .19, 3600), ("flew", BIGC, .16, 3200), ("land", DD, .13, 2600), ("ding", BIG, .15, 3000), ("ontroll", CC, .10, 2200), ("one", GG, .10, 2200),
+       ("smiles", CC, .13, 2000), ("smiled", BIG, .14, 2800), ("faint2", DD, .05, 1500), ("mill", GG, .11, 2300), ("ups", CC, .09, 2000), ("nob", AM, .07, 1500), ("clean", CC, .10, 2400), ("screams", GG, .10, 2400), ("norun", BIG, .13, 2400), ("next", EM, .10, 1300), ("pulls2", FEAR, .13, 1500), ("four", FEAR2, .14, 1600), ("laugh", FEAR, .16, 1800)]
+cues = [(k, SEC[i + 1][0] if i + 1 < len(SEC) else None, ch, a, c) for i, (k, ch, a, c) in enumerate(SEC)]
 at = lambda k: DUR if k is None else T_[k] if isinstance(k, str) else k
 for t0, t1, ns, amp, cut in cues:
     place(music, pad(ns, max(0.5, at(t1) - at(t0)), amp, cut), at(t0))
@@ -373,30 +375,32 @@ def clop(t0, g=.2):
 def brush(t0, g=.08):
     n = int(.11 * SR); tt = np.arange(n) / SR; place(music, (bp(rng.standard_normal(n), 2600, 9000) * np.exp(-tt * 38) * g).astype(np.float32), t0)
 # arpeggios: music box (g), nylon string (u), harp (h)
-WF, WB, WC, WD, WA = [77, 81, 84], [77, 82, 86], [76, 82, 84], [74, 77, 81], [72, 76, 81]
-for a0, a1, arp, step, g, v in (("hook", "nob", [77, 81, 84, 81], .19, .045, "g"), ("nob", "whis", [78, 81, 84, 81], .19, .045, "g"), ("whis", "ice", WF, .19, .06, "g"), ("ice", "pol", WB, .19, .055, "g"), ("pol", "gran", [60, 64, 67, 70], .16, .11, "u"), ("gran", "rule", WF, .17, .05, "g"), ("rule", "never", [74, 73, 69], .42, .04, "g"), ("high", "salt", WC, .19, .055, "g"), ("salt", "gpa", [62, 65, 69, 74, 69, 65], .2, .09, "u"), ("gpa", "castle", WD, .4, .05, "g"), ("castle", "joke", [65, 69, 72, 77, 72, 69], .115, .12, "u"),
-                                ("joke", "whale", [58, 62, 65, 70, 65, 62], .19, .09, "u"), ("whale", "blue", [60, 64, 67], .27, .07, "u"), ("terr", "bot", WF, .24, .05, "g"), ("bot", "but", [50, 57, 62, 65, 69, 65], .24, .09, "h"), ("but", "mine", [46, 53, 58, 62, 65, 62], .22, .09, "h"), ("mine", "morn", [45, 52, 57, 60, 64, 69], .19, .10, "h"), ("morn", "tear", WF, .19, .05, "g"), ("chase", "may2", [62, 65, 68, 71, 68, 65], .085, .13, "u"), ("dark", "hand", [77, 76, 74, 73, 71, 69, 67], .15, .045, "g"),
-                                ("sank", "eyes", [50, 57, 62, 65, 69, 74, 69, 65], .17, .09, "h"), ("red", "cried", [50, 57, 62, 65], .3, .08, "h"), ("cried", "ask", [46, 53, 58, 62, 65, 70], .22, .09, "h"), ("tiny", "kid", WB, .42, .05, "g"), ("kid", "else", [58, 62, 65, 70, 74, 70], .16, .10, "h"), ("else", "every", [50, 57, 62, 65, 69, 65], .2, .09, "h"), ("every", "bigger", [50, 53, 57, 62], .13, .10, "h"), ("held", "no", [46, 53, 58, 65], .27, .09, "h"), ("open", "loud", [50, 57, 62, 69, 74, 69], .16, .10, "h"),
-                                ("loud", "stopped", [58, 65, 70, 74, 77, 82, 77, 74], .125, .11, "h"), ("stopped", "tell", [60, 64, 70, 76], .24, .08, "h"), ("tell", "wait", [60, 65, 69], .27, .08, "u"), ("burst", "ride", [70, 74, 77, 82, 86, 82], .095, .06, "g"), ("ride", "rain", [77, 81, 84, 89, 93, 89, 84, 81], .11, .07, "g"), ("ride", "rain", [53, 60, 65, 69, 72, 77], .11, .12, "h"), ("rain", "all", [82, 86, 89, 94], .13, .05, "g"), ("all", "tissue", [50, 57, 62, 65, 69, 65], .17, .09, "h"), ("tissue", "sand", [58, 62, 65], .22, .09, "u"), ("sand", "shrink", [60, 64, 67, 70], .18, .09, "u"),
-                                ("shrink", "boy", [77, 81, 84, 89], .11, .05, "g"), ("boy", "olly", [58, 62, 65, 70, 74, 70], .2, .09, "h"), ("olly", "brocc", [65, 69, 72, 77, 72, 69], .15, .11, "u"), ("brocc", "now", [60, 64, 67], .2, .09, "u"), ("now", "sits", [50, 57, 62, 65, 69, 65], .25, .09, "h"), ("sits", "tells", [58, 62, 65, 70, 74, 70], .21, .09, "h"), ("tells", "still", WF, .19, .055, "g"), ("still", "next", [65, 69, 72, 77, 81, 77], .16, .10, "h"), ("next", "angry", [77, 76, 73, 70], .16, .045, "g")):
+PG, PC, PD, PE, PA = [55, 62, 67, 71, 67, 62], [55, 60, 64, 67, 64, 60], [54, 57, 62, 66, 62, 57], [52, 59, 64, 67, 64, 59], [52, 57, 60, 64, 60, 57]
+hi = lambda p: [m + 12 for m in p]
+for a0, a1, arp, step, g, v in (("pull", "mine", hi(PG), .11, .09, "h"), ("swords", "eye", PC, .17, .11, "u"), ("eye", "run1", PG, .34, .09, "u"), ("ran", "sharp", PD, .115, .11, "u"), ("sharp", "kev", PG, .2, .10, "u"), ("kev", "giant", hi(PC), .17, .08, "h"), ("bell", "scared", PE, .24, .08, "h"), ("scared", "practice", PC, .2, .10, "u"), ("practice", "sand", PG, .17, .10, "u"), ("sand", "third", PD, .15, .11, "u"), ("third", "tooth", PG, .15, .11, "u"),
+                                ("tooth", "faint", hi(PC), .19, .06, "g"), ("glass", "garden", hi(PE), .3, .045, "g"), ("garden", "troll", hi(PA), .28, .05, "g"), ("run2", "time", PD, .115, .12, "u"), ("time", "wolf", PA, .24, .09, "u"), ("ears", "medal", PC, .19, .10, "u"), ("medal", "shook", hi(PG), .13, .08, "h"), ("legs", "stood", PA, .10, .09, "u"), ("stood", "held", PE, .13, .10, "h"), ("held", "run3", PG, .11, .11, "h"),
+                                ("look", "never", PA, .30, .08, "u"), ("never", "meat", hi(PC), .2, .08, "h"), ("meat", "teeth", PG, .2, .09, "u"), ("teeth", "work", PA, .2, .09, "h"), ("open", "there", PA, .17, .09, "h"), ("there", "angry", hi(PG), .13, .09, "h"), ("angry", "hand", PE, .25, .10, "h"), ("hand", "cant", PC, .22, .10, "h"), ("cant", "tog", PA, .28, .10, "h"), ("tog", "climb", PC, .19, .11, "h"), ("climb", "lip", PD, .14, .11, "h"), ("push", "pulled", PA, .15, .10, "u"), ("pulled", "nose", PD, .13, .11, "u"),
+                                ("first", "charge", PD, .13, .10, "h"), ("sneeze", "fly", hi(PC), .09, .10, "h"), ("fly", "flew", hi(PG), .10, .11, "h"), ("flew", "land", hi(PC), .10, .11, "h"), ("land", "ding", hi(PD), .10, .10, "h"), ("ontroll", "one", PC, .17, .10, "u"), ("one", "smiles", PG, .17, .10, "u"), ("smiles", "smiled", PC, .2, .10, "h"), ("smiled", "faint2", hi(PG), .13, .10, "h"), ("mill", "ups", PG, .16, .11, "u"), ("ups", "nob", PC, .19, .10, "u"), ("clean", "screams", PC, .14, .11, "u"), ("screams", "norun", PG, .14, .11, "u"), ("norun", "next", hi(PG), .15, .09, "h"), ("next", "pulls2", PE, .22, .08, "h")):
     tt0, k = at(a0), 0
     while tt0 < at(a1) - .05:
         m = arp[k % len(arp)]; gg = g * (1 if k % 3 == 0 else .72); place(music, uke(m, gg) if v == "u" else harp(note(m), gg) if v == "h" else glock(m, gg), tt0); k += 1; tt0 += step
-# the tune: music box in the smiling town, flute when it is sad, both when the lake bursts
-TUNE = [(72, .38), (77, .38), (81, .57), (79, .19), (77, .38), (76, .38), (77, .8)]
-for a0, seq, g, v in (("whis", TUNE, .07, "b"), ("gran", [(84, .3), (81, .3), (77, .6)], .05, "x"), ("high", TUNE[:4] + [(82, .7)], .06, "b"), ("castle", [(77, .23), (81, .23), (84, .23), (81, .23), (89, .5)], .05, "x"), ("joke", [(70, .4), (74, .4), (77, .9)], .05, "f"), ("bot", [(69, .5), (74, .5), (77, 1.0)], .05, "f"), ("mine", [(72, .4), (76, .4), (81, 1.0)], .055, "f"), ("red", [(74, .7), (77, .6), (76, 1.1)], .05, "f"), ("cried", [(70, .6), (74, .5), (77, 1.0)], .055, "f"), ("else", [(77, .5), (74, .5), (69, .8)], .05, "f"),
-                      ("no", [(69, .5), (72, .4), (76, .8)], .05, "f"), ("loud", [(77, .4), (82, .4), (86, 1.0)], .06, "f"), ("ride", [(72, .2), (77, .2), (81, .4), (79, .15), (77, .25), (84, 1.4)], .075, "f"), ("ride", [(84, .2), (89, .2), (93, .4), (91, .15), (89, .25), (96, 1.2)], .07, "b"), ("all", [(74, .4), (77, .4), (81, .8)], .055, "f"), ("boy", TUNE, .05, "f"), ("olly", TUNE[:5], .05, "x"), ("sits", [(70, .5), (74, .5), (77, .9)], .05, "f"), ("tells", TUNE, .065, "b"), ("next", [(72, .2), (77, .2), (80, .5)], .06, "b")):
+# Kevin's tune: a jolly squeeze box that hops, a shy flute when he is honest, everybody together when he charges
+TUNE = [(67, .17), (71, .17), (74, .34), (71, .17), (74, .17), (79, .51)]
+TUNC = [(72, .17), (76, .17), (79, .34), (76, .17), (74, .17), (72, .51)]
+for a0, seq, g, v in (("swords", TUNC + TUNE, .055, "x"), ("ran", [(74, .12), (78, .12), (81, .12), (78, .12), (74, .12), (69, .12), (74, .4)], .06, "x"), ("kev", TUNC, .055, "f"), ("practice", TUNE, .05, "x"), ("sand", [(74, .15), (73, .15), (74, .15), (78, .3), (74, .4)], .055, "x"), ("third", TUNE[:5] + [(83, .6)], .055, "x"), ("tooth", TUNC, .05, "b"), ("garden", [(69, .5), (72, .4), (71, .4), (69, .7)], .045, "f"), ("run2", [(74, .12), (78, .12), (81, .12), (78, .12), (74, .12), (69, .12), (74, .4)], .06, "x"), ("time", [(69, .3), (67, .3), (64, .8)], .05, "x"),
+                      ("left", [(71, .25), (69, .25), (67, .6)], .05, "x"), ("medal", TUNC + [(79, .2), (84, .7)], .06, "x"), ("never", [(76, .4), (74, .4), (72, .8)], .05, "f"), ("hug", [(76, .2), (79, .2), (84, .6)], .045, "x"), ("there", [(74, .4), (79, .4), (83, 1.0)], .055, "f"), ("angry", [(71, .5), (67, .5), (64, 1.2)], .055, "f"), ("cant", [(64, .5), (67, .4), (69, .9)], .05, "f"), ("tog", [(67, .35), (72, .35), (76, .5), (79, 1.1)], .06, "f"), ("climb", [(74, .3), (78, .3), (81, .9)], .055, "f"),
+                      ("fly", [(74, .3), (79, .3), (83, .6), (86, .3), (83, .3)], .075, "f"), ("fly", [(74, .3), (79, .3), (83, .6), (86, .3), (83, .3)], .055, "x"), ("flew", [(84, .3), (79, .3), (76, .3), (79, .6)], .07, "f"), ("ontroll", TUNC, .05, "x"), ("smiled", [(74, .3), (79, .3), (83, .6)], .055, "f"), ("mill", TUNE, .055, "x"), ("ups", [(76, .3), (72, .3), (67, .6)], .05, "x"), ("clean", TUNC + TUNE, .055, "x"), ("norun", [(74, .3), (79, .3), (83, .7)], .055, "f")):
     x = at(a0)
     for m, ln in seq: place(music, flute(m, ln + .12, g) if v == "f" else box(m, ln + .08, g) if v == "x" else glock(m + (0 if m > 82 else 12), g), x); x += ln
-for a0, seq, g in (("hook", [(36, .74), (42, .8)], .11), ("rule", [(36, 1.0), (37, 1.0)], .08), ("chase", [(37, .4), (43, .4), (49, .7)], .09), ("hand", [(36, .45), (37, .45), (42, 1.1)], .13), ("reach", [(37, .8), (36, .8)], .10), ("took", [(36, .3), (42, .9)], .12), ("eyes", [(36, .7), (37, 1.0)], .12), ("bigger", [(38, .3), (42, .3), (48, .7)], .12), ("water", [(37, .7), (43, .7), (49, .7)], .11), ("burst", [(46, .3), (53, .4)], .13), ("ride", [(53, .4), (57, .4), (60, .5), (65, 1.2)], .11), ("shrink", [(53, .3), (57, .3), (60, .5)], .07), ("angry", [(36, .6), (37, 1.4)], .13)):
+for a0, seq, g in (("hook", [(40, .5), (46, .7)], .13), ("comes", [(40, .55), (41, .55), (46, .3)], .11), ("roar", [(46, .4), (40, .9)], .13), ("smile", [(40, .3), (46, .5)], .10), ("mouths", [(41, .3), (47, .3), (53, .6)], .10), ("early", [(40, .5), (46, .8)], .13), ("kick", [(41, .35), (47, 1.0)], .12), ("foot", [(40, .5), (41, .5), (46, .7)], .11), ("held", [(55, .4), (62, .8)], .10), ("not", [(41, .3), (47, .5)], .13), ("town", [(41, .4), (47, .6)], .10), ("first", [(50, .4), (54, .4), (57, .4)], .11), ("charge", [(55, .3), (62, .8)], .13),
+                   ("fly", [(55, .3), (62, .3), (67, .9)], .12), ("flew", [(60, .4), (67, 1.0)], .10), ("ding", [(55, .3), (62, .9)], .08), ("pulls2", [(40, .5), (41, .7)], .10), ("four", [(40, .3), (41, .3), (46, .4)], .12), ("laugh", [(47, .3), (52, 1.0)], .12)):
     x = at(a0)
     for m, ln in seq: place(music, horn(m, ln + .25, g), x); place(music, horn(m - 12, ln + .25, g * .6), x); x += ln
-for ns, a, b, g in (([48, 54, 60], "hook", "whis", .55), ([48, 54, 60], "never", "high", .4), ([50, 57, 62], "bot", "morn", .28), ([36, 42, 48, 51], "dark", "knees", .7), ([37, 43, 49], "reach", "sank", .6), ([50, 57, 62, 65], "sank", "eyes", .5), ([36, 42, 48, 54], "eyes", "red", .8), ([50, 57, 62], "red", "cried", .5), ([46, 53, 58, 62], "cried", "ask", .6), ([46, 53, 58, 62], "kid", "else", .55), ([50, 53, 57], "else", "bigger", .4), ([36, 42, 48, 51], "bigger", "held", .7), ([46, 53, 58, 65], "held", "no", .5),
-                    ([58, 62, 65, 70], "loud", "stopped", .6), ([53, 60, 65, 69, 72], "burst", "rain", .95), ([58, 62, 65], "rain", "tissue", .5), ([58, 62, 65, 70], "boy", "olly", .45), ([53, 57, 60], "sits", "tells", .4), ([36, 42, 48, 51], "next", None, .8)):
+for ns, a, b, g in (([40, 46, 52], "hook", "pull", .7), ([40, 46, 52], "comes", "bell", .6), ([41, 47, 53], "smile", "run2", .4), ([40, 46, 52], "wolf", "ears", .5), ([40, 46, 52], "early", "out", .6), ([40, 46, 52], "foot", "legs", .6), ([43, 50, 55, 59], "held", "run3", .7), ([41, 47, 53], "not", "stop", .8), ([52, 55, 59], "angry", "hand", .4), ([55, 60, 64], "tog", "climb", .45), ([52, 57, 60], "lip", "push", .4), ([43, 50, 55, 59, 62], "charge", "slow", .7), ([48, 55, 60, 64, 67], "sneeze", "land", .95), ([55, 59, 62], "smiled", "faint2", .4), ([40, 46, 52], "pulls2", None, .7)):
     choir(ns, at(a), at(b) - at(a), g * .28)
 # the beat, in three: K = low drum, c = wooden clop, b = brush, T = big drum
-for t0, t1, bpm, g, pat in (("hook", "whis", 80, .42, "T..T.."), ("whis", "pol", 158, .24, "K.c.c."), ("pol", "gran", 112, .30, "KcKc"), ("gran", "rule", 158, .22, "K.c.c."), ("high", "salt", 158, .24, "K.c.c."), ("salt", "gpa", 100, .16, "K..c.."), ("castle", "joke", 168, .34, "KbcbKbcc"), ("morn", "tear", 158, .18, "K.c.c."), ("chase", "may2", 176, .38, "TbKbKbKb"), ("may2", "thr2", 112, .28, "K.c."), ("hand", "knees", 66, .46, "T.T."), ("reach", "sank", 84, .40, "T.T.TK"), ("every", "bigger", 100, .26, "K.K."), ("bigger", "water", 140, .40, "TKTK"), ("water", "more", 132, .36, "T.KKT.K."),
-                            ("burst", "ride", 170, .42, "TKTK"), ("ride", "rain", 85, .46, "T.K.T.KK"), ("shrink", "boy", 150, .22, "K.c.c."), ("olly", "now", 120, .26, "K.cbK.cc"), ("tells", "next", 158, .22, "K.c.c."), ("next", None, 72, .46, "T.T.")):
+for t0, t1, bpm, g, pat in (("hook", "pull", 100, .46, "T.TT"), ("pull", "mine", 132, .3, "K.cc"), ("swords", "eye", 132, .28, "KbcbKbcc"), ("ran", "sharp", 178, .34, "KcKcKbcc"), ("sharp", "giant", 120, .22, "K.cb"), ("giant", "roar", 84, .44, "T..."), ("scared", "practice", 126, .2, "K.c."), ("practice", "third", 140, .28, "KbcbKKcc"), ("third", "tooth", 132, .3, "Kbcb"), ("troll", "run2", 92, .34, "T..K"), ("run2", "time", 184, .34, "KcKcKbcc"), ("wolf", "ears", 104, .38, "T.KK"), ("ears", "medal", 126, .22, "K.cb"), ("medal", "shook", 132, .3, "KbcbKbcc"),
+                            ("early", "out", 112, .48, "T.TT"), ("cart", "legs", 92, .42, "T..T"), ("legs", "stood", 190, .26, "cccc"), ("stood", "run3", 116, .40, "T.KK"), ("not", "stop", 150, .5, "TTTT"), ("meat", "teeth", 120, .2, "K.cb"), ("tog", "climb", 100, .22, "K..c"), ("climb", "lip", 124, .30, "K.KK"), ("push", "nose", 128, .30, "KbcbKKcc"), ("town", "decide", 168, .4, "TKTK"), ("first", "charge", 116, .40, "T.KK"), ("charge", "slow", 168, .5, "TKTK"), ("sneeze", "ding", 132, .46, "T.KKT.TK"), ("ontroll", "smiles", 126, .24, "K.cb"), ("mill", "nob", 120, .28, "KbcbKbcc"), ("clean", "norun", 138, .30, "KbcbKbcc"), ("pulls2", None, 88, .46, "T..T.T")):
     tt0, k = at(t0), 0
     while tt0 < at(t1) - .08:
         c = pat[k % len(pat)]; h = rng.uniform(.85, 1.05)
@@ -405,13 +409,15 @@ for t0, t1, bpm, g, pat in (("hook", "whis", 80, .42, "T..T.."), ("whis", "pol",
         elif c == "c": clop(tt0, g * .6 * h)
         elif c == "b": brush(tt0, g * .4 * h)
         k += 1; tt0 += 30 / bpm
-RISE = [(at(k) - ln, at(k)) for k, ln in (("nob", .6), ("rule", .5), ("chase", .4), ("hand", .8), ("took", .6), ("eyes", .6), ("bigger", .7), ("water", .5), ("loud", .7), ("burst", .5), ("ride", .7), ("angry", .7))]
+RISE = [(at(k) - ln, at(k)) for k, ln in (("pull", .4), ("run1", .4), ("roar", .5), ("smile", .4), ("scr", .5), ("early", .7), ("foot", .5), ("not", .5), ("there", .5), ("town", .6), ("charge", .6), ("fly", .6), ("pulls2", .5), ("laugh", .5))]
 for t0, t1 in RISE:
     n = int(max(.2, t1 - t0) * SR); tt = np.linspace(0, 1, n)
     place(music, (lp(rng.standard_normal(n), 3500) * tt ** 3 * .08 + np.sin(2 * np.pi * np.cumsum(180 + 620 * tt ** 2) / SR) * tt ** 2 * .04).astype(np.float32), t0)
 _tt = np.arange(N) / SR
 q = at
-_q = [(0, 1), (q("pub"), 1), (q("pub") + .12, 0), (q("faint"), 0), (q("faint") + .1, .7), (q("chase"), 1), (q("ask"), .9), (q("quiet") - .1, .5), (q("quiet") + .1, .05), (q("tiny"), .15), (q("tiny") + .4, .7), (q("kid"), 1), (q("tell"), .9), (q("wait") - .05, .8), (q("wait") + .05, 0), (q("laugh") - .02, 0), (q("laugh"), 1), (q("ride"), 1.15), (q("rain"), 1), (DUR, 1)]
+_q = [(0, 1), (q("mine") + .25, 1), (q("mine") + .33, .15), (q("swords") - .1, .3), (q("swords"), 1), (q("run1") - .1, 1), (q("run1") - .04, .1), (q("run1") + .5, .3), (q("ran"), 1), (q("faint") + .2, 1), (q("faint") + .3, .05), (q("glass"), .3), (q("glass") + .2, 1), (q("scr") - .06, 1), (q("scr"), .05), (q("ears") - .1, .1), (q("ears"), .9), (q("out") + .45, 1), (q("out") + .55, .1), (q("words"), .5), (q("words") + .4, .5), (q("words") + .45, 0), (q("cart") - .05, 0), (q("cart"), 1), (q("run3") - .05, 1), (q("run3") + .1, .35), (q("not"), 1),
+      (q("stop") - .02, 1), (q("stop") + .04, 0), (q("bent"), 0), (q("bent") + .2, .9), (q("pick") - .15, .6), (q("pick") - .08, 0), (q("look"), 0), (q("look") + .3, .9), (q("meat") - .06, 1), (q("meat"), 0), (q("meat") + .8, .1), (q("meat") + 1, .9), (q("nose") + .8, 1), (q("town") - .1, .4), (q("town"), 1), (q("run4") + .8, .8), (q("decide"), .5), (q("first"), .9), (q("slow") - .03, 1), (q("slow") + .06, 0), (q("sneeze") - .02, 0), (q("sneeze"), 1), (q("ding") - .06, 1), (q("ding"), .0), (q("ontroll") - .3, .1), (q("ontroll"), 1),
+      (q("faint2"), 1), (q("faint2") + .15, .05), (q("mill"), .5), (q("mill") + .1, 1), (q("nob") + .1, 1), (q("nob") + .2, .05), (q("clean") - .1, .1), (q("clean"), 1), (DUR, 1)]
 music *= np.interp(_tt, [a for a, _ in _q], [b for _, b in _q]).astype(np.float32)
 i = int((DUR - .35) * SR); music[i:] *= np.linspace(1, 0, N - i).clip(0, 1)
 music = reverb(music, 2.4, 0.28)
@@ -602,78 +608,116 @@ def boing(t0, g=.12, f=150):
 def big_splash(t0, g=.7): splash(sfx, t0, g, 2.0); place(sfx, boom(g, 70, 28, 1.6), t0); bubbles(sfx, t0 + .3, 1.2, 14, .05)
 Wt = lambda i, w, n=0: W(i, w, n)
 
-# 1. the town
-waves(0, e("joke"), .035); place(sfx, boom(1.3, 62, 24, 2.6), 0); rumble(sfx, 0, 2.6, .45); splash(sfx, .1, .25, 2.4); growl(.5, 1.6, .16, 46); cheer(sfx, 0, 1.2, .10); birds(0.2, 1.0, .02)
-whisper(sfx, Wt(2, "whisper"), .75, .16); magic(Wt(2, "whisper") + .3, .03, 700, 1500, .5); pop(Wt(2, "and") - .06, .10); whoosh(sfx, Wt(2, "throw") + .1, .22); splash(sfx, e("throw") + .62, .35); drip(e("throw") + .7, .25); ting(sfx, e("gone") + .05, .16); boing(e("gone") + .05, .07, 240)
-sfx_t = e("ice"); pop(sfx_t + .1, .1); thump(sfx_t + .36, .45); splash(sfx, sfx_t + .36, .14, .3); wail(sfx_t + .5, .4, 560, .05); magic(W(3, "bottle"), .03, 1500, 600, .3); clink(W(3, "bottle") + .40, .14)
-snowstep(e("pol"), W(4, "rulers"), .21, .5); tok(W(4, "rulers"), .5, 1250); tok(W(4, "rulers") + .16, .4, 1500); shh(W(4, "grandma") + .02, .3, .12, 900, 5000); place(sfx, noise_burst(.22, 900, 9, .6), W(4, "grandma") + .33); pop(W(4, "ticket") + .1, .12); shh(W(4, "sneezing"), .22, .14, 2500, 9000)
-wind(e("rule"), 2.8, .10); creak(sfx, e("rule") + .4, .06); heart(e("never") - .02, .35); heart(e("never") + .62, .35); bubbles(sfx, W(5, "whats"), 1.4, 16, .08); growl(W(5, "down"), .8, .10, 44)
-splash(sfx, e("high"), .16, 1.4); bubbles(sfx, e("high"), 1.6, 14, .05); drip(W(6, "water") + .2, .3); splash(sfx, e("mayor"), .2, .8); drip(e("mayor") + .3, .3); splash(sfx, W(6, "lovely") + .1, .22, .5); splash(sfx, W(6, "lovely") + .84, .22, .5); boing(W(6, "lovely") + .1, .06, 300)
-drip(e("salt") + .15, .4); gulp(W(7, "tastes") - .05, .12); tok(W(7, "weird"), .25, 700); gull(sfx, W(7, "nowhere"), .06); wind(W(7, "were"), 1.5, .10)
-# 2. grandpa
-bell(sfx, e("gpa"), .12); wind(e("gpa"), 1.3, .08)
-for k in range(5): boing(e("castle") + .03 + k * .30, .13, 120 + 14 * (k % 3)); shh(e("castle") + .2 + k * .30, .18, .06, 300, 1800)
-cheer(sfx, e("castle"), 1.4, .10); fire(sfx, e("joke"), e("bot") - e("joke") - 1.6, .035); creak(sfx, e("joke") + .2, .04)
-giggle(e("blue") + .12, 1.0, 215, .13, 6.0); giggle(e("blue") + .2, .9, 480, .06, 7.5); creak(sfx, e("blue") + .5, .10); thump(e("terr") - .02, .9); clatter(sfx, e("terr"), 6, .12, .2); giggle(e("terr") + .25, .8, 220, .10, 6.0)
-shimmer(W(10, "anything") + .2, 1.6, .5, 40); magic(W(10, "anything") + .1, .05, 500, 2200, 1.0); bowl(W(10, "again"), .05)
-crickets(e("bot"), 9); waves(e("bot"), e("morn") - e("bot"), .04); magic(e("bot") + .1, .035, 900, 400, .7); clink(W(11, "bottle"), .10); whoosh(sfx, e("but") + .05, .12); heart(W(11, "sad"), .28); heart(e("mine"), .34); shimmer(e("mine"), 1.0, .28, 16)
-# 3. one tear in public
-birds(e("morn"), .8, .025); crowd(sfx, e("morn"), .8, .12); drip(W(12, "rolled"), .22); drip(e("pub") - .06, .5); shh(e("pub") + .06, .4, .18, 700, 4000); crickets(e("pub") + .3, 2)
-shh(e("faint"), .3, .14, 900, 5000); whoosh(sfx, e("faint") + .35, .16); thump(e("faint") + .76, .9); ting(sfx, W(13, "smiling") + .05, .14)
-snowstep(e("chase"), e("may2") - .05, .10, .7); clang(sfx, e("chase"), .05)
-for k in range(3): place(sfx, sweep(2500, 2700, .16, .06), e("chase") + .05 + k * .24)
-wind(e("chase"), 4.2, .12); waves(e("chase"), 4.2, .08); snowstep(e("may2"), W(14, "said"), .2, .4); growl(e("thr2") - .02, .5, .08, 90); heart(e("thr2") + .1, .4); heart(e("thr2") + .7, .4)
-# 4. the hand
-for k in range(9): tok(e("dark") + .10 + k * .095, .3, 700 - 40 * k)
-place(sfx, sweep(240, 60, .9, .14), e("dark") + .1); big_splash(e("hand"), .9); rumble(sfx, e("hand") - .1, 2.4, .55); growl(e("hand") + .2, 1.6, .22, 40); splash(sfx, W(15, "as"), .4, 1.6)
-heart(e("knees"), .4); heart(e("knees") + .6, .4); rattle(W(16, "but"), .95, .16, 17); clatter(sfx, W(16, "his"), 10, .2, .18)
-rumble(sfx, e("reach"), 1.8, .35); creak(sfx, e("reach") + .3, .10); swirl(sfx, e("reach"), 1.4, .14); heart(W(17, "didnt"), .4); whoosh(sfx, e("took") - .02, .35); thump(e("took") + .40, 1.0); big_splash(e("took") + .72, 1.0)
-# 5. the deep
-under(e("sank"), e("water") - e("sank"), .15); bubbles(sfx, e("sank"), 1.8, 46, .10)
-for k in range(8): clink(e("sank") + .15 + k * .21, .05, 1500 + 260 * (k * 5 % 7))
-thump(W(18, "bottom"), .7); growl(e("eyes") - .1, 1.4, .26, 38); place(sfx, boom(1.3, 58, 22, 2.6), W(18, "eyes")); heart(e("red") + .1, .4); drip(W(19, "wet"), .5); shimmer(W(19, "understood"), .8, .22, 14)
-wail(e("cried"), 1.7, 105, .11); drip(W(20, "somebody") + .9, .6); place(sfx, boom(.8, 80, 30, 1.2), W(20, "somebody") + 1.0); wail(W(20, "somebody"), 1.1, 118, .09)
-heart(e("ask"), .3); bowl(W(21, "wrong"), .05); growl(e("quiet") + .35, .5, .07, 95); drip(e("quiet") + .62, .28); wail(e("tiny") + .1, .5, 300, .035); wail(W(22, "nobody") + .8, .6, 110, .06)
-shimmer(e("kid"), 1.4, .55, 44); magic(e("kid"), .06, 260, 1500, .7); wail(W(23, "a", 1), 1.5, 640, .05); sob(W(23, "couldnt"), .05); crowd(sfx, e("else"), 1.0, .14); snowstep(W(23, "somewhere"), e("every"), .24, .35)
-for k in range(7): clink(e("every") + .1 + k * .17, .07, 1400 + 300 * (k * 3 % 5))
-pop(W(24, "opened"), .16); wail(e("every") + 1.95, .9, 420, .07)
-for k, f in enumerate((210, 160, 110)): place(sfx, sweep(f * .6, f * 1.8, .3, .14), e("bigger") + .02 + k * .42); place(sfx, boom(.9 + .2 * k, 100 - 20 * k, 30, 1.0), e("bigger") + .1 + k * .42)
-wail(W(24, "bigger"), .6, 95, .12)
-# 6. one more bottle
-waves(e("water"), 2.0, .16); rumble(sfx, e("water"), 2.0, .4); bell(sfx, e("water"), .10); bell(sfx, e("water") + .5, .10); shatter(sfx, W(25, "was"), .35); shh(W(25, "was"), 1.2, .5, 300, 5000); splash(sfx, W(25, "was"), .5, 1.3); heart(e("more"), .4); swirl(sfx, W(25, "and"), 1.4, .25); splash(sfx, W(25, "and"), .4, 1.6)
-under(e("held") - .1, e("laugh") - e("held"), .13); rumble(sfx, e("held"), 1.2, .28); creak(sfx, e("held") + .2, .07); heart(W(27, "no"), .34); heart(W(27, "mine"), .34); shimmer(W(27, "this"), .8, .2, 12)
-pop(W(28, "opened") + .26, .22); magic(W(28, "opened") + .26, .09, 400, 2400, .9); shimmer(W(28, "opened") + .3, 1.2, .5, 36); wail(W(28, "cried"), .7, 470, .05); wail(e("loud"), .9, 500, .06); giggle(W(28, "loud") + .42, 1.4, 215, .07, 6.0); shimmer(e("loud"), 1.8, .5, 40)
-wail(e("stopped"), .8, 108, .05); drip(e("stopped") + 1.9, .6); place(sfx, boom(.5, 80, 32, 1.0), e("stopped") + 1.9); bowl(W(30, "what"), .04); creak(sfx, e("wait") + .1, .05); crickets(e("wait") + .1, 2); place(sfx, noise_burst(.16, 250, 10, .35), e("wait") + .66)
-# 7. the laugh
-giggle(e("laugh"), 2.4, 135, .30, 5.6); giggle(e("laugh"), 2.4, 270, .12, 5.6); rumble(sfx, e("laugh"), 1.6, .5); place(sfx, boom(1.6, 90, 24, 3.2), e("burst")); big_splash(e("burst"), 1.2); splash(sfx, e("burst") + .15, .7, 2.6); shatter(sfx, e("burst") + .1, .3)
-for k in range(26): clink(e("burst") + .2 + k * .09, .06, 1300 + 240 * (k * 7 % 11))
-shimmer(e("ride"), 2.0, .7, 60); whoosh(sfx, e("ride") + .1, .25); whoosh(sfx, e("ride") + .8, .22); cheer(sfx, e("ride") + .1, 1.5, .14)
-# 8. everybody gets it back
-for k in range(16): clink(e("rain") + .05 + k * .12, .08, 1200 + 260 * (k * 5 % 9)); 
-for k in range(6): pop(e("rain") + .4 + k * .2, .07)
-for k, f in enumerate((430, 520, 360, 610)): wail(e("all") + .1 + k * .28, .9, f, .05)
-sob(e("all") + .3, .05); wail(e("tissue") + .05, .7, 380, .06); wail(e("tissue") + .3, .6, 460, .05); place(sfx, sweep(300, 700, .3, .10), W(33, "tissue") + .35); place(sfx, noise_burst(.2, 700, 7, .25), W(33, "tissue") + .35)
-whoosh(sfx, e("sand") + .1, .16); clink(e("sand") + .40, .22); pop(e("sand") + .42, .12); munch(W(34, "ate"), 4, .3); giggle(W(34, "in"), .5, 560, .05, 8)
-for k in range(3): wail(e("thu") + .02 + k * .42, .40, 400 - 20 * k, .085)
-for k in range(4): tok(e("thu") + k * .34, .3, 1100)
-# 9. olly
-place(sfx, sweep(900, 180, .95, .12), e("shrink")); shimmer(e("shrink"), 1.0, .5, 36); swirl(sfx, e("shrink"), 1.0, .2); pop(e("boy") - .05, .2); drip(e("boy") + .2, .3); drip(e("boy") + .5, .25); shh(W(35, "in"), 1.1, .24, 300, 2500); bubbles(sfx, W(35, "in"), 1.0, 12, .05); creak(sfx, W(35, "wet"), .10); creak(sfx, W(35, "wet") + .6, .08)
-birds(e("olly"), 1.4, .03); ting(sfx, W(36, "olly"), .12); fire(sfx, W(36, "he"), 2.7, .03); pop(W(36, "hundred"), .08); boing(e("brocc") + .32, .09, 170); tok(W(36, "broccoli") + .1, .3, 600)
-birds(e("now"), 6.5, .02); creak(sfx, e("now") + .2, .04); snowstep(e("sits"), e("sits") + .5, .16, .45); creak(sfx, W(37, "down") + .05, .08); thump(W(37, "down") + .1, .25); bowl(W(37, "wrong"), .05)
-giggle(W(38, "joke") + .05, 1.7, 540, .07, 7.5); giggle(W(38, "every") + .2, 1.5, 460, .07, 7.0); creak(sfx, e("still") + .3, .05)
-wind(e("next"), 3.0, .14); rumble(sfx, e("next"), 3.0, .45); growl(e("angry") - .02, 1.0, .2, 42); place(sfx, boom(1.6, 64, 22, 2.4), e("angry") + .74); roar(sfx, e("angry") + .78, 1.3, .5, 120, 60); fire(sfx, e("angry"), 2.0, .14)
+# Kevin's voice: a small reedy yelp
+def yelp(t0, ln=.6, g=.10, f=760):
+    n = int(ln * SR); u = np.linspace(0, 1, n); tt = np.arange(n) / SR; ph = np.cumsum(f * (1 + .35 * np.sin(np.pi * np.clip(u * 1.5, 0, 1)) - .15 * u + .05 * np.sin(2 * np.pi * 14 * tt))) / SR; x = 2 * (ph % 1) - 1
+    place(sfx, ((bp(x, 900, 2400) + .4 * bp(x, 400, 900)) * np.minimum(1, tt / .02) * np.clip((1 - u) * 5, 0, 1) * g).astype(np.float32), t0)
+def mumble(t0, ln, g=.05, f=520):
+    x, k = t0, 0
+    while x < t0 + ln: yelp(x, .10, g, f * (1 + .12 * ((k * 3) % 4 - 1.5))); x += .15; k += 1
+def pulled(t0, g=.2): blade(t0, g, 1.0); ting(sfx, t0 + .1, g * .6); shimmer(t0 + .1, 1.0, g * 1.5, 24)
+def dashes(t0, t1, g=.45): snowstep(t0, t1, .10, g)
+def tonk(t0, g=.5): tok(t0, g, 780); tok(t0 + .13, g * .5, 860); tok(t0 + .22, g * .3, 900)
+def ding(t0, g=.1): clink(t0, g, 1250); clink(t0 + .19, g * .5, 1250)
+# 1. everybody pulls a sword
+place(sfx, boom(1.3, 62, 24, 2.4), 0); roar(sfx, 0, 1.25, .42, 105, 60); growl(0, 1.2, .2, 44); yelp(.08, .9, .06)
+pulled(e("pull") + .34, .22); cheer(sfx, e("pull") + .45, 1.0, .13); pop(e("mine") + .24, .2); yelp(W(1, "screamed"), .8, .16); boing(e("mine") + .3, .07, 210)
+for k, m in enumerate((79, 83, 86, 83, 91, 86, 83)): place(sfx, flute(m, .22, .055), e("swords") + .1 + k * .19)
+fire(sfx, W(2, "the") - .05, W(2, "he") - W(2, "the") + 1.6, .22); shh(W(2, "fire") - .1, .5, .2, 500, 5000); shh(W(2, "he") + .1, .4, .13, 2000, 8000); pop(W(2, "very") + .06, .18); pop(W(2, "very") + .22, .18); whoosh(sfx, W(2, "fast"), .13); tok(W(2, "toast") + .02, .35, 620); tok(W(2, "toast") + .20, .35, 700); munch(W(2, "toast") + .35, 3, .16)
+stone(e("eye") + .25, .4, .12); pop(e("eye") + .5, .10); birds(e("eye"), 1.4, .03); ting(sfx, W(3, "everybody"), .08); ting(sfx, W(3, "smiling"), .08); mumble(W(3, "yelled"), .3, .06); yelp(e("run1"), .7, .17)
+dashes(e("ran"), e("sharp") - .2, .5); yelp(e("ran") + .1, .8, .07); yelp(W(4, "my") + .1, .8, .06, 820); whoosh(sfx, W(4, "family"), .2); crickets(W(4, "watching"), 1)
+boing(e("sharp") + .19, .20, 130); boing(e("sharp") + .5, .10, 150); shh(W(5, "he", 1) + .25, .25, .12, 600, 3000); shh(W(5, "he", 1) + .55, .2, .10, 600, 3000); drip(W(5, "even") + .3, .3); drip(W(5, "bit"), .3); shh(W(5, "greasy"), .3, .15, 500, 2500); shimmer(e("kev") + .2, 1.0, .25, 14)
+# 2. the giant
+blade(e("giant") + .05, .12, .7); blade(e("giant") + .15, .10, .7); wind(e("giant"), 1.8, .1); rattle(e("giant") + .5, 1.0, .05, 18)
+stomp(e("comes") + .28, .8); stomp(e("comes") + .86, .9); roar(sfx, e("roar") - .02, .75, .55, 115, 62); growl(e("roar"), .7, .25, 44); stomp(e("stomp") + .33, 1.2); wood_crash(sfx, e("stomp") + .34, .55); scream(e("stomp") + .1, 1.0, .14); clatter(sfx, e("stomp") + .5, 16, .2, .2)
+roar(sfx, e("bell"), 1.3, .35, 120, 66); ding(W(7, "you") - .05, .16); ding(W(7, "bell"), .26); templebell(W(7, "bell"), .03); wind(W(7, "nobody"), 1.2, .12); creak(sfx, W(7, "nobody") + .3, .08); ding(W(7, "why") + .1, .10)
+# 3. scared of everything
+birds(e("scared"), .8, .03); tok(e("scared") + .78, .16, 1500); yelp(e("scared") + .80, .5, .13); rattle(e("practice") + .1, 1.2, .07, 16)
+for k in range(4): whoosh(sfx, e("practice") + .15 + k * .36, .10); tok(e("practice") + .22 + k * .36, .25, 520)
+mumble(W(8, "backpack") - .1, .3, .03)
+for k in range(3): whoosh(sfx, e("sand") + .06 + k * .57, .15); place(sfx, noise_burst(.16, 300, 9, .45), e("sand") + .15 + k * .57); munch(e("sand") + .17 + k * .57, 1, .18)
+cheer(sfx, e("third"), 1.1, .16); giggle(e("tooth") + .1, .9, 620, .06, 7); ting(sfx, W(9, "tooth"), .15); crickets(e("faint") + .9, 1); yelp(e("faint"), .3, .10, 860); tonk(e("faint") + .80, .7); thump(e("faint") + .80, .35)
+drip(e("glass") + .15, .3); pop(e("glass") + .3, .06); ting(sfx, W(10, "teeth"), .10); yelp(W(10, "teeth") + .08, .8, .10, 900); clink(W(10, "glass"), .12); crickets(e("garden"), 4); hoot(e("garden") + .35, .06); snore(e("garden") + .6, .05)
+# 4. the troll and the wolf
+creak(sfx, e("troll") + .05, .09); splash(sfx, e("troll") + .3, .25, .9); stomp(e("troll") + .72, .6); growl(e("troll") + .75, .6, .2, 66); creak(sfx, e("smile") + .1, .10); ting(sfx, W(11, "smiled"), .12); mumble(W(11, "yelled"), .3, .06); yelp(e("run2"), .6, .17); dashes(W(11, "so"), e("time") - .2, .5); clatter(sfx, W(11, "so"), 9, .3, .12); yelp(W(11, "so") + .2, .8, .06)
+growl(e("time") + .1, .6, .08, 120); boing(W(12, "time"), .07, 160); tok(W(12, "time"), .22, 1300); tok(W(12, "time") + .25, .22, 1100); crickets(W(12, "was"), 1)
+growl(e("wolf") + .1, 1.3, .28, 60); growl(W(13, "three"), .5, .18, 85); shh(e("wolf") + .1, .8, .12, 400, 3000)
+for k, x in enumerate((.05, .42, .80)): growl(e("mouths") + x, .5, .22, 62 + 14 * k)
+yelp(e("scr"), 1.0, .22, 900); yelp(e("scr") + .05, .9, .08, 1350)
+for k in range(3): mew(e("ears") + .1 + k * .26, .06)
+snowstep(W(14, "and"), W(14, "so"), .12, .4); mew(e("left") + .1, .05); snowstep(e("left"), e("medal") - .1, .13, .3)
+# 5. a medal, then the giant
+cheer(sfx, e("medal"), 2.0, .16); clink(e("medal") + .6, .16); ting(sfx, W(15, "medal"), .12); ting(sfx, W(15, "running"), .10)
+stomp(e("shook") + .28, .9); rumble(sfx, e("shook") + .25, 1.0, .5); clatter(sfx, e("shook") + .32, 12, .15, .2); bowl(e("shook") + .62, .10); bowl(e("shook") + .95, .08); splash(sfx, e("shook") + .5, .15, .5); stomp(e("early") + .35, 1.0); stomp(e("early") + .95, 1.1); scream(e("early"), 1.3, .16); flap(e("early"), 1.3, 14, .10); roar(sfx, W(16, "early"), .7, .35, 110, 60)
+whoosh(sfx, e("kick") + .15, .4); wood_crash(sfx, e("kick") + .33, .8); place(sfx, boom(1.3, 80, 26, 1.8), e("kick") + .33); place(sfx, sweep(500, 1500, 1.0, .10), e("kick") + .4); creak(sfx, e("kick") + .5, .12)
+fire(sfx, e("out") - .05, .55, .3); shh(e("out") + .42, .8, .3, 1500, 8000); place(sfx, sweep(420, 160, .45, .10), e("out") + .55)
+for k, m in enumerate((79, 83)): place(sfx, flute(m, .2, .055), e("words") + k * .19)
+for k in range(4): clink(W(17, "forgot") + .05 + k * .12, .12, 1700 - 250 * k)
+crickets(W(17, "words") - .05, 1)
+wood_crash(sfx, e("cart") - .02, .35); creak(sfx, e("cart") + .4, .10); rumble(sfx, e("foot"), 1.8, .5); stone(e("foot") + .1, 1.0, .25); whoosh(sfx, e("foot") + .3, .25)
+dashes(e("legs"), W(19, "theyd") + .8, .38); snowstep(e("stood"), e("stood") + .6, .15, .5); blade(e("held") + .1, .14); heart(e("held") + .4, .4); heart(e("held") + .95, .4)
+mumble(W(21, "yelled"), .3, .06); yelp(W(21, "run"), .5, .17); heart(e("no"), .45); heart(e("no") + .55, .45); whoosh(sfx, e("not") + .1, .5); suckin(e("not"), e("stop") - e("not"), .4)
+drip(e("stop") + .55, .14); heart(e("stop") + .75, .22)
+# 6. toothpick
+creak(sfx, e("bent") + .1, .10); whoosh(sfx, e("bent") + .3, .3); stomp(e("bent") + .92, .9); growl(e("squint") + .1, .5, .10, 60); shh(e("whis"), .9, .14, 300, 2200); growl(e("pick"), .5, .10, 95); crickets(e("pick") + .75, 1)
+tok(W(23, "kevin", 1), .15, 1200); mumble(W(23, "was") - .25, 1.4, .035); boing(W(23, "tell"), .04, 240)
+magic(e("never"), .05, 600, 1400, .8); munch(e("never") + .2, 3, .18); shimmer(W(24, "stone"), 1.0, .3, 20); boing(e("meat"), .16, 110); place(sfx, noise_burst(.2, 250, 8, .3), e("meat")); drip(W(24, "meatball") + .3, .25)
+for k in range(3): place(sfx, sweep(230, 250, .3, .02), W(24, "hundred") + k * .3)
+for k in range(3): pop(e("hug") + .05 + k * .14, .10)
+place(sfx, noise_burst(.18, 250, 8, .25), e("hug") + .6); birds(e("teeth"), 1.0, .03)
+_d = (W(25, "he", 1) - W(25, "he")) / 3
+for k in range(3): place(sfx, boom(.7, 90, 40, .5), W(25, "he") + k * _d); clang(sfx, W(25, "he") + k * _d, .06)
+for k in range(5): tok(e("work") + .1 + k * .3, .3, 900 + 120 * (k % 2))
+yelp(e("work") + .2, .9, .06)
+# 7. the bell
+creak(sfx, e("open") + .5, .14); growl(e("open") + .55, .7, .16, 60); ding(W(26, "and", 1) + .1, .12); shimmer(e("there") + .1, 1.6, .5, 40); bell(sfx, W(26, "bell") - .05, .16); ding(W(26, "bell") + .2, .16)
+wail(e("angry") + .1, .7, 110, .07); drip(e("angry") + .8, .4)
+for k in range(4): ding(W(27, "he", 1) + .2 + k * .39, .12)
+wind(W(27, "for"), 1.4, .12); wail(W(27, "years"), .8, 95, .07)
+whoosh(sfx, e("hand") + .3, .2); rattle(W(28, "kevin"), .7, .10, 24); mumble(e("cant"), .9, .035, 460); drip(e("cant") + .85, .25); shimmer(W(28, "together") - .1, 1.0, .35, 24); snowstep(L1(28) + .15, e("climb") - .05, .2, .5)
+for k in range(8): tok(e("climb") + .05 + k * .15, .2, 420 + 60 * (k % 3))
+thump(e("lip") + .33, .4); wind(e("lip"), 2.5, .10); growl(W(29, "teeth"), .8, .10, 52)
+for k in range(2): creak(sfx, e("push") + .1 + k * .45, .13); tok(e("push") + .3 + k * .45, .3, 640)
+creak(sfx, e("pulled") + .1, .16); ding(W(30, "moved") - .15, .22); clang(sfx, W(30, "moved") - .15, .12); shh(e("nose") + .7, .45, .2, 500, 3500); shh(W(30, "twitch") - .05, .55, .3, 500, 4000); suckin(W(30, "twitch") + .1, .8, .25)
+crowd(sfx, e("town"), 1.0, .2); scream(e("run4"), 1.0, .26); snowstep(e("run4"), e("decide"), .07, .6)
+rattle(e("decide"), .6, .06, 16); heart(W(32, "looked", 1), .35); heart(W(32, "teeth"), .35); magic(e("first") + .3, .05, 300, 900, 1.0); heart(W(32, "life"), .45)
+yelp(e("charge"), .8, .22, 620); roar(sfx, e("charge"), .7, .12, 330, 420); place(sfx, boom(1.1, 100, 32, 1.4), e("charge") + .22); clang(sfx, e("charge") + .22, .25)
+# slow motion: only a heartbeat, then everything at once
+heart(e("slow") + .25, .30); heart(e("slow") + .80, .30)
+place(sfx, boom(1.7, 90, 24, 3.2), e("sneeze")); shh(e("sneeze"), 1.1, .9, 300, 6000); roar(sfx, e("sneeze"), .8, .45, 200, 90); clang(sfx, e("sneeze"), .35); bell(sfx, e("sneeze") + .02, .2); wind(e("fly"), 1.7, .22); whoosh(sfx, e("fly") + .2, .3); shimmer(e("fly"), 1.6, .6, 46)
+for k in range(5): ding(e("flew") + .1 + k * .3, .10)
+whoosh(sfx, e("flew") + .5, .3); whoosh(sfx, e("land") + .2, .35); crowd(sfx, e("flew"), 1.4, .12)
+bigbell(e("ding"), .75, 1.6, 4.2); bell(sfx, e("ding"), .30); clang(sfx, e("ding"), .12); flap(e("ding") + .05, 1.0, 14, .07)
+# 8. one o'clock
+place(sfx, sweep(900, 260, .5, .10), e("ontroll") - .02); thump(e("ontroll") + .5, .9); boing(e("ontroll") + .52, .16, 110); growl(W(34, "what"), .5, .07, 130); ting(sfx, W(34, "one"), .10); giggle(W(34, "one") + .35, .6, 180, .06, 6)
+wail(e("smiles") + .1, 1.0, 105, .05); shimmer(e("smiled"), 1.1, .5, 34); ting(sfx, W(35, "smiled") + .05, .22); yelp(e("faint2") - .02, .25, .08, 860); tonk(e("faint2") + .72, .7); thump(e("faint2") + .72, .35)
+stomp(e("mill") + .1, .5); creak(sfx, e("mill") + .3, .12); thump(e("ups") - .15, 1.0); wood_crash(sfx, e("ups") - .15, .2); creak(sfx, e("ups") + .3, .14); boing(W(36, "down"), .08, 170); crickets(e("nob") + .2, 2); place(sfx, sweep(900, 1250, .25, .03), W(36, "tell")); place(sfx, sweep(1250, 950, .25, .03), W(36, "tell") + .28)
+for k in range(20): shh(e("clean") + .05 + k * .20, .15, .16, 1500, 7000)
+bubbles(sfx, W(37, "for"), 1.6, 26, .06); 
+for k in range(3): ting(sfx, W(37, "takes") + k * .3, .07)
+yelp(e("screams") + .1, .7, .14, 820); yelp(e("screams") + .75, .7, .13, 880); shimmer(e("norun"), .9, .3, 18)
+# 9. the next sword
+wind(e("next"), 5.5, .12); snowstep(e("next"), e("next") + 1.2, .22, .4); birds(e("next"), .8, .02); pulled(e("pulls2") + .45, .26); place(sfx, boom(1.1, 64, 24, 2.2), e("pulls2") + .5)
+for k in range(4): clink(e("four") + .10 + k * .13, .16, 1500 + 160 * k)
+place(sfx, boom(1.0, 60, 26, 1.6), W(40, "points") + .1); growl(W(40, "points") + .1, .6, .16, 50); giggle(e("laugh") + .02, 1.6, 150, .24, 7.5); giggle(e("laugh") + .05, 1.5, 300, .10, 7.5); mumble(DUR - .85, .3, .05, 600)
 voice = np.zeros(N, np.float32)
 takes = {i: load(f"{FD}/voice/l{i}.wav") for i in lines}
 for i, ln in lines.items():
     place(voice, takes[i], ln["from"])
 
+def ride(x, amt, win=1.2, floor=.12):
+    """even out a stem: slow gain that lifts quiet passages and holds back loud ones; real silences stay silent"""
+    k = int(win * SR); e2 = np.sqrt(np.maximum(0, np.convolve(np.pad(x[::64] ** 2, (k // 128, k // 128), "edge"), np.ones(k // 64) / (k // 64), "same"))); e2 = np.interp(np.arange(len(x)), np.arange(len(e2)) * 64 - (k // 128) * 64, e2)
+    ref = np.percentile(e2, 90); return (x * (ref / np.maximum(e2, ref * floor)) ** amt).astype(np.float32)
+music = ride(music, .6)
+sfx = ride(sfx, .5, .8, .06); sfx = np.tanh(sfx / np.percentile(np.abs(sfx), 99.7) * .9).astype(np.float32)
 gain = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
 norm = lambda x, p: x / (np.abs(x).max() + 1e-9) * p
 for name, x, pk in (("voice", voice, .9), ("music", music, .5), ("sfx", sfx, .8)):
     wavfile.write(f"{FD}/voice/stem_{name}.wav", SR, norm(x, pk).astype(np.float32))
 subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-i", f"{FD}/voice/stem_music.wav", "-i", f"{FD}/voice/stem_voice.wav", "-i", f"{FD}/voice/stem_sfx.wav",
                 "-filter_complex", "[1]asplit=2[v][vk];[0][vk]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=350[m];"
-                f"[m]volume=0.55[mm];[2]volume=0.8[s];[v]volume=1.25[vv];[mm][s][vv]amix=inputs=3:normalize=0,volume={gain}dB,alimiter=limit=0.89:level=false[o]",
+                f"[m]volume=0.66[mm];[2]volume=0.46[s];[v]volume=1.25[vv];[mm][s][vv]amix=inputs=3:normalize=0,volume={gain}dB,alimiter=limit=0.89:level=false[o]",
                 "-map", "[o]", "-ar", "48000", "-ac", "2", f"{FD}/audio.wav"], check=True)
 out = subprocess.run(["ffmpeg", "-nostdin", "-i", f"{FD}/audio.wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
 print("loudness", [l for l in out.splitlines() if "I:" in l][-1].strip())

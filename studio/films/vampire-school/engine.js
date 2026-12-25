@@ -1,4 +1,4 @@
-// Renderer for "In This Town, You Wake Up With Magic EYES" (the anti-glitch engine of last-bus). The world (world.js) and props/effects (fx.js) are built once; renderAt(t) is
+// Renderer for "I'm the Only HUMAN at Vampire School" (the anti-glitch engine of last-bus). The world (world.js) and props/effects (fx.js) are built once; renderAt(t) is
 // deterministic: every effect is computed from t, never from the previous frame.
 // Post chain and GPU guards are the lighthouse film's (NaN/firefly sanitize, GPU wait + retry on the frame copy).
 import * as THREE from 'three';
@@ -18,6 +18,8 @@ import * as STORY from './story.js';
 import { ease, clamp01, ramp, lerp, v3, hash, SETX } from './util.js';
 import { buildWorld } from './world.js';
 import { buildFx } from './fx.js';
+import { buildCrowd } from './crowd.js';
+import { buildWolf } from './wolf.js';
 
 const BONES = ['Torso', 'Head', 'LeftArm', 'RightArm', 'LeftLeg', 'RightLeg'];
 const ROOT = ['x', 'y', 'z', 'rotY', 'rotZ', 'rotX'];
@@ -46,7 +48,8 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
   scene.background = new THREE.Color('#0a0a10');
   const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 4000);
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const room = new RoomEnvironment(); room.traverse(o => { if (o.isMesh && o.material.emissiveIntensity > 2) o.material.emissiveIntensity *= 0.16; });   // its lamps burned white spots into every floor seen from low down
+  scene.environment = pmrem.fromScene(room, 0.04).texture;
   const hemi = new THREE.HemisphereLight('#c8d0e8', '#3a2a20', 0.9); scene.add(hemi);
   const keyL = new THREE.PointLight('#fff0dd', 0, 30, 1.6); scene.add(keyL);       // soft fill near the focus actor in close shots
   const sun = new THREE.DirectionalLight('#ffe0b8', 2); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05; scene.add(sun, sun.target);
@@ -54,8 +57,8 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
 
   // ---------------- assets ----------------
   const loader = new GLTFLoader();
-  const NAMES = ['hero', 'kai', 'sister', 'uncle', 'teacher', 'mayor', 'mom', 'dad', 'bather', 'hugkid', 'stranger'], OUTFITS = Object.fromEntries(NAMES.map(n => [n, 'me_' + n]));
-  const files = [...Object.values(OUTFITS), 'me_folka', 'me_folkb'];
+  const NAMES = ['hero', 'friend', 'girl', 'principal', 'flyer', 'lunch', 'janitor', 'king', 'tan'], OUTFITS = Object.fromEntries(NAMES.map(n => [n, 'vs_' + n]));
+  const files = [...Object.values(OUTFITS), 'vs_folka', 'vs_folkb', 'vs_wolf'];
   const loaded = {}; let done = 0; const total = files.length + 1;
   const texP = loadTextureSets(Object.keys(KINDS), renderer.capabilities.getMaxAnisotropy()).then(t => { onProgress(++done / total); return t; });
   await Promise.all(files.map(f => new Promise((res, rej) => loader.load(`./${f}.json`, g => { loaded[f] = g; onProgress(++done / total); res(); }, undefined, rej))));
@@ -116,13 +119,19 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     actors[key] = { root, bones, rest, face, mats };
     return actors[key];
   }
-  for (const [k, f] of Object.entries(OUTFITS)) addActor(k, loaded[f].scene, { moustache: { uncle: '#8a8a92', mayor: '#3a2a26' }[k], lashes: ['sister', 'mom', 'teacher'].includes(k) });
+  for (const [k, f] of Object.entries(OUTFITS)) addActor(k, loaded[f].scene, { moustache: { principal: '#d8dce8' }[k], lashes: ['girl', 'lunch'].includes(k) });
   const extras = [];                                                                          // the people of the town: two models, recoloured
-  const recolor = (a, m, main, skin, hair, trim) => { for (const [n, c] of (m === 'a' ? [['cloth_3a5a9a', main], ['cloth_1c2c54', trim]] : [['cloth_c8506a', main], ['cloth_6a1c38', trim]]).concat([['skin', skin], ['hair_main', hair]])) if (c && a.mats[n]) { a.mats[n].color.set(c); a.mats[n].userData.c0 = a.mats[n].color.clone(); } };
-  [['xa', 'a', '#3a5a9a', '#dca47c', '#4a2f24', '#1c2c54'], ['xb', 'b', '#c8506a', '#eab894', '#2a1c24', '#6a1c38'], ['xc', 'a', '#4a7a5a', '#a8704c', '#1a1418', '#1c3a2c'], ['xd', 'b', '#d89a3a', '#8a5a3c', '#2a1a1c', '#7a4a14'], ['xe', 'a', '#8a4a3a', '#f0c8a4', '#c88a3a', '#4a1c1c'], ['xf', 'b', '#4a8a9a', '#d0987a', '#6a3a34', '#1c4a5a'], ['xg', 'a', '#6a5a8a', '#c08a60', '#7a7a86', '#2c2448'], ['xh', 'b', '#e0c0a0', '#b88058', '#8a3a34', '#8a5a4a']]
-    .forEach(([k, m, ...c]) => { addActor(k, loaded[m === 'a' ? 'me_folka' : 'me_folkb'].scene, { lashes: m === 'b' }); recolor(actors[k], m, ...c); extras.push(k); });
+  const recolor = (a, m, main, skin, hair, trim, lin) => { for (const [n, c] of (m === 'a' ? [['cloth_2c3040', main], ['cloth_222636', main], ['cloth_161824', trim], ['cloth_3458b0', lin], ['cloth_4a7ad8', lin]] : [['cloth_4a2038', main], ['cloth_381628', main], ['cloth_240e1c', trim], ['cloth_c86a90', lin], ['cloth_e8a0b8', lin]]).concat([['skin', skin], ['hair_main', hair]])) if (c && a.mats[n]) { a.mats[n].color.set(c); a.mats[n].userData.c0 = a.mats[n].color.clone(); } };
+  [['xa', 'a', '#2c3a5c', '#dca47c', '#4a2f24', '#161c30', '#4a7ad8'], ['xb', 'b', '#5a2444', '#eab894', '#2a1c24', '#2c1022', '#e08ab0'], ['xc', 'a', '#24483e', '#a8704c', '#1a1418', '#10241e', '#3ac08a'], ['xd', 'b', '#443060', '#8a5a3c', '#2a1a1c', '#20142e', '#b080f0'], ['xe', 'a', '#4a2430', '#f0c8a4', '#c88a3a', '#240e16', '#e04a50'], ['xf', 'b', '#1e4454', '#d0987a', '#8a3a34', '#0e222c', '#58c8e0'], ['xg', 'a', '#3a3a48', '#c08a60', '#c8ccd8', '#1c1c26', '#f0b040'], ['xh', 'b', '#6a2030', '#b88058', '#e8c878', '#360e18', '#ffd0c0'], ['pale', 'tan', '#fff', '#f8dcd0', '', '', '']]
+    .forEach(([k, m, ...c]) => { addActor(k, loaded['vs_' + (m === 'tan' ? 'tan' : 'folk' + m)].scene, { lashes: m === 'b' }); if (m !== 'tan') { recolor(actors[k], m, ...c); extras.push(k); } else { const q = actors[k].mats.skin; q.color.set('#f6d4c4'); q.userData.c0 = q.color.clone(); } });
+  // the king's cape is smoke: it billows and frays towards the hem
+  const CAPE = { t: { value: 0 }, wild: { value: 0 } }; for (const m of [actors.king.mats.smoke_cape].filter(Boolean)) { m.side = THREE.DoubleSide; m.transparent = false; m.color.set('#0c0a12'); m.roughness = 1; m.onBeforeCompile = sh => { Object.assign(sh.uniforms, { uCt: CAPE.t, uWild: CAPE.wild });
+    const N = `float cH(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7)))*43758.5453); } float cN(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(cH(i),cH(i+vec3(1,0,0)),f.x),mix(cH(i+vec3(0,1,0)),cH(i+vec3(1,1,0)),f.x),f.y),mix(mix(cH(i+vec3(0,0,1)),cH(i+vec3(1,0,1)),f.x),mix(cH(i+vec3(0,1,1)),cH(i+vec3(1,1,1)),f.x),f.y),f.z); }`;
+    sh.vertexShader = sh.vertexShader.replace('void main() {', `varying vec3 vCp; uniform float uCt, uWild; ${N}\nvoid main() {`).replace('#include <begin_vertex>', '#include <begin_vertex>\n vCp = position; { float h = clamp((3.9 - position.y) / 3.9, 0., 1.); vec3 q = vec3(position.x * 1.3, position.y * 1.1 + uCt * 1.7, position.z + uCt * .6); transformed += (vec3(cN(q), cN(q + 9.) * .4, cN(q + 17.)) - vec3(.5, .15, .75)) * h * (.75 + 1.2 * uWild); }');
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', `varying vec3 vCp; uniform float uCt, uWild; ${N}\nvoid main() {`).replace('#include <color_fragment>', '#include <color_fragment>\n { float h = clamp((3.2 - vCp.y) / 3.2, 0., 1.); float n = cN(vec3(vCp.x * 2.6, vCp.y * 1.9 + uCt * 2.1, vCp.z * 2.6)) * .6 + cN(vec3(vCp.x * 6., vCp.y * 4.5 + uCt * 3.2, vCp.z * 6.)) * .4; if (n < h * h * .78 - .06) discard; diffuseColor.rgb = mix(vec3(.014, .010, .020), vec3(.20, .012, .024), (1. - smoothstep(0., .18, n - (h * h * .78 - .06))) * step(.15, h)); }'); }; m.needsUpdate = true; }
+  const crowd = buildCrowd(scene), wolf = buildWolf(scene, loaded.vs_wolf);
   // afterimages: see-through copies of a runner, a few moments behind him
-  const ghosts = {}; for (const w of ['hero', 'kai']) ghosts[w] = Array.from({ length: 5 }, (_, i) => { const root = SkeletonUtils.clone(loaded['me_' + w].scene), m = new THREE.MeshBasicMaterial({ color: w === 'hero' ? '#ffc24a' : '#ff3a34', transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }); root.traverse(o => { if (o.isMesh) { if (o.material.name === 'face') o.visible = false; o.material = m; o.castShadow = false; o.frustumCulled = false; } }); scene.add(root); root.visible = false;
+  const ghosts = {}; for (const w of ['hero']) ghosts[w] = Array.from({ length: 5 }, (_, i) => { const root = SkeletonUtils.clone(loaded['vs_' + w].scene), m = new THREE.MeshBasicMaterial({ color: '#ff5a6a', transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }); root.traverse(o => { if (o.isMesh) { if (o.material.name === 'face') o.visible = false; o.material = m; o.castShadow = false; o.frustumCulled = false; } }); scene.add(root); root.visible = false;
     const bones = {}; root.traverse(o => { if (o.isBone) bones[o.name] = o; }); const rest = {}; for (const [n, b] of Object.entries(bones)) rest[n] = { q: b.quaternion.clone(), p: b.position.clone() }; return { root, bones, rest, m, i }; });
   // ---- things in hands: def.item = 'card' | 'scroll' | 'flower' ... (world.items), and the cup: def.cup = { sips, hand: 'R' | 'L' | 'both', up, tilt: [x, z], glow } ----
   function hold(a, o, hand, sc) { const b = a.bones[hand === 'L' ? 'LeftArm' : 'RightArm']; b.add(o); o.position.set(0, -1.72, 0.05); o.scale.setScalar(sc);
@@ -221,7 +230,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     r.quaternion.copy(a.rest.Root.q).multiply(qy.setFromAxisAngle(up, pose.rotY)).multiply(q.setFromEuler(e.set(pose.rotX, 0, pose.rotZ, 'YXZ')));
     r.position.copy(a.rest.Root.p); r.position.x += pose.x; r.position.y += pose.y; r.position.z += pose.z;
     a.root.rotation.set(0, rotOf(def, t), 0);
-    if (a.face) { const fv = v => typeof v === 'function' ? v(t) : v; a.face.set(def.faces.reduce((f, [ft, n]) => (t >= ft ? n : f), def.faces[0][1]), !!def.blink && ((t + (def.idx || 0) * 0.7 + 0.9) % 1.9) < 0.11, fv(def.eye) || null, fv(def.glow) || 0, !!fv(def.lid)); }
+    if (a.face) { const fv = v => typeof v === 'function' ? v(t) : v; a.face.set(def.faces.reduce((f, [ft, n]) => (t >= ft ? n : f), def.faces[0][1]), !!def.blink && ((t + (def.idx || 0) * 0.7 + 0.9) % 1.9) < 0.11, fv(def.eye) || null, fv(def.glow) || 0, !!fv(def.lid), fv(def.fang) || 0); }
   }
 
   function camAt(shot, lt) {
@@ -280,7 +289,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
   const shotAt = t => STORY.SHOTS.find(s => t >= s.from && t < s.to) || STORY.SHOTS[STORY.SHOTS.length - 1];
   function state(t, shot, lt) {
     const S = STORY.baseState(t); S.t = t;
-    S.set = shot.set || S.set || 'town';
+    S.set = shot.set || S.set || 'hall';
     if (shot.S) shot.S(S, t, lt);
     return S;
   }
@@ -340,12 +349,13 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
       if (!def) continue;
       const p = rootPos(def, lt); if (def.posB) { const w = def.posB(lt, anchorOf, world); p[0] = w[0] ?? w.x; p[1] = w[1] ?? w.y; p[2] = w[2] ?? w.z; }
       a.root.position.set(...p); a.root.scale.setScalar(def.scaleF ? def.scaleF(lt) : (def.scale || 1));
-      if (def.eye === undefined && S.eyes) def.eye = S.eyes[key]; if (def.glow === undefined && S.eyeGlow) def.glow = S.eyeGlow;
+      if (def.fang === undefined) def.fang = S.fangs?.[key] ?? S.fangAll ?? 0;
       poseActor(a, def, lt); drain(a, typeof def.grey === 'function' ? def.grey(lt) : def.grey || 0); { const f = def.fib, g = f ? Math.max(0, Math.min(1, (lt - f[0]) / 0.12, (f[1] - lt) / 0.25)) * (f[2] ?? 1) : (typeof def.gold === 'function' ? def.gold(lt) : def.gold || 0); a.fibNow = g; a.fibT = f ? lt - f[0] : 0; tone(a, def.black || 0, Math.round(g * (0.92 + 0.08 * Math.sin(t * 19)) * 50) / 50); }
       if (def.shudder) { a.root.position.x += Math.sin(t * 47) * def.shudder; }
       if (def.lie !== undefined) a.root.rotation.set(-PI / 2, def.lie, 0, 'YXZ');              // on the back; lie = where the feet point
       if (def.tilt) { const q_ = typeof def.tilt === 'function' ? def.tilt(lt) : def.tilt; a.root.rotation.set(q_[0], a.root.rotation.y, q_[1], 'YXZ'); }
       a.root.updateMatrixWorld(true);
+      if (def.aim) { const A = def.aim, k = typeof A.k === 'function' ? A.k(lt) : A.k ?? 1, b = a.bones[A.hand === 'L' ? 'LeftArm' : 'RightArm'], g = typeof A.at === 'function' ? A.at(lt) : A.at; b.parent.updateWorldMatrix(true, false); const to = b.parent.worldToLocal(new THREE.Vector3(g[0] + setX, g[1], g[2])).sub(b.position).normalize(); b.quaternion.slerp(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), to), k); a.root.updateMatrixWorld(true); }
       if (def.item) { const it = typeof def.item === 'string' ? { kind: def.item } : def.item, o = world.items[it.kind]; if (it.hand === 'both') { scene.attach(o); o.position.copy(handAt(a, 'both', 1.75)); o.position.y -= it.dy ?? 0.1; o.rotation.set(0, rotOf(def, lt), 0, 'YXZ'); o.scale.setScalar(it.s || 1); } else hold(a, o, it.hand || 'R', it.s || 1); o.visible = true; if (it.rot) o.rotateX(it.rot[0]), o.rotateY(it.rot[1]), o.rotateZ(it.rot[2]); }
     }
     for (const [key, def] of Object.entries(defs)) for (const it of def.att || []) { const o = world.items[it.kind]; actors[key].bones[it.bone || 'Torso'].add(o); o.position.set(...(it.o || [0, 0, 0])); o.rotation.set(...(it.rot || [0, 0, 0]), 'YXZ'); o.scale.setScalar(it.s || 1); o.visible = true; }   // things fixed to a body: the backpack, the medal
@@ -356,6 +366,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     S.fibs = []; for (const key in defs) { const a = actors[key]; if (!a || !(a.fibNow > 0.01) || !defs[key].fib) continue; const h = a.bones.Head, m = h.localToWorld(new THREE.Vector3(0, 0.45, 0.85)), f = h.localToWorld(new THREE.Vector3(0, 0.45, 3)).sub(m); m.x -= setX; S.fibs.push({ p: m.toArray(), d: f.toArray(), k: a.fibNow, s: a.root.scale.x, t: a.fibT }); }
     // light out of somebody's eyes starts at the pupils of the drawn face, wherever the head is
     for (const c of S.cones || []) { const a = c.on && actors[c.on]; if (!a) continue; c.p = a.bones.Head.localToWorld(new THREE.Vector3(0.137 * c.side, 0.67, 0.67)).sub(new THREE.Vector3(setX, 0, 0)).toArray(); }
+    CAPE.t.value = t; CAPE.wild.value = S.capeWild || 0; crowd.update(t, S); wolf.update(t, S);
     fx.update(t, S);
 
     // ---- camera ----
@@ -393,7 +404,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     camera.fov = cam.fov; camera.near = shot.near ?? Math.min(2.5, Math.max(0.05, tmp.distanceTo(look) * 0.03)) * (shot.nearK ?? 1); camera.far = shot.far ?? 4000;
     { const co = typeof window !== 'undefined' && window.__camOverride; if (co) { camera.position.set(...co.pos); camera.lookAt(...co.look); camera.fov = co.fov || camera.fov; } }
     camera.updateProjectionMatrix();
-    world.update(t, S, camera);
+    world.update(t, S, camera); fx.setCam(camera.position);
 
     // ---- lights ----
     const L_ = STORY.LIGHT[S.sky] || STORY.LIGHT.night, X0 = SETX[S.set];
@@ -407,8 +418,9 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     const focusKey = shot.focus === undefined ? (shot.actors.hero ? 'hero' : Object.keys(shot.actors)[0]) : shot.focus;
     if (Array.isArray(focusKey)) tmp.set(focusKey[0] + X0, focusKey[1], focusKey[2]);
     else if (focusKey && actors[focusKey] && defs[focusKey]) actors[focusKey].bones.Head.getWorldPosition(tmp); else tmp.copy(look);
-    keyL.position.copy(tmp).add(v3(0, 2.5, 0).add(camera.position.clone().sub(tmp).normalize().multiplyScalar(3)));
-    keyL.intensity = shot.key ?? L_.key;
+    const kS = (typeof focusKey === 'string' && actors[focusKey]?.root.scale.x) || 1;                        // a giant gets a lamp of his own size
+    keyL.position.copy(tmp).add(v3(0, 2.5, 0).add(camera.position.clone().sub(tmp).normalize().multiplyScalar(3)).multiplyScalar(kS)); keyL.distance = 30 * kS;
+    keyL.intensity = (shot.key ?? L_.key) * kS ** 1.6 * (kS > 2 ? 1.8 : 1);
     keyL.color.set(L_.kc);
     // the sun: shadow box fixed per shot (snapped to a grid) so shadows never crawl
     { const c = shot.shadow ? sunAt.set(shot.shadow[0] + X0, 0, shot.shadow[1]) : (sunShot !== shot ? sunAt.copy(tmp).setY(0).multiplyScalar(0.25).round().multiplyScalar(4) : sunAt); sunShot = shot; const r = shot.shadowR ?? 26, d = shot.sunD || L_.sunD;

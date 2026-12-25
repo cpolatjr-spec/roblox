@@ -166,6 +166,7 @@ export const EXPRESSIONS = {
   kingStare: { eyes: 'evil', mouth: 'line', brows: 'angry', glow: true },
   kingYell: { eyes: 'evil', mouth: 'O', brows: 'angry', glow: true },
   redSmile: { eyes: 'evil', mouth: 'smile', glow: true },
+  smirkOld: { eyes: 'narrow', mouth: 'smirk' },
   bored: { eyes: 'narrow', mouth: 'line' },
   asleep: { eyes: 'closed', mouth: 'smile', blush: true },                  // the dream: everybody smiles
   shutCalm: { eyes: 'shut', mouth: 'line' },

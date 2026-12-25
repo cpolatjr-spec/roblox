@@ -1,0 +1,1 @@
+vs_hero,vs_friend,vs_girl,vs_principal,vs_flyer,vs_lunch,vs_janitor,vs_king,vs_tan,vs_folka,vs_folkb,vs_wolf

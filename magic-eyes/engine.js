@@ -354,6 +354,8 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     scene.updateMatrixWorld(true);
     // a lie: gold light from the body, a stream of gold sparks out of the mouth
     S.fibs = []; for (const key in defs) { const a = actors[key]; if (!a || !(a.fibNow > 0.01) || !defs[key].fib) continue; const h = a.bones.Head, m = h.localToWorld(new THREE.Vector3(0, 0.45, 0.85)), f = h.localToWorld(new THREE.Vector3(0, 0.45, 3)).sub(m); m.x -= setX; S.fibs.push({ p: m.toArray(), d: f.toArray(), k: a.fibNow, s: a.root.scale.x, t: a.fibT }); }
+    // light out of somebody's eyes starts at the pupils of the drawn face, wherever the head is
+    for (const c of S.cones || []) { const a = c.on && actors[c.on]; if (!a) continue; c.p = a.bones.Head.localToWorld(new THREE.Vector3(0.137 * c.side, 0.67, 0.67)).sub(new THREE.Vector3(setX, 0, 0)).toArray(); }
     fx.update(t, S);
 
     // ---- camera ----

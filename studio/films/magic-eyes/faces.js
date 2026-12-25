@@ -169,7 +169,7 @@ export const EXPRESSIONS = {
   bawl: { eyes: 'closed', mouth: 'O', brows: 'worried', tears: true },
   onetear: { eyes: 'open', mouth: 'frown', brows: 'worried', tear1: true },
   smiletear: { eyes: 'laugh', mouth: 'grin', tear1: true, blush: true },
-  stare: { eyes: 'stare', mouth: 'line' },
+  stare: { eyes: 'wide', mouth: 'line' },
   stareSmile: { eyes: 'stare', mouth: 'smile' },
   blink: { eyes: 'shut', mouth: 'line' },
   sleep: { eyes: 'shut', mouth: 'line' },
@@ -257,7 +257,7 @@ export class Face {
     const gg = this.glowCanvas.getContext('2d');
     gg.fillStyle = '#000'; gg.fillRect(0, 0, 512, 512);
     if (ir && glow > 0 && ['open', 'wide', 'narrow', 'evil'].includes(e.eyes)) {                 // the iris lights up
-      gg.save(); gg.globalAlpha = 1; for (const x of [190, 322]) { gg.save(); const y = 215; gg.beginPath(); const kd = e.eyes, s_ = x < 256 ? 1 : -1; if (kd === 'open' || kd === 'wide') gg.ellipse(x, y, 38, 48, 0, 0, 7); else { gg.moveTo(x - 42, y - 14 * s_); gg.lineTo(x + 42, y + 18 * s_); gg.quadraticCurveTo(x + 12, y + 50, x - 42, y + 12 - 14 * s_); gg.closePath(); } gg.clip(); const r = kd === 'open' ? 41 : 28; gg.translate(x, y + (kd === 'open' || kd === 'wide' ? 2 : 13)); gg.scale(r / 118, (kd === 'open' ? 51 : r) / 118); iris(gg, ir); gg.restore(); }
+      gg.save(); gg.globalAlpha = 1; for (const x of [190, 322]) { gg.save(); const y = 215; gg.beginPath(); const kd = e.eyes, s_ = x < 256 ? 1 : -1; if (kd === 'open' || kd === 'wide') gg.ellipse(x, y, 38, 48, 0, 0, 7); else { gg.moveTo(x - 42, y - 14 * s_); gg.lineTo(x + 42, y + 18 * s_); gg.quadraticCurveTo(x + 12, y + 50, x - 42, y + 12 - 14 * s_); gg.closePath(); } gg.clip(); const r = kd === 'open' ? 41 : kd === 'wide' ? 25 : 28; gg.translate(x + (kd === 'wide' ? 4 * s_ : 0), y + (kd === 'open' || kd === 'wide' ? 2 : 13)); gg.scale(r / 118, (kd === 'open' ? 51 : r) / 118); iris(gg, ir); gg.restore(); }
       gg.globalCompositeOperation = 'multiply'; const c = Math.round(255 * Math.min(1, glow)); gg.fillStyle = `rgb(${c},${c},${c})`; gg.fillRect(0, 0, 512, 512); gg.restore();
     }
     if (lid) {                                                                                    // gold light shines through closed eyelids

@@ -1,0 +1,27 @@
+{
+ "H": {
+  "engine": "elevenlabs",
+  "voice": "adam",
+  "note": "ElevenLabs Adam pNInz6obpgDQGcFmaJgB, eleven_v4, chipmunk x1.3 + even pauses (tools/eleven_voice)"
+ },
+ "fixes": {
+  "lˈaɪvz": "lˈɪvz",
+  "jˈuːzd tə": "jˈuːst tə",
+  " wɜː ": " wɜːɹ ",
+  "sˈɜːfɪs": "sˈɜːɹfɪs",
+  "wˈɜːld": "wˈɜːɹld",
+  "fˈɜːst": "fˈɜːɹst",
+  "tˈɜːnd": "tˈɜːɹnd",
+  "wˈɜːd": "wˈɜːɹd",
+  "bˈɜːnɪŋ": "bˈɜːɹnɪŋ",
+  "tˈɜːn ": "tˈɜːɹn ",
+  "pˈɜːpəl": "pˈɜːɹpəl",
+  "pˈɜːsən": "pˈɜːɹsən",
+  "wˈɜːks": "wˈɜːɹks",
+  "swˈɜːlɪŋ": "swˈɜːɹlɪŋ",
+  "bˈɜːst": "bˈɜːɹst",
+  "wˈɜːm": "wˈɜːɹm",
+  "wˈɜːk ": "wˈɜːɹk ",
+  "skˈɔː ": "skˈɔːɹ "
+ }
+}

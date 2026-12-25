@@ -8,9 +8,9 @@ const INK = '#17171a', PI2 = Math.PI * 2;
 // an eye with a magic iris; the outline and the white spark stay ours (o.iris = which one, see irises.js)
 function magicEye(g, x, y, kind, o) {
   const dark = o.iris === 'moon', s = x < 256 ? 1 : -1; g.save();
-  const shape = () => { g.beginPath(); if (kind === 'wide') g.ellipse(x, y, 45, 52, 0, 0, 7); else if (kind === 'open') g.ellipse(x, y, 34, 44, 0, 0, 7); else { g.moveTo(x - 46, y - 18 * s); g.lineTo(x + 46, y + 18 * s); g.quadraticCurveTo(x + 12, y + 54, x - 46, y + 14 - 16 * s); g.closePath(); } };
+  const shape = () => { g.beginPath(); if (kind === 'wide') g.ellipse(x, y, 45, 52, 0, 0, 7); else if (kind === 'open') g.ellipse(x, y, 41, 51, 0, 0, 7); else { g.moveTo(x - 46, y - 18 * s); g.lineTo(x + 46, y + 18 * s); g.quadraticCurveTo(x + 12, y + 54, x - 46, y + 14 - 16 * s); g.closePath(); } };
   shape(); g.fillStyle = dark ? '#2a060c' : o.iris === 'sun' ? '#ffe9a0' : '#fff'; g.fill(); g.clip();
-  const r = kind === 'wide' ? 25 : kind === 'open' ? 35 : 28; g.translate(x + (kind === 'wide' ? 4 * s : 0), y + (kind === 'open' || kind === 'wide' ? 2 : 13)); g.scale(r / 118, (kind === 'open' ? 44 : r) / 118); iris(g, o.iris); g.restore();
+  const r = kind === 'wide' ? 25 : kind === 'open' ? 41 : 28; g.translate(x + (kind === 'wide' ? 4 * s : 0), y + (kind === 'open' || kind === 'wide' ? 2 : 13)); g.scale(r / 118, (kind === 'open' ? 51 : r) / 118); iris(g, o.iris); g.restore();
   g.strokeStyle = INK; g.lineWidth = kind === 'open' ? 11 : 9; shape(); g.stroke();
   if (kind === 'open' || kind === 'wide') { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x - 10, y - 17, 8, 11, 0, 0, 7); g.fill(); }
   if (kind === 'wide') { g.lineWidth = 9; g.beginPath(); g.arc(x, y - 34, 46, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); }
@@ -257,7 +257,7 @@ export class Face {
     const gg = this.glowCanvas.getContext('2d');
     gg.fillStyle = '#000'; gg.fillRect(0, 0, 512, 512);
     if (ir && glow > 0 && ['open', 'wide', 'narrow', 'evil'].includes(e.eyes)) {                 // the iris lights up
-      gg.save(); gg.globalAlpha = 1; for (const x of [190, 322]) { gg.save(); const y = 215; gg.beginPath(); const kd = e.eyes, s_ = x < 256 ? 1 : -1; if (kd === 'open' || kd === 'wide') gg.ellipse(x, y, 32, 42, 0, 0, 7); else { gg.moveTo(x - 42, y - 14 * s_); gg.lineTo(x + 42, y + 18 * s_); gg.quadraticCurveTo(x + 12, y + 50, x - 42, y + 12 - 14 * s_); gg.closePath(); } gg.clip(); const r = kd === 'open' ? 35 : 28; gg.translate(x, y + (kd === 'open' || kd === 'wide' ? 2 : 13)); gg.scale(r / 118, (kd === 'open' ? 44 : r) / 118); iris(gg, ir); gg.restore(); }
+      gg.save(); gg.globalAlpha = 1; for (const x of [190, 322]) { gg.save(); const y = 215; gg.beginPath(); const kd = e.eyes, s_ = x < 256 ? 1 : -1; if (kd === 'open' || kd === 'wide') gg.ellipse(x, y, 38, 48, 0, 0, 7); else { gg.moveTo(x - 42, y - 14 * s_); gg.lineTo(x + 42, y + 18 * s_); gg.quadraticCurveTo(x + 12, y + 50, x - 42, y + 12 - 14 * s_); gg.closePath(); } gg.clip(); const r = kd === 'open' ? 41 : 28; gg.translate(x, y + (kd === 'open' || kd === 'wide' ? 2 : 13)); gg.scale(r / 118, (kd === 'open' ? 51 : r) / 118); iris(gg, ir); gg.restore(); }
       gg.globalCompositeOperation = 'multiply'; const c = Math.round(255 * Math.min(1, glow)); gg.fillStyle = `rgb(${c},${c},${c})`; gg.fillRect(0, 0, 512, 512); gg.restore();
     }
     if (lid) {                                                                                    // gold light shines through closed eyelids

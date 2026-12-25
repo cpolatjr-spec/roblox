@@ -194,6 +194,12 @@ def apron(b, col, edge):
     crest(b, (-0.02, -0.675, 3.02), 0.20, ed, "Torso")
 
 
+def hands(b, skin):
+    """Hands that reach up into the wide sleeves, so no gap shows between sleeve and hand."""
+    for s, arm, _ in SIDES:
+        b.box((1.5 * s, 0, 2.38), (0.86, 0.86, 0.80), skin, arm, bevel=0.1)
+
+
 # ---------- the cast ----------
 def hero(b, skin, rig=None):
     """The boy who sees lies: ivory jacket, midnight wave bands, marigold lining and belt, a twisted temple rope over the shoulder."""
@@ -209,7 +215,7 @@ def hero(b, skin, rig=None):
         x, z = math.sin(u) * 1.02, 3.22 + 0.86 * math.sin(u)
         for j in range(3):
             b.box((x + 0.05 * (-1) ** j, -0.74, z - 0.15 - 0.14 * j), (0.16, 0.025, 0.15), wh, "Torso", bevel=0.005, rot=(0, 0.35 * (-1) ** j, 0))
-    C.hands(b, skin)
+    hands(b, skin)
 
 
 def kai(b, skin, rig=None):
@@ -236,7 +242,7 @@ def kai(b, skin, rig=None):
         b.box((1.5 * s, 0, 2.62), (0.86, 0.86, 0.72), wr, arm, bevel=0.08)
         for k in range(4):
             b.box((1.5 * s, 0, 2.36 + 0.16 * k), (0.90, 0.90, 0.07), wr, arm, bevel=0.03, rot=(0.07 * (-1) ** k, 0.09 * (-1) ** k, 0))
-    C.hands(b, skin)
+    hands(b, skin)
 
 
 def sister(b, skin, rig=None):
@@ -248,7 +254,7 @@ def sister(b, skin, rig=None):
     for k in range(5):
         a = -0.9 + 0.45 * k
         b.sphere((0.66 + 0.02 * k, -0.30 + 0.17 * math.sin(a), 5.02 + 0.17 * math.cos(a)), 0.10, cl if k % 2 else pk, "Head", scale=(0.5, 0.7, 1.4), rot=(-a, 0, 0), seg=10)
-    C.hands(b, skin)
+    hands(b, skin)
 
 
 def uncle(b, skin, rig=None):
@@ -266,7 +272,7 @@ def uncle(b, skin, rig=None):
     pl = m("cloth", "#e8a878", 0.9)
     for a in (0.6, -0.6):
         b.box((0.30, -0.665, 4.98), (0.36, 0.04, 0.12), pl, "Head", bevel=0.02, rot=(0, a, 0.42))
-    C.hands(b, skin)
+    hands(b, skin)
 
 
 def teacher(b, skin, rig=None):
@@ -282,7 +288,7 @@ def teacher(b, skin, rig=None):
     b.cyl((-0.95, 0.52, 2.9), 0.17, 1.5, m("wood", "#8a5a34", 0.8), "Torso", rot=(0, 0.5, 0), seg=16)
     for q in (1, -1):
         b.cyl((-0.95 + 0.36 * q, 0.52, 2.9 + 0.66 * q), 0.20, 0.14, si, "Torso", rot=(0, 0.5, 0), seg=16)
-    C.hands(b, skin)
+    hands(b, skin)
 
 
 def mayor(b, skin, rig=None):
@@ -300,7 +306,7 @@ def mayor(b, skin, rig=None):
     b.cyl((0, 0, 5.72), 0.62, 0.62, pu, "Head", seg=40, radius2=0.70)
     b.cyl((0, 0, 5.50), 0.655, 0.14, go, "Head", seg=40)
     crest(b, (0, -0.70, 5.76), 0.17, go, "Head")
-    C.hands(b, skin)
+    hands(b, skin)
 
 
 def mom(b, skin, rig=None):
@@ -312,7 +318,7 @@ def mom(b, skin, rig=None):
     ro = m("cloth", "#3a8a92", 0.8)
     for s in (1, -1):
         Z.tube(b, [(0.95 * s, 0.10, 2.9), (0.92 * s, -0.60, 3.3), (0.80 * s, -0.55, 4.02), (0.30 * s, 0.56, 3.9), (-0.5 * s, 0.62, 3.2)], 0.055, ro, "Torso", seg=7)
-    C.hands(b, skin)
+    hands(b, skin)
 
 
 def dad(b, skin, rig=None):
@@ -325,7 +331,7 @@ def dad(b, skin, rig=None):
     for s in (1, -1):                                                                  # what is left above his ears
         for k in range(4):
             b.sphere((0.66 * s, -0.02 + 0.14 * k, 4.66 - 0.03 * k), 0.13, hm, "Head", scale=(0.5, 1, 1.3), seg=10)
-    C.hands(b, skin)
+    hands(b, skin)
 
 
 def bather(b, skin, rig=None):
@@ -350,7 +356,7 @@ def hugkid(b, skin, rig=None):
     jacket(b, "#ffc83a", "#e8683a", "#ffffff", "#ff9a5a", sleeve=2.2, flare=0.34)
     woven(b, "#e8683a", "#fff4d8")
     legs(b, "#3a7ab8", "#f0e8d8", skin=skin)
-    C.hands(b, skin)
+    hands(b, skin)
 
 
 def stranger(b, skin, rig=None):
@@ -385,7 +391,7 @@ def folka(b, skin, rig=None):
     legs(b, "#4a4238", "#f0e8d8", skin=skin)
     b.sphere((0, 0.02, 5.02), 0.80, m("canvas", "#f8f4ea", 0.95), "Head", scale=(1, 1, 0.62), cut_below=-0.06, seg=30)
     b.sphere((0.05, 0.74, 5.00), 0.17, m("canvas", "#f8f4ea", 0.95), "Head", scale=(1.6, 0.8, 0.9), seg=12)
-    C.hands(b, skin)
+    hands(b, skin)
 
 
 def folkb(b, skin, rig=None):
@@ -393,7 +399,7 @@ def folkb(b, skin, rig=None):
     jacket(b, "#c8506a", "#6a1c38", "#ffe8f0", "#ffc0c8", bottom=1.02, flare=0.34)
     woven(b, "#e8dcc0", "#3a7a8a")
     legs(b, "#6a1c38", "#f0e8d8", skin=skin)
-    C.hands(b, skin)
+    hands(b, skin)
 
 
 CAST = {  # name: (outfit, hair, hair colour, streak, skin)

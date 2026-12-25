@@ -5,7 +5,6 @@ import * as THREE from 'three';
 import { lerp, clamp01, v3, rnd, ss, hash, TY, ravX } from './util.js';
 import { iris } from './irises.js';
 const PI = Math.PI;
-export 
 // arm [x, z]: x < 0 swings forward and up, z > 0 away from the body; ...L / ...R override one side
 export const GP = {
   stand: { arm: [0.05, 0.22], fore: [-0.35, 0] },
@@ -33,7 +32,7 @@ for (const [x, y, z, rx, ry, rz, s] of [[-9, 25, 5, 0.1, -0.35, 0.12, 1.45], [9,
 
 export function buildGiant({ parent, variants, core, glowTex, glowM, mesh, M }) {
   // homes: rows on the terraces, never in the ravine and never on the stairs
-  const homes = []; { const r = rnd(12); [[43, 1, 15.4], [71, 2, 16.2], [102, 3, 16.8], [135, 4, 17.6]].forEach(([z, k, dx]) => { for (let j = -7; j <= 7; j++) { const x = j * dx + (k % 2 ? 0 : 7.5) + (r() - 0.5) * 2.5; if (Math.abs(x) < 9.5 || (k < 4 && Math.abs(x - ravX(z)) < 20) || Math.abs(x) > 122) continue; homes.push([x, TY[k], z + (r() - 0.5) * 3, PI + (r() - 0.5) * 0.35, Math.floor(r() * 3), 0.95 + 0.2 * r()]); } }); }
+  const homes = []; { const r = rnd(12); [[43, 1, 14.0], [71, 2, 14.6], [102, 3, 15.4], [135, 4, 16.4]].forEach(([z, k, dx]) => { for (let j = -8; j <= 8; j++) { const x = j * dx + (k % 2 ? 0 : 7.5) + (r() - 0.5) * 2.5; if (Math.abs(x) < 9.5 || (z < 80 && Math.abs(x - ravX(z)) < 20) || Math.abs(x) > 122) continue; homes.push([x, TY[k], z + (r() - 0.5) * 3, PI + (r() - 0.5) * 0.35, Math.floor(r() * 3), 0.95 + 0.2 * r()]); } }); }
   homes.sort((a, b) => Math.hypot(a[0], a[2] - 60) - Math.hypot(b[0], b[2] - 60));
   const SP = 'abcdefgh'.split(''), HS = homes.map((h, i) => ({ i, home: { p: v3(h[0], h[1], h[2]), q: new THREE.Quaternion().setFromAxisAngle(v3(0, 1, 0), h[3]), s: h[5] }, v: h[4], body: B_[i] || null })); SP.forEach((n, j) => HS.push({ i: HS.length, spare: n, v: j % 3 }));
   if (homes.length < B_.length) console.warn('too few houses', homes.length, B_.length);
@@ -63,7 +62,7 @@ export function buildGiant({ parent, variants, core, glowTex, glowM, mesh, M }) 
     for (const { L, ms } of sets) { for (const h of L) { let m = hid;
         if (h.spare) { const w = S.hs?.[h.spare]; if (w) m = O.compose(P.set(...w.p), Q.setFromEuler(e.set(...(w.r || [0, 0, 0]), 'YXZ')), S3.setScalar(w.s || 1)); }
         else if (S.gone && !asm) m = hid;
-        else { const H_ = h.home; let w = null; if (S.hF) w = S.hF(h.i, H_.p, H_.s); if (w) { P.set(...w.p); Q.setFromEuler(e.set(...(w.r || [0, 0, 0]), 'YXZ')); if (w.rel) Q.premultiply(H_.q); S3.setScalar((w.s ?? 1) * H_.s); } else { P.copy(H_.p); Q.copy(H_.q); S3.setScalar(H_.s); }
+        else { const H_ = h.home; let w = null; if (S.hF) w = S.hF(h.i, H_.p.toArray(), H_.s); if (w) { P.set(...w.p); Q.setFromEuler(e.set(...(w.r || [0, 0, 0]), 'YXZ')); if (w.rel) Q.premultiply(H_.q); S3.setScalar((w.s ?? 1) * H_.s); } else { P.copy(H_.p); Q.copy(H_.q); S3.setScalar(H_.s); }
           if (asm > 0) { if (h.body) { const b = h.body, d = hash(h.i, 5) * 0.55, k = ss(d, d + 0.42, asm); if (k > 0) { P2.set(b[1], b[2], b[3]); N[b[0]].localToWorld(P2); Q2.setFromEuler(e.set(b[4], b[5], b[6], 'YXZ')); N[b[0]].getWorldQuaternion(Qw); Q2.premultiply(Qw); const u = Math.sin(PI * k); P.lerp(P2, k); P.y += 16 * u; P.x += 14 * u * Math.sin(h.i * 2.1); P.z -= 10 * u * (0.5 + hash(h.i, 9)); Q.slerp(Q2, k); S3.setScalar(lerp(S3.x, b[7] * (S.gi.s || 1), k)); } } else if (S.gone) { const k = ss(0.1, 0.5, asm); S3.setScalar(S3.x * (1 - k) + 0.0001); } }
           m = O.compose(P, Q, S3); }
         for (const q of ms) q.setMatrixAt(h.k, m); } for (const q of ms) q.instanceMatrix.needsUpdate = true; } }

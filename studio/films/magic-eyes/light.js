@@ -1,5 +1,5 @@
 // Light, fog and exposure per mood (S.sky).
-const day = { sunD: [0.55, 0.66, -0.62], sunC: '#fff0d2', sun: 2.9, rimC: '#ffe8c8', rim: 1.5, hemi: 0.95, hc: '#bcdcf4', hg: '#8a7a6a', env: 0.32, ex: 0.92, fog: ['#cfe0ea', 0.0022], key: 2.8, kc: '#fff2e2', bt: 2.4 };
+const day = { sunD: [0.55, 0.66, -0.62], sunC: '#fff0d2', sun: 2.9, rimC: '#ffe8c8', rim: 1.5, hemi: 0.95, hc: '#bcdcf4', hg: '#8a7a6a', env: 0.32, ex: 0.92, fog: ['#cfe0ea', 0.0014], key: 2.8, kc: '#fff2e2', bt: 2.4 };
 export const LIGHT = {
   day,
   morning: { ...day, sunD: [-0.6, 0.5, -0.6], sunC: '#ffe8c0', sun: 2.9, hc: '#c8e0f2', fog: ['#e6e0d8', 0.0026], ex: 0.94 },

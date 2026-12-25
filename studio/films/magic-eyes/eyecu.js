@@ -1,0 +1,39 @@
+// Extreme close-up of one eye, filling the whole picture. Drawn on a canvas that stands in front of the camera (world.js, set "cu").
+// o = { kind, skin, hair, brow (-1 worried .. 1 angry), open 0..1, a (turn), k (pattern 0..1), look [x, y], r (iris size), glow 0..1, tear 0..1, veins 0..1, five 0..1, melt 0..1, lid (gold light through a closed lid), wet, refl }
+import { iris, five, GLOWC } from './irises.js';
+import { hash, clamp01, lerp } from './util.js';
+const T = Math.PI * 2, W = 900, H = 1600, CX = 450, CY = 660;
+const mixc = (a, b, k) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((v, i) => Math.round(lerp(v, y[i], k))).join(',')})`; };
+export function drawEye(g, o, t) {
+  const op = clamp01(o.open ?? 1), skin = o.skin || '#f0c39a', dark = mixc(skin, '#6a2a20', 0.55), lite = mixc(skin, '#fff2dc', 0.35), gc = GLOWC[o.kind] || '#ffffff', gl = o.glow ?? 0.5, dk = o.night || 0;
+  g.setTransform(1, 0, 0, 1, 0, 0); let q = g.createRadialGradient(CX - 120, CY - 60, 60, CX, CY + 120, 1050); q.addColorStop(0, mixc(lite, '#1a1430', dk * 0.55)); q.addColorStop(0.45, mixc(skin, '#1a1430', dk * 0.65)); q.addColorStop(1, mixc(dark, '#0c0818', 0.25 + dk * 0.6)); g.fillStyle = q; g.fillRect(0, 0, W, H);
+  // the bridge of the nose, the cheek, soft hatching like a drawing
+  q = g.createLinearGradient(W * 0.72, 0, W, 0); q.addColorStop(0, 'rgba(90,30,30,0)'); q.addColorStop(1, 'rgba(60,16,26,.55)'); g.fillStyle = q; g.beginPath(); g.moveTo(W, 200); g.quadraticCurveTo(W - 210, 620, W - 90, 1120); g.lineTo(W, 1250); g.fill();
+  g.strokeStyle = 'rgba(80,24,24,.20)'; g.lineWidth = 7; g.lineCap = 'round'; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(200 + i * 46, 1010 + 10 * Math.sin(i)); g.lineTo(160 + i * 46, 1100 + 12 * Math.sin(i * 2)); g.stroke(); }
+  if (gl > 0) { q = g.createRadialGradient(CX, CY, 120, CX, CY, 620); q.addColorStop(0, gc); q.addColorStop(1, 'rgba(0,0,0,0)'); g.globalCompositeOperation = 'screen'; g.globalAlpha = 0.62 * gl * op; g.fillStyle = q; g.fillRect(0, 0, W, H); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
+  g.save(); g.translate(CX, CY);
+  // veins of light on the skin
+  if (o.veins) { g.strokeStyle = gc; g.shadowColor = gc; g.shadowBlur = 22; for (let k = 0; k < 9; k++) for (const s of [-1, 1]) { const y0 = -120 + k * 34; let x = s * 350, y = y0 * 0.6; g.lineWidth = 8 - 0.5 * k % 5; g.beginPath(); g.moveTo(x, y); const n = Math.floor(6 * clamp01(o.veins)); for (let j = 0; j < n; j++) { x += s * (24 + 20 * hash(k, j)); y += (hash(k + 9, j) - 0.5) * 80 + (k - 4) * 7; g.lineTo(x, y); } g.stroke(); } g.shadowBlur = 0; }
+  const up = lerp(70, -225, op), lo = lerp(80, 205, op), sh = (dy = 0) => { g.beginPath(); g.moveTo(-385, 40 + dy); g.bezierCurveTo(-250, up * 1.18 + dy, 60, up * 1.28 + dy, 372, -10 + dy); g.bezierCurveTo(260, lo * 0.98, -190, lo * 1.22, -385, 40 + dy); g.closePath(); };
+  if (o.lid && op < 0.1) { g.save(); sh(); g.restore(); q = g.createRadialGradient(0, 40, 10, 0, 40, 430); q.addColorStop(0, 'rgba(255,240,170,1)'); q.addColorStop(0.35, 'rgba(255,190,50,.95)'); q.addColorStop(1, 'rgba(255,140,10,0)'); g.globalAlpha = o.lid; g.fillStyle = q; g.beginPath(); g.ellipse(0, 40, 430, 250, 0, 0, T); g.fill(); g.strokeStyle = 'rgba(255,250,210,.9)'; g.lineWidth = 6; for (let i = 0; i < 26; i++) { const a = Math.PI * (1.08 + 0.84 * i / 25), r0 = 190 + 40 * hash(i, 3), r1 = r0 + 90 + 130 * hash(i, Math.floor(t * 12)); g.globalAlpha = o.lid * 0.55; g.beginPath(); g.moveTo(Math.cos(a) * r0 * 1.4, 60 + Math.sin(a) * r0); g.lineTo(Math.cos(a) * r1 * 1.4, 60 + Math.sin(a) * r1); g.stroke(); } g.globalAlpha = 1; }
+  if (op > 0.02) {
+    g.save(); sh(); q = g.createRadialGradient(0, 0, 60, 0, 0, 400); const sc = o.kind === 'moon' ? ['#4a0a14', '#16040a'] : o.kind === 'sun' ? ['#fff4c0', '#e8b040'] : ['#ffffff', '#c8ccdc']; q.addColorStop(0, sc[0]); q.addColorStop(1, sc[1]); g.fillStyle = q; g.fill(); g.clip();
+    const lk = o.look || [0, 0], r = (o.r || 205); g.save(); g.translate(lk[0], lk[1] - 8); g.shadowColor = gc; g.shadowBlur = 60 * gl; g.fillStyle = gc; g.beginPath(); g.arc(0, 0, r * 0.98, 0, T); g.fill(); g.shadowBlur = 0; g.scale(r / 118, r / 118); if (o.five) five(g, o.a || 0, o.melt || 0); else iris(g, o.kind, o.a || 0, o.k ?? 1);
+    if (o.refl) { g.globalAlpha = 0.6; g.fillStyle = o.refl; g.beginPath(); g.arc(-40, -52, 26, 0, T); g.fill(); g.globalAlpha = 1; } g.restore();
+    q = g.createLinearGradient(0, up, 0, up + 210); q.addColorStop(0, 'rgba(12,4,22,.75)'); q.addColorStop(1, 'rgba(12,4,22,0)'); g.fillStyle = q; g.fillRect(-420, up - 40, 840, 280);
+    g.fillStyle = 'rgba(255,255,255,.96)'; g.beginPath(); g.ellipse(lk[0] - 78, lk[1] - 92, 32, 46, 0.35, 0, T); g.fill(); g.beginPath(); g.arc(lk[0] - 28, lk[1] - 42, 14, 0, T); g.fill(); g.globalAlpha = 0.5; g.beginPath(); g.ellipse(lk[0] + 74, lk[1] + 92, 44, 15, -0.7, 0, T); g.fill(); g.globalAlpha = 1;
+    if (o.wet) { g.fillStyle = 'rgba(190,226,255,.75)'; g.beginPath(); g.moveTo(-385, 300); for (let i = 0; i <= 20; i++) { const x = -385 + i * 38; g.lineTo(x, lo * 0.66 - 34 * o.wet + 5 * Math.sin(t * 5 + i)); } g.lineTo(385, 300); g.fill(); } g.restore();
+  }
+  // lids: thick tapered ink line, lashes, crease
+  g.fillStyle = '#17111a'; g.beginPath(); g.moveTo(-412, 62); g.bezierCurveTo(-255, up * 1.18 - 6, 60, up * 1.28 - 8, 378, -14); g.lineTo(424, -40); g.bezierCurveTo(90, up * 1.28 - 62, -240, up * 1.18 - 66, -412, 62); g.fill();
+  for (let i = 0; i < 6; i++) { const u = 0.80 + 0.045 * i, x = lerp(-385, 372, u), y = lerp(up * 1.05, -10, (u - 0.6) / 0.4) - 20, L = 70 - 5 * i; g.beginPath(); g.moveTo(x - 24, y + 14); g.quadraticCurveTo(x + 18, y - L * 0.5, x + 64, y - L); g.quadraticCurveTo(x + 34, y - 6, x + 16, y + 20); g.fill(); }
+  g.strokeStyle = '#17111a'; g.lineCap = 'round'; g.lineWidth = 13; g.beginPath(); g.moveTo(-300, lo * 0.80 + 8); g.bezierCurveTo(-190, lo * 1.10, 190, lo * 0.96, 330, 60 * op + 20 * (1 - op)); g.stroke();
+  g.strokeStyle = 'rgba(80,26,30,.65)'; g.lineWidth = 10; g.beginPath(); g.moveTo(-330, up * 0.72 - 64); g.bezierCurveTo(-170, up * 1.10 - 112, 120, up * 1.18 - 112, 350, -112); g.stroke();
+  // brow
+  const b = o.brow ?? 0.5; g.save(); g.translate(0, -340 - 12 * op); g.rotate(-0.20 * b * -1); g.fillStyle = o.hair || '#2a2030'; g.beginPath(); g.moveTo(-430, 30); g.quadraticCurveTo(-60, -110, 430, -14 + 30 * b); g.quadraticCurveTo(80, 0, -300, 86); g.closePath(); g.fill(); g.restore();
+  if (o.tear) { const y = lerp(150, 760, o.tear); q = g.createLinearGradient(0, 130, 0, y); q.addColorStop(0, 'rgba(200,232,255,.25)'); q.addColorStop(1, 'rgba(210,238,255,.95)'); g.fillStyle = q; g.beginPath(); g.moveTo(-150, 160); g.quadraticCurveTo(-166, y - 90, -188, y - 20); g.arc(-150, y, 40, Math.PI, 0, true); g.quadraticCurveTo(-134, y - 90, -132, 160); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(-164, y - 6, 8, 15, 0.3, 0, T); g.fill(); }
+  g.restore();
+  // locks of hair hang into the picture and move
+  g.fillStyle = o.hair || '#2a2030'; const hl = mixc(o.hair || '#2a2030', '#ffffff', 0.22); for (let i = 0; i < 7; i++) { const x = [-40, 90, 235, 420, 610, 760, 900][i], L = [620, 430, 300, 250, 330, 470, 640][i], sw = 16 * Math.sin(t * 2.1 + i * 0.8) + (o.wind || 0) * 60, w = 78; g.fillStyle = i === 2 && o.streak ? o.streak : (o.hair || '#2a2030'); g.beginPath(); g.moveTo(x - w, -20); g.quadraticCurveTo(x - w * 0.5 + sw * 0.4, L * 0.55, x + 34 + sw, L); g.quadraticCurveTo(x + w * 0.9 + sw * 0.4, L * 0.5, x + w, -20); g.fill(); g.strokeStyle = hl; g.globalAlpha = 0.5; g.lineWidth = 6; g.beginPath(); g.moveTo(x - 10, 0); g.quadraticCurveTo(x + 6 + sw * 0.3, L * 0.45, x + 26 + sw * 0.8, L * 0.78); g.stroke(); g.globalAlpha = 1; }
+}
+export const EW = W, EH = H;

@@ -45,7 +45,8 @@ function furMat(U) {                                                           /
 function furry(o, U) { const im = new THREE.InstancedMesh(o.geometry, furMat(U), NSH), I = new THREE.Matrix4(); for (let i = 0; i < NSH; i++) im.setMatrixAt(i, I); im.frustumCulled = false; im.receiveShadow = true; im.castShadow = false;
   const sh = new THREE.Mesh(o.geometry, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); sh.castShadow = true; const G = new THREE.Group(); G.name = o.name; G.position.copy(o.position); G.quaternion.copy(o.quaternion); G.add(im, sh); G.userData.geo = o.geometry; return G; }
 
-const toothG = new THREE.ConeGeometry(0.5, 1, 9, 3).translate(0, -0.5, 0), toothM = new THREE.MeshPhysicalMaterial({ color: '#fff8e4', roughness: 0.22, clearcoat: 0.7 });
+// a fang: the wide root sits in the gum at y = 0, the point hangs down to y = -1
+const toothG = new THREE.LatheGeometry(Array.from({ length: 9 }, (_, i) => { const u = i / 8; return new THREE.Vector2(0.5 * Math.pow(1 - u, 0.72) * (1 - 0.12 * Math.sin(u * PI)), -u); }).reverse(), 14), toothM = new THREE.MeshPhysicalMaterial({ color: '#fff8e4', roughness: 0.22, clearcoat: 0.7 });
 export const fangs = (list, mat = toothM) => { const im = new THREE.InstancedMesh(toothG, mat, list.length); im.castShadow = true; im.frustumCulled = false; const d = new THREE.Object3D(); im.userData.set = k => { list.forEach((q, i) => { d.position.set(...q.p); d.rotation.set(...(q.r || [0, 0, 0]), 'YXZ'); d.scale.set(q.w, q.h, q.w).multiplyScalar(Math.max(1e-4, clamp01(k * 1.4 - (q.d || 0) * 0.4))); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }); im.visible = k > 0.01; im.instanceMatrix.needsUpdate = true; }; im.userData.set(1); return im; };
 
 function makePet(kind, src, T_, glowTex) {

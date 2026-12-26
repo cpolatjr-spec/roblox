@@ -1,0 +1,1 @@
+gw_hero,gw_sister,gw_mom,gw_uncle,gw_baker,gw_general,gw_juno,gw_common,gw_rare,gw_epic,gw_legend,gw_bigme,gw_folka,gw_folkb,gw_fightera,gw_fighterb,gw_flyer,gw_titan

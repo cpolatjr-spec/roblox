@@ -44,7 +44,7 @@ export function buildBeasts({ parent, loaded, glowTex }) {
     root.position.set(o.p[0], o.p[1] + (bob - (o.crouch || 0) * 0.45) * s, o.p[2]); root.rotation.set(0, o.ry || 0, o.roll || 0, 'YXZ'); root.scale.setScalar(s);
     piv.rotation.set(-(o.rear || 0) + (o.pitch || 0) + run * 0.10 * Math.sin(r), 0, 0);
     turn(B.BullNeck, (o.neck || 0) + run * 0.16 * Math.sin(r + 1.2) + br * 0.02 + wk * 0.05 * Math.sin(r * 2), hd[0] * 0.5, 0); turn(B.BullHead, hd[1] - run * 0.08 * Math.sin(r + 1.2) + br * 0.02, hd[0] * 0.6, hd[2] || 0); turn(B.BullJaw, 0.55 * (o.jaw || 0));
-    turn(B.BullTail, -0.15 - run * 0.9 + 0.12 * Math.sin(T * 3), 0, 0.35 * Math.sin(T * 2.6) * live);
+    B.BullTail.visible = stone < 0.5; turn(B.BullTail, -0.15 - run * 0.9 + 0.12 * Math.sin(T * 3), 0, 0.35 * Math.sin(T * 2.6) * live);
     const K = o.kick || [0, 0, 0, 0], cr = o.crouch || 0, gait = [[0, 0.5], [0.9, 0.5], [3.3, 0.45], [4.1, 0.45]], wg = [0, PI, PI * 1.5, PI * 0.5];
     ['FL', 'FR', 'BL', 'BR'].forEach((k, i) => { const ph = r + gait[i][0], f = i < 2, a = run * 0.85 * Math.sin(ph) + wk * 0.38 * Math.sin(r + wg[i]) + K[i] - cr * (f ? 0.55 : -0.25), lift = run * Math.max(0, Math.cos(ph)) * 1.25 + wk * Math.max(0, Math.cos(r + wg[i])) * 0.8 + Math.max(0, -K[i]) * 0.9 + cr * (f ? 1.1 : -0.4); turn(B['BullLeg' + k], a); turn(B['BullShin' + k], f ? lift : lift * 0.85); });
     uT.value = t; uSt.value = stone; D.ember.value = (o.ember ?? 2.4) * (0.85 + 0.25 * Math.sin(t * 3)) ; irons.forEach(m => { m.emissiveIntensity = 1.25 * (o.irons ?? 1) * live; }); eyes.forEach(m => { m.emissiveIntensity = 2.6 * (o.eye ?? 1) * live; });
@@ -63,7 +63,7 @@ export function buildBeasts({ parent, loaded, glowTex }) {
     const o = S.goat; gr.visible = !!o; if (!o) return; const w = o.walk || 0, r = t * 9, lk = o.look || [0, 0, 0]; gr.position.set(o.p[0], (o.p[1] || 0) + (o.hop || 0) + 0.06 * w * Math.abs(Math.sin(r)), o.p[2]); gr.rotation.set(0, o.ry || 0, 0); gr.scale.setScalar(o.s || 1.2);
     turn(G.GoatHead, lk[1] + 0.04 * Math.sin(t * 1.7), lk[0], (lk[2] || 0)); turn(G.GoatJaw, 0.16 * (o.chew ?? 1) * (0.5 + 0.5 * Math.sin(t * 9)), 0.12 * (o.chew ?? 1) * Math.sin(t * 4.5), 0); turn(G.GoatBell, 0.2 * Math.sin(t * 5) * (0.3 + w));
     [['FL', 0], ['FR', PI], ['BL', PI], ['BR', 0]].forEach(([k, p]) => turn(G['GoatLeg' + k], 0.55 * w * Math.sin(r + p) + (o.legs ? o.legs * (k[0] === 'F' ? -1 : 1) : 0)));
-    const c = o.crazy || 0; turn(G.GoatEyeL, c * 0.5 * Math.sin(t * 2.3), c * 0.6 * Math.cos(t * 1.9), c * t * 1.5); turn(G.GoatEyeR, -c * 0.5 * Math.cos(t * 1.7), -c * 0.6, -c * t * 1.1);
+    const c = o.crazy || 0; for (const e of [G.GoatEyeL, G.GoatEyeR]) if (!e.userData.c) { const m = e.isMesh ? e : e.children.find(q => q.isMesh); m.geometry.computeBoundingBox(); e.userData.c = m.geometry.boundingBox.getCenter(new THREE.Vector3()); e.userData.p0 = e.position.clone(); } turn(G.GoatEyeL, c * (0.15 + 0.4 * Math.sin(t * 2.3)), -c * 0.45, 0); turn(G.GoatEyeR, c * (-0.15 - 0.4 * Math.cos(t * 1.7)), c * 0.35, 0); for (const e of [G.GoatEyeL, G.GoatEyeR]) e.position.copy(e.userData.p0).add(e.userData.c).sub(w3.copy(e.userData.c).applyQuaternion(e.quaternion));
   }
   void hash; void lerp;
   return { update(t, S) { bull(t, S); goat(t, S); }, bullHead: B.BullHead, bullRoot: root };

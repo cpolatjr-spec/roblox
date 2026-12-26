@@ -16,7 +16,7 @@ export class Col {
 }
 
 // sun = where the disc stands, moon 0..1, stars, cl = how much cloud, aur = milky way, big = size of the sun, blaze = clouds on fire
-const D = { top: '#2f7fd0', mid: '#7fc0ea', hor: '#ffe6b0', cloud: '#fff4e2', stars: 0, sun: [-0.42, 0.62, 0.66], sunc: '#fff0c0', cl: 0.55, moon: 0, aur: 0, big: 1.7, blaze: 0 };
+const D = { top: '#2f7fd0', mid: '#7fc0ea', hor: '#d4ecf4', cloud: '#fff8ea', stars: 0, sun: [-0.42, 0.62, 0.66], sunc: '#ffe49a', cl: 0.55, moon: 0, aur: 0, big: 1.7, blaze: 0 };
 export const SKY = {
   day: D,
   late: { ...D, top: '#3a78c0', mid: '#8fb0d4', hor: '#ffb860', cloud: '#ffdca8', sun: [-0.36, 0.50, 0.78], sunc: '#ffdc90', big: 2.1 },
@@ -24,7 +24,7 @@ export const SKY = {
   night: { ...D, top: '#040822', mid: '#0e1d50', hor: '#264c8a', cloud: '#22407e', stars: 1.3, sun: [-0.1, -0.5, 0.9], sunc: '#ffa040', cl: 0.38, moon: 1, aur: 0.7 },
   mazen: { ...D, top: '#040820', mid: '#0f2050', hor: '#28528a', cloud: '#1c3670', stars: 1.4, sun: [-0.1, -0.5, 0.9], sunc: '#ffa040', cl: 0.30, moon: 1, aur: 0.8 },
   blaze: { ...D, top: '#1a0c24', mid: '#8a2a18', hor: '#ffa030', cloud: '#ff7a1c', stars: 0.4, sun: [0, -0.5, 0.9], sunc: '#ffa040', cl: 1.15, moon: 0, aur: 0, blaze: 1 },
-  sea: { ...D, top: '#1f7ad8', mid: '#4aaef0', hor: '#b4e2f0', cloud: '#ffffff', sun: [0.12, 0.34, 0.93], sunc: '#fff2c8', cl: 0.6, big: 1.8 },
+  sea: { ...D, top: '#1f7ad8', mid: '#4aaef0', hor: '#b4e2f0', cloud: '#ffffff', sun: [0.12, 0.34, 0.93], sunc: '#ffe49a', cl: 0.6, big: 1.5 },
   eve: { ...D, top: '#3a4a9a', mid: '#d88aa0', hor: '#ffb45a', cloud: '#ffa880', stars: 0.35, sun: [0.10, 0.13, 0.98], sunc: '#ffc860', cl: 0.55, big: 2.6 },
   void: { ...D, top: '#04050c', mid: '#080b18', hor: '#10142a', cloud: '#0c1020', stars: 0, sun: [0, -1, 0], sunc: '#000000', cl: 0, moon: 0, aur: 0 },
 };
@@ -42,7 +42,7 @@ export function buildSky(scene) {
       vec3 c = mix(grad(y,top,mid,hor), grad(y,top2,mid2,hor2), w2); float nt = 1.-w2;
       c += nt*vec3(.9,.93,1.)*stars*(star(v,75.,.955)+.6*star(v,130.,.965))*smoothstep(-.02,.25,y);
       if(aur>0. && y>-.05){ vec3 ax=normalize(vec3(.62,.50,-.30)); float b=dot(v,ax); float n=fbm(v*4.+7.); float w=exp(-pow(abs(b)*(3.4-n*1.6),2.)); c+=nt*aur*w*(.30+.8*n)*mix(vec3(.24,.40,.85),vec3(.75,.65,.75),(1. - smoothstep(.0, .25,abs(b)))*n)*smoothstep(-.02,.22,y); c+=nt*aur*1.4*w*vec3(.9,.9,1.)*star(v,210.,.90); }
-      vec3 sd=normalize(sun); float s=max(dot(v,sd),0.); float R = .0022*big*big; float disc=smoothstep(1.-R, 1.-R*.80, s); c=mix(c, c*vec3(.80,.74,.62), .8*pow(s,40./big)*(1.-disc)); c+=sunc*vec3(1.,.74,.36)*(disc*2.0+.60*pow(s,150./big)+.16*pow(s,14.));
+      vec3 sd=normalize(sun); float s=max(dot(v,sd),0.); float R = .0022*big*big; float disc=smoothstep(1.-R, 1.-R*.80, s); c=mix(c, c*vec3(.80,.74,.62), .8*pow(s,40./big)*(1.-disc)); c=mix(c, sunc*vec3(1.25,.98,.50), disc); c+=sunc*vec3(1.,.74,.36)*(disc*.25+.60*pow(s,150./big)+.16*pow(s,14.));
       if (moon>0.) { vec3 md=normalize(vec3(.40,.50,.72)); float q=max(dot(v,md),0.); float a=smoothstep(.9962,.9967,q); float cr=.72+.30*n3(v*30.)*(.6+.8*n3(v*80.)); c=mix(c,vec3(.93,.96,1.)*cr*1.1,a*moon*nt); c+=nt*moon*vec3(.55,.72,1.)*(.30*pow(q,70.)+.12*pow(q,9.))*(1.-a); }
       vec3 q=vec3(v.x,y*2.6,v.z)*2.6+vec3(t*.02,0.,0.); float f=fbm(q+fbm(q*1.7)*.8); float k=smoothstep(.62-.32*cl,.95-.25*cl,f)*smoothstep(-.12,.12,y); vec3 cc=mix(cloud,cloud2,w2)*(.55+.75*fbm(q*1.9+2.));
       if (blaze>0.) { float g=fbm(q*2.6+vec3(0.,-t*.9,t*.3)); cc=mix(cc, mix(vec3(.55,.06,.02),vec3(2.2,1.0,.22),smoothstep(.35,.7,g)), blaze); }

@@ -24,19 +24,23 @@ export const k01 = (lt, a, b, e = 'io') => ease[e](clamp01((lt - a) / (b - a)));
 export const ss = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
 // ---------------- layout ----------------
-// town: the square at the origin (radius 19, y = 0), hills full of lemon terraces behind (+z) and beside it, a valley in front (-z). The bakery stands at BAKE,
-// Mom's garden (where he fell from the sky) at GAR. The Collector stands behind the hills, looking at the camera.
-// room: one big room, the bed at x = -22, the kitchen with the pickle shelf at x = 0. dark: the interrogation. moon: the moon.
-export const SETX = { town: 0, room: 0, dark: 0, moon: 0 };
-export const GAR = [-40, 9, 12], BAKE = [18.5, 0, 12];
-export function groundY(x, z) {
-  const ax = Math.abs(x), n = fbm(x * 0.018 + 5, z * 0.018 + 2), r = Math.hypot(x, z - 1);
-  let h = 70 * ss(14, 165, z + 0.18 * ax) + 46 * ss(16, 130, ax - 0.25 * z) + 16 * (n - 0.4) * ss(24, 70, r);
-  h += 90 * ss(170, 420, r) * fbm(x * 0.006 + 9, z * 0.006 + 4) - 46 * ss(26, 150, -z) * (1 - ss(150, 330, r));
-  const q = h / 5.5, f = q - Math.floor(q); h = lerp(h, 5.5 * (Math.floor(q) + ss(0.62, 1.0, f)), 0.55 * ss(28, 44, r) * (1 - ss(150, 230, r)));      // lemon terraces
-  h = lerp(0, h, ss(20, 31, r)); const g = Math.hypot(x - GAR[0], z - GAR[2]); return lerp(GAR[1], h, ss(11.5, 19, g)); }
-// every house: [x, z, turn, kind]; the front looks along its own +z
-export const HOUSES = (() => { const L = [[-19, 21.5, Math.PI - 0.55, 1], [-6.5, 25.5, Math.PI - 0.12, 2], [7.5, 25.5, Math.PI + 0.1, 0], [-27, 8, Math.PI / 2 + 0.1, 0], [27, -4, -Math.PI / 2, 1], [-27.5, -9, Math.PI / 2, 2], [-47.5, 27.5, Math.PI - 0.35, 0]], r = rnd(77);
-  for (let i = 0; i < 900 && L.length < 62; i++) { const x = (r() - 0.5) * 230, z = 24 + 125 * r() - 30 * (r() < 0.3), R = Math.hypot(x, z); if (R < 38 || Math.hypot(x - GAR[0], z - GAR[2]) < 21 || L.some(q => Math.hypot(q[0] - x, q[1] - z) < 14.5)) continue; L.push([x, z, Math.atan2(-x, -z) + (r() - 0.5) * 0.5, Math.floor(r() * 3)]); }
-  return L; })();
-export const CHIM = HOUSES.slice(0, 26).map(([x, z, ry]) => { const cx = 2.6, cz = -1.2; return [x + cx * Math.cos(ry) + cz * Math.sin(ry), groundY(x, z) + 14.6, z - cx * Math.sin(ry) + cz * Math.cos(ry)]; });
+// town: the round stone table at the origin (radius TR, top at y = TY), a meadow village around it, the gate of the maze at z = GZ, seven rings of black
+//       wall (RINGS), and behind the last ring a beach and the sea (shore at radius SHORE, water at y = SEA). The camera mostly looks to +z.
+// maze: inside: blocks of black stone on a grid (pitch 36, corridors 16 wide). The main corridor runs along z at x = 0, cross corridors at z = 18 + 36 j.
+// void: the stage for the shoes.
+export const SETX = { town: 0, maze: 0, void: 0 };
+export const TR = 10, TY = 2.6, GZ = 120, WH = 72, RT = 12, SHORE = 412, SEA = -8, GOAT = [-15, 0, -30];
+export const GW = 13;                                       // half the width of the gate and of the corridor behind it
+// each ring: radius of the inner face, gaps (angles), radial walls to the next ring (angles). The carving on the table shows exactly this.
+export const RINGS = [[120, [0], [1.1, 2.6, 4.2]], [154, [0, 2.0, 4.6], [0.7, 3.3, 5.2]], [188, [0, 1.3, 3.8], [2.4, 4.9]], [222, [0, 2.9, 5.3], [0.9, 3.7, 5.9]], [256, [0.8, 3.4], [1.9, 4.4]], [290, [2.2, 5.0], [0.4, 3.0, 5.6]], [324, [3.9], []]];
+export function groundY(x, z) { const r = Math.hypot(x, z); if (r < 336) return r < 26 ? 0 : 0.5 * ss(26, 50, r) * (1 - ss(96, 112, r)) * (fbm(x * 0.05 + 4, z * 0.05) - 0.4) * 2.2 * ss(9, 18, Math.abs(x) + 60 * ss(6, -6, z));
+  return -22 * ss(336, 520, r) + 1.6 * (fbm(x * 0.03, z * 0.03) - 0.5) * ss(340, 365, r) * (1 - ss(380, 404, r)); }
+// every house: [x, z, turn, kind, size]; the front looks along its own +z, towards the table
+export const HOUSES = (() => { const L = [[-21, 38, 0, 0, 1], [22, 36, 0, 1, 1], [-38, 20, 0, 2, 1], [39, 14, 0, 0, 1.05], [-30, 60, 0, 1, 1.05], [31, 62, 0, 2, 1], [-44, -8, 0, 1, 1], [43, -16, 0, 2, 0.95]], r = rnd(41);
+  for (let i = 0; i < 1500 && L.length < 34; i++) { const a = r() * 6.283, R = 46 + 60 * Math.sqrt(r()), x = Math.sin(a) * R, z = Math.cos(a) * R; if (R > 104 || (Math.abs(x) < 17 && z > 0) || (Math.abs(x + 8) < 26 && z < -10 && z > -64) || L.some(q => Math.hypot(q[0] - x, q[1] - z) < 19)) continue; L.push([x, z, 0, Math.floor(r() * 3), 0.9 + 0.25 * r()]); }
+  L.forEach(h => { h[2] = Math.atan2(-h[0], -h[1]) + (hash(h[0], h[1]) - 0.5) * 0.5; }); return L; })();
+export const CHIM = HOUSES.slice(0, 22).map(([x, z, ry, k, s]) => { const [cx, cy, cz] = [[2.6, 11.6, -1.4], [-2.4, 14.6, -1.0], [2.2, 10.6, -1.6]][k]; return [x + s * (cx * Math.cos(ry) + cz * Math.sin(ry)), groundY(x, z) + cy * s, z + s * (-cx * Math.sin(ry) + cz * Math.cos(ry))]; });
+// blend of two rows of a table (light, sky): numbers, colours '#rrggbb' and arrays
+const hx = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), px = a => '#' + a.map(v => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, '0')).join('');
+export function blend(a, b, k) { if (k <= 0) return a; if (k >= 1) return b; const o = {}; for (const q in a) { const x = a[q], y = b[q] ?? x; o[q] = typeof x === 'number' ? lerp(x, y, k) : typeof x === 'string' ? px(hx(x).map((v, i) => lerp(v, hx(y)[i], k))) : Array.isArray(x) ? x.map((v, i) => typeof v === 'number' ? lerp(v, y[i], k) : blend({ v }, { v: y[i] }, k).v) : x; } return o; }
+export const moodOf = (T, S) => S.mix ? blend(T[S.mix[0]], T[S.mix[1]], clamp01(S.mix[2])) : T[S.sky] || Object.values(T)[0];

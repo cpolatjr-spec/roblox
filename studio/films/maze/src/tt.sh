@@ -1,0 +1,1 @@
+cd /home/user/roblox/studio; timeout 600 node tools/stills.mjs maze /tmp/$1.jpg --times $2 --size ${3:-360x640} --cols ${4:-6} --jobs 3 --shadow 1024 2>&1 | grep -v "^loaded\|^slow" | cut -c1-700 | tail -15

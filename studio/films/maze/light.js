@@ -1,15 +1,14 @@
-// Light, fog and exposure per mood (S.sky).
-const N = { sunD: [-0.45, 0.70, -0.55], sunC: '#c8b8ff', sun: 1.75, rimC: '#ffc8f0', rim: 2.8, hemi: 0.72, hc: '#8a78d8', hg: '#4a3a50', env: 0.20, ex: 1.12, fog: ['#4a2f80', 0.0021], key: 6.5, kc: '#ffe6c8', bt: 1.6 };
-const ROOM = { ...N, sunD: [0.5, 0.75, -0.6], sunC: '#ffd0a0', sun: 1.9, hemi: 0.62, hc: '#ffe0c8', hg: '#7a5070', fog: ['#c89080', 0.0010], rimC: '#ffd8a8', rim: 2.0, ex: 1.0, key: 5, bt: 1.8 };
+// Light, fog and exposure per mood (S.sky, or S.mix = [from, to, 0..1]). S.sd = direction of the sun (the disc in the sky and its shadows).
+const D = { sunD: [-0.42, 0.62, 0.35], sunC: '#ffe2ac', sun: 3.3, rimC: '#fff0c8', rim: 1.5, hemi: 0.95, hc: '#bfe0ff', hg: '#8a9a50', env: 0.28, ex: 0.98, fog: ['#cfe0d8', 0.0012], key: 2.2, kc: '#fff0d8', bt: 2.1 };
+const N = { ...D, sunD: [0.40, 0.60, -0.45], sunC: '#8fb4ff', sun: 1.35, rimC: '#ffa050', rim: 2.6, hemi: 0.66, hc: '#4a78d0', hg: '#5a4030', env: 0.12, ex: 1.18, fog: ['#132a5c', 0.0030], key: 7, kc: '#ffdcb0', bt: 1.5 };
 export const LIGHT = {
+  day: D,
+  late: { ...D, sunD: [-0.6, 0.42, 0.40], sunC: '#ffcc80', sun: 3.2, hemi: 0.85, hc: '#c8d0e8', fog: ['#e8c898', 0.0016], rimC: '#ffd890', rim: 2.2 },
+  sunset: { ...D, sunD: [-0.5, 0.26, 0.60], sunC: '#ff9a48', sun: 3.0, hemi: 0.70, hc: '#a08ad0', hg: '#8a5a38', env: 0.20, fog: ['#c87a58', 0.0022], rimC: '#ff9a48', rim: 3.4, ex: 1.02, key: 4, bt: 1.8 },
   night: N,
-  dusk: { ...N, sunD: [0.45, 0.42, -0.6], sunC: '#ffcc94', sun: 2.5, hemi: 0.85, hc: '#c0a0e0', hg: '#7a5a58', fog: ['#c88aa8', 0.0022], rimC: '#ffb070', rim: 3.2, ex: 1.0, key: 4, bt: 1.9 },
-  early: { ...N, sunD: [0.5, 0.5, -0.6], sunC: '#b8c0ff', sun: 1.7, hemi: 0.75, hc: '#90a0e8', hg: '#5a4a60', fog: ['#8080c0', 0.0026], rimC: '#ffc0b0', rim: 2.6, ex: 1.08, bt: 1.7 },
-  doom: { ...N, sunC: '#b090ff', sun: 1.5, hemi: 0.58, hc: '#7a58c0', hg: '#4a2440', fog: ['#2c1450', 0.0026], rimC: '#ff5ac8', rim: 4.2, ex: 1.16, key: 8, bt: 1.5 },
-  gold: { ...N, sunD: [0.15, 0.55, -0.75], sunC: '#ffd890', sun: 2.2, hemi: 0.75, hc: '#d0a890', hg: '#8a5a30', fog: ['#a06a50', 0.0022], rimC: '#ffc850', rim: 4.0, ex: 1.05, key: 6, kc: '#ffe8c0', bt: 1.6 },
-  power: { ...N, sunD: [0.15, 0.5, -0.75], sunC: '#ffe8b0', sun: 2.0, hemi: 0.75, hc: '#b098e8', hg: '#7a5a40', fog: ['#5a3c80', 0.0020], rimC: '#ffd850', rim: 4.0, ex: 1.08, key: 6, bt: 1.6 },
-  room: ROOM,
-  bed: { ...ROOM, sunD: [-0.4, 0.7, -0.6], sunC: '#a8a0ff', sun: 1.0, hemi: 0.42, hc: '#8a88e0', hg: '#40304c', env: 0.12, fog: ['#201840', 0.0010], rimC: '#c8b0ff', rim: 1.8, ex: 1.14, key: 3.6, kc: '#e0d8ff', bt: 1.5 },
-  black: { ...N, sunD: [0, 1, -0.3], sunC: '#ffe0b0', sun: 0.18, hemi: 0.10, hc: '#6a68b0', hg: '#1a1420', env: 0.04, fog: ['#04040c', 0.004], rimC: '#8a80ff', rim: 1.2, ex: 1.14, key: 7, bt: 1.6 },
-  space: { ...N, sunD: [0.6, 0.45, -0.5], sunC: '#fff4e0', sun: 3.0, hemi: 0.35, hc: '#8a90ff', hg: '#5a4a80', env: 0.10, fog: ['#0c0824', 0.0004], rimC: '#8ab0ff', rim: 3.0, ex: 1.0, key: 3, bt: 1.7 },
+  mazen: { ...N, sun: 1.25, hemi: 0.60, hc: '#3f70d0', hg: '#6a4020', env: 0.10, ex: 1.24, fog: ['#0e2450', 0.0085], rimC: '#ff9a40', rim: 3.0, key: 8 },
+  blaze: { ...N, sunC: '#ffb060', sunD: [0.1, 0.8, 0.3], sun: 2.4, hemi: 0.80, hc: '#ff9a50', hg: '#7a3a20', fog: ['#7a3418', 0.0030], rimC: '#ffc060', rim: 3.6, ex: 1.05, bt: 1.6 },
+  sea: { ...D, sunD: [0.30, 0.62, 0.55], sunC: '#fff0cc', sun: 3.4, hc: '#c8ecff', hg: '#d8c090', fog: ['#b8dcea', 0.0005], hemi: 0.85, ex: 0.88 },
+  eve: { ...D, sunD: [0.25, 0.30, 0.70], sunC: '#ffb060', sun: 2.9, hemi: 0.78, hc: '#c0a0e0', hg: '#b08a60', env: 0.2, fog: ['#f0b088', 0.0008], rimC: '#ffc070', rim: 3.0, key: 4, bt: 1.9 },
+  void: { ...N, sunD: [0.35, 0.8, -0.5], sunC: '#fff0dc', sun: 1.5, hemi: 0.40, hc: '#a0b0e0', hg: '#40302c', env: 0.35, fog: ['#04050c', 0.03], rimC: '#c8d8ff', rim: 2.6, ex: 1.12, key: 6, bt: 1.7 },
 };

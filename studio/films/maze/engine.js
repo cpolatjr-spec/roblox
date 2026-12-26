@@ -1,4 +1,4 @@
-// Renderer for "In This Town, One of Us Is an ALIEN" (the anti-glitch engine of last-bus). The world (world.js) and props/effects (fx.js) are built once; renderAt(t) is
+// Renderer for "In This Town, the Maze MOVES at Night" (the anti-glitch engine of last-bus). The world (world.js) and props/effects (fx.js) are built once; renderAt(t) is
 // deterministic: every effect is computed from t, never from the previous frame.
 // Post chain and GPU guards are the lighthouse film's (NaN/firefly sanitize, GPU wait + retry on the frame copy).
 import * as THREE from 'three';
@@ -15,7 +15,7 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { loadTextureSets, kindFor, KINDS } from './textures.js';
 import { Face } from './faces.js';
 import * as STORY from './story.js';
-import { ease, clamp01, ramp, lerp, v3, hash, SETX } from './util.js';
+import { ease, clamp01, ramp, lerp, v3, hash, SETX, moodOf } from './util.js';
 import { buildWorld } from './world.js';
 import { buildFx } from './fx.js';
 
@@ -54,8 +54,8 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
 
   // ---------------- assets ----------------
   const loader = new GLTFLoader();
-  const NAMES = ['hero', 'sister', 'mom', 'baker', 'teacher', 'grandpa', 'doctor', 'baby'], OUTFITS = Object.fromEntries(NAMES.map(n => [n, 'al_' + n]));
-  const files = [...Object.values(OUTFITS), 'al_folka', 'al_folkb', 'al_cow', 'al_collector'];
+  const NAMES = ['hero', 'nova', 'neighbor', 'baker', 'mom'], OUTFITS = Object.fromEntries(NAMES.map(n => [n, 'mz_' + n]));
+  const files = [...Object.values(OUTFITS), 'mz_runa', 'mz_runb', 'mz_bull', 'mz_goat', 'mz_shoes'];
   const loaded = {}; let done = 0; const total = files.length + 1;
   const texP = loadTextureSets(Object.keys(KINDS), renderer.capabilities.getMaxAnisotropy()).then(t => { onProgress(++done / total); return t; });
   await Promise.all(files.map(f => new Promise((res, rej) => loader.load(`./${f}.json`, g => { loaded[f] = g; onProgress(++done / total); res(); }, undefined, rej))));
@@ -116,13 +116,14 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     actors[key] = { root, bones, rest, face, mats };
     return actors[key];
   }
-  for (const [k, f] of Object.entries(OUTFITS)) addActor(k, loaded[f].scene, { moustache: { baker: '#4a3020', doctor: '#5a5a66' }[k], lashes: ['sister', 'mom', 'teacher'].includes(k) });
+  for (const [k, f] of Object.entries(OUTFITS)) addActor(k, loaded[f].scene, { moustache: { baker: '#4a3020' }[k], lashes: ['nova', 'mom'].includes(k) });
+  for (let i = 1; i < 10; i++) addActor('bk' + i, loaded.mz_baker.scene, { moustache: '#4a3020' });        // the epic shoes make ten of him
   const extras = [];                                                                          // the people of the town: two models, recoloured
-  const recolor = (a, m, vest, cape, low, skin, hair) => { for (const [n, c] of (m === 'a' ? [['cloth_2f7a6a', vest], ['cloth_5a4a8a', cape], ['cloth_4a3a5a', low]] : [['cloth_b8487a', vest], ['cloth_e88a5a', cape], ['cloth_5a4a8a', low]]).concat([['skin', skin], ['hair_main', hair]])) if (c && a.mats[n]) { a.mats[n].color.set(c); a.mats[n].userData.c0 = a.mats[n].color.clone(); } };
-  [['xa', 'a', '#2f7a6a', '#5a4a8a', '#4a3a5a', '#dca47c', '#4a2f24'], ['xb', 'b', '#b8487a', '#e88a5a', '#5a4a8a', '#eab894', '#4a2a20'], ['xc', 'a', '#c8582e', '#2a6a8a', '#3a3a5a', '#a8704c', '#1a1418'], ['xd', 'b', '#3a7ac0', '#f0c04a', '#2a4a6a', '#8a5a3c', '#1a1014'], ['xe', 'a', '#7a4a9a', '#3a8a5a', '#5a4632', '#f0c8a4', '#c88a3a'], ['xf', 'b', '#3a9a6a', '#c85a7a', '#2f5a4a', '#d0987a', '#8a3a24'], ['xg', 'a', '#b8923a', '#a83a4a', '#3a4a3a', '#c08a60', '#7a7a86'], ['xh', 'b', '#e07a3a', '#5a6ac0', '#7a3a3a', '#b88058', '#2a2030']]
-    .forEach(([k, m, ...c]) => { addActor(k, loaded[m === 'a' ? 'al_folka' : 'al_folkb'].scene, { lashes: m === 'b' }); recolor(actors[k], m, ...c); extras.push(k); });
-  // afterimages: see-through copies of a runner, a few moments behind him
-  const ghosts = {}; for (const w of ['hero']) ghosts[w] = Array.from({ length: 5 }, (_, i) => { const root = SkeletonUtils.clone(loaded['al_' + w].scene), m = new THREE.MeshBasicMaterial({ color: '#ffd84a', transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }); root.traverse(o => { if (o.isMesh) { if (o.material.name === 'face') o.visible = false; o.material = m; o.castShadow = false; o.frustumCulled = false; } }); scene.add(root); root.visible = false;
+  const recolor = (a, m, vest, tunic, low, skin, hair) => { for (const [n, c] of (m === 'a' ? [['cloth_3f6e6a', vest], ['cloth_d8c8a0', tunic], ['cloth_5a4a3a', low]] : [['cloth_b8503a', vest], ['cloth_e8dcc0', tunic], ['cloth_6a3a34', low], ['cloth_f0c060', vest]]).concat([['skin', skin], ['hair_main', hair]])) if (c && a.mats[n]) { a.mats[n].color.set(c); a.mats[n].userData.c0 = a.mats[n].color.clone(); } };
+  [['xa', 'a', '#3f6e6a', '#d8c8a0', '#5a4a3a', '#dca47c', '#4a2f24'], ['xb', 'b', '#b8503a', '#e8dcc0', '#6a3a34', '#eab894', '#4a2a20'], ['xc', 'a', '#b86a2e', '#e8d8b8', '#4a4234', '#a8704c', '#1a1418'], ['xd', 'b', '#3a6a9a', '#e0d8c8', '#3a3a4a', '#8a5a3c', '#1a1014'], ['xe', 'a', '#6a4a7a', '#d8c8a8', '#4a3a3a', '#f0c8a4', '#c88a3a'], ['xf', 'b', '#4f8a4a', '#f0e0b8', '#4a4a34', '#d0987a', '#8a3a24'], ['xg', 'a', '#a83a34', '#c8b890', '#3a3a34', '#c08a60', '#7a7a86'], ['xh', 'b', '#d8923a', '#e8dcc8', '#5a3a2a', '#b88058', '#2a2030']]
+    .forEach(([k, m, ...c]) => { addActor(k, loaded[m === 'a' ? 'mz_runa' : 'mz_runb'].scene, { lashes: m === 'b' }); recolor(actors[k], m, ...c); extras.push(k); });
+  // afterimages: see-through copies of a runner, a few moments behind
+  const ghosts = {}; for (const [w, col] of [['hero', '#fff0c0'], ['nova', '#ffd84a'], ['neighbor', '#58c8ff'], ['baker', '#c070ff']]) ghosts[w] = Array.from({ length: 5 }, (_, i) => { const root = SkeletonUtils.clone(loaded['mz_' + w].scene), m = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }); root.traverse(o => { if (o.isMesh) { if (o.material.name === 'face') o.visible = false; o.material = m; o.castShadow = false; o.frustumCulled = false; } }); scene.add(root); root.visible = false;
     const bones = {}; root.traverse(o => { if (o.isBone) bones[o.name] = o; }); const rest = {}; for (const [n, b] of Object.entries(bones)) rest[n] = { q: b.quaternion.clone(), p: b.position.clone() }; return { root, bones, rest, m, i }; });
   // ---- things in hands: def.item = 'card' | 'scroll' | 'flower' ... (world.items), and the cup: def.cup = { sips, hand: 'R' | 'L' | 'both', up, tilt: [x, z], glow } ----
   function hold(a, o, hand, sc) { const b = a.bones[hand === 'L' ? 'LeftArm' : 'RightArm']; b.add(o); o.position.set(0, -1.72, 0.05); o.scale.setScalar(sc);
@@ -324,7 +325,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     camCache.set(shot, C); return C;
   }
 
-  const fogs = {}; let sunShot = null; const sunAt = v3();
+  let sunShot = null; const sunAt = v3();
   function drawAt(t, { captions = true, probe = false, alpha = 1 } = {}) {
     const shot = shotAt(t);
     const plan = probe || shot.steady === false ? null : camPlan(shot);   // probes first: they move the actors around
@@ -341,8 +342,8 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
       const p = rootPos(def, lt); if (def.posB) { const w = def.posB(lt, anchorOf, world); p[0] = w[0] ?? w.x; p[1] = w[1] ?? w.y; p[2] = w[2] ?? w.z; }
       a.root.position.set(...p); a.root.scale.setScalar(def.scaleF ? def.scaleF(lt) : (def.scale || 1));
       if (def.eye === undefined && S.eyes) def.eye = S.eyes[key]; if (def.glow === undefined && S.eyeGlow) def.glow = S.eyeGlow;
-      poseActor(a, def, lt); drain(a, typeof def.grey === 'function' ? def.grey(lt) : def.grey || 0); { const f = def.fib, g = f ? Math.max(0, Math.min(1, (lt - f[0]) / 0.12, (f[1] - lt) / 0.25)) * (f[2] ?? 1) : (typeof def.gold === 'function' ? def.gold(lt) : def.gold || 0); a.fibNow = g; a.fibT = f ? lt - f[0] : 0; tone(a, def.black || 0, Math.round(g * (0.92 + 0.08 * Math.sin(t * 19)) * 50) / 50); }
-      if (a.mats.tip_light) { const k = typeof def.tip === 'function' ? def.tip(lt) : def.tip ?? 0.8 + 0.2 * Math.sin(t * 3), m = a.mats.tip_light, f = a.tipF ??= [1, -1].map(s => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: '#e8ff7a', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); sp.position.set(0.70 * s, (key === 'baby' ? 6.02 : 6.42) - 4, 0.39); a.bones.Head.add(sp); return sp; }); m.color.set('#6a7a30'); m.emissive.set('#e8ff6a'); m.emissiveIntensity = 2.6 * k; f.forEach(q => { q.material.opacity = Math.min(1, 0.75 * k); q.scale.setScalar(0.9 + 0.5 * k); }); }
+      poseActor(a, def, lt); drain(a, typeof def.grey === 'function' ? def.grey(lt) : def.grey || 0); { const g = typeof def.gold === 'function' ? def.gold(lt) : def.gold || 0; tone(a, def.black || 0, Math.round(g * (0.92 + 0.08 * Math.sin(t * 19)) * 50) / 50); }
+      if (key === 'hero') { const k = S.sec || 0, h = (t * 0.25) % 1; a.mats.glow_fff2c0.emissive.setHSL(k > 0 ? h : 0.13, k > 0 ? 0.9 : 0.6, 0.5 + 0.15 * (1 - k)); a.mats.glow_fff2c0.emissiveIntensity = 0.35 + 2.6 * k; const n = a.mats.compass_needle; n.emissive.setHSL(h, 1, 0.55); n.emissiveIntensity = 3 * k; }      // his soles and the compass wake up
       if (def.shudder) { a.root.position.x += Math.sin(t * 47) * def.shudder; }
       if (def.lie !== undefined) a.root.rotation.set(-PI / 2, def.lie, 0, 'YXZ');              // on the back; lie = where the feet point
       if (def.tilt) { const q_ = typeof def.tilt === 'function' ? def.tilt(lt) : def.tilt; a.root.rotation.set(q_[0], a.root.rotation.y, q_[1], 'YXZ'); }
@@ -353,10 +354,6 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     for (const it of S.items || []) { const o = world.items[it.kind]; if (o.visible) continue; o.visible = true; o.position.set(it.p[0] + setX, it.p[1], it.p[2]); o.rotation.set(...(it.rot || [0, 0, 0]), 'YXZ'); Array.isArray(it.s) ? o.scale.set(...it.s) : o.scale.setScalar(it.s || 1); }
     for (const w in ghosts) { const def = defs[w], G = def?.ghosts, on = !!G && !probe; for (const g of ghosts[w]) { const l2 = lt - (g.i + 1) * (G?.dt || 0.06); g.root.visible = on && g.i < (G.n || 4) && l2 > (G.from ?? 0) && l2 < (G.to ?? 99); if (!g.root.visible) continue; const p = rootPos(def, l2); g.root.position.set(...p); g.root.scale.setScalar(def.scale || 1); poseActor(g, def, l2); if (def.tilt) { const q_ = typeof def.tilt === 'function' ? def.tilt(l2) : def.tilt; g.root.rotation.set(q_[0], g.root.rotation.y, q_[1], 'YXZ'); } g.m.opacity = (G.a ?? 0.34) * (1 - g.i / 5.5); if (G.col) g.m.color.set(G.col); } }
     scene.updateMatrixWorld(true);
-    // a lie: gold light from the body, a stream of gold sparks out of the mouth
-    S.fibs = []; for (const key in defs) { const a = actors[key]; if (!a || !(a.fibNow > 0.01) || !defs[key].fib) continue; const h = a.bones.Head, m = h.localToWorld(new THREE.Vector3(0, 0.45, 0.85)), f = h.localToWorld(new THREE.Vector3(0, 0.45, 3)).sub(m); m.x -= setX; S.fibs.push({ p: m.toArray(), d: f.toArray(), k: a.fibNow, s: a.root.scale.x, t: a.fibT }); }
-    // light out of somebody's eyes starts at the pupils of the drawn face, wherever the head is
-    for (const c of S.cones || []) { const a = c.on && actors[c.on]; if (!a) continue; c.p = a.bones.Head.localToWorld(new THREE.Vector3(0.137 * c.side, 0.67, 0.67)).sub(new THREE.Vector3(setX, 0, 0)).toArray(); }
     fx.update(t, S);
 
     // ---- camera ----
@@ -397,14 +394,14 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     world.update(t, S, camera);
 
     // ---- lights ----
-    const L_ = STORY.LIGHT[S.sky] || STORY.LIGHT.night, X0 = SETX[S.set];
+    const L_ = moodOf(STORY.LIGHT, S.lmix ? { mix: S.lmix } : S), X0 = SETX[S.set];
     hemi.intensity = L_.hemi * (shot.hemi ?? 1); hemi.color.set(L_.hc); hemi.groundColor.set(L_.hg);
     scene.environmentIntensity = L_.env * (shot.env ?? 1); 
     const fv = v => typeof v === 'function' ? v(lt) : v;
     bloom.strength = (fv(shot.bloom) ?? 0.5) * 0.5;
     bloom.threshold = shot.bloomT ?? L_.bt;
     renderer.toneMappingExposure = fv(shot.exposure) ?? L_.ex;
-    scene.fog = fogs[S.sky] || (fogs[S.sky] = new THREE.FogExp2(L_.fog[0], L_.fog[1])); scene.fog.density = L_.fog[1] * (S.fogK ?? 1); camera.userData.H = height;
+    scene.fog ??= new THREE.FogExp2('#000000', 0.001); scene.fog.color.set(L_.fog[0]); scene.fog.density = L_.fog[1] * (S.fogK ?? 1); camera.userData.H = height;
     const focusKey = shot.focus === undefined ? (shot.actors.hero ? 'hero' : Object.keys(shot.actors)[0]) : shot.focus;
     if (Array.isArray(focusKey)) tmp.set(focusKey[0] + X0, focusKey[1], focusKey[2]);
     else if (focusKey && actors[focusKey] && defs[focusKey]) actors[focusKey].bones.Head.getWorldPosition(tmp); else tmp.copy(look);
@@ -412,9 +409,9 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     keyL.intensity = shot.key ?? L_.key;
     keyL.color.set(L_.kc);
     // the sun: shadow box fixed per shot (snapped to a grid) so shadows never crawl
-    { const c = shot.shadow ? sunAt.set(shot.shadow[0] + X0, 0, shot.shadow[1]) : (sunShot !== shot ? sunAt.copy(tmp).setY(0).multiplyScalar(0.25).round().multiplyScalar(4) : sunAt); sunShot = shot; const r = shot.shadowR ?? 26, d = shot.sunD || L_.sunD;
-      if (sun.shadow.camera.right !== r) { Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: Math.max(160, r * 5) }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.normalBias = 0.05 * Math.max(1, r / 40); }
-      sun.target.position.copy(c); sun.position.copy(c).add(v3(...d).normalize().multiplyScalar(Math.max(80, r * 2.5))); sun.color.set(L_.sunC); sun.intensity = L_.sun * (shot.sun ?? 1); sun.visible = true;
+    { const c = shot.shadow ? sunAt.set(shot.shadow[0] + X0, 0, shot.shadow[1]) : (sunShot !== shot ? sunAt.copy(tmp).setY(0).multiplyScalar(0.25).round().multiplyScalar(4) : sunAt); sunShot = shot; const r = shot.shadowR ?? 26, d = S.sunL || S.sd || shot.sunD || L_.sunD;
+      if (sun.shadow.camera.right !== r) { Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: Math.max(160, r * 5 + 200) }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.normalBias = 0.05 * Math.max(1, r / 40); }
+      sun.target.position.copy(c); sun.position.copy(c).add(v3(...d).normalize().multiplyScalar(Math.max(80, r * 2.5))); sun.color.set(L_.sunC); sun.intensity = L_.sun * (S.sunK ?? shot.sun ?? 1); sun.visible = true;
       rim.target.position.copy(c); rim.position.copy(c).add(tmp2.copy(tmp).sub(camera.position).setY(0).normalize().multiplyScalar(30)).add(v3(0, 18, 0)); rim.color.set(L_.rimC); rim.intensity = L_.rim; }
     bokeh.enabled = shot.aperture !== 0;
     bokeh.uniforms.focus.value = camera.position.distanceTo(tmp);

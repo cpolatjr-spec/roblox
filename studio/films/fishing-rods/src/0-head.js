@@ -44,6 +44,7 @@ const S_ = [];
 const shot = (from, to, sky, p0, l0, p1, l1, fov, def = {}) => { const d = to - from, [f0, f1] = Array.isArray(fov) ? fov : [fov, fov], s = def.S; if (!(d > 0.2)) throw new Error('short shot at ' + from.toFixed(2) + ' ' + d);
   S_.push({ actors: {}, aperture: 0, minD: 0, camEase: 'lin', ...def, from, to, set: 'town', cam: [{ t: 0, pos: p0, look: l0, fov: f0 }, { t: d, pos: p1, look: l1, fov: f1 }], S: (S, t, lt) => { S.sky = sky; s?.(S, t, lt, d); } }); };
 // the camera round a point: [angle, distance, height, height it looks at]; angle 0 = seen from +z, PI = seen from the town
+const clearBoats = (S, x, z, r) => { S.boats = (i, q) => Math.hypot(q.p[0] - x, q.p[2] - z) < r ? null : q; };                        // no moored boat between the camera and the scene
 const orb = (from, to, sky, p, a, b, fov, def) => { const c = ([q, d, h]) => [p[0] + Math.sin(q) * d, p[1] + h, p[2] + Math.cos(q) * d], l = ([, , , h, x = 0]) => [p[0] + x, p[1] + h, p[2]]; shot(from, to, sky, c(a), l(a), c(b), l(b), fov, def); };
 const flash = (S, lt, t0, col = '#ffffff', k = 0.3, len = 0.16) => { const v = lt > t0 - 0.05 ? k * bump(lt, t0 - 0.05, t0 + len) : 0; if (v > (S.flash || 0)) { S.flash = v; S.flashCol = col; } };
 const ink = (S, lt, t0, len = 0.085, a = '#04101a', b = '#e8fff8') => { if (lt >= t0 && lt < t0 + len) { S.ink = 1; S.inkA = a; S.inkB = b; } };

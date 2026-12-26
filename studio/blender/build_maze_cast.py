@@ -2,7 +2,7 @@
 small layered plates, a map tube on the back, a coil of rope, wrapped forearms. The showpieces are the shoes: one design per rank.
 
 Run: .venv/bin/python blender/build_maze_cast.py [names]
-  -> assets/mz_<hero|nova|neighbor|baker|mom|runa|runb>.glb and assets/mz_shoes.glb (every pair on its own, for the beauty shots)
+  -> assets/mz_<hero|axel|neighbor|baker|mom|runa|runb>.glb and assets/mz_shoes.glb (every pair on its own, for the beauty shots)
 """
 import math
 import os
@@ -37,25 +37,18 @@ def anime_runner(h):
     h.bangs(((0.10, -0.95, -0.04, 0.32), (0.05, -0.58, 0.10, 0.34), (0.05, -0.18, 0.04, 0.32), (0.15, 0.32, 0.16, 0.34), (0.25, 0.68, 0.06, 0.34), (0.42, 1.02, -0.06, 0.32)))
 
 
-def anime_comet(h):
-    """Nova: a high tail that streams back like the tail of a comet (gold strands in it), two long face locks."""
-    line = H.hairline(0.40, -0.02, -0.34)
-    h.cap(line, off=0.07)
-    H.pulled(h, PI, 0.30, 26, line)
-    root = H.scalp(PI, 0.30, 0.12)
-    for k, (dx, dz, ln, w) in enumerate(((0.0, 0.62, 1.55, 0.42), (0.34, 0.42, 1.65, 0.42), (-0.34, 0.42, 1.65, 0.42), (0.20, 0.10, 1.85, 0.44), (-0.20, 0.10, 1.85, 0.44), (0.0, -0.18, 1.70, 0.42), (0.45, -0.05, 1.35, 0.36), (-0.45, -0.05, 1.35, 0.36))):
-        def one(dx=dx, dz=dz, ln=ln, w=w):
-            t = np.linspace(0, 1, 16)[:, None]
-            d = np.array([dx, 1.0, dz]) / np.linalg.norm([dx, 1.0, dz])
-            h.lock(root + d * ln * t + np.array([dx * 0.3, 0.0, -0.75]) * t ** 2.2 * ln * 0.7, w, th=0.24, root=0.4, full=0.45, centre=root - [0, 0.3, 0.2])
-        h.streak(one) if k in (0, 3) else one()
-    for s in (1, -1):
-        h.over(0.80 * s, 0.30, H.z_to_s(-0.40), 0.10, 0.07, sw=0.28 * s, lift=0.10, flick=0.10, w=0.26)
-    h.bangs(((0.30, -0.80, 0.02, 0.32), (0.28, -0.40, 0.14, 0.34), (0.28, 0.02, 0.10, 0.32), (0.34, 0.44, 0.18, 0.30), (0.40, 0.84, 0.06, 0.30)))
+def anime_bolt(h):
+    """Axel, the show-off: long sharp spikes swept back and to one side by the speed, short sides, one cocky lock over the brow."""
+    line = H.hairline(0.42, 0.02, -0.42)
+    h.cap(line, off=0.06)
+    H.sides(h, 0.14, line, w=0.32, sw=0.06)
+    for az, s0, d, ln, w in ((0.0, 0.12, (0.45, 0.70, 0.62), 0.95, 0.56), (-0.65, 0.20, (0.15, 0.75, 0.60), 0.92, 0.54), (0.65, 0.20, (0.80, 0.70, 0.52), 0.98, 0.54), (-1.25, 0.34, (-0.45, 0.95, 0.45), 0.86, 0.50), (1.25, 0.34, (0.95, 0.80, 0.30), 0.90, 0.50),
+                             (3.14, 0.10, (0.25, 1.0, 0.70), 1.15, 0.56), (-2.35, 0.30, (-0.20, 1.0, 0.45), 1.15, 0.54), (2.35, 0.30, (0.55, 1.0, 0.45), 1.20, 0.54), (3.14, 0.36, (0.15, 1.0, 0.20), 1.20, 0.56), (-2.5, 0.56, (-0.30, 1.0, -0.10), 0.95, 0.50), (2.5, 0.56, (0.45, 1.0, -0.10), 0.95, 0.50), (3.14, 0.62, (0.05, 1.0, -0.25), 0.90, 0.52)):
+        h.spike(az, s0, d, ln, w, bend=(0.06, 0.06, -0.14), th=w * 0.52)
+    h.bangs(((0.20, -0.92, 0.10, 0.28), (0.10, -0.55, 0.20, 0.28), (0.35, 0.28, 0.02, 0.34), (0.30, 0.66, 0.16, 0.28), (0.30, 1.0, 0.08, 0.28)))
 
 
-H.STYLES.update(anime_runner=anime_runner, anime_comet=anime_comet)
-H.TIES["anime_comet"] = [tuple(H.scalp(PI, 0.30, 0.16))]
+H.STYLES.update(anime_runner=anime_runner, anime_bolt=anime_bolt)
 
 
 # ---------- the shoes ----------
@@ -298,8 +291,8 @@ def hero(b, skin, rig=None):
     shoes(b, "secret")
 
 
-def nova(b, skin, rig=None):
-    """Nova: deep navy, white leather, gold edges, a short split cape like a pair of wings, gold lightning on the shoes."""
+def axel(b, skin, rig=None):
+    """Axel, the best runner in town and the hero's nemesis: deep navy, white leather, gold edges, a short split cape like a pair of wings, gold lightning on the shoes."""
     tunic(b, "#22305e", "#f0b83a", skin, sleeves=True)
     trousers(b, "#1a2444", "#e8e4dc", "#2a3a6c")
     harness(b, "#dcd6ca", "#2a3358", gem="#ffe86a", side=-1, metal="#f0b83a")
@@ -316,8 +309,6 @@ def nova(b, skin, rig=None):
         F.sheet(b, zig, 24, 2, go, "Torso", th=0.03)
         star(b, (0.62 * s, -0.66, 3.86), 0.13, m("metal", "#f0b83a", 0.28, 1.0), "Torso")
     b.box((0, 0, 4.06), (1.5, 1.2, 0.16), bl, "Torso", bevel=0.07)
-    hb = m("cloth", "#f0b83a", 0.7)                                                          # headband
-    b.cyl((0, 0, 4.98), 0.69, 0.11, hb, "Head", seg=44)
     shoes(b, "legendary")
 
 
@@ -440,7 +431,7 @@ def runb(b, skin, rig=None):
 
 
 CAST = {  # name: (outfit, hair, hair colour, streak, skin)
-    "hero": (hero, "anime_runner", "#5a3018", None, "#f4c8a4"), "nova": (nova, "anime_comet", "#ece6f4", "#ffc83a", "#e8b088"),
+    "hero": (hero, "anime_runner", "#5a3018", None, "#f4c8a4"), "axel": (axel, "anime_bolt", "#ffe6a6", None, "#f0c09c"),
     "neighbor": (neighbor, "anime_wolf", "#22262e", None, "#dca47c"), "baker": (baker, None, "#5a3420", None, "#eab08a"),
     "mom": (mom, "anime_samurai", "#7a4224", None, "#f0c09a"), "runa": (runa, "anime_shadow", "#3a2a24", None, "#dca47c"), "runb": (runb, "anime_bob", "#4a2a20", None, "#eab894"),
 }

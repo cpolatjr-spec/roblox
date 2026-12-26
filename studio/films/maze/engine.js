@@ -54,7 +54,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
 
   // ---------------- assets ----------------
   const loader = new GLTFLoader();
-  const NAMES = ['hero', 'nova', 'neighbor', 'baker', 'mom'], OUTFITS = Object.fromEntries(NAMES.map(n => [n, 'mz_' + n]));
+  const NAMES = ['hero', 'axel', 'neighbor', 'baker', 'mom'], OUTFITS = Object.fromEntries(NAMES.map(n => [n, 'mz_' + n]));
   const files = [...Object.values(OUTFITS), 'mz_runa', 'mz_runb', 'mz_bull', 'mz_goat', 'mz_shoes'];
   const loaded = {}; let done = 0; const total = files.length + 1;
   const texP = loadTextureSets(Object.keys(KINDS), renderer.capabilities.getMaxAnisotropy()).then(t => { onProgress(++done / total); return t; });
@@ -116,14 +116,14 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     actors[key] = { root, bones, rest, face, mats };
     return actors[key];
   }
-  for (const [k, f] of Object.entries(OUTFITS)) addActor(k, loaded[f].scene, { moustache: { baker: '#4a3020' }[k], lashes: ['nova', 'mom'].includes(k) });
+  for (const [k, f] of Object.entries(OUTFITS)) addActor(k, loaded[f].scene, { moustache: { baker: '#4a3020' }[k], lashes: ['mom'].includes(k) });
   for (let i = 1; i < 10; i++) addActor('bk' + i, loaded.mz_baker.scene, { moustache: '#4a3020' });        // the epic shoes make ten of him
   const extras = [];                                                                          // the people of the town: two models, recoloured
   const recolor = (a, m, vest, tunic, low, skin, hair) => { for (const [n, c] of (m === 'a' ? [['cloth_3f6e6a', vest], ['cloth_d8c8a0', tunic], ['cloth_5a4a3a', low]] : [['cloth_b8503a', vest], ['cloth_e8dcc0', tunic], ['cloth_6a3a34', low], ['cloth_f0c060', vest]]).concat([['skin', skin], ['hair_main', hair]])) if (c && a.mats[n]) { a.mats[n].color.set(c); a.mats[n].userData.c0 = a.mats[n].color.clone(); } };
   [['xa', 'a', '#3f6e6a', '#d8c8a0', '#5a4a3a', '#dca47c', '#4a2f24'], ['xb', 'b', '#b8503a', '#e8dcc0', '#6a3a34', '#eab894', '#4a2a20'], ['xc', 'a', '#b86a2e', '#e8d8b8', '#4a4234', '#a8704c', '#1a1418'], ['xd', 'b', '#3a6a9a', '#e0d8c8', '#3a3a4a', '#8a5a3c', '#1a1014'], ['xe', 'a', '#6a4a7a', '#d8c8a8', '#4a3a3a', '#f0c8a4', '#c88a3a'], ['xf', 'b', '#4f8a4a', '#f0e0b8', '#4a4a34', '#d0987a', '#8a3a24'], ['xg', 'a', '#a83a34', '#c8b890', '#3a3a34', '#c08a60', '#7a7a86'], ['xh', 'b', '#d8923a', '#e8dcc8', '#5a3a2a', '#b88058', '#2a2030']]
     .forEach(([k, m, ...c]) => { addActor(k, loaded[m === 'a' ? 'mz_runa' : 'mz_runb'].scene, { lashes: m === 'b' }); recolor(actors[k], m, ...c); extras.push(k); });
   // afterimages: see-through copies of a runner, a few moments behind
-  const ghosts = {}; for (const [w, col] of [['hero', '#fff0c0'], ['nova', '#ffd84a'], ['neighbor', '#58c8ff'], ['baker', '#c070ff']]) ghosts[w] = Array.from({ length: 5 }, (_, i) => { const root = SkeletonUtils.clone(loaded['mz_' + w].scene), m = new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(1.5), transparent: true, opacity: 0.3, depthWrite: true, fog: false }); root.traverse(o => { if (o.isMesh) { if (o.material.name === 'face') o.visible = false; o.material = m; o.castShadow = false; o.frustumCulled = false; } }); scene.add(root); root.visible = false;
+  const ghosts = {}; for (const [w, col] of [['hero', '#fff0c0'], ['axel', '#ffd84a'], ['neighbor', '#58c8ff'], ['baker', '#c070ff']]) ghosts[w] = Array.from({ length: 5 }, (_, i) => { const root = SkeletonUtils.clone(loaded['mz_' + w].scene), m = new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(1.5), transparent: true, opacity: 0.3, depthWrite: true, fog: false }); root.traverse(o => { if (o.isMesh) { if (o.material.name === 'face') o.visible = false; o.material = m; o.castShadow = false; o.frustumCulled = false; } }); scene.add(root); root.visible = false;
     const bones = {}; root.traverse(o => { if (o.isBone) bones[o.name] = o; }); const rest = {}; for (const [n, b] of Object.entries(bones)) rest[n] = { q: b.quaternion.clone(), p: b.position.clone() }; return { root, bones, rest, m, i }; });
   // ---- things in hands: def.item = 'card' | 'scroll' | 'flower' ... (world.items), and the cup: def.cup = { sips, hand: 'R' | 'L' | 'both', up, tilt: [x, z], glow } ----
   function hold(a, o, hand, sc) { const b = a.bones[hand === 'L' ? 'LeftArm' : 'RightArm']; b.add(o); o.position.set(0, -1.72, 0.05); o.scale.setScalar(sc);

@@ -1,8 +1,8 @@
-"""Timeline + soundtrack for "In This Town, You Can Turn Into a GIANT".
+"""Timeline + soundtrack for "In This Town, You Can Fish for ANYTHING".
 
 Places the narration lines with pauses, writes timeline.js (line times, the start of every word, captions) and
 renders the score + sound effects + voice mix to audio.wav.
-Run: python3 films/giant-wall/sound.py [master_gain_dB] [--timeline]   (aim for about -14.5 LUFS; it prints the loudness)
+Run: python3 films/fishing-rods/sound.py [master_gain_dB] [--timeline]   (aim for about -14.5 LUFS; it prints the loudness)
 Without a voice take the line lengths are estimated, so shots can be planned before the voice exists.
 """
 import json
@@ -26,15 +26,17 @@ if len(META) < len(TXT):
     META = {i: {"i": i, "speaker": "H", "text": x, "dur": sum(map(weight, x.split())) * 0.335 + 0.12 * x.count(".")} for i, x in enumerate(TXT, 1)}
 
 # pause after each line (seconds)
-_PAUSE = {1: 0.10, 2: 0.18, 3: 0.2, 4: 0.2, 5: 0.75, 6: 0.35, 7: 0.15, 8: 0.35, 9: 2.7, 10: 0.45, 11: 0.75, 12: 0.75, 13: 0.15, 14: 0.55, 15: 0.35, 16: 1.35, 17: 1.0, 18: 0.55, 19: 1.0, 20: 0.75, 21: 0.45, 22: 0.45, 23: 0.35, 24: 0.4,
-          25: 0.15, 26: 0.5, 27: 1.2, 28: 0.35, 29: 3.2, 30: 0.4, 31: 0.45, 32: 0.4, 33: 0.65, 34: 0.65, 35: 0.35, 36: 0.6, 37: 5.0, 38: 0.4, 39: 0.3, 40: 0.55, 41: 1.3}
+_PAUSE = {1: 0.12, 2: 0.25, 3: 0.65, 4: 0.40, 5: 0.95, 6: 0.70, 7: 0.60, 8: 0.50, 9: 0.30, 10: 0.20, 11: 0.55, 12: 0.60, 13: 0.15, 14: 0.25, 15: 0.50, 16: 0.35, 17: 0.80, 18: 0.45, 19: 0.40, 20: 0.25, 21: 0.45, 22: 1.45, 23: 0.40,
+          24: 0.35, 25: 0.35, 26: 0.95, 27: 3.6, 28: 0.35, 29: 0.35, 30: 0.65, 31: 1.2, 32: 1.0, 33: 0.40, 34: 0.45, 35: 1.9, 36: 0.75, 37: 0.30, 38: 0.20, 39: 0.55, 40: 0.55, 41: 0.35, 42: 0.60, 43: 0.45, 44: 0.60, 45: 2.0}
 SEQ = [("P", 0.05, 0)] + [("L", i, _PAUSE.get(i, 0.2)) for i in range(1, len(TXT) + 1)]
 
-YE, GY, BL, PU, RE, RB = "#ffd23c", "#c8d0dc", "#5ab4ff", "#c07aff", "#ff4038", "#8affd0"      # the scarf's yellow and one colour per rank
-COLORS = {1: {"giant": YE, "bigger": YE}, 2: {"smaller": YE}, 3: {"house": GY, "inch": YE}, 4: {"stone": BL, "ladder": YE}, 5: {"fire": PU, "cat": YE, "shoebox": YE}, 6: {"clouds": YE}, 7: {"bigger": YE}, 9: {"swords": YE, "cables": YE},
-          10: {"mice": YE, "cheese": YE}, 13: {"tower": YE}, 14: {"spaghetti": YE}, 16: {"bigger": YE}, 17: {"bigger": YE}, 19: {"bigger": RE}, 20: {"thumb": YE}, 23: {"pencil": YE}, 25: {"me": YE}, 26: {"he": RE}, 27: {"bigger": RE}, 29: {"thumb": RB},
-          30: {"ladder": YE}, 32: {"shoebox": YE}, 33: {"tooth": YE}, 34: {"captain": YE}, 35: {"mine": YE}, 36: {"smallest": RE}, 37: {"good": YE}, 38: {"shortest": YE}, 39: {"bean": YE}, 40: {"bigger": RE}, 41: {"shelf": YE}}
-RANKS = {3: "common", 4: "rare", 5: "epic", 6: "legendary", 12: "mythic", 29: "secret"}          # shown as the big rank word by story.js, not as a caption
+YE, GY, BL, PU, RE, PI_ = "#ffd23c", "#c8d4dc", "#5ab4ff", "#c07aff", "#ff4a3a", "#ff8ad0"      # one accent, and one colour per rank
+COLORS = {1: {"anything": YE, "right": YE}, 2: {"better": YE, "costs": YE}, 3: {"lost": YE, "sock": YE, "teeth": YE}, 4: {"weather": BL, "eyebrows": YE, "cloud": BL}, 5: {"see": YE, "voice": YE, "moon": PU}, 6: {"island": YE, "luck": YE, "seagulls": YE},
+          7: {"fisher": RE, "king": RE, "waves": YE}, 8: {"lures": YE, "umbrella": YE}, 9: {"shines": YE, "wiggles": YE, "hook": YE}, 10: {"fisher": RE, "king": RE}, 11: {"never": YE, "handwriting": YE}, 12: {"worst": YE, "luck": YE}, 13: {"umbrella": YE}, 14: {"red": RE, "wet": YE}, 15: {"same": YE},
+          16: {"shines": YE, "wiggles": YE}, 17: {"back": YE, "line": BL}, 18: {"lure": YE}, 20: {"biggest": YE, "us": RE}, 21: {"carpet": RE}, 22: {"finn": YE}, 23: {"name": YE}, 24: {"bell": YE, "rods": YE}, 25: {"storm": BL, "eyebrows": YE}, 26: {"red": RE, "hook": RE, "harbor": YE},
+          27: {"moon": PU}, 28: {"up": BL, "down": YE}, 29: {"winners": YE, "medal": YE, "lure": YE}, 30: {"me": YE}, 31: {"shined": YE, "wiggled": YE}, 32: {"ducked": YE}, 33: {"king": RE}, 34: {"hook": YE}, 35: {"luck": YE, "seagull": YE}, 36: {"sock": YE}, 37: {"lost": YE}, 38: {"nine": YE, "losing": YE}, 39: {"teeth": YE},
+          40: {"big": YE}, 41: {"bakery": YE, "waves": YE}, 42: {"bad": YE, "luck": YE}, 43: {"umbrella": YE}, 44: {"queen": PI_}, 45: {"beautifully": PI_}}
+RANKS = {3: "common", 4: "rare", 5: "epic", 6: "legendary", 7: "mythic", 19: "secret", 25: "rare", 27: "epic", 35: "legendary", 37: "common"}          # shown as the big rank word by story.js, not as a caption
 _js = lambda p: json.load(open(p)) if os.path.exists(p) else {}
 RAWW = _js(f"{FD}/adam-words.json")
 WMAP = _js(f"{FD}/voice/wordmap.json")
@@ -68,8 +70,8 @@ for kind, v, pause in SEQ:
                 c["color"] = COLORS[v][key]
             if m["speaker"] != "H":
                 c["villain"] = True
-            if key == RANKS.get(v) and k == 0:
-                c["rank"] = True
+            if key == RANKS.get(v) and not any(q.get("rank") and q["line"] == v for q in caps):
+                c["rank"] = True; c["line"] = v
             caps.append(c)
             tt += d
         t += m["dur"] + pause

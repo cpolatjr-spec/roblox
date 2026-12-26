@@ -1,0 +1,401 @@
+[
+ {
+  "i": 1,
+  "speaker": "H",
+  "text": "In this town, a hundred ninjas climb one tower. And only one can win.",
+  "dur": 3.775,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 2,
+  "speaker": "H",
+  "text": "The winner gets one wish. Anything he wants. But nobody has ever made it.",
+  "dur": 3.405,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 3,
+  "speaker": "H",
+  "text": "Because every floor has a boss. Beat him, and you can keep his weapon. But then you're the new boss. And you're stuck on that floor forever.",
+  "dur": 5.776,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 4,
+  "speaker": "H",
+  "text": "It says so on the sign. In very small letters.",
+  "dur": 2.413,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 5,
+  "speaker": "H",
+  "text": "Ten years ago, I was a baby, and I was very sick. So my dad went in, to win that wish.",
+  "dur": 4.241,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 6,
+  "speaker": "H",
+  "text": "The next morning, I was fine. And he never came home.",
+  "dur": 2.443,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 7,
+  "speaker": "H",
+  "text": "This year, I went to get him. I wore his old red headband. And Mom packed him lunch.",
+  "dur": 3.849,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 8,
+  "speaker": "H",
+  "text": "Floor one. Common. A man in a straw hat, with a broom.",
+  "dur": 2.992,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 9,
+  "speaker": "H",
+  "text": "In ten years, he had beaten a thousand ninjas. With a broom.",
+  "dur": 3.068,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 10,
+  "speaker": "H",
+  "text": "Ninety-nine of us were home before lunch.",
+  "dur": 1.798,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 11,
+  "speaker": "H",
+  "text": "Then he turned to me. He saw my red headband. And he just froze.",
+  "dur": 2.779,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 12,
+  "speaker": "H",
+  "text": "So I hit him on the head.",
+  "dur": 1.098,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 13,
+  "speaker": "H",
+  "text": "I won a broom. I left it there. Who wants a broom?",
+  "dur": 2.375,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 14,
+  "speaker": "H",
+  "text": "Floor two. Rare. An umbrella that rains needles.",
+  "dur": 2.565,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 15,
+  "speaker": "H",
+  "text": "But nobody had been up there in ten years. The boss was so lonely, he made me tea.",
+  "dur": 3.693,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 16,
+  "speaker": "H",
+  "text": "He was still talking when I won.",
+  "dur": 1.454,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 17,
+  "speaker": "H",
+  "text": "Floor three. Epic. A lantern that makes your own shadow fight you.",
+  "dur": 3.21,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 18,
+  "speaker": "H",
+  "text": "My shadow was winning. It had way better hair.",
+  "dur": 2.075,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 19,
+  "speaker": "H",
+  "text": "Then I blew out the candle.",
+  "dur": 1.133,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 20,
+  "speaker": "H",
+  "text": "She said, forty years. Nobody ever tried that.",
+  "dur": 2.543,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 21,
+  "speaker": "H",
+  "text": "Floor four. Legendary. A golden chain that turns into a dragon.",
+  "dur": 3.425,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 22,
+  "speaker": "H",
+  "text": "I ran around one pillar until the dragon was a knot.",
+  "dur": 2.185,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 23,
+  "speaker": "H",
+  "text": "And this one, I really wanted.",
+  "dur": 1.64,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 24,
+  "speaker": "H",
+  "text": "I held it for one second. And the door began to close.",
+  "dur": 2.456,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 25,
+  "speaker": "H",
+  "text": "I looked at my lunch box. And I let go.",
+  "dur": 1.803,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 26,
+  "speaker": "H",
+  "text": "The top floor. Mythic. But there was nobody there.",
+  "dur": 2.383,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 27,
+  "speaker": "H",
+  "text": "Then the floor blinked.",
+  "dur": 1.027,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 28,
+  "speaker": "H",
+  "text": "The tower was the boss.",
+  "dur": 1.202,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 29,
+  "speaker": "H",
+  "text": "It said, your father stood right here. He didn't take the stairs. He climbed up the outside, in one night, in the snow.",
+  "dur": 5.138,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 30,
+  "speaker": "H",
+  "text": "One more hit, and he had won. So I showed him you, getting worse. And I said, give up, and I'll make him better. Right now.",
+  "dur": 5.31,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 31,
+  "speaker": "H",
+  "text": "And he gave up. For you.",
+  "dur": 1.359,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 32,
+  "speaker": "H",
+  "text": "I asked, where is he now?",
+  "dur": 1.377,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 33,
+  "speaker": "H",
+  "text": "It laughed. It said, you hit him on the head.",
+  "dur": 1.988,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 34,
+  "speaker": "H",
+  "text": "Then it pulled the river out of the ground, and swung it like a sword.",
+  "dur": 2.605,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 35,
+  "speaker": "H",
+  "text": "And it stopped. On an umbrella.",
+  "dur": 1.543,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 36,
+  "speaker": "H",
+  "text": "Rare.",
+  "dur": 0.665,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 37,
+  "speaker": "H",
+  "text": "I never took their weapons. So nobody had to stay. They were free.",
+  "dur": 2.933,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 38,
+  "speaker": "H",
+  "text": "Epic. The old lady lit her lantern. And the tower's own shadow grabbed it from behind.",
+  "dur": 4.174,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 39,
+  "speaker": "H",
+  "text": "Legendary. The golden dragon tied up both its arms.",
+  "dur": 1.889,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 40,
+  "speaker": "H",
+  "text": "And then, very slowly, a man with a broom.",
+  "dur": 2.414,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 41,
+  "speaker": "H",
+  "text": "The tower stopped laughing. It said, not him.",
+  "dur": 2.126,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 42,
+  "speaker": "H",
+  "text": "Secret.",
+  "dur": 0.664,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 43,
+  "speaker": "H",
+  "text": "One sweep. And there wasn't a cloud left in the sky.",
+  "dur": 2.39,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 44,
+  "speaker": "H",
+  "text": "He looked at me and said, now you.",
+  "dur": 1.652,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 45,
+  "speaker": "H",
+  "text": "I hit it with half a stick.",
+  "dur": 1.042,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 46,
+  "speaker": "H",
+  "text": "And the tower fell on its knees. Nobody had ever won before.",
+  "dur": 2.637,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 47,
+  "speaker": "H",
+  "text": "It said, one wish.",
+  "dur": 1.117,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 48,
+  "speaker": "H",
+  "text": "I thought about the hair.",
+  "dur": 1.105,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 49,
+  "speaker": "H",
+  "text": "Then I wished that nobody ever gets stuck in there again.",
+  "dur": 2.561,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 50,
+  "speaker": "H",
+  "text": "Dad took off his hat. He said, sorry I'm late. There were a lot of stairs.",
+  "dur": 3.313,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 51,
+  "speaker": "H",
+  "text": "Everybody went home. The old lady had left soup on the stove. Forty years ago.",
+  "dur": 3.658,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 52,
+  "speaker": "H",
+  "text": "The umbrella man went home, too. He's still talking.",
+  "dur": 2.098,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 53,
+  "speaker": "H",
+  "text": "I asked Dad, why floor one? He said, so I could send everybody home, before they got stuck.",
+  "dur": 4.115,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 54,
+  "speaker": "H",
+  "text": "And it had a window. He could see our house.",
+  "dur": 1.882,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 55,
+  "speaker": "H",
+  "text": "Now I'm the winner of the ninja tower. And floor one is a noodle shop.",
+  "dur": 3.288,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 56,
+  "speaker": "H",
+  "text": "Every year, a hundred ninjas still climb. And they still can't beat Dad.",
+  "dur": 3.442,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 57,
+  "speaker": "H",
+  "text": "But they're all home after lunch.",
+  "dur": 1.431,
+  "voice": "elevenlabs-adam"
+ }
+]

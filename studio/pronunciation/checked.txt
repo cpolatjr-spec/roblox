@@ -1068,3 +1068,14 @@ slice
 suspicious
 vitamins
 volunteered
+blinked
+broom
+candle
+headband
+knot
+pillar
+stove
+straw
+sweep
+umbrella
+wished

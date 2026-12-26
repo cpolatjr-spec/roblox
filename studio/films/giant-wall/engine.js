@@ -261,8 +261,8 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     const age = t - c.from, k = clamp01(age / 0.16), sc = (c.s || 1) * (2.1 - 1.1 * ease.out(k)) * (1 + 0.02 * Math.sin(t * 9)), W = outCanvas.width; let size = W * 0.17;
     out.save(); out.font = `800 ${size}px Poppins, "Arial Black", sans-serif`; const w = out.measureText(c.text).width; if (w > W * 0.86) size *= W * 0.86 / w;
     out.font = `800 ${size}px Poppins, "Arial Black", sans-serif`; out.translate(W / 2 + (c.shake ? Math.sin(t * 71) * W * 0.006 : 0), outCanvas.height * (c.y || 0.17)); out.rotate(-0.045); out.scale(sc, sc); out.globalAlpha = k * clamp01((c.to - t) / 0.12);
-    out.textAlign = 'center'; out.textBaseline = 'middle'; out.lineJoin = 'round'; out.shadowColor = c.col; out.shadowBlur = size * 0.5; out.lineWidth = size * 0.2; out.strokeStyle = '#0a0612'; out.strokeText(c.text, 0, 0); out.shadowBlur = 0; out.shadowColor = 'transparent';
-    const g = out.createLinearGradient(0, -size * 0.45, 0, size * 0.4); g.addColorStop(0, '#ffffff'); g.addColorStop(0.45, c.col); g.addColorStop(1, c.col); out.fillStyle = g; out.fillText(c.text, 0, 0); out.restore();
+    out.textAlign = 'center'; out.textBaseline = 'middle'; out.lineJoin = 'round'; out.shadowColor = c.col === 'rainbow' ? '#ffffff' : c.col; out.shadowBlur = size * 0.5; out.lineWidth = size * 0.2; out.strokeStyle = '#0a0612'; out.strokeText(c.text, 0, 0); out.shadowBlur = 0; out.shadowColor = 'transparent';
+    const rb = c.col === 'rainbow', g = rb ? out.createLinearGradient(-size * 1.9, 0, size * 1.9, 0) : out.createLinearGradient(0, -size * 0.45, 0, size * 0.4); if (rb) ['#ff5a5a', '#ffb03a', '#ffee5a', '#5aff8a', '#5ac8ff', '#c07aff'].forEach((q, i) => g.addColorStop(i / 5, q)); else { g.addColorStop(0, '#ffffff'); g.addColorStop(0.45, c.col); g.addColorStop(1, c.col); } out.fillStyle = g; out.fillText(c.text, 0, 0); out.restore();
   }
   function drawCaption(t) {
     drawBig(t);
@@ -338,7 +338,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     for (const o of Object.values(world.items)) { if (o.parent !== scene) scene.add(o); o.visible = false; }
     const defs = { ...shot.actors, ...(shot.cast ? shot.cast(t, lt, S) : {}) };
     world.PEB.position.set(...(S.pebP || [0, 0, 0])); world.PEB.rotation.set(...(S.pebR || [0, 0, 0]), 'YXZ'); world.beasts.update(t, S, shot); world.PEB.updateMatrixWorld(true);
-    for (const [key, a] of Object.entries(actors)) {
+    for (const [key, a] of Object.entries(actors).sort(([x], [y]) => !!defs[x]?.posB - !!defs[y]?.posB)) {   // whoever is held by somebody else comes last
       const def = defs[key];
       a.root.visible = !!def;
       if (!def) continue;
@@ -391,7 +391,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
       tmp2.copy(base).sub(look); if (tmp2.lengthSq() < 1e-6) tmp2.set(0, 0, 1);
       tmp.copy(base).addScaledVector(tmp2.normalize(), plan.push(lt));
       for (const key of plan.hide) if (actors[key]) actors[key].root.visible = false; }
-    const shk = (S.shake || 0) * (shot.shakeCam ?? 0.35);
+    const shk = Math.min(1.3, S.shake || 0) * (shot.shakeCam ?? 0.35);
     if (shk > 0) { tmp.x += Math.sin(t * 61) * shk; tmp.y += Math.cos(t * 53) * shk * 0.7; look.x += Math.sin(t * 47) * shk * 0.6; }
     camera.position.copy(tmp); camera.up.set(0, 1, 0); camera.lookAt(look);
     if (shot.roll) camera.rotateZ(typeof shot.roll === 'number' ? shot.roll : lerp(shot.roll[0], shot.roll[1], ease.io(ramp(lt, 0, shot.to - shot.from))));

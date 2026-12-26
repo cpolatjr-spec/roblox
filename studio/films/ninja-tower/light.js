@@ -13,7 +13,7 @@ export const LIGHT = {
   shopN: { ...ROOM, sunC: '#8aa8f0', sun: 0.8, hemi: 0.26, hc: '#5a78c0', hg: '#2a2632', env: 0.08, ex: 1.12, fog: ['#141c34', 0.004], rimC: '#8ab0ff', rim: 1.8, key: 2 },
   f2: { ...ROOM, sunD: [-0.3, 0.9, -0.4], sunC: '#8ac0ff', sun: 1.0, hemi: 0.5, hc: '#5a98e0', hg: '#1c3a60', env: 0.3, ex: 1.05, fog: ['#123e70', 0.010], rimC: '#70c8ff', rim: 1.3, key: 5 },
   f3: { ...ROOM, sunD: [0.3, 0.85, -0.5], sunC: '#c898ff', sun: 0.9, hemi: 0.42, hc: '#8a5ad0', hg: '#38204a', env: 0.14, ex: 1.08, fog: ['#2c1444', 0.009], rimC: '#c88aff', rim: 3.2, key: 5.5 },
-  f3d: { ...ROOM, sunD: [0.3, 0.85, -0.5], sunC: '#7a88d0', sun: 0.35, hemi: 0.13, hc: '#4a4a90', hg: '#181224', env: 0.04, ex: 1.1, fog: ['#0a0614', 0.02], rimC: '#8a90ff', rim: 1.4, key: 5, bt: 1.6 },
+  f3d: { ...ROOM, sunD: [0.3, 0.85, -0.5], sunC: '#7a88d0', sun: 0.6, hemi: 0.40, hc: '#5a5ab0', hg: '#2a2040', env: 0.10, ex: 1.1, fog: ['#0a0614', 0.02], rimC: '#8a90ff', rim: 1.4, key: 5, bt: 1.6 },
   f4: { ...ROOM, sunD: [-0.4, 0.8, -0.5], sunC: '#ffd890', sun: 1.7, hemi: 0.5, hc: '#e0a860', hg: '#6a2a18', env: 0.42, ex: 0.94, fog: ['#6a3414', 0.006], rimC: '#ffb850', rim: 1.2, key: 4.5, bt: 1.7 },
   homeN: { ...ROOM, sunD: [0.4, 0.7, -0.5], sunC: '#90aef0', sun: 0.9, hemi: 0.34, hc: '#5a78c0', hg: '#3a2c34', env: 0.1, ex: 1.12, fog: ['#223152', 0.005], rimC: '#ffc080', rim: 1.6, key: 4 },
   homeM: { ...ROOM, sunD: [-0.5, 0.55, -0.6], sunC: '#ffe0b0', sun: 2.3, hemi: 0.7, hc: '#b0c4ec', hg: '#8a8494', env: 0.18, ex: 0.94, fog: ['#c8d0dc', 0.002], key: 3 },

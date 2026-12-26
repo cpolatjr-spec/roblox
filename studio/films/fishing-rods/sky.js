@@ -1,4 +1,4 @@
-// The sky dome, texture-canvas and geometry helpers of "In This Town, You Can Turn Into a GIANT".
+// The sky dome, texture-canvas and geometry helpers of "In This Town, You Can Fish for ANYTHING".
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { v3 } from './util.js';
@@ -16,18 +16,13 @@ export class Col {
 }
 
 export const SKY = {
-  day: { top: '#2f6fc0', mid: '#8fc0e4', hor: '#ffd8a4', cloud: '#fff2e0', stars: 0, sun: [0.55, 0.42, -0.6], sunc: '#fff0c8', cl: 0.55, moon: 0, aur: 0 },
-  street: { top: '#2f6fc0', mid: '#8fc0e4', hor: '#ffd8a4', cloud: '#fff2e0', stars: 0, sun: [0.3, 0.8, -0.4], sunc: '#fff0c8', cl: 0.55, moon: 0, aur: 0 },
-  shade: { top: '#26406e', mid: '#5a7aa8', hor: '#ffb070', cloud: '#8a9ac0', stars: 0, sun: [0.1, 0.30, 0.92], sunc: '#ffc080', cl: 0.7, moon: 0, aur: 0 },
-  fight: { top: '#22305e', mid: '#a86a78', hor: '#ff9a50', cloud: '#e8907a', stars: 0.1, sun: [-0.35, 0.16, 0.9], sunc: '#ffd890', cl: 0.8, moon: 0, aur: 0 },
-  sunset: { top: '#2a4486', mid: '#d08a80', hor: '#ffb45a', cloud: '#ffb8a0', stars: 0.1, sun: [0.30, 0.12, 0.92], sunc: '#ffe0a0', cl: 0.7, moon: 0, aur: 0 },
-  gold: { top: '#3a6ab8', mid: '#ffd8a0', hor: '#fff0c0', cloud: '#fff8e0', stars: 0, sun: [0.2, 0.35, 0.9], sunc: '#fff4c8', cl: 0.6, moon: 0, aur: 0 },
-  legend: { top: '#1f56b0', mid: '#6ab0ec', hor: '#ffe2b0', cloud: '#ffffff', stars: 0.1, sun: [0.10, 0.17, 0.95], sunc: '#fff4d0', cl: 0.25, moon: 0, aur: 0 },
-  night: { top: '#080e26', mid: '#16284e', hor: '#3f5a8a', cloud: '#22365c', stars: 1.2, sun: [0.18, 0.60, 0.8], sunc: '#f0f0dc', cl: 0.35, moon: 1, aur: 0.5 },
-  room: { top: '#5a90d0', mid: '#ffd8a0', hor: '#ffe8c0', cloud: '#fff8f0', stars: 0, sun: [0, 0.3, 0.9], sunc: '#fff2d0', cl: 0.4, moon: 0, aur: 0 },
-  roomNight: { top: '#080e26', mid: '#16284e', hor: '#3f5a8a', cloud: '#22365c', stars: 1.2, sun: [0, 0.3, 0.9], sunc: '#f0f0dc', cl: 0.3, moon: 1, aur: 0.4 },
-  under: { top: '#0c0810', mid: '#1c1014', hor: '#3a2018', cloud: '#1c1014', stars: 0, sun: [0, 1, 0], sunc: '#000000', cl: 0, moon: 2, aur: 0 },
-  dark: { top: '#020308', mid: '#04060e', hor: '#07070c', cloud: '#070a14', stars: 0, sun: [0, 1, 0], sunc: '#000000', cl: 0, moon: 2, aur: 0 },
+  day: { top: '#1f74d0', mid: '#6cc4ee', hor: '#d8f2f0', cloud: '#ffffff', stars: 0, sun: [0.35, 0.62, -0.6], sunc: '#fff4d0', cl: 0.55, moon: 0, aur: 0 },
+  evening: { top: '#2c4a9a', mid: '#c88aa8', hor: '#ffc070', cloud: '#ffc0a8', stars: 0.15, sun: [-0.30, 0.10, 0.92], sunc: '#ffe0a0', cl: 0.7, moon: 0, aur: 0 },
+  dusk: { top: '#141f52', mid: '#4a4a90', hor: '#e07a78', cloud: '#6a5a98', stars: 0.6, sun: [-0.4, 0.03, 0.92], sunc: '#ffb080', cl: 0.6, moon: 0, aur: 0 },
+  storm: { top: '#16203a', mid: '#3a4a6a', hor: '#7a88a8', cloud: '#2c3850', stars: 0, sun: [0, 1, 0], sunc: '#000000', cl: 1.5, moon: 2, aur: 0 },
+  night: { top: '#050c2a', mid: '#10255a', hor: '#2c5a94', cloud: '#1c3266', stars: 1.2, sun: [0, 1, 0], sunc: '#000000', cl: 0.35, moon: 2, aur: 0.5 },
+  deep: { top: '#04122e', mid: '#07224a', hor: '#0c3a60', cloud: '#0a2a50', stars: 0, sun: [0, 1, 0], sunc: '#000000', cl: 0, moon: 2, aur: 0 },
+  morning: { top: '#3a8ad8', mid: '#a8dcee', hor: '#ffe6c0', cloud: '#fff4ec', stars: 0, sun: [0.45, 0.22, 0.85], sunc: '#fff0c0', cl: 0.6, moon: 0, aur: 0 },
 };
 export function buildSky(scene) {
   const U = { top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, cloud: { value: new THREE.Color() }, sunc: { value: new THREE.Color() }, sun: { value: v3(0, 0, 1) }, stars: { value: 0 }, cl: { value: 0 }, moon: { value: 0 }, aur: { value: 0 }, t: { value: 0 } };
@@ -43,5 +38,5 @@ export function buildSky(scene) {
       vec3 sd=normalize(sun); float s=max(dot(v,sd),0.); if(moon>1.5){} else if(moon>.5){ float a=smoothstep(.9900,.9908,s); float cr=.80+.20*n3(v*38.)*(.6+.8*n3(v*90.)); c=mix(c,sunc*cr*1.05,a); c+=sunc*.30*pow(s,50.)*(1.-a)+sunc*.10*pow(s,9.); } else { c+=sunc*(smoothstep(.9975,.9985,s)*1.1+.45*pow(s,40.)+.2*pow(s,6.)); }
       vec3 q=vec3(v.x,y*2.6,v.z)*2.6+vec3(t*.02,0.,0.); float f=fbm(q+fbm(q*1.7)*.8); float k=smoothstep(.62-.32*cl,.95-.25*cl,f)*smoothstep(-.12,.12,y); c=mix(c,cloud*(.55+.75*fbm(q*1.9+2.)),k*.8);
       gl_FragColor=vec4(max(c,0.),1.); }` });
-  const o = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 32), m); o.frustumCulled = false; o.renderOrder = -10; o.userData.sky = true; scene.add(o); return { o, U };
+  const o = new THREE.Mesh(new THREE.SphereGeometry(2400, 48, 32), m); o.frustumCulled = false; o.renderOrder = -10; o.userData.sky = true; scene.add(o); return { o, U };
 }

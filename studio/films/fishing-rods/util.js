@@ -24,7 +24,8 @@ export const k01 = (lt, a, b, e = 'io') => ease[e](clamp01((lt - a) / (b - a)));
 export const ss = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
 // ---------------- layout ----------------
-// town: a round town, the square (radius SQ) at the origin, rings of houses around it, four straight streets, the white wall at radius WR (height WH). Outside: fields, hills and a mountain at +z.
-// kitchen: Mom's kitchen (and the uncle's, at night). under: the tiny town under the floorboards. sky: above the clouds.
-export const SETX = { town: 0, kitchen: 1500, under: 1900, sky: 4000 };
-export const SQ = 40, WR = 130, WH = 100, WT = 13, TOWER = [-27, 0, 47], STATUE = [-15, 0, 16], BAKERY = [34, 0, -14], CRATE = [-19, 0, -20], MOUNT = [30, 0, 560];
+// One set: a harbor town round a bay. The bay opens to +z (the sea); the quay (height QY) is a horseshoe behind it, terraces of houses climb up from there.
+// The pier runs along x = 0 from the quay (z = -62) out to PIER; the sea bed is at BED.
+export const SETX = { town: 0 };
+export const QY = 3.5, BED = -16, PIER = 42, DECK = 3.6, SEAT = 5.9;
+export const BAKERY = [36, QY, -82], HALL = [-34, QY, -84], BELL = [17, QY, -68], BENCH = [-15, QY, -67];

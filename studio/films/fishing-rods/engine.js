@@ -1,4 +1,4 @@
-// Renderer for "In This Town, You Can Turn Into a GIANT" (the anti-glitch engine of last-bus). The world (world.js) and props/effects (fx.js) are built once; renderAt(t) is
+// Renderer for "In This Town, You Can Fish for ANYTHING" (the anti-glitch engine of last-bus). The world (world.js) and props/effects (fx.js) are built once; renderAt(t) is
 // deterministic: every effect is computed from t, never from the previous frame.
 // Post chain and GPU guards are the lighthouse film's (NaN/firefly sanitize, GPU wait + retry on the frame copy).
 import * as THREE from 'three';
@@ -55,8 +55,8 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
 
   // ---------------- assets ----------------
   const loader = new GLTFLoader();
-  const NAMES = ['hero', 'sister', 'mom', 'uncle', 'baker', 'general', 'juno', 'common', 'rare', 'epic', 'legend', 'bigme'], OUTFITS = Object.fromEntries(NAMES.map(n => [n, 'gw_' + n]));
-  const files = [...Object.values(OUTFITS), 'gw_folka', 'gw_folkb', 'gw_fightera', 'gw_fighterb', 'gw_flyer', 'gw_titan'];
+  const NAMES = ['hero', 'leo', 'grandpa', 'baker', 'uncle', 'king', 'queen', 'judge'], OUTFITS = Object.fromEntries(NAMES.map(n => [n, 'fr_' + n]));
+  const files = [...Object.values(OUTFITS), 'fr_folka', 'fr_folkb', 'fr_crowd', 'fr_rods', 'fr_monster', 'fr_bigfish'];
   const loaded = {}; let done = 0; const total = files.length + 1;
   const texP = loadTextureSets(Object.keys(KINDS), renderer.capabilities.getMaxAnisotropy()).then(t => { onProgress(++done / total); return t; });
   await Promise.all(files.map(f => new Promise((res, rej) => loader.load(`./${f}.json`, g => { loaded[f] = g; onProgress(++done / total); res(); }, undefined, rej))));
@@ -117,16 +117,16 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     actors[key] = { root, bones, rest, face, mats };
     return actors[key];
   }
-  for (const [k, f] of Object.entries(OUTFITS)) addActor(k, loaded[f].scene, { moustache: { uncle: '#8a5a34', common: '#8a5a34', baker: '#3a2620' }[k], lashes: ['sister', 'mom', 'juno', 'legend'].includes(k) });
+  for (const [k, f] of Object.entries(OUTFITS)) addActor(k, loaded[f].scene, { moustache: { uncle: '#5a3a28', baker: '#4a2c1c', judge: '#8a5a34' }[k], lashes: k === 'queen' });
   const extras = [];                                                                          // the people of the town: two models, recoloured
   const recolor = (a, main, skin, hair) => { for (const [n, m] of Object.entries(a.mats)) { const c = n === 'skin' ? skin : n === 'hair_main' ? hair : main[n.replace(/^[a-z]+_/, '')]; if (c) { m.color.set(c); m.userData.c0 = m.color.clone(); } } };
-  // xa-xd fighters, xe-xh townspeople
-  [['xa', 'gw_fightera', {}, '#dca47c', '#3a2a24'], ['xb', 'gw_fighterb', {}, '#eab894', '#5a3a2a'], ['xc', 'gw_fightera', { '4c5a4a': '#3a4a6a' }, '#8a5a3c', '#1a1418'], ['xd', 'gw_fighterb', { '6a3a3c': '#5a5a34' }, '#c08a60', '#c88a3a'],
-    ['xe', 'gw_folka', {}, '#dca47c', '#3a2a24'], ['xf', 'gw_folkb', {}, '#eab894', '#7a4a2a'], ['xg', 'gw_folka', { '3a5a8a': '#8a4a34', '4a4a56': '#5a6a4a', 'c8a03a': '#3a7a78' }, '#a8704c', '#1a1418'], ['xh', 'gw_folkb', { 'b8506a': '#5a7a4a', '6a2438': '#2c4a2c', 'e8d8b8': '#e0a02a' }, '#8a5a3c', '#2a1a1c']]
-    .forEach(([k, m, ...c]) => { addActor(k, loaded[m].scene, { lashes: k === 'xb' || k === 'xd' || k === 'xf' || k === 'xh' }); recolor(actors[k], ...c); extras.push(k); });
+  // xa-xd fishermen, xe-xi women of the town (xa-xi with medals = the nine winners)
+  [['xa', 'fr_folka', {}, '#dca47c', '#5a3a2a'], ['xb', 'fr_folka', { 'c8402c': '#2f6a9a', '3a5a8a': '#6a5a44' }, '#8a5a3c', '#1a1418'], ['xc', 'fr_folka', { 'c8402c': '#3a8a5a', '3a5a8a': '#5a4a6a' }, '#eab894', '#c88a3a'], ['xd', 'fr_folka', { 'c8402c': '#e09a2a', '3a5a8a': '#3a4a5a' }, '#a8704c', '#3a2a24'],
+    ['xe', 'fr_folkb', {}, '#eab894', '#8a4a2a'], ['xf', 'fr_folkb', { '2f8a8c': '#c84a5a', 'e08a4a': '#f0d060' }, '#dca47c', '#2a1a1c'], ['xg', 'fr_folkb', { '2f8a8c': '#6a5aa8', 'e08a4a': '#f0a0b8' }, '#a8704c', '#1a1418'], ['xh', 'fr_folkb', { '2f8a8c': '#d8902a', 'e08a4a': '#3a8a9a' }, '#eab894', '#d8a860'], ['xi', 'fr_folkb', { '2f8a8c': '#4a8a4a', 'e08a4a': '#c84a3a', 'f0e6d2': '#f0dcc0' }, '#8a5a3c', '#3a2a24']]
+    .forEach(([k, m, ...c]) => { addActor(k, loaded[m].scene, { lashes: m === 'fr_folkb' }); recolor(actors[k], ...c); extras.push(k); });
   world.actors = actors;
   // afterimages: see-through copies of a runner, a few moments behind him
-  const ghosts = {}; for (const w of ['hero', 'bigme']) ghosts[w] = Array.from({ length: 5 }, (_, i) => { const root = SkeletonUtils.clone(loaded['gw_' + w].scene), m = new THREE.MeshBasicMaterial({ color: w === 'hero' ? '#ffd24a' : '#ffb050', transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }); root.traverse(o => { if (o.isMesh) { if (o.material.name === 'face') o.visible = false; o.material = m; o.castShadow = false; o.frustumCulled = false; } }); scene.add(root); root.visible = false;
+  const ghosts = {}; for (const w of ['hero', 'king']) ghosts[w] = Array.from({ length: 5 }, (_, i) => { const root = SkeletonUtils.clone(loaded['fr_' + w].scene), m = new THREE.MeshBasicMaterial({ color: w === 'hero' ? '#7ae8ff' : '#6ab8ff', transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }); root.traverse(o => { if (o.isMesh) { if (o.material.name === 'face') o.visible = false; o.material = m; o.castShadow = false; o.frustumCulled = false; } }); scene.add(root); root.visible = false;
     const bones = {}; root.traverse(o => { if (o.isBone) bones[o.name] = o; }); const rest = {}; for (const [n, b] of Object.entries(bones)) rest[n] = { q: b.quaternion.clone(), p: b.position.clone() }; return { root, bones, rest, m, i }; });
   // ---- things in hands: def.item = 'card' | 'scroll' | 'flower' ... (world.items), and the cup: def.cup = { sips, hand: 'R' | 'L' | 'both', up, tilt: [x, z], glow } ----
   function hold(a, o, hand, sc) { const b = a.bones[hand === 'L' ? 'LeftArm' : 'RightArm']; b.add(o); o.position.set(0, -1.72, 0.05); o.scale.setScalar(sc);
@@ -337,7 +337,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     // ---- actors ----
     for (const o of Object.values(world.items)) { if (o.parent !== scene) scene.add(o); o.visible = false; }
     const defs = { ...shot.actors, ...(shot.cast ? shot.cast(t, lt, S) : {}) };
-    world.PEB.position.set(...(S.pebP || [0, 0, 0])); world.PEB.rotation.set(...(S.pebR || [0, 0, 0]), 'YXZ'); world.beasts.update(t, S, shot); world.PEB.updateMatrixWorld(true);
+    world.beasts.update(t, S, shot);
     for (const [key, a] of Object.entries(actors).sort(([x], [y]) => !!defs[x]?.posB - !!defs[y]?.posB)) {   // whoever is held by somebody else comes last
       const def = defs[key];
       a.root.visible = !!def;
@@ -347,6 +347,8 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
       if (def.eye === undefined && S.eyes) def.eye = S.eyes[key]; if (def.glow === undefined && S.eyeGlow) def.glow = S.eyeGlow;
       poseActor(a, def, lt); drain(a, typeof def.grey === 'function' ? def.grey(lt) : def.grey || 0); { const f = def.fib, g = f ? Math.max(0, Math.min(1, (lt - f[0]) / 0.12, (f[1] - lt) / 0.25)) * (f[2] ?? 1) : (typeof def.gold === 'function' ? def.gold(lt) : def.gold || 0); a.fibNow = g; a.fibT = f ? lt - f[0] : 0; tone(a, def.black || 0, Math.round(g * (0.92 + 0.08 * Math.sin(t * 19)) * 50) / 50); }
       if (def.rank) { const g = typeof def.rank === 'function' ? def.rank(lt) : def.rank; for (const [n, m] of Object.entries(a.mats)) if (n.startsWith('glow')) { m.emissive.set(g[0]); m.emissiveIntensity = g[1]; } }
+      for (const [n, m] of Object.entries(a.mats)) { const w = /_medal/.test(n) ? 'medal' : n.startsWith('knit_sock') ? 'sock' : n === 'hair_brow' ? 'brow' : 0; if (w) m.visible = def[w] !== undefined ? !!(typeof def[w] === 'function' ? def[w](lt) : def[w]) : w === 'sock'; }
+      if (def.wet !== undefined) for (const [n, m] of Object.entries(a.mats)) if (n !== 'face' && !n.startsWith('glow')) m.envMapIntensity = 1 + def.wet;
       if (def.shudder) { a.root.position.x += Math.sin(t * 47) * def.shudder; }
       if (def.lie !== undefined) a.root.rotation.set(-PI / 2, def.lie, 0, 'YXZ');              // on the back; lie = where the feet point
       if (def.tilt) { const q_ = typeof def.tilt === 'function' ? def.tilt(lt) : def.tilt; a.root.rotation.set(q_[0], a.root.rotation.y, q_[1], 'YXZ'); }
@@ -417,8 +419,8 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     keyL.color.set(L_.kc);
     // the sun: shadow box fixed per shot (snapped to a grid) so shadows never crawl
     { const c = shot.shadow ? sunAt.set(shot.shadow[0] + X0, 0, shot.shadow[1]) : (sunShot !== shot ? sunAt.copy(tmp).setY(0).multiplyScalar(0.25).round().multiplyScalar(4) : sunAt); sunShot = shot; const r = shot.shadowR ?? 26, d = shot.sunD || L_.sunD;
-      if (sun.shadow.camera.right !== r) { Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: Math.max(160, r * 5) }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.normalBias = 0.05 * Math.max(1, r / 40); }
-      sun.target.position.copy(c); sun.position.copy(c).add(v3(...d).normalize().multiplyScalar(Math.max(80, r * 2.5))); sun.color.set(L_.sunC); sun.intensity = L_.sun * (shot.sun ?? 1); sun.visible = true;
+      if (sun.shadow.camera.right !== r) { Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: Math.max(260, r * 5) }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.normalBias = 0.05 * Math.max(1, r / 40); }
+      sun.target.position.copy(c); sun.position.copy(c).add(v3(...d).normalize().multiplyScalar(Math.max(130, r * 2.5))); sun.color.set(L_.sunC); sun.intensity = L_.sun * (shot.sun ?? 1); sun.visible = true;
       rim.target.position.copy(c); rim.position.copy(c).add(tmp2.copy(tmp).sub(camera.position).setY(0).normalize().multiplyScalar(30)).add(v3(0, 18, 0)); rim.color.set(L_.rimC); rim.intensity = L_.rim; }
     bokeh.enabled = shot.aperture !== 0;
     bokeh.uniforms.focus.value = camera.position.distanceTo(tmp);

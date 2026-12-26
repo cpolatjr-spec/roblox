@@ -1,0 +1,1 @@
+fr_hero,fr_leo,fr_grandpa,fr_baker,fr_uncle,fr_king,fr_queen,fr_judge,fr_folka,fr_folkb,fr_crowd,fr_rods,fr_monster,fr_bigfish

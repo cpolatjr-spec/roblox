@@ -1,4 +1,4 @@
-// Effects of "In This Town, You Can Turn Into a GIANT". Everything is computed from t and S only; positions are in the coordinates of the shot's set.
+// Effects of "In This Town, You Can Fish for ANYTHING". Everything is computed from t and S only; positions are in the coordinates of the shot's set.
 //   S.bursts = [{ p, k, n, col, spread, up, grav, seed }] sparks          S.booms = [{ p, k, size, col, o, L }] light pulses
 //   S.slashes = [{ p, k, size, col, rx, ry, rz }] glowing crescents       S.mist = [{ p, k, col, s, n }] clouds of snow or dust
 //   S.vortex = [{ a, b, k0, k, col, r, n, turns }] smoke that spirals from a into b (k0 = tail, k = head, 0..1)

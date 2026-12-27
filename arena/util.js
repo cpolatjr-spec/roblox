@@ -29,7 +29,7 @@ export const ss = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t 
 export const SETX = { town: 0 };
 export const WALL = 110, RING = 104, PLAZA = 25, TIERS = 13, TH = 3.2, TD = 5.6, WH = 9, GAP = 0.50;        // GAP = half the opening in the seats for the throne (radians)
 export const EMP = [0, 0, 174], ES = 16, STOOL = 14, PLINTH = 1.4;                                    // the Emperor's place and size
-export const BAKERY = [31, 0, -13], GONG = [-13, 0, 88], CHAIR = [6.2, 0, -97.5], OTTO = [0, PLINTH, -RING], MURAL = [-WALL + 0.9, 0, 18];
+export const BAKERY = [31, 0, -13], GONG = [-13, 0, 88], CHAIR = [6.2, 0, -97.5], OTTO = [0, PLINTH, -RING], MURAL = [-WALL + 1.3, 0, 0];
 export const HOUSES = (() => { const L = [], r = rnd(31); for (const [R, n, o] of [[42, 14, 0.2], [63, 20, 0.13], [85, 27, 0.1]]) for (let i = 0; i < n; i++) { const a = (i + 0.5) / n * Math.PI * 2 + (r() - 0.5) * 0.06, x = Math.sin(a) * (R + (r() - 0.5) * 5), z = Math.cos(a) * (R + (r() - 0.5) * 5);
   if (Math.abs(x) < 13.5 || Math.abs(z) < 10 || Math.hypot(x - BAKERY[0], z - BAKERY[2]) < 19 || (z < -70 && Math.abs(x) < 30) || (z > 72 && Math.abs(x) < 34) || Math.hypot(x, z) > 91 || [[60, 60], [-62, 58]].some(q => Math.hypot(x - q[0], z - q[1]) < 11)) continue; L.push({ p: [x, 0, z], ry: Math.atan2(-x, -z) + (r() - 0.5) * 0.25, k: Math.floor(r() * 5), s: 0.92 + r() * 0.22, c: r() }); } return L; })();
 export const TOWERS = [[-20, 0, 30], [21, 0, 33], [-24, 0, -31], [60, 0, 60], [-62, 0, 58]];

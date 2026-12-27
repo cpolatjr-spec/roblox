@@ -32,8 +32,8 @@ shot(W(3, 'theyre'), T(4) - 0.03, 'late', [0.4, 4.6, -13], [0.2, 2.9, 0], [0.4, 
 
 // ================ 5. The sun, on the old wall ================
 { const A = T(5) - 0.04, B = W(5, 'nobodys') - 0.02, C = T(6) - 0.02, X = MURAL[0], Z = MURAL[2];
-  shot(A, B, 'late', [X + 17, 3.2, Z + 3], [X, 5.0, Z], [X + 11, 4.2, Z + 1], [X, 5.2, Z], 52, { ...MID, sunD: [0.8, 0.5, -0.3], actors: { hero: P([X + 7, 0, Z + 2.6], -PI / 2, { scale: KS, keys: K({ Head: [-0.35, 0, 0], RightArm: [-0.1, 0, -0.1] }) }), rico: P([X + 7.4, 0, Z - 2.2], -PI / 2, { scale: 0.92, keys: K({ ...HIPS, Head: [-0.35, 0, 0] }) }) }, S: (S, t, lt) => { S.mural = 0.04 + 0.16 * k01(lt, 0.1, 0.8); S.motes = { n: 420, box: 26, s: 0.10 }; } });
-  shot(B, C, 'late', [X + 7.6, 6.2, Z - 5.2], [X, 6.2, Z - 2.4], [X + 7.2, 6.0, Z + 5.2], [X, 6.0, Z + 1.6], 46, { ...MID, sunD: [0.8, 0.5, -0.3], S: (S, t, lt) => { S.mural = 0.16 + 0.06 * Math.sin(t * 4); S.motes = { n: 420, box: 20, s: 0.09 }; for (let i = 0; i < 3; i++) spark(S, lt, i * 0.5, [X + 0.6, 7, Z - 4 + i * 4], '#ffb84a', { spread: 3, up: 2, grav: 1, seed: i }); } }); }
+  shot(A, B, 'late', [X + 18, 3.6, Z + 1.2], [X, 4.9, Z], [X + 14, 4.4, Z + 0.4], [X, 5.1, Z], 54, { ...MID, sunD: [0.8, 0.5, -0.3], actors: { hero: P([X + 7, 0, Z + 1.9], -PI / 2, { scale: KS, keys: K({ Head: [-0.35, 0, 0], RightArm: [-0.1, 0, -0.1] }) }), rico: P([X + 7.4, 0, Z - 1.9], -PI / 2, { scale: 0.92, keys: K({ ...HIPS, Head: [-0.35, 0, 0] }) }) }, S: (S, t, lt) => { S.mural = 0.04 + 0.16 * k01(lt, 0.1, 0.8); S.motes = { n: 420, box: 26, s: 0.10 }; } });
+  shot(B, C, 'late', [X + 9.5, 5.6, Z - 5.2], [X, 5.6, Z - 1.6], [X + 12, 5.0, Z + 4.0], [X, 5.1, Z + 0.4], 52, { ...MID, sunD: [0.8, 0.5, -0.3], S: (S, t, lt) => { S.mural = 0.16 + 0.06 * Math.sin(t * 4); S.motes = { n: 420, box: 20, s: 0.09 }; for (let i = 0; i < 3; i++) spark(S, lt, i * 0.5, [X + 0.6, 7, Z - 4 + i * 4], '#ffb84a', { spread: 3, up: 2, grav: 1, seed: i }); } }); }
 
 // ================ 6. The Emperor has every power ================
 { const A = T(6) - 0.02, B = W(6, 'every') - 0.03, C = W(6, 'only') - 0.03, D = T(7) - 0.03;

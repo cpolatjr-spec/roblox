@@ -16,14 +16,16 @@ Writes films/<film>/voice/l<N>.wav and films/<film>/lines.json (durations).
 """
 import json, os, subprocess, sys
 import soundfile as sf
-from kokoro_onnx import Kokoro
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 film = sys.argv[1]
 FD = f"{ROOT}/films/{film}"
 cfg = json.load(open(f"{FD}/voices.json"))
 fixes = cfg.get("fixes", {})
-k = Kokoro(f"{ROOT}/models/kokoro-v1.0.onnx", f"{ROOT}/models/voices-v1.0.bin")
+k = None
+if "--phonemes" in sys.argv or any(isinstance(v, dict) and "lang" in v for v in cfg.values()):     # films with only the ElevenLabs narrator need no Kokoro
+    from kokoro_onnx import Kokoro
+    k = Kokoro(f"{ROOT}/models/kokoro-v1.0.onnx", f"{ROOT}/models/voices-v1.0.bin")
 lines = [l.split("|", 1) for l in open(f"{FD}/script.txt").read().strip().split("\n") if l.strip() and not l.lstrip().startswith("#")]
 if "--phonemes" in sys.argv:
     for i, (sp, text) in enumerate(lines, 1):

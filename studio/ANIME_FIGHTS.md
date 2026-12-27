@@ -38,3 +38,11 @@ Put the impact sound exactly on the contact time (`t0 + travel + hold` in `clash
 `node tools/fight_stills.mjs anime-fight 0 1 jobs.json out`. For every hit look at 3 drawings: just before, on contact, 2 later.
 Flashing: no more than 3 full-screen flashes in any second, never white and black in turn.
 Checked so far on stills only. Not yet rendered on the Mac with sound; render time there is unknown.
+
+## "(anime)" videos (user, 27 Dec 2026)
+When the user writes "(anime)", the whole video uses this fight style plus the deeper, serious Adam. Approved on the snow warrior test: "save these settings so that when i say (anime) we make videos like this".
+- Start from `films/snow-fight` (6 s, 7 fight shots). It is `films/anime-fight` without the samurai props, plus: `cast.js` (animals and monsters through `S.beasts`, parts turn around their own pivot; crystals out of the ground through `S.ice`), `world.js` (a complete own world of about 100 lines, use it as the pattern for the next one) and one extra power colour, `PAL.ice`.
+- Every video gets its own world and its own characters. Keep the style: deep blue night with hard-edged clouds, a huge moon behind the action, one power colour per character, the yellow power sky for the big moment.
+- Mockups for a new cast are made in this style and in action, with a short silent moving test: 12 stills a second with `tools/fight_stills.mjs` (540x960), joined with `ffmpeg -framerate 12`.
+- Turn a beast's head toward the camera (`WHead`, `KHead` x about +0.2 to +0.5), or the shot shows only its chin.
+- Voice: ElevenLabs Adam `pNInz6obpgDQGcFmaJgB`, `eleven_v4`, default settings, one take. The text starts with `[very deep voice] [dark and dramatic]`, `[quietly]` goes before sad lines and `[ominous]` before threats. No pitch step. Then `python3 tools/eleven_voice/even_pauses.py raw.mp3 voice.mp3 1.12 0.2`.

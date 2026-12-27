@@ -26,6 +26,10 @@ effects), and the finished 1080x1920 60 fps video, with its soundtrack, is rende
 6. On the Mac: `bash ~/mnt/Movies/roblox-anim/tools/final_check.sh <new>`: streams, loudness, clipping/dropouts,
    one contact sheet, and a copy to `Movies/roblox-anim/finished/<new>-final.mp4`.
 
+## Locked look (every new film)
+`python3 tools/apply_look.py <film>` puts the approved textures and light (`shared/look.js`) into the film; the ground is placed by hand.
+The rules are in `STYLE_GUIDE.md` under "Locked look". Do this before the first contact sheet.
+
 ## Detailed beasts and interiors
 - `blender/sculpt.py` + `build_beasts.py`: sculpted creatures (scales, horns, teeth, wet eyes, ember cracks). In the film: `dressBeast(root)`
   from `./beast.js` (shared, copied into every build). Only for beasts; people keep the simple Roblox heads.

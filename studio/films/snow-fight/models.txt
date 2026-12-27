@@ -1,0 +1,1 @@
+sw_warrior,sw_blade,sw_wolf,sw_raven,sw_bear

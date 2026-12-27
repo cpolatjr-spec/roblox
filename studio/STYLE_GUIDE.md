@@ -70,3 +70,20 @@ How it is lit
    If everything glows the shapes wash out.
 9. Power = white-hot core, broken ring, four long needles, lightning halo (`starburst`), joined by beams with two hard edges (`beam`).
 10. Camera low behind the hero, villain above.
+
+# Locked look: textures and light (user, 2026-12-27: "lock the texture in")
+
+Every new film uses `shared/look.js` as it is. Do not change its numbers without asking the user. What they approved: `look/approved-street.jpg`
+and `look/approved-close.jpg`.
+- Surfaces are worn: dirt, uneven shine, folds in the clothes. Faces, hair and glowing parts stay clean.
+- One strong light with dark shadows. Reflections and fill light come from the film's own sky, never from a grey room.
+- Floors have real relief and loose bits on them (3D stones, mud, pebbles, petals or leaves, weeds). Never a flat picture of a street.
+- Faces must stay readable: check one still per sky and per room. Too dark: raise that shot's `key` or `env`.
+- The fingerprints above (eyes, faces, crown, captions, voice) do not change.
+
+How to add it to a film
+1. `python3 tools/apply_look.py <film>` adds the surfaces and the light to `engine.js`.
+2. Build the ground where the film builds its sets: `streetGround({ parent, tm }, { half, z0, z1, stone, petals, weeds, pebbles })` for paving,
+   `litter({ parent }, { half, z0, z1, y, ... })` for other floors. Pick stone and litter colours that fit the story.
+3. Shots in a room get `indoor: true`, unless the engine turns the sun off there.
+4. The sky mesh needs `userData.sky = true` and uniforms `top`, `mid`, `hor`.

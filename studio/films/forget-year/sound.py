@@ -320,9 +320,9 @@ if "--timeline" in sys.argv:            # only write timeline.js (quick, before 
     sys.exit()
 
 
-# ---------------- score: a music box lullaby (the bedtime promise), plucked strings for the odd town, low brass and big drums for the Taker ----------------
+# ---------------- score: a small music box waltz (Mom and the boy), plucked strings for the odd town, low brass, bells and big drums for Midnight ----------------
 L0, L1 = (lambda i: lines[i]["from"]), (lambda i: lines[i]["to"])
-SLAM, BONK, STOP, TURN, YAWN, CRASH = L1(32) + .28, W(33, "wall"), W(34, "throwing") + .30, L1(36) + .10, L1(39) + .20, 143.55
+HIT, SNAP, BONG, STAB, WHITE = W(28, "i", 1) + .42, W(33, "it") + .34, L0(35) - .23, W(36, "and") + .87, 155.55      # ink stroke, the brush breaks, the pan, the sword in the page, the last bell
 music = np.zeros(N, np.float32)
 def flute(m, ln, g):
     """bamboo flute: breathy, scoops up into the note, slow vibrato at the end"""
@@ -374,18 +374,20 @@ Dm, Bb, F_, C_, Gm, A7, Am, Eb, Dim = [38, 50, 57, 62, 65], [34, 46, 53, 58, 65]
 # one row per scene: start, chords, seconds per chord, mood
 #   sneaky = plucks and clops, home = music box and nylon string, big = brass drums and choir, fear = low drone and heartbeat, run = full drums and driving low string, still = nearly nothing
 SCENES = [
-    (0, [Dm, Bb, A7], .82, "big"), (L0(2), [Dm, Gm], 1.3, "sneaky"), (W(2, "siren"), [Dim, Eb], 1.0, "fear"), (W(2, "and"), [Dm, F_, Bb, C_], .75, "sneaky"), (L0(3), [Gm, A7], 1.2, "home"),
-    (L0(4), [Dm, Gm, A7, Dm], 1.15, "sneaky"), (L0(5), [Bb, F_], .85, "big"), (W(5, "but"), [Gm, C_, F_, Bb], 1.05, "sneaky"), (L0(6), [Gm, Eb], .9, "big"), (W(6, "but"), [Gm, A7, Dm], 1.05, "sneaky"),
-    (L0(7), [F_, C_, Bb], .9, "big"), (W(7, "but"), [Gm, Dm, Bb, C_], 1.3, "sneaky"), (L0(8), [Dm, Dim, Eb, A7], 1.6, "fear"), (L0(9), [Dm], 2.0, "big"),
-    (L0(10), [F_, C_, Bb, C_], 1.05, "sneaky"), (L0(11), [F_, Am, Bb, C_], .9, "home"), (L0(12), [Dm, Bb], .7, "run"), (W(12, "i"), [F_, Am, Bb, F_], 1.0, "home"), (L0(13), [Bb, F_, Gm, C_], .86, "sneaky"),
-    (L0(14), [Dm, Dim], 1.7, "still"), (L0(16), [Dim, Eb, Dm], 1.3, "fear"), (W(16, "then"), [Gm, Dm], 1.4, "still"),
-    (L0(17), [Dm, Bb, F_, C_], .66, "run"), (L0(18), [Dim, Eb], 1.1, "fear"), (W(18, "now"), [Dm, Eb], .8, "big"), (L0(19), [Dm, Bb, Gm, A7], .75, "run"), (W(19, "now"), [Dim, Eb], .8, "big"),
-    (L0(20), [F_, Bb, C_, F_], 1.1, "sneaky"), (L0(22), [Dm, Eb, A7], .8, "big"), (L0(23), [Dm, Dim], 1.6, "fear"), (L0(24), [Bb, F_, Gm, A7], .9, "home"), (L0(25), [Dm], 1.6, "still"), (L0(26), [Dm, Eb], .75, "fear"),
-    (L0(28), [Dm, Gm, Bb, A7], .95, "home"), (L0(29), [Bb, C_], 1.4, "home"), (L0(30), [F_, C_, Bb, C_], .72, "big"), (L0(31), [Gm, A7], 1.2, "home"),
-    (L0(32), [Dm, Bb, F_, C_], .66, "run"), (W(32, "what"), [Bb, C_], .8, "big"), (L0(33), [Dm, Bb, F_, A7], .66, "run"), (L0(34), [Gm, Eb, Dm, A7], .66, "run"), (L0(35), [Dim, Eb], 1.0, "fear"), (W(35, "and"), [Dm], 2.0, "still"),
-    (L0(36), [Dm, Gm], 1.3, "home"), (TURN + .02, [F_, C_, Bb, C_], .72, "big"), (L0(37), [Dim, Eb], .9, "big"), (L0(38), [F_, C_], 1.2, "home"), (YAWN, [F_, Am, Bb, C_], .9, "lull"), (CRASH + .25, [F_], 1.0, "still"),
-    (L0(40), [F_, Bb, C_], .9, "home"), (L0(41), [Gm, C_, Dm], .9, "sneaky"), (L0(42), [F_, Bb], .8, "sneaky"), (L0(43), [F_, C_, Bb, C_], 1.05, "home"), (L0(44), [F_, Am, Bb, C_], 1.05, "sneaky"), (L0(45), [Bb, C_, F_], .95, "big"),
-    (L0(46), [F_, Am, Bb, C_], .95, "home"), (L0(47), [Bb, F_], .95, "lull"), (L0(48), [Dm, C_], .9, "sneaky"), (L0(49), [Dm, Gm, A7, Dm], .95, "sneaky"), (L1(49) + .02, [Dim], 3, "still"), (L0(50) + .05, [Dm, Dim], .9, "fear")]
+    (0, [Dm, Bb, A7], .92, "big"), (L0(2), [Dm, Gm], 1.2, "fear"), (W(2, "and"), [F_, C_, Bb, A7], .8, "sneaky"), (L0(3), [F_, C_], .8, "home"),
+    (L0(4), [Dm, Bb, F_, C_], .9, "home"), (L0(5), [Gm, C_], .85, "sneaky"), (W(5, "you"), [F_, Bb], .8, "big"), (L0(6), [Gm, C_], .85, "sneaky"), (W(6, "you"), [F_, Bb], .8, "big"), (L0(7), [Gm, A7], .8, "sneaky"), (W(7, "you"), [Dm, Bb], .8, "big"), (W(7, "mostly"), [Gm, C_], .8, "sneaky"),
+    (L0(8), [F_, C_, Bb, C_], .85, "big"), (W(8, "but"), [Gm, C_, F_], .8, "sneaky"),
+    (L0(9), [Dm, Dim], 1.2, "fear"), (W(9, "so"), [F_, C_, Bb, C_], .7, "sneaky"), (L0(10), [Bb, C_, F_], .8, "sneaky"), (L0(11), [Dm, Bb, Gm, A7], 1.0, "home"), (L0(12), [Dm, Gm], .8, "run"), (W(12, "he"), [F_, C_], .9, "home"), (W(12, "the", 1), [Gm, C_, F_], .8, "sneaky"),
+    (L0(13), [Dm, F_, Bb, C_], .9, "home"), (L0(14), [Gm, C_, F_], .85, "sneaky"), (L0(15), [F_, Am, Bb, C_], 1.1, "home"), (L0(17), [Dm, Gm], 1.1, "sneaky"), (W(17, "my"), [Dim], 1.2, "fear"), (L0(18), [Dm, Bb, F_, C_], 1.3, "lull"),
+    (L0(19), [Dm, Dim, Eb], 1.0, "fear"), (W(19, "so"), [Dm, Bb], .7, "run"), (L0(20), [F_, Am, Bb, C_], 1.1, "lull"), (W(20, "pancakes") + .75, [Dm], 2.0, "still"), (L0(21), [Dm, Bb, F_, C_], 1.1, "home"), (L0(22), [Bb, C_, Dm, F_], 1.1, "lull"), (W(22, "so"), [Dm, Eb, A7], .85, "fear"),
+    (L0(23), [Dm], 1.6, "still"), (L0(24), [Bb, C_], .8, "home"), (W(24, "and"), [F_, C_, Dm, Bb], .8, "big"), (L0(26), [Dm, Dim], 1.2, "still"), (W(26, "opened"), [Dim, Eb], 1.0, "fear"),
+    (L0(27), [Dm, Eb, Dm, Bb], .82, "big"), (L0(28), [Dm, Bb, F_, C_], .64, "run"), (HIT, [F_, C_, Bb, Dm], .75, "big"), (L0(29), [Dm, Dim], 1.0, "fear"), (L0(30), [Dm, Bb], 1.2, "lull"),
+    (L0(31), [Dm, F_, Bb, C_], .64, "run"), (W(31, "the", 1), [Dim, Eb], .9, "fear"), (W(31, "asked"), [Gm, C_, F_], .75, "sneaky"), (L0(32), [Dm, Bb, F_, A7], .64, "run"), (W(32, "now"), [Gm, C_], .7, "sneaky"), (W(32, "just") + .1, [Dm, Eb], .64, "run"),
+    (L0(33), [Dm, Eb, Bb, A7], .60, "run"), (SNAP, [Bb, F_], 1.0, "lull"), (L0(34), [Dm, Gm], 1.3, "still"), (BONG, [F_, C_, Bb, C_], .75, "big"),
+    (L0(36), [Dm, Eb], .8, "fear"), (W(36, "one"), [Dm], 1.6, "still"), (L0(37), [Dm, Gm, Bb, A7], .85, "home"), (L0(39), [Gm, C_, F_], .85, "sneaky"), (W(39, "burnt"), [Dm, Bb, F_, C_], .64, "run"),
+    (L0(40), [Bb, C_, Dm, F_], .75, "big"), (W(40, "it"), [Dm, Gm], .9, "fear"), (L0(41), [F_, Am, Bb, C_], 1.0, "lull"), (WHITE, [Dm], 2.0, "still"),
+    (L0(42), [Gm, C_, F_], .95, "sneaky"), (L0(43), [F_, C_, Bb, F_], .75, "big"), (L0(44), [Dm, Gm], 1.4, "still"), (L0(45), [F_, Bb, C_], 1.1, "home"), (L0(46), [F_, C_, Bb], .85, "sneaky"), (L0(47), [Gm, C_], .9, "home"), (W(47, "but"), [F_, C_, Bb, C_], .8, "big"),
+    (L0(48), [F_, Am, Bb, C_], 1.1, "home"), (L0(49), [Bb, C_, F_], 1.0, "lull"), (L0(50), [F_, Bb, Gm], 1.1, "home"), (W(50, "well") - .05, [A7], 1.0, "still")]
 AMP = {"sneaky": .055, "home": .06, "big": .15, "fear": .13, "run": .12, "still": .035, "lull": .07}
 CUT_ = {"sneaky": 1300, "home": 1500, "big": 2800, "fear": 1200, "run": 2300, "still": 700, "lull": 1700}
 def drums(t0, t1, pat, step, g):
@@ -424,32 +426,32 @@ def scene(t0, t1, chords, sec, mood):
     elif mood == "run": drums(t0, t1, "TbKcTKKc", sec / 8, .46)
     elif mood == "home": drums(t0, t1, "b..b..", sec / 6, .12)
 for i, (t0, ch, sec, mood) in enumerate(SCENES): scene(t0, SCENES[i + 1][0] if i + 1 < len(SCENES) else DUR, ch, sec, mood)
-# the lullaby: Tess's tune, first by her bed, then small when the hero remembers, then huge at bedtime
-LUL = [(69, .5), (72, .25), (69, .5), (72, .25), (69, .25), (72, .25), (77, .5), (76, .5), (74, .5), (72, .75)]
+# Mom's tune: a slow waltz. Hummed small in the kitchen, huge when they all remember, and again in the last morning
+MOMT = [(65, .5), (69, .25), (72, .75), (70, .5), (69, .25), (67, .75), (65, .5), (67, .25), (69, .5), (62, .25), (65, .75)]
 def tune(t0, seq, k, g, v, up=0):
     for m, l in seq:
         n = m + up; place(music, glock(n + 12, g) if v == "g" else flute(n, l * k + .12, g) if v == "f" else horn(n - 12, l * k + .2, g), t0); t0 += l * k
-tune(W(12, "i") + .1, LUL, 1.0, .085, "g"); tune(W(24, "ill"), LUL[:7], .8, .085, "g"); tune(L0(29), LUL[:7], .85, .06, "f"); tune(L0(30), LUL, .62, .11, "h"); tune(L0(30), LUL, .62, .05, "f", 12)
-tune(TURN + .1, LUL, .85, .13, "h"); tune(TURN + .1, LUL, .85, .06, "f", 12); tune(L0(38), LUL[:6], .8, .085, "g"); tune(YAWN, LUL, .62, .10, "g"); tune(L0(43), LUL, .8, .055, "f"); tune(L0(46), LUL, .85, .055, "f"); tune(L0(47), LUL[:8], .7, .09, "g"); tune(L0(48), LUL[:5], .8, .05, "g")
-# the Taker: three heavy falling steps
+tune(L0(4), MOMT[:6], .9, .05, "f"); tune(L0(11) + .3, MOMT[:7], .95, .055, "f"); tune(L0(15) + .2, MOMT, .95, .085, "g"); tune(L0(16), MOMT[:8], .85, .05, "f"); tune(W(18, "in"), MOMT[:5], .8, .085, "g"); tune(L0(20) + .1, MOMT, 1.0, .10, "g"); tune(W(20, "ill"), MOMT[:3], .9, .05, "f")
+tune(L0(22), MOMT[:7], .85, .085, "g"); tune(W(24, "and"), MOMT, .85, .12, "h"); tune(W(24, "and"), MOMT, .85, .06, "f", 12); tune(HIT, MOMT[:6], .7, .11, "h"); tune(L0(30), MOMT[:5], .8, .08, "g"); tune(SNAP, MOMT[:7], .95, .08, "g"); tune(L0(34) + .4, MOMT[:4], 1.0, .07, "g"); tune(BONG + .3, MOMT[:8], .62, .12, "h")
+tune(L0(37), MOMT[:8], .8, .06, "f"); tune(L0(40), MOMT, .72, .12, "h"); tune(L0(40), MOMT, .72, .06, "f", 12); tune(L0(41), MOMT[:6], .8, .10, "g"); tune(L0(43), MOMT, .72, .11, "h"); tune(L0(45), MOMT, .9, .055, "f"); tune(W(47, "but"), MOMT[:8], .72, .10, "h"); tune(L0(48), MOMT, .95, .085, "g"); tune(L0(49), MOMT[:7], .85, .055, "f"); tune(L0(50), MOMT[:8], .85, .085, "g")
+# Midnight: three heavy steps that climb, like a clock that is about to strike
 def tak(t0, k=1.0, g=.16):
-    for m, l in ((50, .33), (46, .33), (45, .8)): place(music, horn(m, l * k + .2, g), t0); place(music, horn(m - 12, l * k + .2, g * .8), t0); t0 += l * k
-for t0, k, g in ((0, .9, .18), (L0(8), 1.0, .14), (W(8, "one", 1), 1, .10), (L0(9), 1.2, .18), (W(15, "gone"), .6, .14), (W(18, "now"), .8, .16), (W(19, "now"), .8, .16), (L0(22), .5, .15), (W(22, "all"), .9, .18), (L0(23), 1, .14), (L0(32), .6, .13), (L0(35), .9, .14), (L0(37), .8, .16)): tak(t0, k, g)
-for t1, ln in ((L0(2), .3), (L0(5), .35), (L0(6), .3), (L0(7), .4), (L0(9), .4), (W(18, "now"), .3), (L0(22), .4), (W(22, "all"), .4), (L0(30), .6), (L0(32), .4), (STOP, .5), (W(35, "his"), .4), (L0(37), .3), (L0(45), .4)):
+    for m, l in ((38, .33), (41, .33), (44, .8)): place(music, horn(m + 12, l * k + .2, g), t0); place(music, horn(m, l * k + .2, g * .8), t0); t0 += l * k
+for t0, k, g in ((0, .9, .16), (W(19, "midnight"), .8, .13), (W(26, "opened"), 1.0, .16), (L0(27), .9, .18), (W(27, "midnight"), .9, .18), (W(28, "the"), .7, .12), (L0(29), .8, .14), (L0(33), .5, .15), (L0(36), .7, .15), (STAB, .8, .17)): tak(t0, k, g)
+for t1, ln in ((L0(2), .3), (W(5, "you"), .3), (W(6, "you"), .3), (W(7, "you"), .3), (L0(8), .4), (W(24, "remembered"), .7), (L0(27), .5), (HIT, .5), (L0(31), .3), (L0(33), .4), (BONG, .4), (STAB, .4), (W(40, "flew"), .5), (L0(43), .4), (W(47, "but"), .4)):
     n = int(ln * SR); tt = np.linspace(0, 1, n)
     place(music, (lp(rng.standard_normal(n), 3500) * tt ** 3 * .08 + np.sin(2 * np.pi * np.cumsum(180 + 620 * tt ** 2) / SR) * tt ** 2 * .04).astype(np.float32), t1 - ln)
 _tt = np.arange(N) / SR
-# (from, to, level): the holes for the jokes, the frozen town and the key that turns
+# (from, to, level): the holes for the jokes and the silences
 _q = [(0, 1)]
-for a, b, v in sorted([(W(4, "my") - .05, W(4, "he"), .7), (W(6, "sat") - .1, L1(6) + .05, .25), (W(7, "grandma"), L1(7) + .1, .3), (W(10, "like") + .2, L1(10) + .1, .3), (W(11, "myself"), L1(11) + .1, .3), (L0(14), L1(14), .5), (L0(15) - .1, L1(15) + .4, .12), (L1(16), L0(17) - .1, .08),
-                       (W(21, "high") + .35, L0(22) - .06, .06), (W(25, "no") - .1, L1(25) + .2, .12), (L1(26) + .15, L0(28) - .1, 0), (W(31, "not"), L1(31) + .1, .4), (SLAM - .28, SLAM - .02, .1), (W(33, "thats") - .1, BONK + .5, .2), (W(34, "no") - .1, STOP - .02, .25), (W(35, "and"), L1(35) + .2, .06),
-                       (W(36, "and"), TURN, .10), (W(38, "its"), L1(39) + .1, .35), (CRASH, CRASH + .7, .3), (W(40, "i") - .05, L1(40), .5), (W(41, "mayor") - .1, L1(41) + .1, .35), (W(42, "couch") - .05, L1(42) + .3, .2), (W(44, "that"), L1(44) + .1, .3), (W(48, "i"), L1(48) + .1, .15), (W(49, "just"), L1(49) + .3, .12)]):
+for a, b, v in sorted([(W(2, "nice") - .05, L1(2) + .1, .3), (W(3, "he"), L1(3) + .1, .4), (W(7, "mostly"), L1(7) + .1, .3), (W(8, "but"), L1(8) + .1, .45), (W(10, "he"), W(10, "sofa") + .3, .35), (W(12, "who"), L1(12) + .1, .3), (L0(14), L1(14), .5), (W(17, "sneezed") - .15, W(17, "my"), .15),
+                       (L1(20) + .05, L0(21), .15), (W(22, "just"), W(22, "so"), .4), (L0(23), L0(24) - .1, .25), (L0(26) + .4, W(26, "opened"), .4), (HIT - .20, HIT - .02, .1), (W(31, "asked"), L1(31) + .1, .4), (W(32, "now"), W(32, "just") + .1, .4), (SNAP - .16, SNAP - .02, .1), (W(34, "still"), BONG - .02, .3),
+                       (W(36, "one"), L1(36) + .3, .3), (L0(38) - .05, L0(39) - .1, .2), (W(39, "had"), W(39, "but"), .5), (W(40, "flew") - .22, W(40, "flew") - .02, .1), (WHITE, L0(42), .05), (L0(42), L1(42) + .1, .5), (L0(44), L1(44) + .4, .35), (W(46, "gave"), L1(46) + .1, .5), (W(49, "toby") - .15, W(49, "toby") + .5, .35), (W(50, "well") - .1, DUR, .15)]):
     _q += [(a, _q[-1][1] if _q[-1][1] == 1 else 1), (a + .05, v), (max(a + .06, b - .04), v), (b, 1)]
 _q = sorted(_q, key=lambda q: q[0])
 music *= np.interp(_tt, [a for a, _ in _q], [b for _, b in _q]).astype(np.float32)
 i = int((DUR - .35) * SR); music[i:] *= np.linspace(1, 0, N - i).clip(0, 1)
 music = reverb(music, 2.4, 0.28)
-_i, _j = int((L1(26) + .25) * SR), int((L0(28) - .1) * SR); music[_i:_j] *= .04           # time stands still: no reverb tail either
 
 
 sfx = np.zeros(N, np.float32)
@@ -602,90 +604,86 @@ def pew(t0, col, g=1.0):
     """a rank is taken or won: a hit with its own colour of sparkle"""
     bighit(t0, .8 * g); magic(t0, .08 * g, *col, .5); shimmer(t0, 1.0, .5 * g, 30)
 BLU, PUR, GLD, GRY = (300, 1500), (900, 250), (600, 2400), (250, 700)
-# 1-3. the hook, the siren, the power
-siren(0, 2.4, .10); step(.04, 1.0); step(W(1, "one") + .43, 1.3); rumble(sfx, .2, 2.0, .5, 36); roar(sfx, W(1, "one") + .2, 1.0, .3, 120, 52)
-for k in range(8): shh(W(1, "has") + k * .11, .08, .16, 2400, 8000)
-bigbell(W(2, "eight"), .4, 1.0, 2.2); siren(W(2, "siren") - .1, 1.7, .22, 1.5)
-for k in range(5): shutter(W(2, "siren") + .15 + k * .17, .28)
-clang(sfx, W(2, "you") + .38, .22); thump(W(2, "you") + .38, .4); page(W(2, "break") - .2, .4); shh(W(2, "break") + .1, .3, .4, 900, 8000); pop(W(2, "rule"), .10); magic(W(2, "get"), .10); wind(W(2, "get"), 1.0, .25); pew(W(2, "get") + .1, GLD, .8)
-page(L0(3) + .15, .3); shh(L0(3) + .4, .35, .22); clink(W(3, "stays"), .2, 1500); yelp(W(3, "broken"), .35, .06, 700); thump(W(3, "forever") + .05, .8); bigbell(W(3, "forever") + .02, .25, .9, 2.0)
-# 4-7. the ranks
-pew(L0(4), GRY); crickets(W(4, "you") + .25, 2); [tok(W(4, w) + .02, .4, 700 + 150 * k) for k, w in enumerate(("my", "been", "for", "years"))]
-n = int((L0(5) - W(4, "he")) * SR); _u = np.arange(n) / SR; place(sfx, ((bp(rng.standard_normal(n), 300, 3000) * .5 + .25 * lp(np.sign(np.sin(2 * np.pi * 116 * _u)), 900)) * np.clip(_u / .15, 0, 1) * np.clip((n / SR - _u) / .2, 0, 1) * .22).astype(np.float32), W(4, "he")); clatter(sfx, W(4, "the"), 9, .2, .2)
-pew(L0(5) + .4, BLU); whoosh(sfx, L0(5) + .5, .8); wind(W(5, "you"), 1.0, .4); flap(W(5, "you"), .8, 13, .10); yelp(W(5, "but") + .1, .35, .06, 420); wind(W(5, "but"), 1.4, .12); shh(W(5, "kite"), .4, .25); flap(W(5, "out"), .7, 9, .14); birds(W(5, "dad"), 1.6, .03); creak(sfx, W(5, "tie"), .14); creak(sfx, W(5, "table"), .12); boing(W(5, "dinner") + .1, .08, 200); clink(W(5, "dinner") - .1, .1, 2400)
-pew(L0(6) + .15, PUR); magic(W(6, "right") + .05, .10, 900, 300, .5); whoosh(sfx, W(6, "through"), .5); magic(W(6, "through", 1) - .05, .07, 900, 300, .3); thump(W(6, "chairs") + .02, 1.0); wood_crash(sfx, W(6, "chairs"), .16); crickets(W(6, "sat") + .1, 3)
-pew(L0(7), GLD); place(sfx, sweep(1400, 90, .5, .16), W(7, "freeze") - .2); tick(L0(7) + .2, W(7, "freeze"), .2, .25); shimmer(W(7, "freeze"), 1.0, .3, 14); breath(W(7, "birthday") - .1, .5, .3); tick(W(7, "hes"), W(7, "for"), .10, .4); scribble(W(7, "sixty"), 2); tok(W(7, "grandma") - .02, .5, 1300); shh(W(7, "grandma"), .10, .35, 2000, 9000); clicks(sfx, W(7, "for"), L0(8), 18, .03)
-# 8-10. the Taker and the mayor
-step(L0(8) + .05, 1.0); suckin(L0(8) - .3, .3, .4); clang(sfx, W(8, "whats"), .14); jingle(W(8, "whats"), 1.4, .08); step(W(8, "only") + .22, .9); step(W(8, "only") + .97, .9); jingle(W(8, "one", 1), .5, .06)
-_b = W(8, "one", 1) + .5; clink(_b - .3, .10, 1900); tokey(_b, .45); jingle(W(8, "but"), 1.6, .09); growl(W(8, "enough") - .2, 1.0, .3, 48); step(L0(9) + .05, 1.2); bighit(W(9, "taker") - .08, 1.7); jingle(W(9, "taker"), 1.0, .14, 24)
-birds(L0(10), 4.5, .035); ding(L0(10) + .4, .14); steps(sfx, W(10, "and") - .1, W(10, "last"), .3, .3); creak(sfx, W(10, "new"), .12); thump(W(10, "couch") + .05, .5); boing(W(10, "ours") + .1, .07, 140); crickets(W(10, "ours") + .25, 1)
-# 11-13. the good kid, the promise, Grandma
-for k in range(3): ting(sfx, L0(11) + .14 + k * .18, .16)
-ding(W(11, "never"), .10); tok(W(11, "not"), .3, 900); scribble(W(11, "gave") - .1, 6, .22); thump(W(11, "detention") - .05, .4); tick(W(11, "myself"), L0(12), .12, .3)
-siren(L0(12), 1.4, .07); crowd(sfx, L0(12), 1.5, .3); cheer(sfx, L0(12) + .1, 1.3, .3); shh(W(12, "put"), .35, .16, 600, 3000); ting(sfx, W(12, "ill"), .10); clicks(sfx, W(12, "wake") + .1, W(12, "wake") + .16, 20, .2); place(sfx, sweep(420, 300, .2, .03), W(12, "up"))
-clang(sfx, W(13, "colander") + .10, .24); cheer(sfx, W(13, "and"), 1.6, .22)
-_t = W(13, "jumped") - .1
-while _t < L0(14) - .2: boing(_t, .17, rng.uniform(120, 170)); creak(sfx, _t + .05, .08); _t += .42
-giggle(W(13, "bed"), .8, 560, .07, 8); clatter(sfx, W(13, "furniture"), 8, .2, .15)
-# 14-16. the door is gone
-place(sfx, sweep(520, 120, 1.4, .10), L0(14)); wind(L0(14), 4.5, .14); clang(sfx, W(14, "went") + .1, .10); tokey(W(14, "and") + .5, .5); wind(L0(15), 1.6, .16); creak(sfx, L0(15) + .1, .10); tok(W(15, "gone") + .02, .5, 300); step(W(15, "gone") + .12, .9)
-tokey(W(16, "a") + .02, .5); jingle(W(16, "he", 1), .5, .06); step(W(16, "he", 1) + .1, .7); wood_crash(sfx, W(16, "a", 1) - .08, .35); tokey(W(16, "a", 1) + .02, .55); heart(W(16, "then"), .5); heart(W(16, "then") + .45, .5); creak(sfx, W(16, "then") + .1, .12)
-tokey(W(16, "tess") + .14, .7); clink(L1(16) + .38, .30, 2100); clink(L1(16) + .52, .16, 2300); clink(L1(16) + .62, .08, 2400); breath(L1(16) + .55, .45, .14)
-# 17-19. Dad, the teacher
-creak(sfx, L0(17) + .2, .2); shh(L0(17) + .45, .45, .25, 500, 3000); thump(L0(17) + .86, .4); whoosh(sfx, L1(17) + .1, 1.0); wind(L1(17) + .05, .8, .5); flap(L1(17) + .1, .6, 16, .14); bighit(L1(17) + .77, 2.2); wood_crash(sfx, L1(17) + .8, .9); jingle(L1(17) + .8, .7, .16, 30); clatter(sfx, L1(17) + .85, 26, .3, .3)
-suckin(L0(18) - .1, .25, .5); pew(L0(18) + .12, BLU); yelp(L0(18) + .3, .5, .09, 430); whoosh(sfx, W(18, "now") + .35, 1.0); bighit(W(18, "now") + .38, 1.6); jingle(W(18, "now") + .4, 1.0, .13, 24); wind(W(18, "fly") - .2, 1.0, .35)
-magic(L0(19) + .2, .12, 900, 300, .5); wood_crash(sfx, L0(19) + .25, .3); yelp(L0(19) + .3, .4, .07, 900); suckin(W(19, "one") - .02, .22, .5); pew(W(19, "one") + .22, PUR); magic(W(19, "now") + .3, .10, 900, 200, .6); step(W(19, "now") + .4, .9); jingle(W(19, "now") + .4, .8, .12); wood_crash(sfx, W(19, "now") + .38, .3)
-# 20-22. Blake
-steps(sfx, L0(20), W(20, "his"), .27, .4); cheer(sfx, L0(20), 1.4, .24); ting(sfx, W(20, "his") + .15, .25); clink(W(20, "sunglasses") + .15, .12, 3000); cheer(sfx, W(20, "he"), .7, .3); giggle(W(20, "he"), .5, 520, .05); ting(sfx, W(20, "got") + .1, .25); suckin(W(20, "he", 1), 1.2, .35); tick(W(20, "he", 1), L0(21), .16, .22); shimmer(W(20, "raised"), 1.3, .5, 40)
-step(L0(21) + .3, .7); whoosh(sfx, W(21, "high") - .1, .8); clap_(W(21, "high") + .12, 1.4); thump(W(21, "high") + .12, 1.2); place(sfx, noise_burst(.9, 700, 5, .12), W(21, "high") + .15); crickets(W(21, "high") + .55, 2); pop(W(21, "five") + .5, .10)
-for k, (w, c) in enumerate((("rare", BLU), ("epic", PUR), ("legendary", GLD))): pew(W(22, w), c, 1.1 + .2 * k); step(W(22, w) + .05, 1.0 + .2 * k); stone(W(22, w) + .1, .4, .5 + .15 * k); jingle(W(22, w) + .1, .5, .12, 24)
-bighit(W(22, "all") + .1, 2.4); roar(sfx, W(22, "all") + .1, 1.3, .7, 110, 42); scream(W(22, "all") + .3, .8, .2); rumble(sfx, W(22, "all"), 1.6, .8, 32)
-# 23-27. no, thank you
-rumble(sfx, L0(23), 1.6, .6, 34); step(L0(23) + .35, 1.2); creak(sfx, L0(23) + .6, .2); growl(W(23, "he") + .1, 1.0, .22, 46); siren(L0(23), 3.4, .05, 1.8, True); jingle(W(23, "come"), 1.0, .06); clink(W(23, "get"), .16, 2400); heart(W(23, "her"), .4)
-wind(L0(24), 1.2, .14); shimmer(W(24, "ill") - .1, 1.4, .25, 16); breath(L0(25) - .15, .4, .12); ting(sfx, W(25, "thank"), .16)
-for k in range(5): growl(L0(26) + k * .13, .16, .5, 78 - 4 * k)
-_f = W(26, "stopped"); tick(L0(26), _f + .3, .18, .22); place(sfx, sweep(1600, 60, .55, .22), _f + .05); bighit(L1(26) + .10, 1.2); shimmer(L1(26) + .1, .6, .3, 12)
-_nose = W(27, "scratched"); shh(_nose + .02, .10, .5, 2200, 7000); shh(_nose + .22, .10, .5, 2200, 7000); shh(_nose + .42, .10, .5, 2200, 7000); boing(L1(27) + .14, .07, 230)
-# 28-31. the last one left
-for k in range(6): page(L0(28) + .1 + k * .28, .22); clang(sfx, L0(28) + .16 + k * .28, .03)
-crowd(sfx, L0(28), 2.6, .14); thump(W(28, "except"), .5); heart(W(28, "me"), .4); wind(L0(29), 3.4, .22)
-for k in range(9): page(L0(29) + .1 + k * .24, .16 + .02 * k)
-suckin(L0(30) - .6, .6, .5); pew(L0(30) + .02, GLD, 1.5); shimmer(L0(30), 2.0, 1.0, 90); choir([65, 69, 72, 77], L0(30), 1.8, .5)
-for k in range(8): page(W(30, "and") + k * .14, .18); tok(W(30, "and") + .06 + k * .14, .2, 900 + 90 * k)
-ting(sfx, W(31, "never"), .12); tok(W(31, "small"), .12, 2200); ting(sfx, W(31, "one", 0) + .1, .06)
-# 32-34. what goes up, that's a wall, no throwing
-whoosh(sfx, L0(32) + .1, 1.1); wind(L0(32), 1.0, .5); jingle(L0(32), 1.0, .16, 30); roar(sfx, L0(32) + .1, .9, .5, 150, 70); tok(W(32, "what"), .3, 900); place(sfx, sweep(1500, 160, SLAM - W(32, "come"), .14), W(32, "come"))
-bighit(SLAM, 2.6); stone(SLAM, .8, 1.0); jingle(SLAM + .02, .9, .22, 40); clatter(sfx, SLAM + .1, 30, .3, .35)
-step(L0(33) + .1, 1.1); step(L0(33) + .5, 1.1); magic(W(33, "through"), .12, 900, 250, .5); wood_crash(sfx, W(33, "house") - .1, .3); bighit(BONK + .02, 2.2); clang(sfx, BONK + .03, .55); bigbell(BONK + .03, .35, 1.7, 2.0); clatter(sfx, BONK + .2, 16, .2, .3); creak(sfx, BONK + .6, .24); giggle(BONK + .5, .4, 620, .05)
-stone(L0(34), 1.0, 1.1); bigbell(W(34, "clock"), .5, 1.0, 2.4); bigbell(W(34, "tower") + .3, .4, .94, 2.4); wood_crash(sfx, W(34, "ripped"), .6); whoosh(sfx, W(34, "threw"), 1.2); wind(W(34, "threw"), 1.2, .55); place(sfx, sweep(900, 220, 1.0, .10), W(34, "threw")); place(sfx, sweep(220, 900, .16, .16), STOP - .08); boing(STOP + .04, .20, 110); ting(sfx, STOP + .05, .2)
-whoosh(sfx, L1(34) + .1, 1.1); bigbell(L1(34) + .15, .25, 1.1, 1.0); bighit(L1(34) + .55, 2.0); bigbell(L1(34) + .56, .5, .8, 2.4); clatter(sfx, L1(34) + .6, 24, .2, .35)
-# 35-36. the hand, the key
-whoosh(sfx, L0(35) + .2, 1.1); bighit(L0(35) + .55, 1.9); stone(W(35, "his"), .9, .7); creak(sfx, W(35, "giant"), .28); suckin(W(35, "whole"), .8, .4); creak(sfx, W(35, "nothing") + .1, .14); crickets(W(35, "nothing") + .35, 2)
-for k in range(5): page(L0(36) + k * .3, .14)
-wind(L0(36), 2.4, .16); heart(W(36, "and"), .5); clink(W(36, "sister"), .2, 2600); clicks(sfx, TURN - .16, TURN - .02, 26, .5); tok(TURN, 1.0, 700); clang(sfx, TURN + .01, .5); bighit(TURN + .04, 2.2)
-for k in range(7): jingle(TURN + .1 + k * .42, .5, .20 - .012 * k, 60)
-wind(TURN + .1, 3.0, .4); shimmer(TURN + .1, 3.0, 1.0, 140); cheer(sfx, TURN + 1.4, 1.6, .2)
-for k, m in enumerate(BLU + PUR): magic(TURN + .5 + k * .45, .08, 300 + 150 * k, 1700, .5)
-whoosh(sfx, 135.5, .5); thump(135.95 if 135.95 < L0(37) else L0(37), .5)
-# 37-39. bedtime
-roar(sfx, L0(37) + .5, 1.4, 1.1, 170, 62); rumble(sfx, L0(37), 2.2, .9, 34); scream(L0(37) + .7, .8, .14); clatter(sfx, L0(37) + .6, 30, .5, .25); step(W(37, "i") + .1, 1.3)
-tick(L0(38), L1(39) + .2, .24, .5); shh(W(38, "past") - .3, .10, .12); thump(L0(39), .9); pew(L0(39) + .04, GRY, 1.4); bigbell(L0(39) + .02, .3, 1.0, 3.0)
-n = int(1.25 * SR); _u = np.linspace(0, 1, n); _f = 95 + 75 * np.sin(np.pi * _u ** .7) - 40 * _u; _x = 2 * ((np.cumsum(_f) / SR) % 1) - 1
-place(sfx, ((bp(_x, 250, 900) + .4 * bp(_x, 900, 1600)) * np.sin(np.pi * _u) ** .7 * .9 + bp(rng.standard_normal(n), 400, 2200) * np.sin(np.pi * _u) ** 2 * .25).astype(np.float32), YAWN); wind(YAWN + .2, 1.2, .4)
-creak(sfx, YAWN + 1.1, .4); creak(sfx, YAWN + 1.5, .4); place(sfx, sweep(420, 90, CRASH - YAWN - 1.3, .14), YAWN + 1.3); wind(CRASH - .7, .8, .5); bighit(CRASH, 2.8); wood_crash(sfx, CRASH + .04, 1.0); stone(CRASH, .9, 1.1); jingle(CRASH + .05, .6, .2, 40); clatter(sfx, CRASH + .1, 40, .35, .4)
-tick(L0(40) - .15, L1(40) + .3, .26, .5); ding(W(40, "left"), .10)
-# 41-42. the mayor
-clang(sfx, L0(41) + .1, .2); [clang(sfx, L0(41) + .35 + .22 * k, .14 - .03 * k) for k in range(4)]; rumble(sfx, L0(41) + .1, 1.0, .2, 80); thump(W(41, "mayor"), .7); snore(W(41, "mayor") + .25, .30); snore(L0(42) + .55, .34); boing(W(42, "couch") + .1, .08, 140); pop(W(42, "couch") + .55, .09)
-# 43-47. the morning
-birds(L0(43), 3.6, .045); templebell(L0(43), .16); page(L0(43) + .4, .3); thump(L0(43) + .5, .4); cheer(sfx, W(43, "everybody") - .3, 1.3, .34)
-creak(sfx, W(44, "sat") + .02, .20); thump(W(44, "sat") + .06, .35); yelp(W(44, "cried"), .25, .05, 800); yelp(W(44, "cried") + .3, .25, .04, 720); thump(W(44, "fell") + .25, .9); snore(W(44, "doormat") - .1, .28); snore(W(44, "week") - .2, .26); steps(sfx, W(44, "that"), W(44, "that") + .5, .3, .3)
-breath(L0(45) + .35, .5, .25); pop(W(45, "pimple") - .05, .22); crickets(W(45, "pimple") + .3, 1); cheer(sfx, W(45, "best"), 1.3, .4); boing(W(45, "best") + .2, .10, 180); boing(W(45, "best") + .62, .10, 180)
-place(sfx, sweep(500, 280, .6, .03), L0(46)); tok(W(46, "floor") - .02, .45, 380); tok(W(46, "floor") + .10, .35, 340); shh(W(46, "rope") - .1, .4, .2, 500, 3000); ting(sfx, W(46, "hand"), .14); shimmer(W(46, "anyway"), .8, .2, 12); birds(L0(47), 1.6, .04); shh(L0(47) + .2, .3, .12, 600, 3000); giggle(W(47, "i"), .45, 760, .05, 8)
-# 48-50. the cookie
-bigbell(L0(48), .22, 1.0, 1.6); snore(L0(48) + .5, .24); clicks(sfx, W(48, "check") - .02, W(48, "check") + .03, 30, .3); scribble(W(48, "check") + .05, 2, .24)
-for k in range(8): shh(W(49, "brushed") + k * .10, .08, .16, 2400, 8000)
-crickets(L0(49) + .1, 1); clink(W(49, "ate") - .1, .12, 2300); munch(W(49, "one") + .15, 2, .5); ting(sfx, W(49, "just") + .1, .10); munch(L1(49) + .02, 1, .3)
-siren(L0(50) - .02, DUR - L0(50), .30, 1.5); thump(L0(50), .8); [shutter(W(50, "went") + .15 + k * .2, .22) for k in range(2)]; clink(W(50, "went") + .5, .10, 1900); munch(DUR - .42, 1, .3)
+def strike(t0, g=.4, f=1.0, ln=3.2):
+    """one stroke of the tower's bell"""
+    bigbell(t0, g, .62 * f, ln); bigbell(t0 + .01, g * .5, .31 * f, ln); place(sfx, boom(g * 1.1, 70, 34, 1.2), t0)
+def memories(t0, ln, g=.3, up=True):
+    """lights that leave (or come back)"""
+    shimmer(t0, ln, g, int(34 * ln)); shh(t0, ln, g * .35, 3000, 9000)
+    for k in range(int(ln * 5)): ting(sfx, t0 + rng.uniform(0, ln), g * .14)
+def ink(t0, g=1.0): shh(t0, .34, .7 * g, 500, 6000); whoosh(sfx, t0, 1.2 * g); blade(t0 + .05, .14 * g, .5); magic(t0 + .05, .06 * g, 300, 900, .4)
+def pages(t0, ln, n, g=.2):
+    for k in range(n): page(t0 + ln * (k + rng.random()) / n, g * rng.uniform(.6, 1.2))
+BLU, PUR, GLD, GRY = (300, 1500), (900, 250), (600, 2400), (250, 700)
+# 1-3. the hook, the bell, the neighbours, the cakes
+strike(.02, .5); rumble(sfx, 0, 2.6, .6, 36); growl(.3, 1.2, .3, 52); wind(0, 2.8, .25); creak(sfx, .5, .2); whoosh(sfx, 1.9, 1.3); blade(1.75, .25, 1.0); clang(sfx, 1.8, .15)
+strike(L0(2) + .10, .5); strike(L0(2) + .95, .5); memories(W(2, "lights"), 1.6, .4); crowd(sfx, W(2, "lights"), 1.3, .16); crickets(W(2, "nobody") + .2, 2); tok(W(2, "nice") - .1, .3, 700); pop(W(2, "nice") + .2, .08); ding(L1(2) - .1, .09)
+for k in range(9): pop(L0(3) + .02 + k * (W(3, "he") - L0(3) - .05) / 8, .12); ting(sfx, L0(3) + .05 + k * (W(3, "he") - L0(3) - .05) / 8, .10)
+yelp(W(3, "cries"), .45, .06, 520); yelp(W(3, "every"), .4, .05, 470); cheer(sfx, L0(3) + .3, 1.4, .16)
+# 4-8. the ranks
+magic(L0(4) + .1, .08, 300, 1200, .8); shimmer(L0(4) + .3, 1.2, .3, 20); [ting(sfx, W(4, w), .12) for w in ("everybody", "knows")]; pew(W(4, "light"), GLD, 1.0)
+pew(L0(5) + .05, GRY); birds(L0(5), 1.4, .03); growl(W(5, "lift") - .1, .5, .16, 90); whoosh(sfx, W(5, "lift"), .7); creak(sfx, W(5, "lift") + .1, .12); yelp(W(5, "horse") + .1, .5, .10, 620); clop(W(5, "horse"), .5); clop(W(5, "horse") + .16, .5)
+pew(L0(6) + .05, BLU); boing(W(6, "jump") - .05, .16, 170); whoosh(sfx, W(6, "jump"), 1.2); wind(W(6, "jump"), 1.0, .35); thump(L1(6) + .05, .8); clatter(sfx, L1(6) + .06, 8, .2, .12)
+pew(L0(7) + .05, PUR); zap(sfx, W(7, "throw"), .30); zap(sfx, W(7, "lightning"), .45); bighit(W(7, "lightning") + .12, 1.9); cracks(sfx, W(7, "lightning") + .1, W(7, "lightning") + .7, 30, .5); shutter(W(7, "mostly") + .1, .25); crickets(W(7, "mostly") + .3, 1); zap(sfx, W(7, "school"), .16)
+pew(L0(8) + .1, GLD, 1.3); shimmer(L0(8) + .2, 1.4, .5, 40); cheer(sfx, W(8, "everybody"), 1.4, .3); blade(W(8, "cut") - .1, .3, .9); whoosh(sfx, W(8, "cut"), 1.3); bighit(W(8, "mountain"), 2.4); stone(W(8, "mountain") + .1, 1.0, 1.0); rumble(sfx, W(8, "mountain"), 1.6, .8, 32); clatter(sfx, W(8, "half"), 24, .4, .3)
+crowd(sfx, W(8, "but"), 2.0, .10); clink(W(8, "soup") - .1, .16, 2300); clink(W(8, "soup") + .25, .10, 2500); suckin(W(8, "peace") - .1, .3, .3); crickets(W(8, "peace") + .3, 1)
+# 9-10. the next morning, the sofa
+strike(L0(9) + .45, .5); [place(sfx, sweep(900 - 90 * k, 200, .22, .05), W(9, "every") + .32 + .16 * k) for k in range(4)]; memories(W(9, "every") + .3, .9, .3); birds(W(9, "so"), 3.4, .04); steps(sfx, W(9, "so"), W(9, "to"), .12, .35); cheer(sfx, W(9, "so"), 1.6, .3)
+for k in range(9): thump(W(9, "to") + .1 + k * .16, .16)
+crowd(sfx, W(9, "to"), 3.2, .2); giggle(L0(10) + .2, .6, 760, .07); [pop(L0(10) + .3 + k * .22, .06) for k in range(5)]
+whoosh(sfx, W(10, "he") - .02, 1.1); shatter(sfx, W(10, "he"), .5); wood_crash(sfx, W(10, "he") + .02, .4); giggle(W(10, "sofa") - .1, .8, 780, .09); [clap_(W(10, "sofa") - .1 + k * .28, .22) for k in range(4)]; wood_crash(sfx, L1(10) + .1, .5)
+# 11-16. the grey scarf, the prince in the well, the doors, the kitchen
+wind(L0(11), 3.6, .10); steps(sfx, W(11, "but"), L1(11), .28, .2); breath(L1(11) - .1, .5, .12)
+creak(sfx, L0(12) + .1, .22); creak(sfx, L0(12) + .7, .22); drip(L0(12) + .5, .5); splash(sfx, W(12, "well") - .15, .4); [drip(W(12, "he") + .2 + k * .35, .4) for k in range(3)]; ting(sfx, W(12, "never"), .12); pop(W(12, "who") + .1, .10); crickets(L1(12) + .05, 1)
+steps(sfx, L0(13), W(13, "to"), .15, .4); [tok(W(13, "to") + .3 + k * .15, .6, 420) for k in range(3)]; creak(sfx, W(13, "to") + .8, .16); shimmer(W(13, "and") + .7, .7, .2, 12); cheer(sfx, W(13, "and") + .8, .8, .2)
+place(sfx, sweep(500, 260, .4, .06), L0(14) + .3); ting(sfx, W(14, "very"), .12); giggle(W(14, "together"), .6, 520, .06); wind(L0(14), 2.2, .08)
+birds(L0(15), 4.4, .035); thump(L0(15) + .85, .35); breath(L0(15) + .82, .4, .22); shh(W(15, "she") - .2, 2.2, .10, 3000, 9000); whoosh(sfx, W(15, "pancakes") - .1, .45); thump(W(15, "pancakes") + .75, .35)
+shh(L0(16), 1.0, .08, 3000, 9000); clink(L0(16) + .1, .10, 1700); pop(W(16, "one"), .08); shh(W(16, "keep"), .25, .16, 600, 4000)
+# 17-23. the sneeze, the page, the tower
+crowd(sfx, L0(17), 1.4, .10); tick(L0(17), W(17, "sneezed"), .14, .5); breath(W(17, "sneezed") - .35, .35, .3); shh(W(17, "sneezed") + .02, .22, 1.0, 900, 9000); pop(W(17, "sneezed") + .02, .22); shh(W(17, "ripped") - .02, .30, .7, 1500, 9000); shimmer(W(17, "open"), .9, .3, 16)
+page(L0(18) + .1, .3); page(L0(18) + .5, .25); page(W(18, "with"), .2); scribble(W(18, "moms"), 4, .14); heart(W(18, "in"), .35); heart(W(18, "in") + .7, .35)
+creak(sfx, L0(19), .2); rumble(sfx, L0(19), 2.2, .5, 34); page(L0(19) + .3, .4); page(W(19, "everybody"), .4); magic(W(19, "wanted"), .12, 300, 1500, .7); shh(W(19, "tore"), .4, .8, 1500, 9000); steps(sfx, W(19, "tore") + .2, L0(20), .2, .4); roar(sfx, W(19, "tore") + .3, 1.0, .4, 130, 56); wind(W(19, "tore"), 1.2, .3)
+wind(L0(20), 5.0, .07); shh(W(20, "me"), .3, .06); heart(L1(20) + .15, .4); heart(L1(20) + .85, .4)
+shh(L0(21) + .3, .3, .16, 600, 4000); ting(sfx, W(21, "hiding"), .12); wind(W(21, "was", 1), 1.6, .16); tick(W(21, "was", 1), L0(22), .16, .5)
+shh(L0(22), 1.6, .06, 3000, 9000); crickets(W(22, "say"), 1); steps(sfx, W(22, "climbed"), W(22, "and"), .18, .4); wind(W(22, "climbed") - .1, 1.2, .5); clicks(sfx, W(22, "and"), L0(23), 7, .16); creak(sfx, W(22, "and"), .14); page(W(22, "page"), .5); bighit(W(22, "back") + .42, 1.0); pew(W(22, "back") + .42, GLD, 1.3); memories(W(22, "back") + .42, .9, .5)
+shh(L0(23), .8, .08, 3000, 9000); _d = W(23, "dropped") + .10; clang(sfx, _d, .5); clang(sfx, _d + .24, .3); clang(sfx, _d + .40, .2); clang(sfx, _d + .50, .12); breath(_d + .45, .5, .24); shimmer(_d + .3, 1.0, .3, 16)
+# 24-26. they remember; it opens its eyes
+for k in range(9): tok(L0(24) + .1 + k * .16, .4, 420 + 12 * k); pop(L0(24) + .15 + k * .16, .08)
+[creak(sfx, W(24, "and") + .1 * k, .10) for k in range(3)]; steps(sfx, W(24, "and"), L1(24), .10, .4); cheer(sfx, W(24, "and"), 2.8, .45); fire(sfx, W(24, "remembered"), 3.2, .4); bighit(W(24, "remembered") + .05, 1.8); pew(W(24, "remembered") + .02, GLD, 1.6); shimmer(W(24, "remembered"), 3.5, .9, 120); choir([65, 69, 72, 77], W(24, "remembered"), 3.0, .4); wind(L0(25), 2.0, .4)
+tick(L0(26) - .1, W(26, "opened"), .5, .42); stone(W(26, "opened") + .1, .6, .7); growl(W(26, "eyes"), 1.3, .5, 44); rumble(sfx, W(26, "opened"), 1.9, .8, 32); heart(W(26, "eyes") + .2, .6); clatter(sfx, W(26, "eyes") + .6, 12, .3, .2)
+# 27-28. it stands up; the brush
+stone(L0(27) + .1, 1.1, 1.3); bighit(L0(27) + .1, 1.6); clatter(sfx, L0(27) + .2, 40, .6, .4); stomp(L0(27) + .8, 1.2); [thump(W(27, "it", 1) + k * .17, .9) for k in range(5)]; wood_crash(sfx, W(27, "it", 1) + .1, .5); scream(W(27, "it", 1) + .1, .7, .14)
+blade(W(27, "and"), .5, .9); clang(sfx, W(27, "and") + .12, .4); clang(sfx, W(27, "and") + .3, .25); roar(sfx, W(27, "see") - .1, 1.4, .8, 130, 46); wind(W(27, "see"), 1.4, .4)
+growl(L0(28), .7, .2, 90); suckin(L0(28) + .5, .5, .6); ink(HIT - .34, 1.3); bighit(HIT, 3.0); stone(HIT, .8, 1.0); roar(sfx, HIT + .1, 1.0, .5, 170, 60); stone(W(28, "right"), 2.0, 1.6); rumble(sfx, W(28, "right"), 2.2, 1.0, 34); clatter(sfx, W(28, "right") + .1, 40, 1.2, .3); wind(W(28, "mountain") + .5, 1.8, .4)
+# 29-32. the first three bells
+strike(L0(29) + .85, .9); memories(W(29, "one"), 2.4, .6); place(sfx, sweep(700, 180, .8, .10), W(29, "forgot")); fire(sfx, W(29, "even"), .5, .2); place(sfx, sweep(500, 120, .5, .10), W(29, "me")); memories(L0(30), 1.8, .5); heart(W(30, "us"), .5)
+whoosh(sfx, L0(31) + .1, 1.3); wind(L0(31), 1.4, .5); flap(L0(31), 1.2, 12, .16); blade(W(31, "face"), .3, .7); strike(W(31, "the", 1) + .45, .9); memories(W(31, "the", 1) + .5, .7, .5); place(sfx, sweep(900, 160, .7, .14), W(31, "the", 1) + .6); stomp(W(31, "landed") + .12, 1.0); crickets(W(31, "new"), 2); ting(sfx, W(31, "town"), .14)
+stone(L0(32), .5, 1.0); yelp(L0(32) + .1, .5, .10, 900); whoosh(sfx, L0(32) + .45, 1.4); bigbell(W(32, "church"), .3, 1.6, 1.0); bighit(W(32, "third") + .12, 3.0); wood_crash(sfx, W(32, "third") + .12, 1.0); stone(W(32, "third") + .15, .8, 1.2); strike(W(32, "third") + .20, .9); clatter(sfx, W(32, "third") + .2, 40, .5, .4); memories(W(32, "now"), .7, .3); giggle(W(32, "just"), .5, 760, .07)
+whoosh(sfx, W(32, "baby", 1) + .1, 1.4); blade(W(32, "baby", 1) + .05, .3, .8); shh(W(32, "baby", 1) + .1, 1.0, .5, 400, 3000); bighit(W(32, "just") + .80, 2.4); clang(sfx, W(32, "just") + .80, .4); stone(W(32, "just") + .8, .5, .9)
+# 33-35. four, five, six; the brush snaps; the pan
+for w in ("four", "five", "six"): strike(W(33, w) + .03, .8); ink(W(33, w) + .10, 1.0); bighit(W(33, w) + .30, 1.6); clang(sfx, W(33, w) + .30, .5); memories(W(33, w), .5, .4)
+ink(W(33, "i") + .15, 1.3); bighit(W(33, "i") + .38, 2.6); clang(sfx, W(33, "i") + .38, .8); shatter(sfx, W(33, "i") + .40, .6); clang(sfx, W(33, "i") + .75, .3); wood_crash(sfx, SNAP, .5); cracks(sfx, SNAP, SNAP + .2, 10, .8); clang(sfx, SNAP, .3); place(sfx, sweep(200, 40, 1.2, .16), SNAP + .02); petals(W(33, "it") + .85, .7); wind(W(33, "it") + .85, 1.6, .5); bighit(W(33, "it") + .85, 1.4); shimmer(W(33, "it") + .9, 1.6, .5, 50); thump(W(33, "it") + 2.45, 1.2)
+strike(L0(34) + .05, .6); fire(sfx, L0(34), 2.4, .10); heart(L0(34) + .7, .6); heart(L0(34) + 1.4, .6); heart(L0(34) + 2.1, .7); creak(sfx, W(34, "still"), .4); stone(W(34, "still"), .8, .5); growl(W(34, "knew"), 1.1, .4, 44)
+whoosh(sfx, BONG - .22, 1.0); clang(sfx, BONG, 1.0); bigbell(BONG, .9, 1.9, 2.6); bigbell(BONG + .01, .5, 2.7, 1.6); bighit(BONG, 1.4); creak(sfx, BONG + .4, .3); wind(W(35, "that", 1), 2.4, .14); clang(sfx, W(35, "with"), .16); steps(sfx, W(35, "that", 1), W(35, "with"), .35, .3)
+# 36-41. the page, the pancake, the storm, Mom
+growl(L0(36), 1.0, .4, 46); creak(sfx, L0(36) + .2, .4); pages(L0(36) + .3, .8, 5, .4); blade(STAB - .5, .4, .6); whoosh(sfx, STAB - .3, 1.3); bighit(STAB, 2.8); clang(sfx, STAB, .4); shh(STAB, .4, .8, 900, 8000); cracks(sfx, STAB + .1, W(36, "one"), 14, .3); tick(W(36, "one") - .1, L0(37), .5, .45); heart(W(36, "left"), .5)
+ting(sfx, W(37, "got"), .25); shimmer(W(37, "got"), .8, .3, 14); pages(W(37, "at"), 2.6, 10, .3); memories(W(37, "everybody"), 1.6, .25); tick(W(37, "at"), L1(37), .16, .5); ting(sfx, L0(38) + .1, .22)
+clatter(sfx, L0(39) + .1, 5, .2, .2); pew(W(39, "burnt") - .05, GLD, .8); whoosh(sfx, W(39, "burnt") + .8, 1.2); shh(W(39, "burnt") + .75, 1.2, .5, 400, 3000); steps(sfx, W(39, "burnt") + 1.9, L0(40), .16, .3)
+for k in range(8): shh(W(39, "burnt") + 1.95 + k * .19, .13, .35, 700, 4500)
+creak(sfx, L0(40), .35); creak(sfx, L0(40) + .4, .35); suckin(W(40, "and") - .2, .4, .6); bighit(W(40, "and") + .15, 1.8); wind(W(40, "and"), 3.4, .8); pages(W(40, "and"), 2.6, 46, .5); choir([65, 69, 72, 77], W(40, "flew") - .1, 2.0, .5); shimmer(W(40, "flew"), 2.0, .9, 80); memories(W(40, "out"), 1.4, .5); tok(W(40, "mine"), .5, 300)
+creak(sfx, W(40, "it") + .1, .4); creak(sfx, W(40, "it") + .7, .4); creak(sfx, W(40, "it") + 1.2, .4); growl(W(40, "it") + 1.5, 1.2, .5, 46); creak(sfx, W(40, "it") + 1.7, .4); pages(W(40, "it"), 2.6, 12, .2); blade(W(40, "it") + 1.6, .3, .8)
+pages(L0(41), 1.8, 8, .12); wind(L0(41), 2.0, .12); heart(L0(41) + .3, .5); heart(L0(41) + 1.1, .5); heart(W(41, "could"), .6); strike(W(41, "could") + .87, 1.3, 1.0, 4.5); suckin(W(41, "could") + 1.1, .9, .5)
+# 42-44. what was I doing?
+place(sfx, sweep(3000, 2900, .8, .012), L0(42) - .3); creak(sfx, W(42, "stopped"), .25); pages(L0(42), 3.0, 10, .10); creak(sfx, W(42, "looked") + .35, .3); stone(W(42, "looked"), .3, .3); mumble(W(42, "sorry"), .4, .10, 130); [stone(W(42, "what") + .1 + .39 * k, .12, .5) for k in range(3)]; crickets(W(42, "doing") + .1, 1); [stomp(W(42, "doing") + .5 + .45 * k, .9) for k in range(3)]
+stomp(W(42, "doing") + 1.80, 1.6); stone(W(42, "doing") + 1.45, .4, 1.0); bigbell(W(42, "doing") + 1.82, .3, .62, 2.0); suckin(L0(43) - .4, .4, .5); snore(L0(43) - .35, .16)
+memories(L0(43) - .1, 3.0, .7); cheer(sfx, W(43, "everybody") + .3, 2.4, .5); choir([65, 69, 72, 77], W(43, "everybody"), 2.6, .4); yelp(W(43, "back") + .2, .5, .06, 520); pop(W(43, "everybody", 1) + .4, .14)
+wind(L0(44), 2.6, .14); crickets(L0(44) + .4, 2); steps(sfx, W(44, "except"), W(44, "except") + 1.0, .16, .4); breath(W(44, "me") + .5, .5, .2)
+# 45-50. the last morning
+birds(L0(45), 9.0, .045); templebell(L0(45), .12); shh(L0(45) + .2, .4, .12, 500, 3000); crowd(sfx, W(45, "whole"), 2.4, .16); cheer(sfx, W(45, "whole"), 1.4, .28)
+whoosh(sfx, L0(46), .5); thump(L0(46) + .33, .5); breath(L0(46) + .35, .3, .2); giggle(W(46, "baby"), .5, 760, .07); thump(W(46, "a", 1) + .75, 1.1); creak(sfx, W(46, "a", 1) + .8, .2); boing(W(46, "sofa"), .08, 140)
+crickets(W(47, "them"), 1); fire(sfx, W(47, "but"), 2.2, .25); pew(W(47, "but"), GLD, 1.1); shimmer(W(47, "scarf"), 1.8, .5, 40); cheer(sfx, W(47, "brightest"), 1.4, .3)
+shh(L0(48), 2.8, .08, 3000, 9000); whoosh(sfx, W(48, "making") + .1, .4); thump(W(48, "making") + .85, .3); clink(W(48, "they"), .08, 1700); breath(W(48, "side"), .4, .10)
+birds(L0(49), 5.0, .03); shimmer(W(49, "toby") - .05, 1.2, .4, 20); ting(sfx, W(49, "toby"), .2); creak(sfx, W(50, "sat") + .2, .14); thump(W(50, "sat") + .3, .25); breath(W(50, "said"), .3, .10)
 
 voice = np.zeros(N, np.float32)
 takes = {i: load(f"{FD}/voice/l{i}.wav") for i in lines}
@@ -698,7 +696,6 @@ def ride(x, amt, win=1.2, floor=.12):
     ref = np.percentile(e2, 90); return (x * (ref / np.maximum(e2, ref * floor)) ** amt).astype(np.float32)
 music = ride(music, .6)
 sfx = ride(sfx, .5, .8, .06); sfx = np.tanh(sfx / np.percentile(np.abs(sfx), 99.7) * .9).astype(np.float32)
-sfx *= np.interp(_tt, [0, L1(26) + .35, L1(26) + .75, _nose - .08, _nose - .02, DUR], [1, 1, .02, .02, 1, 1]).astype(np.float32)          # the frozen town is silent until he scratches his nose
 gain = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
 norm = lambda x, p: x / (np.abs(x).max() + 1e-9) * p
 for name, x, pk in (("voice", voice, .9), ("music", music, .5), ("sfx", sfx, .8)):

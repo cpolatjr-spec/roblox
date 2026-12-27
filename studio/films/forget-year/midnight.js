@@ -110,6 +110,7 @@ export function buildMidnight({ scene, tm, std, glowM, glowTex }) {
       hips.position.set(m.hx || 0, HIP * up + (m.hip || 0), m.hz || 0); set3(torso, m.lean); torso.rotation.y += m.twist || 0; set3(head, m.head); legs.forEach((l, i) => { l.a.visible = up > 0.02; set3(l.a, (i ? m.lR : m.lL) || [0, 0, 0]); l.b.rotation.x = (i ? m.kR : m.kL) || 0; });
       arms.forEach((a, i) => { set3(a.a, (i ? m.aR : m.aL) || [0, 0, i ? -0.03 : 0.03]); a.b.rotation.x = (i ? m.eR : m.eL) || 0; const L = (i ? m.swR : m.swL) ?? 0; a.sword.visible = L > 0.01; a.sword.scale.set(1, Math.max(0.01, L), 1); set3(a.hs, (i ? m.wR : m.wL) || [0, 0, 0]); });
       pend.visible = up > 0.5; pend.rotation.z = 0.35 * Math.sin((S.T ?? t) * 2.6) * (m.pend ?? 1); bell.rotation.z = (m.bell || 0) * 0.7 * Math.sin((S.T ?? t) * 7.5); bookB.visible = up > 0.02 && (m.book ?? 'belt') === 'belt'; bookO.visible = m.book === 'hand'; bookB.rotation.x = 0.06 * Math.sin(t * 2.1);
+      if (S.probe) return;
       drawFace(m.face || 'clock', m.open ?? 1); const gl = m.glow ?? 1; faceM.emissiveIntensity = (S.sky === 'day' ? 0.18 : 0.52) * gl; halo.material.opacity = (S.sky === 'day' ? 0.02 : 0.085) * gl; lamp.intensity = (S.sky === 'day' || S.set === 'book' ? 0 : 170) * gl; M.win.emissiveIntensity = S.sky === 'day' ? 0.4 : 1.15; const ck = m.clock || [11, 50]; smallH.forEach((h, i) => { h.visible = (m.face || 'clock') === 'clock' || !!m.hands; h.rotation.z = -(i ? ck[1] / 60 : (ck[0] + ck[1] / 60) / 12) * TAU; }); drape(m.spread ?? 0.02, S.T ?? t); } };
   return out;
 }

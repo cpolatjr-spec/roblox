@@ -1,8 +1,8 @@
-"""Timeline + soundtrack for "In This Town, Tonight Has NO Rules".
+"""Timeline + soundtrack for "Once a Year, We FORGET Each Other".
 
 Places the narration lines with pauses, writes timeline.js (line times, the start of every word, captions) and
 renders the score + sound effects + voice mix to audio.wav.
-Run: python3 films/no-rules/sound.py [master_gain_dB] [--timeline]   (aim for about -14.5 LUFS; it prints the loudness)
+Run: python3 films/forget-year/sound.py [master_gain_dB] [--timeline]   (aim for about -14.5 LUFS; it prints the loudness)
 Without a voice take the line lengths are estimated, so shots can be planned before the voice exists.
 """
 import json
@@ -26,16 +26,16 @@ if len(META) < len(TXT):
     META = {i: {"i": i, "speaker": "H", "text": x, "dur": sum(map(weight, x.split())) * 0.335 + 0.12 * x.count(".")} for i, x in enumerate(TXT, 1)}
 
 # pause after each line (seconds)
-_PAUSE = {1: 0.10, 2: 0.15, 3: 0.2, 4: 0.15, 5: 0.15, 6: 0.15, 7: 0.2, 8: 0.15, 9: 0.55, 10: 0.2, 11: 0.2, 12: 0.3, 13: 0.45, 14: 0.15, 15: 0.5, 16: 1.0, 17: 1.25, 18: 0.3, 19: 0.35, 20: 0.2, 21: 0.65, 22: 0.5, 23: 0.2, 24: 0.2, 25: 0.25, 26: 1.5,
-          27: 0.5, 28: 0.25, 29: 1.2, 30: 0.25, 31: 0.3, 32: 0.85, 33: 0.85, 34: 0.9, 35: 0.4, 36: 4.0, 37: 0.6, 38: 0.2, 39: 3.1, 40: 0.35, 41: 0.3, 42: 0.45, 43: 0.2, 44: 0.2, 45: 0.2, 46: 0.35, 47: 0.3, 48: 0.2, 49: 0.5, 50: 1.3}
+_PAUSE = {1: .10, 2: .20, 3: .35, 4: .30, 5: .35, 6: .35, 7: .30, 8: .35, 9: .30, 10: .55, 11: .35, 12: .30, 13: .20, 14: .65, 15: .20, 16: .60, 17: .35, 18: .35, 19: .30, 20: 1.0, 21: .35, 22: .75, 23: .45, 24: 1.6, 25: .40,
+          26: 1.2, 27: 1.2, 28: 2.6, 29: .45, 30: .40, 31: .35, 32: .95, 33: 2.4, 34: 1.1, 35: .55, 36: .55, 37: .30, 38: .35, 39: 2.8, 40: 2.2, 41: 2.1, 42: 1.9, 43: 1.2, 44: 1.2, 45: .25, 46: .35, 47: .35, 48: .45, 49: 1.1, 50: .45}
 SEQ = [("P", 0.05, 0)] + [("L", i, _PAUSE.get(i, 0.2)) for i in range(1, len(TXT) + 1)]
 
-YE, GY, BL, PU, RE, RB, LI = "#ffd23c", "#c8d0dc", "#5ab4ff", "#c07aff", "#ff4038", "#8affd0", "#c8a8ff"      # one colour per rank, lilac for Tess
-COLORS = {1: {"rules": RE}, 2: {"siren": RE, "mask": YE, "power": YE}, 3: {"forever": RE}, 4: {"nine": GY, "vacuums": GY}, 5: {"fly": BL, "kite": BL, "table": BL}, 6: {"through": PU, "chairs": PU}, 7: {"freeze": YE, "sixty": YE, "grandma": YE}, 8: {"his": RE, "enough": RE}, 9: {"taker": RE},
-          10: {"couch": YE, "ours": YE}, 11: {"detention": YE}, 12: {"tess": LI}, 13: {"colander": YE}, 14: {"gone": RE}, 15: {"gone": RE}, 16: {"key": GY, "tess": LI}, 17: {"rope": BL}, 18: {"fly": BL}, 19: {"wall": PU}, 20: {"time": YE}, 21: {"high": YE, "five": YE}, 22: {"rare": BL, "epic": PU, "legendary": YE, "his": RE},
-          23: {"gravity": BL}, 25: {"no": YE}, 26: {"time": YE}, 27: {"nose": YE}, 28: {"me": YE}, 29: {"one": YE}, 32: {"down": YE}, 33: {"wall": YE}, 34: {"throwing": YE}, 35: {"nothing": YE}, 36: {"sister": LI}, 37: {"more": RE}, 38: {"bedtime": YE}, 40: {"one": YE}, 41: {"mayor": YE}, 42: {"our": YE}, 45: {"pimple": YE},
-          46: {"hand": YE}, 47: {"tess": LI, "there": YE}, 49: {"cookie": YE}, 50: {"siren": RE}}
-RANKS = {4: "common", 5: "rare", 6: "epic", 7: "legendary", 8: "mythic", 30: "secret", 39: "common"}          # shown as the big rank word by story.js, not as a caption
+YE, GY, BL, PU, RE, RB, OR = "#ffd23c", "#dfe6f0", "#5ab4ff", "#c884ff", "#ff5038", "#8affd0", "#ffb060"      # the colours of the scarves; orange = Mom
+COLORS = {1: {"forgets": YE}, 2: {"twelve": YE, "lights": YE}, 3: {"nine": YE}, 4: {"scarf": YE, "strong": YE}, 5: {"family": GY, "horse": GY}, 6: {"street": BL, "house": BL}, 7: {"school": PU, "lightning": PU}, 8: {"prince": YE, "mountain": YE, "soup": YE}, 9: {"dark": RE, "hands": YE}, 10: {"baby": BL, "sofa": BL},
+          11: {"opposite": YE, "nobody": RE}, 12: {"well": BL, "never": YE}, 14: {"mistake": RE}, 15: {"mom": OR, "pancakes": OR}, 16: {"burnt": OR}, 17: {"sneezed": BL, "ripped": RE}, 18: {"name": YE}, 19: {"midnight": RE, "first": RE, "tore": YE}, 20: {"me": YE, "pancakes": OR}, 21: {"hiding": YE}, 22: {"once": YE, "back": YE},
+          23: {"mom": OR}, 24: {"remembered": YE}, 25: {"color": RB}, 26: {"eyes": RE}, 27: {"midnight": RE, "me": YE}, 28: {"painted": PU}, 29: {"first": RE, "me": YE}, 30: {"us": YE}, 31: {"prince": YE, "second": RE, "new": YE}, 32: {"church": BL, "third": RE, "baby": BL}, 33: {"four": RE, "five": RE, "six": RE}, 34: {"eleven": RE, "one": OR},
+          35: {"mom": OR, "pan": OR}, 36: {"midnight": RE, "one": RE}, 37: {"everybody": YE}, 38: {"everybody": YE}, 39: {"pancake": OR}, 40: {"mine": RE}, 41: {"mom": OR}, 42: {"sorry": YE}, 43: {"everybody": YE}, 44: {"me": RE}, 46: {"prince": YE, "sofa": BL}, 47: {"brightest": RB}, 48: {"strange": OR, "burnt": OR}, 49: {"toby": YE}, 50: {"well": YE}}
+RANKS = {5: "common", 6: "rare", 7: "epic", 8: "legendary"}          # only spoken: the captions leave them out
 _js = lambda p: json.load(open(p)) if os.path.exists(p) else {}
 RAWW = _js(f"{FD}/adam-words.json")
 WMAP = _js(f"{FD}/voice/wordmap.json")
@@ -69,7 +69,7 @@ for kind, v, pause in SEQ:
                 c["color"] = COLORS[v][key]
             if m["speaker"] != "H":
                 c["villain"] = True
-            if key == RANKS.get(v) and k <= (1 if v == 8 else 0):
+            if key == RANKS.get(v) and k <= 1:
                 c["rank"] = True
             caps.append(c)
             tt += d

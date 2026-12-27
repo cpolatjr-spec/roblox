@@ -326,13 +326,13 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
   const fogs = {}; let sunShot = null; const sunAt = v3();
   function drawAt(t, { captions = true, probe = false, alpha = 1 } = {}) {
     const shot = shotAt(t);
-    const plan = probe || shot.steady === false ? null : camPlan(shot);   // probes first: they move the actors around
+    const plan = probe || window.__fast || shot.steady === false ? null : camPlan(shot);   // probes first: they move the actors around
     const lt = t - shot.from;
     const S = state(t, shot, lt); setX = SETX[S.set];
     // ---- actors ----
     for (const o of Object.values(world.items)) { if (o.parent !== scene) scene.add(o); o.visible = false; }
     const defs = { ...shot.actors, ...(shot.cast ? shot.cast(t, lt, S) : {}) };
-    if (S.mid === undefined) S.mid = S.set === 'town' ? { p: TW, ry: PI, up: 0 } : null; midnight.update(t, S);
+    if (S.mid === undefined) S.mid = S.set === 'town' ? { p: TW, ry: PI, up: 0 } : null; S.probe = probe; midnight.update(t, S);
     for (const [key, a] of Object.entries(actors).sort(([x], [y]) => !!defs[x]?.posB - !!defs[y]?.posB)) {   // whoever is held by somebody else comes last
       const def = defs[key];
       a.root.visible = !!def;
@@ -454,8 +454,8 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
   // subframes never cross a cut, and captions are drawn once on top
   const scratch = document.createElement('canvas'), sctx = scratch.getContext('2d');
   function renderAt(t, { captions = true } = {}) {
-    const shot = shotAt(t), plan = shot.steady === false ? null : camPlan(shot);
-    const n = plan ? plan.blur(t - shot.from) : (typeof shot.blur === 'number' ? shot.blur : 1);
+    const shot = shotAt(t), plan = window.__fast || shot.steady === false ? null : camPlan(shot);
+    const n = plan ? plan.blur(t - shot.from) : (window.__fast ? 1 : typeof shot.blur === 'number' ? shot.blur : 1);
     if (n <= 1) return drawAt(t, { captions });
     for (let k = 0; k < n; k++) {
       const tk = Math.min(shot.to - 1e-4, Math.max(shot.from, t + (k / (n - 1) - 0.5) * 0.5 / 60));

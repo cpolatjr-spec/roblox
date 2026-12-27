@@ -332,7 +332,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     // ---- actors ----
     for (const o of Object.values(world.items)) { if (o.parent !== scene) scene.add(o); o.visible = false; }
     const defs = { ...shot.actors, ...(shot.cast ? shot.cast(t, lt, S) : {}) };
-    if (S.mid === undefined) S.mid = S.set === 'town' ? { p: TW, ry: PI, up: 0 } : null; S.probe = probe; midnight.update(t, S);
+    if (S.mid === undefined) S.mid = S.set === 'town' ? { p: TW, ry: PI, up: 0 } : null; S.probe = probe; S.t0 = shot.from; midnight.update(t, S);
     for (const [key, a] of Object.entries(actors).sort(([x], [y]) => !!defs[x]?.posB - !!defs[y]?.posB)) {   // whoever is held by somebody else comes last
       const def = defs[key];
       a.root.visible = !!def;

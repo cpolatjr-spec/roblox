@@ -34,7 +34,7 @@ export function buildMagic({ scene, TEX, glowTex, loaded }) {
   }
   const A = v3(), P = Array.from({ length: SEG + 1 }, () => v3()), T_ = v3(), B_ = v3(), N_ = v3(), WD = v3(), SD = v3(), q_ = v3();
   function putScarf(k, a, def, t, trail, S) {
-    const s = def.scarf, R = scarves[k], sc = a.root.scale.x, len = (s.len ?? 3) * sc, w = (s.w ?? 0.62) * sc, X = SETX[S.set], glow = s.glow ?? 0; const rb = s.col === 'rainbow';
+    const s = def.scarf.off !== undefined && t - S.t0 > def.scarf.off ? { ...def.scarf, col: '#6a6874', glow: Math.max(0, 1 - (t - S.t0 - def.scarf.off) * 5) * 0.8 } : def.scarf, R = scarves[k], sc = a.root.scale.x, len = (s.len ?? 3) * sc, w = (s.w ?? 0.62) * sc, X = SETX[S.set], glow = s.glow ?? 0; const rb = s.col === 'rainbow';
     R.o.visible = R.w.visible = true; R.f.visible = glow > 0.01; a.bones.Torso.updateWorldMatrix(true, false); R.w.matrix.copy(a.bones.Torso.matrixWorld); R.w.matrixWorldNeedsUpdate = true;
     A.set(...(s.at || [-0.42, 1.95, -0.62])).applyMatrix4(a.bones.Torso.matrixWorld);
     WD.set(...(s.wind || S.wind || [0.8, 0.10, 0.42])).normalize(); SD.crossVectors(WD, UP).normalize(); const kk = 5.6 / len + 0.30, am = Math.min(0.085 * len + 0.05, 3.2) * (s.amp ?? 1), sp = (s.sp ?? 1) * (2.2 + 3.0 / (1 + len * 0.25)), fl = (s.floor ?? 0) + 0.12, sag = s.sag ?? 0.10, seed = k * 1.9;

@@ -63,3 +63,5 @@ const ROCK = { cols: ['#9a8a84', '#6e6068', '#b9553a', '#8a6a50'] };
 const bells = (S, lt, t0, o = {}) => { S.bellK = bump(lt, t0, t0 + 1.4); (S.rings ??= []).push({ p: o.p || [0, SQ + 50, 100], k: ramp(lt, t0, t0 + (o.len || 1.1)), size: o.size || 46, col: '#ffd070', rx: PI / 2, a: 0.8 }, { p: o.p || [0, SQ + 50, 100], k: ramp(lt, t0 + 0.18, t0 + 0.18 + (o.len || 1.1)), size: (o.size || 46) * 0.8, col: '#fff0c0', rx: PI / 2, a: 0.6 }); };
 const FY = (x, z) => fieldY(x, z);
 const folk = (spots, f = () => ({}), keys = XS) => { const o = {}; spots.forEach(([x, z, r, y], i) => { if (i < keys.length) o[keys[i]] = P([x, y ?? gy(z), z], r, { idx: i, ...one('happy'), scarf: sc(['w', 'b'][i % 2]), ...f(i) }); }); return o; };
+// a thing that points from one place to another (its +y axis)
+const aim = (kind, a, b, s = 1, spin = 0) => { const v = b.map((x, i) => x - a[i]), l = Math.hypot(...v) || 1; return { kind, p: a, rot: [Math.acos(v[1] / l), Math.atan2(v[0], v[2]), 0], s }; };

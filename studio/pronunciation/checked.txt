@@ -19,6 +19,8 @@ and
 answer
 answered
 answering
+ant
+anthill
 any
 anything
 anyway
@@ -39,6 +41,7 @@ back
 backed
 backpack
 backs
+backyard
 badge
 bag
 balcony
@@ -62,6 +65,7 @@ because
 bedtime
 been
 beeping
+beetle
 before
 behind
 believe
@@ -98,6 +102,7 @@ born
 borrow
 borrowed
 bottomless
+boulders
 bounced
 bowed
 braids
@@ -132,6 +137,8 @@ burning
 burnt
 burst
 but
+buzzed
+buzzing
 by
 cages
 came
@@ -156,6 +163,7 @@ carved
 caught
 cave
 ceiling
+ch-ch-ch-ch
 chair
 changed
 charged
@@ -219,6 +227,8 @@ cracks
 cranes
 crashed
 crates
+crawled
+creaking
 crew
 cried
 cries
@@ -226,7 +236,9 @@ crooked
 crow's
 crowd
 crown
+crumb
 crumbled
+crumbs
 crushed
 crying
 crystal
@@ -246,6 +258,7 @@ demon
 demons
 detector
 detention
+dew
 did
 didn't
 ding
@@ -264,6 +277,7 @@ doors
 down
 dragged
 dragon
+dragonflies
 dragons
 drained
 draven
@@ -276,6 +290,7 @@ drink
 drip
 dropped
 drove
+drowning
 ducked
 duckling
 duel
@@ -350,7 +365,9 @@ flipped
 float
 floated
 flooded
+flooding
 floor
+fluffy
 flutter
 fog
 folding
@@ -410,6 +427,8 @@ got
 grabbed
 grabbing
 grandpa
+grape
+grasshopper
 greasy
 green
 grew
@@ -426,6 +445,8 @@ ground
 grow
 growing
 growled
+grubbs
+grubbs's
 guard
 guards
 gulp
@@ -527,6 +548,7 @@ jacket
 jammed
 janitor
 jar
+jars
 jaw
 jellyfish
 jingling
@@ -558,6 +580,7 @@ knows
 kraken
 ladder
 ladders
+ladybug
 lake
 lakes
 lamp
@@ -570,6 +593,8 @@ lasted
 laughing
 laughter
 lava
+lawn
+leaned
 leave
 left
 legs
@@ -647,6 +672,7 @@ monkey
 monster
 more
 morning
+mosquito
 most
 mother
 moths
@@ -667,6 +693,9 @@ narrow
 neck
 needle
 neighbors
+neighbour
+neighbourhood
+neighbours
 nest
 net
 never
@@ -687,6 +716,7 @@ not
 nothing
 nova
 now
+nozzle
 nugget
 o'clock
 oars
@@ -733,6 +763,8 @@ parachute
 party
 passed
 past
+patio
+paw
 paws
 pebble
 pebbles
@@ -770,6 +802,7 @@ pressed
 pretended
 prince
 protector
+psssht
 pulled
 pulsing
 punched
@@ -803,6 +836,7 @@ rivers
 road
 roar
 roared
+roaring
 rock
 rocks
 rode
@@ -838,6 +872,7 @@ scare
 scared
 scarf
 scissors
+scraped
 scratched
 screamed
 scroll
@@ -872,6 +907,7 @@ shelves
 shhh
 shine
 shining
+shiny
 ship
 ships
 shivering
@@ -884,8 +920,11 @@ shortest
 shot
 shoulders
 shouted
+shouting
 show
 shrank
+shrink
+shrunk
 shut
 side
 sideways
@@ -903,7 +942,10 @@ skinny
 skull
 sky
 slammed
+slapped
+slapping
 slash
+sleeve
 slice
 sliced
 slid
@@ -927,6 +969,7 @@ snore
 snores
 snow
 so
+soaking
 socks
 sofa
 softly
@@ -947,8 +990,11 @@ spinning
 spitting
 split
 spores
+sprayed
+spraying
 spread
 spring
+sprinklers
 spun
 spyglass
 squeak
@@ -993,6 +1039,7 @@ straight
 straw
 street
 stretched
+striped
 stuck
 sucking
 suddenly
@@ -1005,11 +1052,13 @@ sunlight
 sunrise
 sunset
 surface
+surfboard
 suspicious
 swallowed
 swam
 swat
 swatted
+swaying
 sweep
 swept
 swirled
@@ -1091,6 +1140,7 @@ toward
 tower
 town
 towns
+trampoline
 trap
 trapped
 trees
@@ -1111,6 +1161,7 @@ twenty-four
 twice
 twisting
 twitch
+twitched
 umbrella
 under
 underground
@@ -1153,7 +1204,9 @@ was
 washed
 wasn't
 watched
+watches
 water
+waterfall
 waterfalls
 waved
 waving
@@ -1173,6 +1226,7 @@ when
 where
 which
 whirlpool
+whiskers
 whispered
 whispers
 white
@@ -1185,6 +1239,7 @@ whose
 why
 wide
 width
+wiggled
 wildest
 will
 windmill

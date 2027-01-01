@@ -166,10 +166,10 @@ def wolf():
     bo, v, n, c = part("WBody", body, lo, hi, 0.05, sk, col)
     back = lambda q: np.tile(P(0, -1, -0.35), (len(q), 1)) + np.c_[np.sign(q[:, 0]) * 0.1, 0 * q[:, 0], -0.5 * S.ss(3.1, 2.4, q[:, 2])]
     ruff = S.ss(0.7, 1.6, v[:, 1])
-    coat("WFur", v, n, c, 9500, 0.30 + 0.26 * ruff, 0.075 + 0.03 * ruff, back, fu, bo, (0, 0, 0), 0.38, 0.12, 2)
-    mane = S.ss(3.05, 3.5, v[:, 2]) * S.ss(-0.9, 0.3, v[:, 1]) * S.ss(0.75, 0.35, np.abs(v[:, 0]))          # jagged hackles over neck and shoulders
-    coat("WMane", v, n, c * 0.8, 620, np.where(mane > 0.3, 0.95 * mane, 0), 0.20, lambda q: np.tile(P(0, -1, 0.55), (len(q), 1)), fu, bo, (0, 0, 0), 0.55, 0, 9)
-    coat("WChest", v, n, c, 420, np.where((v[:, 1] > 1.0) & (v[:, 2] < 3.1), 0.62, 0), 0.17, lambda q: np.tile(P(0, -0.35, -1), (len(q), 1)), fu, bo, (0, 0, 0), 0.4, 0, 10)
+    coat("WFur", v, n, c, 10500, 0.28 + 0.14 * ruff, 0.07 + 0.02 * ruff, back, fu, bo, (0, 0, 0), 0.38, 0.12, 2)
+    mane = S.ss(3.0, 3.5, v[:, 2]) * S.ss(-1.1, 0.2, v[:, 1]) * S.ss(1.75, 1.25, v[:, 1]) * S.ss(0.75, 0.35, np.abs(v[:, 0]))          # jagged hackles over neck and shoulders
+    coat("WMane", v, n, c * 0.8, 420, np.where(mane > 0.3, 0.80 * mane, 0), 0.17, lambda q: np.tile(P(0, -1, 0.15), (len(q), 1)), fu, bo, (0, 0, 0), 0.42, 0, 9)
+    coat("WChest", v, n, c, 420, np.where((v[:, 1] > 1.0) & (v[:, 2] < 2.9), 0.50, 0), 0.14, lambda q: np.tile(P(0, -0.35, -1), (len(q), 1)), fu, bo, (0, 0, 0), 0.4, 0, 10)
     he, v, n, c = part("WHead", head, HD + P(-0.8, -0.75, -0.6), HD + P(0.8, 1.4, 1.2), 0.018, sk, col_h, bo, HD + P(0, -0.35, -0.2))
     q = S.mirror(v) - HD
     away = lambda x: np.c_[(x[:, 0]) * 1.1, np.full(len(x), -1.0), (x[:, 2] - HD[2]) * 0.9 - 0.12]
@@ -211,9 +211,216 @@ def wolf():
         c0 = P(0, 1.80, 3.36) + ax * (k - 1) * 0.13
         Z.tube(b, [(lambda x: (x[0], -x[1], x[2]))(c0 + (u * math.cos(a) * 0.86 + w_ * math.sin(a) * 0.86) * (1.02 + 0.04 * math.sin(a * 5 + k))) for a in np.linspace(0, 2 * PI, 60)], 0.17, rd, seg=8)
     for sd, ln_, z_ in ((1, 2.0, 0.0), (1, 1.5, -0.22)):                                                # two torn ends of the scarf blowing back along his side
-        F.sheet(b, lambda u, v: (sd * (0.80 + 0.16 * math.sin(v * 5 + z_ * 9) * v), -(1.75 - ln_ * v) - 0.03 * math.sin(u * 14), 3.30 + z_ - 0.42 * v + 0.10 * math.sin(v * 7) + (u - 0.5) * (0.46 - 0.12 * v) * (1 if v < 0.93 else 0.7 + 0.3 * math.sin(u * 25))), 12, 20, rd, None, th=0.05)
+        F.sheet(b, lambda u, v: (sd * (0.80 + 0.16 * math.sin(v * 5 + z_ * 9) * v), -(1.75 - ln_ * v) - 0.03 * math.sin(u * 14), 3.30 + z_ - 0.42 * v + 0.10 * math.sin(v * 7) + (u - 0.5) * (0.46 - 0.12 * v) * (1 - 0.45 * max(0, (v - 0.8) / 0.2))), 12, 20, rd, None, th=0.05)
     ob = b.to_object("WCollar"); ob.parent = bo
     L.export_glb(os.path.join(OUT, "bk_wolf.glb"))
+
+
+def wolf_a():
+    L.reset()
+    fu, sk, no, to, ey = L.mat("fur_wolf", "#ffffff", 0.85), L.mat("beast_wolf", "#ffffff", 0.8), L.mat("beast_nose", "#ffffff", 0.3), L.mat("tooth", "#ffffff", 0.22), L.mat("eye_wolf", "#ffb020", 0.05)
+    HD = P(0, 2.62, 4.12)
+    W, G, D, K = "#2a3340", "#171d26", "#0a0c11", "#040406"
+
+    def col(v, n):
+        top = S.ss(2.9, 3.5, v[:, 2] + 0.35 * S.noise3(v, 1.6, 3)) * S.ss(2.5, 1.6, v[:, 1])
+        c = mix(flat(W, v), lin(G), S.ss(2.3, 3.0, v[:, 2] + 0.3 * S.noise3(v, 1.3, 5)) * 0.9)
+        c = mix(c, lin(D), top * 0.95)
+        return mix(c, lin(D), 0.5 * S.ss(0.55, 0.9, S.noise3(v, 3.5, 8)))
+
+    def col_h(v, n):
+        q = S.mirror(v) - HD
+        c = mix(flat(W, v), lin(G), S.ss(0.02, 0.28, q[:, 2]))
+        c = mix(c, lin(D), S.ss(0.20, 0.05, q[:, 0] - 0.10 * q[:, 1]) * S.ss(0.0, 0.18, q[:, 2]) * 0.9)
+        c = mix(c, lin(D), S.ss(0.42, 0.65, q[:, 2]) * 0.8)                          # ears
+        c = mix(c, lin(K), S.ss(0.075, 0.0, np.linalg.norm(q - E, axis=1) - 0.10) * 0.95)
+        c = mix(c, lin("#4c5562"), S.ss(0.10, 0.02, np.linalg.norm((q - P(0.24, 0.36, 0.30)) / P(1, 1, 0.7), axis=1) - 0.02) * 0.9)     # light brow spots
+        return mix(c, lin(K), S.ss(0.05, 0.0, np.linalg.norm(q - P(0, 1.21, -0.06), axis=1) - 0.12))
+    E = P(0.215, 0.46, 0.12)
+
+    def body(p):                                                                    # deep chest, high shoulders, tucked waist
+        q = S.mirror(p)
+        d = S.ell(q, (0, 1.05, 2.78), (0.62, 0.95, 1.02))
+        d = S.smin(d, S.ell(q, (0.22, 0.85, 3.45), (0.34, 0.75, 0.48)), 0.22)
+        d = S.smin(d, S.cap(q, (0, 0.4, 3.2), (0, -1.3, 3.05), 0.50, 0.38), 0.3)
+        d = S.smin(d, S.ell(q, (0.16, -1.5, 2.92), (0.42, 0.70, 0.62)), 0.25)
+        return S.smin(d, S.cap(q, (0, 1.45, 3.15), (0, 2.45, 3.95), 0.56, 0.36), 0.28)
+
+    def head(p):                                                                    # long narrow wedge with flat planes
+        q = S.mirror(p) - HD
+        d = S.ell(q, (0, 0, 0.02), (0.44, 0.56, 0.38))
+        d = S.smin(d, S.cap(q, (0, 0.40, 0.0), (0, 1.22, -0.14), 0.26, 0.145), 0.12)
+        d = S.smin(d, S.cap(q, (0.09, 0.60, -0.10), (0.06, 1.18, -0.18), 0.14, 0.10), 0.05)
+        d = S.smin(d, S.cap(q, (0.30, 0.15, -0.10), (0.48, -0.35, -0.22), 0.20, 0.10), 0.10)
+        d = S.smin(d, S.cap(q, (0.10, 0.66, 0.20), (0.40, 0.28, 0.38), 0.085, 0.085), 0.04)
+        d = lids(d, q, E, 0.095, 0.62, 0.34)
+        d = S.smin(d, S.ell(q, (0, 1.33, -0.08), (0.10, 0.08, 0.075)), 0.02)
+        d = S.smax(d, np.minimum(-0.20 - q[..., 2], (q[..., 1] - 0.28)), 0.03)
+        e = S.smax(S.cap((q - P(0.27, -0.16, 0.26)) * P(1, 1.8, 1), (0, 0, 0), (0.22, -0.62, 0.86), 0.20, 0.012), -S.cap((q - P(0.28, -0.02, 0.30)) * P(1, 1.8, 1), (0, 0.05, 0), (0.18, -0.45, 0.66), 0.12, 0.01), 0.02)
+        return S.smin(d, e, 0.05)
+    JO = HD + P(0, 0.22, -0.20)
+
+    def jaw(p):
+        q = S.mirror(p) - HD
+        d = S.cap(q, (0.24, 0.25, -0.25), (0.055, 1.12, -0.29), 0.10, 0.07)
+        d = S.smin(d, S.cap(q, (0, 0.35, -0.32), (0, 1.12, -0.31), 0.13, 0.075), 0.08)
+        return S.smax(d, q[..., 2] + 0.215, 0.02)
+    lo, hi = P(-1.4, -2.7, 1.4), P(1.4, 3.2, 5.2)
+    bo, v, n, c = part("WBody", body, lo, hi, 0.05, sk, col)
+    back = lambda q: np.tile(P(0, -1, -0.35), (len(q), 1)) + np.c_[np.sign(q[:, 0]) * 0.1, 0 * q[:, 0], -0.5 * S.ss(3.1, 2.4, q[:, 2])]
+    ruff = S.ss(0.7, 1.6, v[:, 1])
+    coat("WFur", v, n, c, 2600, 0.36 + 0.12 * ruff, 0.19, back, fu, bo, (0, 0, 0), 0.10, 0.05, 2, wide=1.5)
+    mane = S.ss(3.0, 3.5, v[:, 2]) * S.ss(-1.1, 0.2, v[:, 1]) * S.ss(1.75, 1.25, v[:, 1]) * S.ss(0.75, 0.35, np.abs(v[:, 0]))          # jagged hackles over neck and shoulders
+    coat("WMane", v, n, c * 0.8, 150, np.where(mane > 0.3, 1.25 * mane, 0), 0.34, lambda q: np.tile(P(0, -1, 0.42), (len(q), 1)), fu, bo, (0, 0, 0), 0.42, 0, 9, wide=1.2)
+    coat("WChest", v, n, c, 110, np.where((v[:, 1] > 0.9) & (v[:, 2] < 2.9), 0.75, 0), 0.26, lambda q: np.tile(P(0, -0.35, -1), (len(q), 1)), fu, bo, (0, 0, 0), 0.4, 0, 10)
+    he, v, n, c = part("WHead", head, HD + P(-0.8, -0.75, -0.6), HD + P(0.9, 1.7, 1.35), 0.018, sk, col_h, bo, HD + P(0, -0.35, -0.2))
+    q = S.mirror(v) - HD
+    away = lambda x: np.c_[(x[:, 0]) * 1.1, np.full(len(x), -1.0), (x[:, 2] - HD[2]) * 0.9 - 0.12]
+    nose = S.ss(1.12, 1.02, q[:, 1])
+    eye = S.ss(0.02, 0.09, np.linalg.norm(q - E, axis=1) - 0.10)
+    ln = (0.05 + 0.24 * S.ss(0.35, -0.3, q[:, 1]) * S.ss(0.62, 0.35, q[:, 2]) + 0.05 * S.ss(0.8, 0.3, q[:, 1])) * nose * eye * (1 - 0.9 * S.ss(-0.17, -0.20, q[:, 2]) * (q[:, 1] > 0.3))
+    coat("WHeadFur", v, n, c, 900, np.where((q[:, 1] < 0.12) & (q[:, 2] < 0.34), ln * 1.9, 0), 0.10 + 0.10 * S.ss(0.3, -0.3, q[:, 1]), away, fu, he, HD + P(0, -0.35, -0.2), 0.25, 0.05, 3)
+    jw, v, n, c = part("DragonJaw", jaw, HD + P(-0.5, 0.0, -0.6), HD + P(0.5, 1.5, -0.1), 0.018, sk, lambda v, n: mix(flat(W, v), lin("#6a2028"), S.ss(0.5, 0.8, n[:, 2])), he, JO)
+    coat("WJawFur", v, n, c, 160, np.where((n[:, 2] > 0.3) | (v[:, 1] > HD[1] + 0.55), 0, 0.22), 0.09, away, fu, jw, JO, 0.2, 0.1, 4)
+    teeth("WTeethU", to, he, HD + P(0, -0.35, -0.2), [((0.10, 0.96, -4e-1 + 0.22) + HD * 1, -0.17, 0.034)] + [((0.10 + 0.02 * k, 0.84 - 0.11 * k, -0.18) + HD, -0.08, 0.026) for k in range(5)] + [((0.035, 1.08, -0.19) + HD, -0.06, 0.018)])
+    teeth("WTeethL", to, jw, JO, [((0.085, 1.0, -0.24) + HD, 0.14, 0.028)] + [((0.10 + 0.02 * k, 0.80 - 0.11 * k, -0.24) + HD, 0.065, 0.022) for k in range(4)])
+    for s in (1, -1):
+        S.eyeball(f"Eye{s}", (E + HD * P(1, 1, 1)) * P(s, 1, 1), 0.095, (0.34 * s, 1.0, 0.0), ey, parent=he)
+    for s, sn in ((1, "L"), (-1, "R")):
+        for nm, pts, rs, paw in (("F", [(0.38, 1.20, 2.65), (0.42, 0.98, 1.55), (0.42, 1.28, 0.42)], [0.34, 0.18, 0.125], 1.42), ("B", [(0.42, -1.45, 2.65), (0.50, -1.05, 1.70), (0.50, -1.78, 0.98), (0.50, -1.62, 0.32)], [0.44, 0.24, 0.12, 0.125], -1.42)):
+            def leg(p):
+                x = p * P(s, 1, 1)
+                d = S.smin(chain(x, pts, rs), S.ell(x, (pts[-1][0], paw, 0.17), (0.25, 0.36, 0.18)), 0.12)
+                for t in (-0.15, -0.05, 0.05, 0.15):
+                    d = S.smin(d, S.ell(x, (pts[-1][0] + t, paw + 0.27 - abs(t) * 0.5, 0.12), (0.075, 0.16, 0.11)), 0.025)
+                return S.smax(d, -p[..., 2], 0.01)
+            o = P(pts[0][0] * s, *pts[0][1:])
+            cl = lambda v, n: mix(col(v, n), lin(W), S.ss(2.2, 1.4, v[:, 2]))
+            le, v, n, c = part(f"WLeg{nm}{sn}", leg, (min(-0.1 * s, 1.1 * s), pts[0][1] - 1.1, -0.03), (max(-0.1 * s, 1.1 * s), pts[0][1] + 1.0, 3.3), 0.032, sk, cl, bo, o)
+            coat(f"WLegFur{nm}{sn}", v, n, c, 420, 0.50 * S.ss(1.5, 2.3, v[:, 2]), 0.09 + 0.10 * S.ss(0.8, 2.2, v[:, 2]), lambda x: np.tile(P(0, -0.35, -1), (len(x), 1)), fu, le, o, 0.25, 0, 5)
+            T = S.Tubes()
+            for t in (-0.15, -0.05, 0.05, 0.15):
+                y = paw + 0.40 - abs(t) * 0.5
+                T.horn([((pts[-1][0] + t) * s, y, 0.13), ((pts[-1][0] + t) * s, y + 0.09, 0.10), ((pts[-1][0] + t) * s, y + 0.13, 0.02)], 0.03, "#15151a", "#5a5a60", n=10, seg=8)
+            T.build(f"WClaw{nm}{sn}", to, parent=le, origin=o)
+    tp = [(0, -2.0, 3.05), (0, -2.75, 2.75), (0, -3.25, 2.05), (0, -3.5, 1.45)]
+    ta, v, n, c = part("WTail", lambda p: chain(p, tp, [0.17, 0.22, 0.20, 0.06]), (-0.6, -4.0, 1.1), (0.6, -1.6, 3.5), 0.035, sk, lambda v, n: mix(mix(flat(G, v), lin(D), S.ss(0, 0.5, n[:, 2])), lin(K), S.ss(1.75, 1.45, v[:, 2])), bo, tp[0])
+    coat("WTailFur", v, n, c, 420, 1.15, 0.30, lambda x: np.tile(P(0, -0.65, -0.75), (len(x), 1)), fu, ta, tp[0], 0.45, 0, 6)
+    b = L.Builder()                                                                    # collar: red cloth like the warrior's scarf, with a rune plate
+    rd, br, gl = m("cloth", "#a81f24", 0.9), m("metal", "#b08040", 0.35, 1.0), m("glow", "#ff7a28", 0.4, emit=2)
+    ax = np.array([0, 0.70, 0.71])
+    u, w_ = P(1, 0, 0), np.cross(ax, P(1, 0, 0))
+    for k in range(3):
+        c0 = P(0, 1.80, 3.36) + ax * (k - 1) * 0.13
+        Z.tube(b, [(lambda x: (x[0], -x[1], x[2]))(c0 + (u * math.cos(a) * 0.86 + w_ * math.sin(a) * 0.86) * (1.02 + 0.04 * math.sin(a * 5 + k))) for a in np.linspace(0, 2 * PI, 60)], 0.115, rd, seg=8)
+    for sd, ln_, z_ in ((1, 2.0, 0.0), (1, 1.5, -0.22)):                                                # two torn ends of the scarf blowing back along his side
+        F.sheet(b, lambda u, v: (sd * (0.80 + 0.16 * math.sin(v * 5 + z_ * 9) * v), -(1.75 - ln_ * v) - 0.03 * math.sin(u * 14), 3.30 + z_ - 0.42 * v + 0.10 * math.sin(v * 7) + (u - 0.5) * (0.46 - 0.12 * v) * (1 - 0.45 * max(0, (v - 0.8) / 0.2))), 12, 20, rd, None, th=0.05)
+    ob = b.to_object("WCollar"); ob.parent = bo
+    L.export_glb(os.path.join(OUT, "bk_wolfA.glb"))
+
+
+def wolf_b():
+    L.reset()
+    fu, sk, no, to, ey = L.mat("fur_wolf", "#ffffff", 0.85), L.mat("beast_wolf", "#ffffff", 0.8), L.mat("beast_nose", "#ffffff", 0.3), L.mat("tooth", "#ffffff", 0.22), L.mat("eye_wolf", "#ffb020", 0.05)
+    HD = P(0, 2.62, 4.12)
+    W, G, D, K = "#343a44", "#1d2128", "#0e1014", "#060608"
+
+    def col(v, n):
+        top = S.ss(2.9, 3.5, v[:, 2] + 0.35 * S.noise3(v, 1.6, 3)) * S.ss(2.5, 1.6, v[:, 1])
+        c = mix(flat(W, v), lin(G), S.ss(2.3, 3.0, v[:, 2] + 0.3 * S.noise3(v, 1.3, 5)) * 0.9)
+        c = mix(c, lin(D), top * 0.95)
+        return mix(c, lin(D), 0.5 * S.ss(0.55, 0.9, S.noise3(v, 3.5, 8)))
+
+    def col_h(v, n):
+        q = S.mirror(v) - HD
+        c = mix(flat(W, v), lin(G), S.ss(0.02, 0.28, q[:, 2]))
+        c = mix(c, lin(D), S.ss(0.20, 0.05, q[:, 0] - 0.10 * q[:, 1]) * S.ss(0.0, 0.18, q[:, 2]) * 0.9)
+        c = mix(c, lin(D), S.ss(0.42, 0.65, q[:, 2]) * 0.8)                          # ears
+        c = mix(c, lin(K), S.ss(0.075, 0.0, np.linalg.norm(q - E, axis=1) - 0.10) * 0.95)
+        c = mix(c, lin("#4c5562"), S.ss(0.10, 0.02, np.linalg.norm((q - P(0.24, 0.36, 0.30)) / P(1, 1, 0.7), axis=1) - 0.02) * 0.9)     # light brow spots
+        return mix(c, lin(K), S.ss(0.05, 0.0, np.linalg.norm(q - P(0, 1.21, -0.06), axis=1) - 0.12))
+    E = P(0.235, 0.42, 0.10)
+
+    def body(p):
+        q = S.mirror(p)
+        d = S.ell(q, (0, 1.05, 2.72), (0.74, 0.98, 0.98))
+        d = S.smin(d, S.ell(q, (0, -0.25, 2.96), (0.45, 1.35, 0.50)), 0.3)
+        d = S.smin(d, S.ell(q, (0.18, -1.45, 2.78), (0.52, 0.78, 0.76)), 0.25)
+        d = S.smin(d, S.ell(q, (0.40, 1.15, 2.75), (0.40, 0.62, 0.85)), 0.2)
+        return S.smin(d, S.cap(q, (0, 1.5, 3.1), (0, 2.35, 3.95), 0.64, 0.46), 0.3)
+
+    def head(p):
+        q = S.mirror(p) - HD
+        d = S.ell(q, (0, -0.02, 0), (0.45, 0.56, 0.41))
+        d = S.smin(d, S.cap(q, (0, 0.40, -0.02), (0, 1.26, -0.13), 0.225, 0.135), 0.13)
+        d = S.smin(d, S.cap(q, (0.10, 0.55, -0.12), (0.06, 1.22, -0.18), 0.14, 0.095), 0.06)
+        d = S.smin(d, S.ell(q, (0.32, 0.06, -0.14), (0.25, 0.40, 0.30)), 0.12)
+        d = S.smin(d, S.cap(q, (0.13, 0.52, 0.20), (0.38, 0.26, 0.33), 0.085, 0.10), 0.05)
+        d = lids(d, q, E, 0.088, 0.55, 0.40)
+        d = S.smin(d, S.ell(q, (0, 1.37, -0.075), (0.095, 0.085, 0.07)), 0.03)
+        d = S.smax(d, -S.ell(q, (0.045, 1.44, -0.09), (0.025, 0.04, 0.02)), 0.01)
+        d = S.smax(d, np.minimum(-0.20 - q[..., 2], (q[..., 1] - 0.28)), 0.03)
+        e = S.smax(S.cap((q - P(0.30, -0.12, 0.30)) * P(1, 1.7, 1), (0, 0, 0), (0.15, -0.12, 0.62), 0.22, 0.025), -S.cap((q - P(0.31, 0.03, 0.34)) * P(1, 1.7, 1), (0, 0.06, 0), (0.13, -0.04, 0.46), 0.14, 0.02), 0.03)
+        return S.smin(d, e, 0.06)
+    JO = HD + P(0, 0.22, -0.20)
+
+    def jaw(p):
+        q = S.mirror(p) - HD
+        d = S.cap(q, (0.24, 0.25, -0.25), (0.055, 1.2, -0.28), 0.11, 0.08)
+        d = S.smin(d, S.cap(q, (0, 0.35, -0.32), (0, 1.2, -0.30), 0.15, 0.09), 0.08)
+        return S.smax(d, q[..., 2] + 0.215, 0.02)
+    lo, hi = P(-1.4, -2.7, 1.4), P(1.4, 3.2, 5.2)
+    bo, v, n, c = part("WBody", body, lo, hi, 0.05, sk, col)
+    back = lambda q: np.tile(P(0, -1, -0.35), (len(q), 1)) + np.c_[np.sign(q[:, 0]) * 0.1, 0 * q[:, 0], -0.5 * S.ss(3.1, 2.4, q[:, 2])]
+    ruff = S.ss(0.7, 1.6, v[:, 1])
+    coat("WFur", v, n, c, 10500, 0.28 + 0.14 * ruff, 0.07 + 0.02 * ruff, back, fu, bo, (0, 0, 0), 0.38, 0.12, 2)
+    mane = S.ss(3.0, 3.5, v[:, 2]) * S.ss(-1.1, 0.2, v[:, 1]) * S.ss(1.75, 1.25, v[:, 1]) * S.ss(0.75, 0.35, np.abs(v[:, 0]))          # jagged hackles over neck and shoulders
+    coat("WMane", v, n, c * 0.8, 420, np.where(mane > 0.3, 0.80 * mane, 0), 0.17, lambda q: np.tile(P(0, -1, 0.15), (len(q), 1)), fu, bo, (0, 0, 0), 0.42, 0, 9)
+    coat("WChest", v, n, c, 420, np.where((v[:, 1] > 1.0) & (v[:, 2] < 2.9), 0.50, 0), 0.14, lambda q: np.tile(P(0, -0.35, -1), (len(q), 1)), fu, bo, (0, 0, 0), 0.4, 0, 10)
+    he, v, n, c = part("WHead", head, HD + P(-0.8, -0.75, -0.6), HD + P(0.8, 1.6, 1.2), 0.018, sk, col_h, bo, HD + P(0, -0.35, -0.2))
+    q = S.mirror(v) - HD
+    away = lambda x: np.c_[(x[:, 0]) * 1.1, np.full(len(x), -1.0), (x[:, 2] - HD[2]) * 0.9 - 0.12]
+    nose = S.ss(1.12, 1.02, q[:, 1])
+    eye = S.ss(0.02, 0.09, np.linalg.norm(q - E, axis=1) - 0.10)
+    ln = (0.05 + 0.24 * S.ss(0.35, -0.3, q[:, 1]) * S.ss(0.62, 0.35, q[:, 2]) + 0.05 * S.ss(0.8, 0.3, q[:, 1])) * nose * eye * (1 - 0.9 * S.ss(-0.17, -0.20, q[:, 2]) * (q[:, 1] > 0.3))
+    coat("WHeadFur", v, n, c, 9000, ln, 0.026 + 0.05 * S.ss(0.3, -0.3, q[:, 1]), away, fu, he, HD + P(0, -0.35, -0.2), 0.25, 0.05, 3)
+    jw, v, n, c = part("DragonJaw", jaw, HD + P(-0.5, 0.0, -0.6), HD + P(0.5, 1.45, -0.1), 0.018, sk, lambda v, n: mix(flat(W, v), lin("#6a2028"), S.ss(0.5, 0.8, n[:, 2])), he, JO)
+    coat("WJawFur", v, n, c, 2200, np.where(n[:, 2] > 0.3, 0, 0.09), 0.035, away, fu, jw, JO, 0.2, 0.1, 4)
+    teeth("WTeethU", to, he, HD + P(0, -0.35, -0.2), [((0.10, 0.96, -4e-1 + 0.22) + HD * 1, -0.17, 0.034)] + [((0.10 + 0.02 * k, 0.84 - 0.11 * k, -0.18) + HD, -0.08, 0.026) for k in range(5)] + [((0.035, 1.08, -0.19) + HD, -0.06, 0.018)])
+    teeth("WTeethL", to, jw, JO, [((0.085, 1.0, -0.24) + HD, 0.14, 0.028)] + [((0.10 + 0.02 * k, 0.80 - 0.11 * k, -0.24) + HD, 0.065, 0.022) for k in range(4)])
+    for s in (1, -1):
+        S.eyeball(f"Eye{s}", (E + HD * P(1, 1, 1)) * P(s, 1, 1), 0.088, (0.34 * s, 1.0, 0.0), ey, parent=he)
+    for s, sn in ((1, "L"), (-1, "R")):
+        for nm, pts, rs, paw in (("F", [(0.42, 1.25, 2.55), (0.46, 1.18, 1.45), (0.46, 1.25, 0.42)], [0.35, 0.19, 0.14], 1.42), ("B", [(0.42, -1.45, 2.65), (0.50, -1.05, 1.70), (0.50, -1.78, 0.98), (0.50, -1.62, 0.32)], [0.46, 0.27, 0.14, 0.14], -1.42)):
+            def leg(p):
+                x = p * P(s, 1, 1)
+                d = S.smin(chain(x, pts, rs), S.ell(x, (pts[-1][0], paw, 0.17), (0.25, 0.36, 0.18)), 0.12)
+                for t in (-0.15, -0.05, 0.05, 0.15):
+                    d = S.smin(d, S.ell(x, (pts[-1][0] + t, paw + 0.27 - abs(t) * 0.5, 0.12), (0.075, 0.16, 0.11)), 0.025)
+                return S.smax(d, -p[..., 2], 0.01)
+            o = P(pts[0][0] * s, *pts[0][1:])
+            cl = lambda v, n: mix(col(v, n), lin(W), S.ss(2.2, 1.4, v[:, 2]))
+            le, v, n, c = part(f"WLeg{nm}{sn}", leg, (min(-0.1 * s, 1.1 * s), pts[0][1] - 1.1, -0.03), (max(-0.1 * s, 1.1 * s), pts[0][1] + 1.0, 3.3), 0.032, sk, cl, bo, o)
+            coat(f"WLegFur{nm}{sn}", v, n, c, 3300, 0.06 + 0.20 * S.ss(0.7, 2.2, v[:, 2]), 0.045 + 0.03 * S.ss(0.8, 2.2, v[:, 2]), lambda x: np.tile(P(0, -0.35, -1), (len(x), 1)), fu, le, o, 0.25, 0, 5)
+            T = S.Tubes()
+            for t in (-0.15, -0.05, 0.05, 0.15):
+                y = paw + 0.40 - abs(t) * 0.5
+                T.horn([((pts[-1][0] + t) * s, y, 0.13), ((pts[-1][0] + t) * s, y + 0.09, 0.10), ((pts[-1][0] + t) * s, y + 0.13, 0.02)], 0.03, "#15151a", "#5a5a60", n=10, seg=8)
+            T.build(f"WClaw{nm}{sn}", to, parent=le, origin=o)
+    tp = [(0, -2.0, 3.05), (0, -2.75, 2.75), (0, -3.25, 2.05), (0, -3.5, 1.45)]
+    ta, v, n, c = part("WTail", lambda p: chain(p, tp, [0.17, 0.22, 0.20, 0.06]), (-0.6, -4.0, 1.1), (0.6, -1.6, 3.5), 0.035, sk, lambda v, n: mix(mix(flat(G, v), lin(D), S.ss(0, 0.5, n[:, 2])), lin(K), S.ss(1.75, 1.45, v[:, 2])), bo, tp[0])
+    coat("WTailFur", v, n, c, 2600, 0.66, 0.13, lambda x: np.tile(P(0, -0.65, -0.75), (len(x), 1)), fu, ta, tp[0], 0.45, 0, 6)
+    b = L.Builder()                                                                    # collar: red cloth like the warrior's scarf, with a rune plate
+    rd, br, gl = m("cloth", "#a81f24", 0.9), m("metal", "#b08040", 0.35, 1.0), m("glow", "#ff7a28", 0.4, emit=2)
+    ax = np.array([0, 0.70, 0.71])
+    u, w_ = P(1, 0, 0), np.cross(ax, P(1, 0, 0))
+    for k in range(3):
+        c0 = P(0, 1.80, 3.36) + ax * (k - 1) * 0.13
+        Z.tube(b, [(lambda x: (x[0], -x[1], x[2]))(c0 + (u * math.cos(a) * 0.88 + w_ * math.sin(a) * 0.86) * (1.02 + 0.04 * math.sin(a * 5 + k))) for a in np.linspace(0, 2 * PI, 60)], 0.10, rd, seg=8)
+    for sd, ln_, z_ in ((1, 2.0, 0.0), (1, 1.5, -0.22)):                                                # two torn ends of the scarf blowing back along his side
+        F.sheet(b, lambda u, v: (sd * (0.80 + 0.16 * math.sin(v * 5 + z_ * 9) * v), -(1.75 - ln_ * v) - 0.03 * math.sin(u * 14), 3.30 + z_ - 0.42 * v + 0.10 * math.sin(v * 7) + (u - 0.5) * (0.46 - 0.12 * v) * (1 - 0.45 * max(0, (v - 0.8) / 0.2))), 12, 20, rd, None, th=0.05)
+    ob = b.to_object("WCollar"); ob.parent = bo
+    L.export_glb(os.path.join(OUT, "bk_wolfB.glb"))
 
 
 # ---------- raven ----------
@@ -499,6 +706,306 @@ def bear():
     L.export_glb(os.path.join(OUT, "bk_bear.glb"))
 
 
+def bear_a():
+    L.reset()
+    fu, sk, no, to, ey, ic = L.mat("fur_bear", "#ffffff", 0.6), L.mat("beast_bear", "#ffffff", 0.7), L.mat("beast_nose", "#ffffff", 0.25), L.mat("tooth", "#ffffff", 0.22), L.mat("eye_king", "#7fdcff", 0.05), L.mat("beast_ice", "#ffffff", 0.08)
+    HD = P(0, 2.35, 8.75)
+    E = P(0.37, 0.86, 0.17)
+    K, B, T_ = "#050608", "#0c1018", "#26303f"
+    rn = np.random.default_rng(5)
+
+    def col(v, n):
+        c = mix(flat(K, v), lin(B), 0.8 * S.ss(-0.2, 0.7, S.noise3(v, 0.9, 3) + 0.4 * n[:, 2]))
+        return mix(c, lin(T_), 0.55 * S.ss(0.35, 0.9, n[:, 2] + 0.35 * S.noise3(v, 2.2, 6)))                    # frost lying on top of the fur
+
+    def col_h(v, n):
+        q = S.mirror(v) - HD
+        c = col(v, n)
+        c = mix(c, lin("#2a3242"), S.ss(0.7, 1.5, q[:, 1]) * 0.7)
+        return mix(c, lin("#050609"), S.ss(0.08, 0.0, np.linalg.norm((q - P(0, 1.98, -0.14)) / P(1.3, 1, 1), axis=1) - 0.22))
+
+    def body(p):
+        q = S.mirror(p)
+        d = S.ell(q, (0, 0.15, 4.2), (1.45, 1.25, 1.9))
+        d = S.smin(d, S.ell(q, (0, 0.05, 6.8), (2.25, 1.55, 1.75)), 0.6)
+        d = S.smin(d, S.ell(q, (1.75, -0.1, 7.75), (1.15, 1.10, 1.05)), 0.4)
+        d = S.smin(d, S.ell(q, (0.8, 0.95, 6.9), (0.95, 0.62, 0.85)), 0.3)                                    # chest
+        d = S.smin(d, S.ell(q, (0, -0.55, 8.35), (1.25, 1.0, 0.95)), 0.5)                                       # hump behind the head
+        return S.smin(d, S.cap(q, (0, 0.5, 7.9), (0, 1.9, 8.55), 1.15, 0.80), 0.4)
+
+    def head(p):
+        q = S.mirror(p) - HD
+        d = S.ell(q, (0, -0.05, 0.0), (0.74, 1.05, 0.62))
+        d = S.smin(d, S.cap(q, (0, 0.65, -0.02), (0, 1.95, -0.22), 0.40, 0.24), 0.18)                          # long polar bear muzzle
+        d = S.smin(d, S.cap(q, (0.20, 0.85, -0.18), (0.12, 1.92, -0.30), 0.22, 0.16), 0.09)
+        d = S.smin(d, S.ell(q, (0.52, 0.10, -0.22), (0.42, 0.62, 0.48)), 0.2)
+        d = S.smin(d, S.cap(q, (0.12, 1.16, 0.25), (0.74, 0.52, 0.52), 0.15, 0.17), 0.05)                      # heavy brow
+        d = lids(d, q, E, 0.165, 0.62, 0.30)
+        for k in range(4):                                                                                    # snarl folds on the nose
+            d = d + 0.028 * np.exp(-((q[..., 1] - 1.05 - 0.13 * k + 0.5 * (q[..., 0] - 0.1)) / 0.035) ** 2) * S.ss(-0.1, 0.05, q[..., 2]) * (q[..., 1] > 0.85)
+        d = S.smin(d, S.ell(q, (0, 2.15, -0.15), (0.19, 0.13, 0.13)), 0.05)
+        d = S.smax(d, -S.ell(q, (0.09, 2.27, -0.17), (0.05, 0.08, 0.04)), 0.02)
+        d = S.smax(d, np.minimum(-0.33 + 0.07 * S.ss(1.2, 1.7, q[..., 1]) - q[..., 2], (q[..., 1] - 0.42)), 0.05)
+        e = S.smax(S.ell(q, (0.70, -0.30, 0.66), (0.27, 0.15, 0.30)), -S.ell(q, (0.71, -0.16, 0.67), (0.17, 0.10, 0.19)), 0.04)
+        return S.smin(d, e, 0.10)
+    JO = HD + P(0, 0.30, -0.35)
+
+    def jaw(p):
+        q = S.mirror(p) - HD
+        d = S.cap(q, (0.46, 0.30, -0.44), (0.12, 1.82, -0.48), 0.20, 0.13)
+        d = S.smin(d, S.cap(q, (0, 0.55, -0.60), (0, 1.82, -0.54), 0.25, 0.15), 0.14)
+        d = S.smax(d, -S.ell(q, (0, 1.0, -0.33), (0.22, 0.70, 0.13)), 0.04)
+        return S.smax(d, q[..., 2] + 0.355, 0.04)
+    down = lambda x: np.c_[x[:, 0] * 0.12, np.full(len(x), -0.12), np.full(len(x), -1.0)]
+    bo, v, n, c = part("KBody", body, (-3.4, -2.4, 1.8), (3.4, 3.6, 10.6), 0.085, sk, col)
+    mane = S.ss(5.8, 7.6, v[:, 2])
+    coat("KFur", v, n, c, 4200, 0.95 + 0.75 * mane, 0.34 + 0.12 * mane, down, fu, bo, (0, 0, 0), 0.22, 0, 2, wide=1.3)
+    ho = HD + P(0, -0.6, -0.4)
+    he, v, n, c = part("KHead", head, HD + P(-1.3, -1.3, -1.0), HD + P(1.3, 2.6, 1.3), 0.032, sk, col_h, bo, ho)
+    q = S.mirror(v) - HD
+    away = lambda x: np.c_[x[:, 0] * 0.9, np.full(len(x), -1.0), (x[:, 2] - HD[2]) * 0.6 - 0.25]
+    ln = (0.07 + 0.42 * S.ss(0.55, -0.4, q[:, 1]) + 0.10 * S.ss(1.2, 0.5, q[:, 1])) * S.ss(1.86, 1.6, q[:, 1]) * S.ss(0.02, 0.13, np.linalg.norm(q - E, axis=1) - 0.195)
+    ln = np.where((n[:, 2] < -0.5) & (q[:, 1] > 0.4) & (q[:, 2] < -0.2), 0, ln)
+    coat("KHeadFur", v, n, c, 4200, ln * 1.3, 0.08 + 0.16 * S.ss(0.6, -0.3, q[:, 1]), away, fu, he, ho, 0.25, 0.05, 3)
+    jw, v, n, c = part("DragonJaw", jaw, HD + P(-0.9, -0.1, -1.0), HD + P(0.9, 2.2, -0.2), 0.03, sk, lambda v, n: mix(flat("#151a24", v), lin("#3a1420"), S.ss(0.4, 0.8, n[:, 2])), he, JO)
+    coat("KJawFur", v, n, c, 3200, np.where(n[:, 2] > 0.2, 0, 0.20), 0.07, away, fu, jw, JO, 0.2, 0.3, 4)
+    b = L.Builder()
+    b.sphere((0, -(HD[1] + 1.0), HD[2] - 0.50), 0.26, m("beast", "#7a2436", 0.3), scale=(0.75, 2.4, 0.35), seg=20)
+    o = b.to_object("KTongue"); o.parent = jw; o.location = (0, JO[1], -JO[2])
+    teeth("KTeethU", to, he, ho, [((0.21, 1.66, -0.28) + HD, -0.46, 0.085)] + [((0.27 + 0.035 * k, 1.42 - 0.17 * k, -0.30) + HD, -0.18, 0.06) for k in range(5)] + [((0.06, 1.83, -0.28) + HD, -0.13, 0.04), ((0.14, 1.80, -0.28) + HD, -0.14, 0.04)])
+    teeth("KTeethL", to, jw, JO, [((0.17, 1.62, -0.42) + HD, 0.38, 0.075)] + [((0.24 + 0.04 * k, 1.34 - 0.17 * k, -0.40) + HD, 0.15, 0.05) for k in range(4)] + [((0.06, 1.70, -0.42) + HD, 0.11, 0.035)])
+    for s in (1, -1):
+        S.eyeball(f"Eye{s}", (E + HD) * P(s, 1, 1), 0.165, (0.22 * s, 1.0, -0.03), ey, parent=he)
+    cr = []                                                                                                   # crown of ice horns sweeping back like antlers
+    for s in (1, -1):
+        p, d = HD + P(0.42 * s, -0.15, 0.50), P(0.55 * s, -0.35, 1.0)
+        for k in range(3):
+            l_ = 1.15 - 0.10 * k
+            cr.append((p, d, l_ * 1.9, 0.27 - 0.06 * k, 0.15))
+            cr.append((p + d * l_ * 0.45, d + P(1.0 * s * (-1) ** k, 0.5, 0.35), 1.15 - 0.15 * k, 0.14, 0.3))
+            p = p + d / np.linalg.norm(d) * l_; d = d + P(0.10 * s, -0.16 + 0.10 * k, 0.15)
+    for i in range(7):
+        a = (i - 3) * 0.42
+        cr.append((HD + P(math.sin(a) * 0.62, 0.30 - 0.3 * abs(a), 0.56), (math.sin(a) * 0.5, -0.35, 1), 0.62 - 0.06 * abs(i - 3), 0.13, 0.9))
+    ice("KCrown", ic, he, ho, cr, 3)
+    sp = []                                                                                                   # ice breaking out of shoulders and back
+    for s in (1, -1):
+        for i in range(17):
+            a, u = rn.uniform(-1.2, 1.2), rn.uniform(0, 1)
+            p = P(s * (1.45 + 0.75 * u), 0.75 * math.sin(a), 7.75 + 0.35 * (1 - u) - 0.1 * abs(a))
+            sp.append((p, (s * (0.35 + 0.8 * u), 0.55 * math.sin(a) - 0.15, 1.0), rn.uniform(0.7, 1.35) if i % 4 else rn.uniform(1.8, 2.5), rn.uniform(0.17, 0.30) + (0.12 if i % 4 == 0 else 0), 0.9))
+    for i in range(16):
+        z = 3.6 + 0.33 * i
+        for x in (-0.35, 0.35):
+            sp.append((P(x + rn.uniform(-0.2, 0.2), -1.30 - 0.15 * math.sin(i * 0.5), z), (x * 0.6, -1, 0.75), rn.uniform(0.6, 1.6), rn.uniform(0.15, 0.27), 0.8))
+    for i in range(13):                                                                                       # broken breastplate
+        a = (i - 6) * 0.20
+        sp.append((P(math.sin(a) * 1.75, 0.95 + 1.05 * math.cos(a), 7.85 - 0.25 * math.cos(a * 2)), (math.sin(a) * 0.5, 0.75, -1), 1.0 + 0.45 * math.cos(a) + rn.uniform(-.35, .35), 0.25, 0.32))
+    ice("KIce", ic, bo, (0, 0, 0), sp, 4)
+    for s, sn in ((1, "L"), (-1, "R")):
+        pts = [(2.25, 0.05, 7.5), (3.15, 0.15, 5.4), (2.95, 1.15, 3.55)]
+        o = P(2.25 * s, 0.05, 7.5)
+
+        def arm(p):
+            x = p * P(s, 1, 1)
+            d = S.smin(chain(x, pts, [1.05, 0.80, 0.68], 0.3), S.ell(x, (2.86, 1.40, 3.05), (0.78, 0.70, 0.66)), 0.2)
+            for t in (-0.42, -0.14, 0.14, 0.42):
+                d = S.smin(d, S.ell(x, (2.86 + t * 1.1, 1.78 - abs(t) * 0.35, 2.60), (0.19, 0.25, 0.32)), 0.07)
+            return d
+        ar, v, n, c = part("KArm" + sn, arm, (min(0.9 * s, 4.4 * s), -1.3, 1.9), (max(0.9 * s, 4.4 * s), 2.8, 8.9), 0.062, sk, col, bo, o)
+        coat("KArmFur" + sn, v, n, c, 2200, 0.35 + 0.75 * S.ss(3.3, 5.0, v[:, 2]), 0.24 + 0.12 * S.ss(3.3, 5.0, v[:, 2]), lambda x: np.tile(P(0, 0.15, -1), (len(x), 1)), fu, ar, o, 0.3, 0, 5)
+        cl = [(P((2.86 + t * 1.1) * s, 1.95 - abs(t) * 0.35, 2.45), (t * 0.30 * s, 0.55, -1), 1.75, 0.16, 0.6, 5) for t in (-0.42, -0.14, 0.14, 0.42)]
+        for i in range(13):                                                                                   # ice gauntlet on the forearm
+            a = 2 * PI * i / 13
+            c0 = P(2.80, 0.72, 4.75)
+            cl.append((c0 * P(s, 1, 1) + P(math.sin(a) * 0.62, math.cos(a) * 0.62, rn.uniform(-0.3, 0.1)), (math.sin(a) * 0.55, math.cos(a) * 0.55 - 0.3, 1), rn.uniform(0.7, 1.25), 0.23, 0.85))
+        ice("KArmIce" + sn, ic, ar, o, cl, 6 + s)
+        lp = [(0.95, 0.05, 3.4), (1.20, 0.45, 1.75), (1.20, 0.15, 0.65)]
+
+        def leg(p):
+            x = p * P(s, 1, 1)
+            d = S.smin(chain(x, lp, [1.05, 0.80, 0.62], 0.3), S.ell(x, (1.22, 0.65, 0.36), (0.68, 0.98, 0.40)), 0.25)
+            for t in (-0.42, -0.14, 0.14, 0.42):
+                d = S.smin(d, S.ell(x, (1.22 + t, 1.50 - abs(t) * 0.5, 0.27), (0.19, 0.32, 0.25)), 0.07)
+            return S.smax(d, -p[..., 2], 0.02)
+        o = P(0.95 * s, 0.05, 3.4)
+        le, v, n, c = part("KLeg" + sn, leg, (min(-0.2 * s, 2.4 * s), -1.3, -0.05), (max(-0.2 * s, 2.4 * s), 2.2, 4.6), 0.062, sk, col, bo, o)
+        coat("KLegFur" + sn, v, n, c, 1700, 0.25 + 0.65 * S.ss(0.6, 2.2, v[:, 2]), 0.22 + 0.10 * S.ss(0.6, 2.2, v[:, 2]), lambda x: np.tile(P(0, -0.1, -1), (len(x), 1)), fu, le, o, 0.3, 0, 7)
+        ice("KFootIce" + sn, ic, le, o, [(P((1.22 + t) * s, 1.72 - abs(t) * 0.5, 0.30), (t * 0.2 * s, 1, -0.32), 0.62, 0.115, 0.0, 5) for t in (-0.42, -0.14, 0.14, 0.42)], 9 + s)
+    b = L.Builder()                                                                                           # the stolen bell of the warrior's village, on an iron chain
+    ir, br, dk = m("metal", "#4a4e58", 0.45, 1.0), m("metal", "#b8803c", 0.34, 1.0), m("metal", "#5a3a1c", 0.5, 1.0)
+    N = 40
+    for i in range(N + 1):
+        a = -2.25 + 4.5 * i / N
+        p = (math.sin(a) * 1.42, -(0.55 + 1.62 * math.cos(a * 0.62) + 0.35 * math.cos(a)), 8.35 - 2.05 * math.cos(a * 0.66) ** 2)
+        g = np.linspace(0, 2 * PI, 13)
+        tx = P(math.cos(a), 0.3 * math.sin(a), 0.55 * math.sin(a)); tx /= np.linalg.norm(tx)
+        sd = P(0, 0, 1) if i % 2 else P(0, 1, 0)
+        sd = sd - tx * (sd @ tx); sd /= np.linalg.norm(sd)
+        Z.tube(b, [tuple(P(*p) + tx * math.cos(q) * 0.17 + sd * math.sin(q) * 0.10) for q in g], 0.040, ir, seg=6)
+    pr = [(0.0, 0.05), (0.16, 0.07), (0.27, 0.16), (0.33, 0.34), (0.38, 0.60), (0.50, 0.80), (0.56, 0.86), (0.50, 0.88), (0.40, 0.72)]
+    F.sheet(b, lambda u, w: (lambda k: (math.cos(2 * PI * u) * np.interp(k, range(9), [x[0] for x in pr]), -2.72 + math.sin(2 * PI * u) * np.interp(k, range(9), [x[0] for x in pr]), 6.22 - np.interp(k, range(9), [x[1] for x in pr])))(w * 8), 40, 32, br, None, th=0.02)
+    for z, r in ((5.92, 0.35), (5.52, 0.43)):
+        Z.tube(b, [(math.cos(a) * r, -2.72 + math.sin(a) * r, z) for a in np.linspace(0, 2 * PI, 40)], 0.028, dk, seg=6)
+    b.sphere((0, -2.72, 5.36), 0.12, dk, seg=14)
+    Z.tube(b, [(math.cos(a) * 0.11, -2.72, 6.26 + math.sin(a) * 0.11) for a in np.linspace(0, 2 * PI, 20)], 0.035, br, seg=8)
+    b.to_object("KBell").parent = bo
+    L.export_glb(os.path.join(OUT, "bk_bearA.glb"))
+
+
+def bear_b():
+    L.reset()
+    fu, sk, no, to, ey, ic = L.mat("fur_bear", "#ffffff", 0.6), L.mat("beast_bear", "#ffffff", 0.7), L.mat("beast_nose", "#ffffff", 0.25), L.mat("tooth", "#ffffff", 0.22), L.mat("eye_king", "#7fdcff", 0.05), L.mat("beast_ice", "#ffffff", 0.08)
+    HD = P(0, 2.35, 8.75)
+    E = P(0.37, 0.86, 0.17)
+    K, B, T_ = "#050608", "#0c1018", "#26303f"
+    rn = np.random.default_rng(5)
+
+    def col(v, n):
+        c = mix(flat(K, v), lin(B), 0.8 * S.ss(-0.2, 0.7, S.noise3(v, 0.9, 3) + 0.4 * n[:, 2]))
+        return mix(c, lin(T_), 0.55 * S.ss(0.35, 0.9, n[:, 2] + 0.35 * S.noise3(v, 2.2, 6)))                    # frost lying on top of the fur
+
+    def col_h(v, n):                                                                # a bear skull of old ice: pale bone in front, fur behind
+        q = S.mirror(v) - HD
+        bone = mix(flat("#8fa6bd", v), lin("#31465e"), 0.75 * S.ss(0.45, 0.8, S.noise3(v, 3.2, 4)))
+        bone = mix(bone, lin("#04060a"), S.ss(0.20, 0.05, np.linalg.norm((q - E) * P(1, 0.7, 1), axis=1) - 0.17))
+        c = mix(col(v, n), bone, S.ss(-0.10, 0.25, q[:, 1]))
+        return c
+        c = mix(c, lin("#2a3242"), S.ss(0.7, 1.5, q[:, 1]) * 0.7)
+        return mix(c, lin("#050609"), S.ss(0.08, 0.0, np.linalg.norm((q - P(0, 1.98, -0.14)) / P(1.3, 1, 1), axis=1) - 0.22))
+
+    def body(p):
+        q = S.mirror(p)
+        d = S.ell(q, (0, 0.15, 4.2), (1.45, 1.25, 1.9))
+        d = S.smin(d, S.ell(q, (0, 0.05, 6.8), (2.25, 1.55, 1.75)), 0.6)
+        d = S.smin(d, S.ell(q, (1.75, -0.1, 7.75), (1.15, 1.10, 1.05)), 0.4)
+        d = S.smin(d, S.ell(q, (0.8, 0.95, 6.9), (0.95, 0.62, 0.85)), 0.3)                                    # chest
+        d = S.smin(d, S.ell(q, (0, -0.55, 8.35), (1.25, 1.0, 0.95)), 0.5)                                       # hump behind the head
+        return S.smin(d, S.cap(q, (0, 0.5, 7.9), (0, 1.9, 8.55), 1.15, 0.80), 0.4)
+
+    def head(p):
+        q = S.mirror(p) - HD
+        d = S.ell(q, (0, -0.05, 0.0), (0.74, 1.05, 0.62))
+        d = S.smin(d, S.cap(q, (0, 0.65, -0.02), (0, 1.95, -0.22), 0.40, 0.24), 0.18)                          # long polar bear muzzle
+        d = S.smin(d, S.cap(q, (0.20, 0.85, -0.18), (0.12, 1.92, -0.30), 0.22, 0.16), 0.09)
+        d = S.smin(d, S.ell(q, (0.52, 0.10, -0.22), (0.42, 0.62, 0.48)), 0.2)
+        d = S.smin(d, S.cap(q, (0.12, 1.16, 0.25), (0.74, 0.52, 0.52), 0.15, 0.17), 0.05)                      # heavy brow
+        d = S.smax(d, -S.ell(q, (0.38, 0.95, 0.15), (0.24, 0.42, 0.17)), 0.06)
+        d = S.smax(d, -S.ell(q, (0.09, 2.02, 0.03), (0.07, 0.24, 0.11)), 0.04)
+        d = S.smax(d, -S.ell(q, (0.52, 0.55, -0.32), (0.2, 0.5, 0.12)), 0.06)
+        for k in range(4):                                                                                    # snarl folds on the nose
+            d = d + 0.028 * np.exp(-((q[..., 1] - 1.05 - 0.13 * k + 0.5 * (q[..., 0] - 0.1)) / 0.035) ** 2) * S.ss(-0.1, 0.05, q[..., 2]) * (q[..., 1] > 0.85)
+        d = S.smin(d, S.ell(q, (0, 2.15, -0.15), (0.19, 0.13, 0.13)), 0.05)
+        d = S.smax(d, -S.ell(q, (0.09, 2.27, -0.17), (0.05, 0.08, 0.04)), 0.02)
+        d = S.smax(d, np.minimum(-0.33 + 0.07 * S.ss(1.2, 1.7, q[..., 1]) - q[..., 2], (q[..., 1] - 0.42)), 0.05)
+        e = S.smax(S.ell(q, (0.70, -0.30, 0.66), (0.27, 0.15, 0.30)), -S.ell(q, (0.71, -0.16, 0.67), (0.17, 0.10, 0.19)), 0.04)
+        return S.smin(d, e, 0.10)
+    JO = HD + P(0, 0.30, -0.35)
+
+    def jaw(p):
+        q = S.mirror(p) - HD
+        d = S.cap(q, (0.46, 0.30, -0.44), (0.12, 1.82, -0.48), 0.20, 0.13)
+        d = S.smin(d, S.cap(q, (0, 0.55, -0.60), (0, 1.82, -0.54), 0.25, 0.15), 0.14)
+        d = S.smax(d, -S.ell(q, (0, 1.0, -0.33), (0.22, 0.70, 0.13)), 0.04)
+        return S.smax(d, q[..., 2] + 0.355, 0.04)
+    down = lambda x: np.c_[x[:, 0] * 0.12, np.full(len(x), -0.12), np.full(len(x), -1.0)]
+    bo, v, n, c = part("KBody", body, (-3.4, -2.4, 1.8), (3.4, 3.6, 10.6), 0.085, sk, col)
+    mane = S.ss(5.8, 7.6, v[:, 2])
+    coat("KFur", v, n, c, 4200, 0.95 + 0.75 * mane, 0.34 + 0.12 * mane, down, fu, bo, (0, 0, 0), 0.22, 0, 2, wide=1.3)
+    ho = HD + P(0, -0.6, -0.4)
+    he, v, n, c = part("KHead", head, HD + P(-1.3, -1.3, -1.0), HD + P(1.3, 2.6, 1.3), 0.032, sk, col_h, bo, ho)
+    q = S.mirror(v) - HD
+    away = lambda x: np.c_[x[:, 0] * 0.9, np.full(len(x), -1.0), (x[:, 2] - HD[2]) * 0.6 - 0.25]
+    ln = (0.07 + 0.42 * S.ss(0.55, -0.4, q[:, 1]) + 0.10 * S.ss(1.2, 0.5, q[:, 1])) * S.ss(1.86, 1.6, q[:, 1]) * S.ss(0.02, 0.13, np.linalg.norm(q - E, axis=1) - 0.195)
+    ln = ln * S.ss(0.15, -0.15, q[:, 1]) * 1.5
+    ln = np.where((n[:, 2] < -0.5) & (q[:, 1] > 0.4) & (q[:, 2] < -0.2), 0, ln)
+    coat("KHeadFur", v, n, c, 4200, ln * 1.3, 0.08 + 0.16 * S.ss(0.6, -0.3, q[:, 1]), away, fu, he, ho, 0.25, 0.05, 3)
+    jw, v, n, c = part("DragonJaw", jaw, HD + P(-0.9, -0.1, -1.0), HD + P(0.9, 2.2, -0.2), 0.03, sk, lambda v, n: mix(flat("#6f879f", v), lin("#3a1420"), S.ss(0.4, 0.8, n[:, 2])), he, JO)
+    coat("KJawFur", v, n, c, 3200, np.where((n[:, 2] > 0.2) | (v[:, 1] > HD[1] + 0.5), 0, 0.30), 0.07, away, fu, jw, JO, 0.2, 0.3, 4)
+    b = L.Builder()
+    b.sphere((0, -(HD[1] + 1.0), HD[2] - 0.50), 0.26, m("beast", "#7a2436", 0.3), scale=(0.75, 2.4, 0.35), seg=20)
+    o = b.to_object("KTongue"); o.parent = jw; o.location = (0, JO[1], -JO[2])
+    teeth("KTeethU", to, he, ho, [((0.21, 1.66, -0.28) + HD, -0.46, 0.085)] + [((0.27 + 0.035 * k, 1.42 - 0.17 * k, -0.30) + HD, -0.18, 0.06) for k in range(5)] + [((0.06, 1.83, -0.28) + HD, -0.13, 0.04), ((0.14, 1.80, -0.28) + HD, -0.14, 0.04)])
+    teeth("KTeethL", to, jw, JO, [((0.17, 1.62, -0.42) + HD, 0.38, 0.075)] + [((0.24 + 0.04 * k, 1.34 - 0.17 * k, -0.40) + HD, 0.15, 0.05) for k in range(4)] + [((0.06, 1.70, -0.42) + HD, 0.11, 0.035)])
+    for s in (1, -1):
+        S.eyeball(f"Eye{s}", (E + HD) * P(s, 1, 1), 0.165, (0.22 * s, 1.0, -0.03), ey, parent=he)
+    cr = []                                                                                                   # crown of ice horns sweeping back like antlers
+    for s in (1, -1):
+        p, d = HD + P(0.42 * s, -0.15, 0.50), P(0.55 * s, -0.35, 1.0)
+        for k in range(3):
+            l_ = 1.15 - 0.10 * k
+            cr.append((p, d, l_ * 1.9, 0.27 - 0.06 * k, 0.15))
+            cr.append((p + d * l_ * 0.45, d + P(1.0 * s * (-1) ** k, 0.5, 0.35), 1.15 - 0.15 * k, 0.14, 0.3))
+            p = p + d / np.linalg.norm(d) * l_; d = d + P(0.10 * s, -0.16 + 0.10 * k, 0.15)
+    for i in range(7):
+        a = (i - 3) * 0.42
+        cr.append((HD + P(math.sin(a) * 0.62, 0.30 - 0.3 * abs(a), 0.56), (math.sin(a) * 0.5, -0.35, 1), 0.62 - 0.06 * abs(i - 3), 0.13, 0.9))
+    ice("KCrown", ic, he, ho, cr, 3)
+    sp = []                                                                                                   # ice breaking out of shoulders and back
+    for s in (1, -1):
+        for i in range(17):
+            a, u = rn.uniform(-1.2, 1.2), rn.uniform(0, 1)
+            p = P(s * (1.45 + 0.75 * u), 0.75 * math.sin(a), 7.75 + 0.35 * (1 - u) - 0.1 * abs(a))
+            sp.append((p, (s * (0.35 + 0.8 * u), 0.55 * math.sin(a) - 0.15, 1.0), rn.uniform(0.7, 1.35) if i % 4 else rn.uniform(1.8, 2.5), rn.uniform(0.17, 0.30) + (0.12 if i % 4 == 0 else 0), 0.9))
+    for i in range(16):
+        z = 3.6 + 0.33 * i
+        for x in (-0.35, 0.35):
+            sp.append((P(x + rn.uniform(-0.2, 0.2), -1.30 - 0.15 * math.sin(i * 0.5), z), (x * 0.6, -1, 0.75), rn.uniform(0.6, 1.6), rn.uniform(0.15, 0.27), 0.8))
+    for i in range(13):                                                                                       # broken breastplate
+        a = (i - 6) * 0.20
+        sp.append((P(math.sin(a) * 1.75, 0.95 + 1.05 * math.cos(a), 7.85 - 0.25 * math.cos(a * 2)), (math.sin(a) * 0.5, 0.75, -1), 1.0 + 0.45 * math.cos(a) + rn.uniform(-.35, .35), 0.25, 0.32))
+    ice("KIce", ic, bo, (0, 0, 0), sp, 4)
+    for s, sn in ((1, "L"), (-1, "R")):
+        pts = [(2.25, 0.05, 7.5), (3.15, 0.15, 5.4), (2.95, 1.15, 3.55)]
+        o = P(2.25 * s, 0.05, 7.5)
+
+        def arm(p):
+            x = p * P(s, 1, 1)
+            d = S.smin(chain(x, pts, [1.05, 0.80, 0.68], 0.3), S.ell(x, (2.86, 1.40, 3.05), (0.78, 0.70, 0.66)), 0.2)
+            for t in (-0.42, -0.14, 0.14, 0.42):
+                d = S.smin(d, S.ell(x, (2.86 + t * 1.1, 1.78 - abs(t) * 0.35, 2.60), (0.19, 0.25, 0.32)), 0.07)
+            return d
+        ar, v, n, c = part("KArm" + sn, arm, (min(0.9 * s, 4.4 * s), -1.3, 1.9), (max(0.9 * s, 4.4 * s), 2.8, 8.9), 0.062, sk, col, bo, o)
+        coat("KArmFur" + sn, v, n, c, 2200, 0.35 + 0.75 * S.ss(3.3, 5.0, v[:, 2]), 0.24 + 0.12 * S.ss(3.3, 5.0, v[:, 2]), lambda x: np.tile(P(0, 0.15, -1), (len(x), 1)), fu, ar, o, 0.3, 0, 5)
+        cl = [(P((2.86 + t * 1.1) * s, 1.95 - abs(t) * 0.35, 2.45), (t * 0.30 * s, 0.55, -1), 1.75, 0.16, 0.6, 5) for t in (-0.42, -0.14, 0.14, 0.42)]
+        for i in range(13):                                                                                   # ice gauntlet on the forearm
+            a = 2 * PI * i / 13
+            c0 = P(2.80, 0.72, 4.75)
+            cl.append((c0 * P(s, 1, 1) + P(math.sin(a) * 0.62, math.cos(a) * 0.62, rn.uniform(-0.3, 0.1)), (math.sin(a) * 0.55, math.cos(a) * 0.55 - 0.3, 1), rn.uniform(0.7, 1.25), 0.23, 0.85))
+        ice("KArmIce" + sn, ic, ar, o, cl, 6 + s)
+        lp = [(0.95, 0.05, 3.4), (1.20, 0.45, 1.75), (1.20, 0.15, 0.65)]
+
+        def leg(p):
+            x = p * P(s, 1, 1)
+            d = S.smin(chain(x, lp, [1.05, 0.80, 0.62], 0.3), S.ell(x, (1.22, 0.65, 0.36), (0.68, 0.98, 0.40)), 0.25)
+            for t in (-0.42, -0.14, 0.14, 0.42):
+                d = S.smin(d, S.ell(x, (1.22 + t, 1.50 - abs(t) * 0.5, 0.27), (0.19, 0.32, 0.25)), 0.07)
+            return S.smax(d, -p[..., 2], 0.02)
+        o = P(0.95 * s, 0.05, 3.4)
+        le, v, n, c = part("KLeg" + sn, leg, (min(-0.2 * s, 2.4 * s), -1.3, -0.05), (max(-0.2 * s, 2.4 * s), 2.2, 4.6), 0.062, sk, col, bo, o)
+        coat("KLegFur" + sn, v, n, c, 1700, 0.25 + 0.65 * S.ss(0.6, 2.2, v[:, 2]), 0.22 + 0.10 * S.ss(0.6, 2.2, v[:, 2]), lambda x: np.tile(P(0, -0.1, -1), (len(x), 1)), fu, le, o, 0.3, 0, 7)
+        ice("KFootIce" + sn, ic, le, o, [(P((1.22 + t) * s, 1.72 - abs(t) * 0.5, 0.30), (t * 0.2 * s, 1, -0.32), 0.62, 0.115, 0.0, 5) for t in (-0.42, -0.14, 0.14, 0.42)], 9 + s)
+    b = L.Builder()                                                                                           # the stolen bell of the warrior's village, on an iron chain
+    ir, br, dk = m("metal", "#4a4e58", 0.45, 1.0), m("metal", "#b8803c", 0.34, 1.0), m("metal", "#5a3a1c", 0.5, 1.0)
+    N = 40
+    for i in range(N + 1):
+        a = -2.25 + 4.5 * i / N
+        p = (math.sin(a) * 1.42, -(0.55 + 1.62 * math.cos(a * 0.62) + 0.35 * math.cos(a)), 8.35 - 2.05 * math.cos(a * 0.66) ** 2)
+        g = np.linspace(0, 2 * PI, 13)
+        tx = P(math.cos(a), 0.3 * math.sin(a), 0.55 * math.sin(a)); tx /= np.linalg.norm(tx)
+        sd = P(0, 0, 1) if i % 2 else P(0, 1, 0)
+        sd = sd - tx * (sd @ tx); sd /= np.linalg.norm(sd)
+        Z.tube(b, [tuple(P(*p) + tx * math.cos(q) * 0.17 + sd * math.sin(q) * 0.10) for q in g], 0.040, ir, seg=6)
+    pr = [(0.0, 0.05), (0.16, 0.07), (0.27, 0.16), (0.33, 0.34), (0.38, 0.60), (0.50, 0.80), (0.56, 0.86), (0.50, 0.88), (0.40, 0.72)]
+    F.sheet(b, lambda u, w: (lambda k: (math.cos(2 * PI * u) * np.interp(k, range(9), [x[0] for x in pr]), -2.72 + math.sin(2 * PI * u) * np.interp(k, range(9), [x[0] for x in pr]), 6.22 - np.interp(k, range(9), [x[1] for x in pr])))(w * 8), 40, 32, br, None, th=0.02)
+    for z, r in ((5.92, 0.35), (5.52, 0.43)):
+        Z.tube(b, [(math.cos(a) * r, -2.72 + math.sin(a) * r, z) for a in np.linspace(0, 2 * PI, 40)], 0.028, dk, seg=6)
+    b.sphere((0, -2.72, 5.36), 0.12, dk, seg=14)
+    Z.tube(b, [(math.cos(a) * 0.11, -2.72, 6.26 + math.sin(a) * 0.11) for a in np.linspace(0, 2 * PI, 20)], 0.035, br, seg=8)
+    b.to_object("KBell").parent = bo
+    L.export_glb(os.path.join(OUT, "bk_bearB.glb"))
+
+
 # ---------- the warrior ----------
 def warrior():
     L.reset()
@@ -741,7 +1248,7 @@ def folk():
         person(f"bk_folk{k + 1}", lambda b, sk, rig: C.toggle_coat(b, sk, main=c, pants=p), h, hc, s)
 
 
-ALL = {"warrior": warrior, "blade": blade, "wolf": wolf, "raven": raven, "bear": bear, "icewolf": icewolf, "giant": giant, "brother": brother, "mother": mother, "old": oldking, "folk": folk}
+ALL = {"warrior": warrior, "blade": blade, "wolf": wolf, "raven": raven, "bear": bear, "wolf_a": wolf_a, "wolf_b": wolf_b, "bear_a": bear_a, "bear_b": bear_b, "icewolf": icewolf, "giant": giant, "brother": brother, "mother": mother, "old": oldking, "folk": folk}
 if __name__ == "__main__":
     for w in sys.argv[1:] or ALL:
         ALL[w]()

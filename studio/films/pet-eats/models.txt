@@ -1,0 +1,1 @@
+pt_hero,pt_mom,pt_mom2,pt_grandpa,pt_grandpa2,pt_neighbor,pt_folka,pt_folkb,pt_duck,pt_bunny,pt_kitten,pt_hamster,pt_fish,pt_snail

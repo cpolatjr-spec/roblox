@@ -52,6 +52,7 @@ barrel
 bathhouse
 bathtub
 be
+beak
 bean
 beard
 beards
@@ -66,6 +67,7 @@ behind
 believe
 believes
 bell
+belly
 below
 bent
 best
@@ -113,6 +115,7 @@ broke
 broom
 brooms
 brushed
+brushing
 bubble
 bubbles
 bubbling
@@ -121,6 +124,7 @@ buffet
 bugs
 built
 bumped
+bunny
 burned
 burning
 burnt
@@ -215,6 +219,7 @@ crushed
 crying
 crystal
 crystals
+curtains
 cut
 dangerous
 dark
@@ -257,6 +262,7 @@ drip
 dropped
 drove
 ducked
+duckling
 duel
 dust
 dusty
@@ -371,6 +377,7 @@ glued
 go
 goat
 gold
+goldfish
 golem
 golems
 gone
@@ -392,8 +399,10 @@ grimvale's
 ground
 grow
 growing
+growled
 guard
 guards
+gulp
 had
 hair
 haircut
@@ -452,6 +461,7 @@ holds
 hole
 hollow
 home
+hopped
 horizon
 horse
 hot
@@ -505,6 +515,7 @@ kid
 killed
 kingdom
 kite
+kitten
 knees
 knew
 knife
@@ -560,6 +571,7 @@ loud
 louder
 loudest
 lowered
+lunchbox
 lying
 machine
 made
@@ -640,6 +652,7 @@ not
 nothing
 nova
 now
+nugget
 o'clock
 oars
 ocean
@@ -682,6 +695,7 @@ past
 paws
 pebble
 pebbles
+peeled
 pencil
 people
 person
@@ -853,6 +867,7 @@ smashing
 smelled
 smiled
 smiling
+snail
 snapped
 snapping
 sneaked
@@ -903,6 +918,7 @@ stands
 staring
 stars
 started
+starving
 statue
 stay
 steam
@@ -1052,6 +1068,7 @@ vacuums
 vampire
 vampires
 vanished
+vault
 village
 vitamins
 voice

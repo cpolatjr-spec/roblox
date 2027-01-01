@@ -2,10 +2,17 @@
 // Coordinates are ship-local: the deck is at y = 6, the bow points to +z, the kraken comes from the +x side.
 // Bone angles [x, y, z]: x < 0 swings a limb forward; LeftArm z > 0 / RightArm z < 0 raise arms sideways;
 // Head x < 0 lifts the chin. Root offsets y (up), z (forward), x (side), rotY (turn). Times in keys/faces/cam are seconds from shot start.
-import { DURATION, LINES, BEATS, CAPTIONS } from './timeline.js';
+import { DURATION, LINES, BEATS, CAPTIONS, RETIME } from './timeline.js';
 export { DURATION, CAPTIONS, BEATS, LINES };
 
 const L = i => LINES[i].from, E = i => LINES[i].to, B = k => BEATS[k];
+// x s into line i as placed for the previous narrator -> the same word in the new one (RETIME from sound.py)
+const R = (i, x) => {
+  const r = RETIME[i]; if (!r || x < 0) return L(i) + x;
+  const [o, n] = r; if (x >= o[o.length - 1]) return L(i) + n[n.length - 1] + (x - o[o.length - 1]);
+  let k = 0; while (x > o[k + 1]) k++;
+  const f = o[k + 1] > o[k] ? (x - o[k]) / (o[k + 1] - o[k]) : 0; return L(i) + n[k] + f * (n[k + 1] - n[k]);
+};
 const PI = Math.PI;
 const D = 6;      // deck height
 
@@ -110,18 +117,18 @@ shot(0, { aperture: 0, wide: true, cam: [{ t: 0, pos: [-70, 80, -150], look: [0,
   actors: { ...walkers(VILLAGE_WALK), ...crowd(MARKET, 'idle', 6) } });
 shot(L(2), { aperture: 0, wide: true, cam: [{ t: 0, pos: [46, 24, 86], look: [0, 12, 0], fov: 46 }, { t: 3.2, pos: [40, 20, 70], look: [0, 12, -4], fov: 46 }],
   actors: { ...walkers(VILLAGE_WALK), ...crowd(MARKET, 'idle', 6) } });
-shot(L(2) + 3.2, { cam: [{ t: 0, pos: [17, 26, 32], look: [0, 7, 4], fov: 50 }, { t: 3.0, pos: [16, 24, 28], look: [0, 7, 2], fov: 50 }],
+shot(R(2, 3.2), { cam: [{ t: 0, pos: [17, 26, 32], look: [0, 7, 4], fov: 50 }, { t: 3.0, pos: [16, 24, 28], look: [0, 7, 2], fov: 50 }],
   actors: { ...walkers([[-1.4, 14, PI, 1.0], [1.5, 2, 0, 1.1], [-0.6, -6, PI, 0.9], [1.0, 20, PI, 1.2], [2.2, -14, 0, 1.0], [-2.0, 8, 0, 0.9]]), ...crowd([[3.5, 21, -PI / 2, 'chat'], [3.5, 19.5, -PI / 2, 'idle'], [-3.6, 4, PI / 2, 'chat'], [-3.6, 5.5, PI / 2, 'idle']], 'chat', 6) } });
 shot(L(3), { cam: [{ t: 0, pos: [1.6, 7.6, 22.5], look: [-4, 13, 4], fov: 52 }, { t: 2.0, pos: [1.2, 7.4, 20.5], look: [-4, 13, 2], fov: 52 }],
   actors: { ...walkers([[1.4, 10, PI, 0.9], [-1.2, 4, 0, 1.0], [0.5, -4, 0, 1.1]]), ...crowd([[-3.7, 16, PI / 2, 'chat'], [-3.8, 8.5, PI / 2, 'idle']], 'chat', 3) } });
-shot(L(3) + 2.0, { cam: [{ t: 0, pos: [9.2, 9.6, 21.5], look: [-1, 7, 34], fov: 48 }, { t: 1.8, pos: [8.6, 9.4, 23], look: [-1, 7, 35], fov: 48 }],
+shot(R(3, 2.0), { cam: [{ t: 0, pos: [9.2, 9.6, 21.5], look: [-1, 7, 34], fov: 48 }, { t: 1.8, pos: [8.6, 9.4, 23], look: [-1, 7, 35], fov: 48 }],
   actors: crowd(MARKET, 'chat') });
-shot(L(3) + 3.8, { aperture: 0.0012, cam: [{ t: 0, pos: [-1.5, 7.4, 4.2], look: [1.6, 6.6, 10.6], fov: 40 }, { t: 1.8, pos: [-1.4, 7.3, 4.8], look: [1.6, 6.6, 10.6], fov: 40 }], focus: null,
+shot(R(3, 3.8), { aperture: 0.0012, cam: [{ t: 0, pos: [-1.5, 7.4, 4.2], look: [1.6, 6.6, 10.6], fov: 40 }, { t: 1.8, pos: [-1.4, 7.3, 4.8], look: [1.6, 6.6, 10.6], fov: 40 }], focus: null,
   actors: {} });
 // the crow's nest
 shot(L(4), { aperture: 0, cam: [{ t: 0, pos: [8, 59, 19], look: [0, 52, 2], fov: 40 }, { t: 2.6, pos: [7, 57.5, 16], look: [0, 52.5, 2], fov: 40 }],
   actors: { hero: { ...NEST, faces: [[0, 'happy']], keys: [{ t: 0, ...idle, LeftArm: [-1.2, 0, 0.4], RightArm: [-1.2, 0, -0.4] }, { t: 2, Head: [-0.15, 0.3, 0], LeftArm: [-1.2, 0, 0.4], RightArm: [-1.2, 0, -0.4] }] } } });
-shot(L(4) + 2.6, { cam: [{ t: 0, pos: [6.5, 55.5, 13.5], look: [0.8, 53, 3], fov: 40 }, { t: 2.4, pos: [6, 55.3, 12.5], look: [0.8, 53, 3], fov: 40 }],
+shot(R(4, 2.6), { cam: [{ t: 0, pos: [6.5, 55.5, 13.5], look: [0.8, 53, 3], fov: 40 }, { t: 2.4, pos: [6, 55.3, 12.5], look: [0.8, 53, 3], fov: 40 }],
   actors: { hero: { ...NEST, faces: [[0, 'proud']], keys: [{ t: 0, ...idle }, { t: 0.9, LeftArm: [-1.0, 0, 1.6], Head: [-0.25, 0, 0.1] }, { t: 2.3, LeftArm: [-1.0, 0, 1.7], Head: [-0.2, 0.2, 0] }] } } });
 
 // ================= 2. THE SEA GOES FLAT =================
@@ -140,27 +147,27 @@ shot(L(8), { aperture: 0, wide: true, cam: [{ t: 0, pos: [62, 12, 78], look: [8,
 shot(L(9), { wide: true, aperture: 0, shake: [{ t: B('slam') - L(9), dur: 1.2, amp: 0.7 }], lurch: true,
   cam: [{ t: 0, pos: [-10, 24, 12], look: [2, 8, 33], fov: 56 }, { t: 2.4, pos: [-9, 22, 14], look: [2, 7, 33], fov: 56 }],
   actors: { ...crowd(MARKET.slice(0, 5), 'chat'), ...runners([[-2, 26, PI, 3.5], [2, 30, PI, 3.0]], 5) } });
-shot(L(9) + 2.4, { aperture: 0.001, cam: [{ t: 0, pos: [2.5, 7.4, 26], look: [0, 6.4, 36], fov: 46 }, { t: 2.4, pos: [2.4, 7.3, 26.5], look: [0, 6.4, 36], fov: 46 }], focus: null,
+shot(R(9, 2.4), { aperture: 0.001, cam: [{ t: 0, pos: [2.5, 7.4, 26], look: [0, 6.4, 36], fov: 46 }, { t: 2.4, pos: [2.4, 7.3, 26.5], look: [0, 6.4, 36], fov: 46 }], focus: null,
   actors: { ...runners([[-2.5, 27, PI, 4.5], [2.5, 29, PI, 4.0], [0.5, 31, PI, 4.8]]) } });
 // the captain
 shot(L(10), { cam: [{ t: 0, pos: [3, 9.5, -16], look: [0, 8.5, -28], fov: 46 }, { t: 2.4, pos: [2.5, 9.2, -17.5], look: [0, 8.5, -24], fov: 46 }],
   actors: { captain: { pos: [2.0, D, -29.6], ground: true, rotY: 0, walk: { speed: 4.2, until: 2.0, cadence: 11, swing: 0.9 }, faces: [[0, 'fierce']],
     keys: [{ t: 0, RightArm: [-0.4, 0, -0.1] }, { t: 0.6, RightArm: [-3.0, 0, -0.15], Head: [-0.1, 0, 0] }, { t: 2.4, RightArm: [-3.0, 0, -0.15], Head: [-0.2, 0, 0] }] },
     ...runners([[-2, -20, 0, 3.0], [2.2, -14, 0, 3.4]]) } });
-shot(L(10) + 2.4, { cam: [{ t: 0, relLive: 'captain', pos: [1.2, 5.6, 6.2], look: [0, 5.2, 0], fov: 40 }, { t: 2.0, relLive: 'captain', pos: [1.0, 5.4, 5.4], look: [0, 5.3, 0], fov: 40 }], shake: [{ t: 0.6, dur: 0.5, amp: 0.05 }],
+shot(R(10, 2.4), { cam: [{ t: 0, relLive: 'captain', pos: [1.2, 5.6, 6.2], look: [0, 5.2, 0], fov: 40 }, { t: 2.0, relLive: 'captain', pos: [1.0, 5.4, 5.4], look: [0, 5.3, 0], fov: 40 }], shake: [{ t: 0.6, dur: 0.5, amp: 0.05 }],
   actors: { captain: { pos: [2.6, D, -21.2], ground: true, rotY: 0, faces: [[0, 'fierce']], keys: [{ t: 0, RightArm: [-3.0, 0, -0.15], Head: [-0.2, 0, 0] }, { t: 0.6, RightArm: [-2.5, 0, -0.6], Head: [-0.35, 0, 0], Torso: [-0.1, 0, 0] }, { t: 2.0, RightArm: [-2.7, 0, -0.5], Head: [-0.3, 0, 0] }] } } });
 // cannons
 shot(L(11), { aperture: 0, cam: [{ t: 0, pos: [32, 10, -44], look: [11, 8.5, -4], fov: 46 }, { t: 1.0, pos: [32, 10.2, -43], look: [11, 8.7, -4], fov: 46 }], shake: [{ t: 0.25, dur: 1.0, amp: 0.25 }],
   actors: { ...crowd([[6.6, -21, PI / 2, 'duck'], [6.4, -11, PI / 2, 'duck']], 'duck') } });
-shot(L(11) + 1.0, { aperture: 0, cam: [{ t: 0, pos: [12, 12, -16], look: [30, 17, -5], fov: 50 }, { t: 3.4, pos: [12, 12.5, -15], look: [30, 19, -5], fov: 52 }], actors: {} });
-shot(L(11) + 4.4 - 0.4, { aperture: 0, cam: [{ t: 0, pos: [-13, 9, -2], look: [-28, 20, 22], fov: 48 }, { t: 0.9, pos: [-13, 9, -1.5], look: [-28, 20, 22], fov: 48 }], actors: {} });
+shot(R(11, 1.0), { aperture: 0, cam: [{ t: 0, pos: [12, 12, -16], look: [30, 17, -5], fov: 50 }, { t: 3.4, pos: [12, 12.5, -15], look: [30, 19, -5], fov: 52 }], actors: {} });
+shot(R(11, 4.4) - 0.4, { aperture: 0, cam: [{ t: 0, pos: [-13, 9, -2], look: [-28, 20, 22], fov: 48 }, { t: 0.9, pos: [-13, 9, -1.5], look: [-28, 20, 22], fov: 48 }], actors: {} });
 
 // ================= 4. THE MAST =================
 shot(L(12), { aperture: 0, wide: true, cam: [{ t: 0, pos: [-34, 22, -22], look: [-4, 28, 2], fov: 54 }, { t: 2.5, pos: [-32, 24, -20], look: [-2, 30, 2], fov: 54 }],
   actors: { hero: { ...NEST, faces: [[0, 'scared']], keys: [{ t: 0, Head: [0.4, 0, 0], LeftArm: [-1.3, 0, 0.4], RightArm: [-1.3, 0, -0.4] }] } } });
 shot(L(13), { aperture: 0, wide: true, shake: [{ t: 0.3, dur: 1.6, amp: 0.4 }], cam: [{ t: 0, pos: [8, 40, 72], look: [-8, 36, 2], fov: 50 }, { t: 1.9, pos: [8, 38, 66], look: [-14, 36, 2], fov: 52 }],
   actors: { hero: { ...NEST, faces: [[0, 'scared']], keys: [{ t: 0, LeftArm: [-1.5, 0, 0.4], RightArm: [-1.5, 0, -0.4] }] } } });
-shot(L(13) + 1.9, { aperture: 0, worldCam: false, cam: [{ t: 0, pos: [-31, 48, 13], look: [-25, 42.6, 3.4], fov: 44 }, { t: 1.9, pos: [-31.5, 47.5, 12], look: [-25, 42.4, 3.4], fov: 44 }],
+shot(R(13, 1.9), { aperture: 0, worldCam: false, cam: [{ t: 0, pos: [-31, 48, 13], look: [-25, 42.6, 3.4], fov: 44 }, { t: 1.9, pos: [-31.5, 47.5, 12], look: [-25, 42.4, 3.4], fov: 44 }],
   actors: { hero: { ...NEST, faces: [[0, 'scared']], keys: [{ t: 0, Head: [0.35, 0, 0], LeftArm: [-1.6, 0, 0.3], RightArm: [-1.6, 0, -0.3], Torso: [0.1, 0, 0] }],
     extra(t, p) { p.Head[1] += Math.sin(t * 3) * 0.3; } } } });
 // the swing: from the tipped nest across the deck into the foresail (a pendulum from the foremast top)
@@ -188,13 +195,13 @@ shot(B('sail') - 0.5, { aperture: 0, swingRope: ANCHOR, shake: [{ t: 0.5, dur: 0
 const HD = [-1.9, D, 22.2];
 shot(L(15), { cam: [{ t: 0, relLive: 'hero', pos: [1.0, 3.2, 5.5], look: [0, 4.8, 0], fov: 40 }, { t: 2.6, relLive: 'hero', pos: [0.9, 3.0, 4.8], look: [0, 5.0, 0], fov: 40 }],
   actors: { hero: { pos: HD, ground: true, rotY: 1.15, faces: [[0, 'shocked']], keys: [{ t: 0, Head: [0.3, 0, 0], Torso: [0.3, 0, 0], LeftArm: [-0.6, 0, 0.6], RightArm: [-0.6, 0, -0.6] }, { t: 1.0, Head: [-0.5, -0.2, 0], Torso: [0, 0, 0], LeftArm: [-0.3, 0, 0.5], RightArm: [-0.3, 0, -0.5] }] }, ...pip(L(15)) } });
-shot(L(15) + 2.6, { aperture: 0.0008, cam: [{ t: 0, pos: [3, 11, 20], look: [16, 18.5, 28], fov: 46 }, { t: 2.9, pos: [4, 11.5, 21], look: [16, 19, 28], fov: 44 }], focus: 'pip',
-  actors: { ...pip(L(15) + 2.6) } });
+shot(R(15, 2.6), { aperture: 0.0008, cam: [{ t: 0, pos: [3, 11, 20], look: [16, 18.5, 28], fov: 46 }, { t: 2.9, pos: [4, 11.5, 21], look: [16, 19, 28], fov: 44 }], focus: 'pip',
+  actors: { ...pip(R(15, 2.6)) } });
 
 // ================= 5. THE EYE =================
 shot(L(16), { aperture: 0, wide: true, shake: [{ t: 0.2, dur: 2.4, amp: 0.3 }], cam: [{ t: 0, pos: [-10, 26, 52], look: [30, 4, 21], fov: 56 }, { t: 1.7, pos: [-8, 24, 50], look: [30, 6, 21], fov: 56 }],
   actors: { ...pip(L(16)) } });
-shot(L(16) + 1.7, { aperture: 0, cam: [{ t: 0, pos: [11.5, 10.5, 12], look: [22, 7.8, 21], fov: 50 }, { t: 1.8, pos: [11.8, 10.3, 12.6], look: [22, 7.8, 21], fov: 48 }],
+shot(R(16, 1.7), { aperture: 0, cam: [{ t: 0, pos: [11.5, 10.5, 12], look: [22, 7.8, 21], fov: 50 }, { t: 1.8, pos: [11.8, 10.3, 12.6], look: [22, 7.8, 21], fov: 48 }],
   actors: { hero: { pos: [9.2, D, 24.4], ground: true, rotY: PI / 2 - 0.3, faces: [[0, 'shocked']], keys: [{ t: 0, Head: [-0.1, 0, 0], LeftArm: [-0.2, 0, 0.3], RightArm: [-0.2, 0, -0.3] }] } } });
 shot(L(17), { aperture: 0, cam: [{ t: 0, pos: [15, 8.6, 15.5], look: [23, 7.6, 21], fov: 42 }, { t: 3.6, pos: [16.8, 8.2, 16.6], look: [23, 7.6, 21], fov: 38 }], actors: {} });
 shot(L(18), { cam: [{ t: 0, relLive: 'hero', pos: [1.6, 4.9, 4.8], look: [0, 4.9, 0], fov: 38 }, { t: 1.6, relLive: 'hero', pos: [1.4, 4.9, 4.4], look: [0, 4.9, 0], fov: 38 }], greenBoost: 0.5,
@@ -203,7 +210,7 @@ shot(L(18), { cam: [{ t: 0, relLive: 'hero', pos: [1.6, 4.9, 4.8], look: [0, 4.9
 // ================= 6. THE HARPOON =================
 shot(L(19), { cam: [{ t: 0, pos: [11, 10, -21], look: [3.4, 8.2, -29], fov: 44 }, { t: 2.4, pos: [10.6, 9.9, -21.5], look: [3.2, 8.2, -29], fov: 44 }],
   actors: { hero: { pos: [3.6, D, -24.4], ground: true, rotY: PI, walk: { speed: 3.2, until: 0.9, cadence: 11, swing: 0.9 }, faces: [[0, 'determined']],
-    keys: [{ t: 0, ...idle }, { t: 0.55, ...idle }, { t: B('grab') - L(19), RightArm: [-2.3, 0, 0.1], LeftArm: [-2.0, 0, -0.1] }, { t: B('grab') - L(19) + 0.5, RightArm: [-1.1, 0, -0.1], LeftArm: [-1.0, 0, 0.2], rotY: 0 },
+    keys: [{ t: 0, ...idle }, { t: 0.55, ...idle }, { t: B('grab') - L(19), RightArm: [-2.3, 0, 0.1], LeftArm: [-2.0, 0, -0.1] }, { t: B('grab') - R(19, 0.5), RightArm: [-1.1, 0, -0.1], LeftArm: [-1.0, 0, 0.2], rotY: 0 },
       { t: 2.2, RightArm: [-1.1, 0, -0.1], LeftArm: [-1.0, 0, 0.2], rotY: PI }] } } });
 // up the tentacle
 const RUN0 = [3, 7.7, 20.3], PATH = [[0, 0, 0], [5, 0.9, -1.2], [10, 3.2, -3.7], [14, 3.7, -5.5], [16, 3.6, -6.4]];
@@ -211,7 +218,7 @@ const runKeys = from => PATH.map(([dz, dy, dx], i) => ({ t: B('run') + i * 0.85 
 const runDef = from => ({ pos: RUN0, rotY: PI / 2, walk: { speed: 0, until: B('run') + 3.4 - from, cadence: 12, swing: 0.9 }, faces: [[0, 'fierce'], [B('run') + 1.7 - from, 'scared'], [B('run') + 2.2 - from, 'fierce']],
   keys: [{ t: -5, Torso: [0.25, 0, 0], RightArm: [-1.4, 0, -0.1] }, ...runKeys(from)] });
 shot(L(20), { cam: [{ t: 0, pos: [-6, 13, 16], look: [12, 10, 23.5], fov: 50 }, { t: 1.9, pos: [0, 14, 16.5], look: [17, 11, 25.5], fov: 50 }], actors: { hero: runDef(L(20)) } });
-shot(L(20) + 1.9, { aperture: 0, cam: [{ t: 0, pos: [9, 16, 11], look: [16, 10.5, 25], fov: 52 }, { t: 1.6, pos: [10, 16, 12], look: [18, 10.5, 25.5], fov: 52 }], actors: { hero: runDef(L(20) + 1.9) } });
+shot(R(20, 1.9), { aperture: 0, cam: [{ t: 0, pos: [9, 16, 11], look: [16, 10.5, 25], fov: 52 }, { t: 1.6, pos: [10, 16, 12], look: [18, 10.5, 25.5], fov: 52 }], actors: { hero: runDef(R(20, 1.9)) } });
 // the stab
 const TOP = [19, 11.3, 26.7], STAB_ROT = 2.48;   // standing on the tentacle beside the eye, facing it
 shot(L(21), { aperture: 0, cam: [{ t: 0, pos: [12, 11.5, 8.5], look: [22.3, 10.2, 25], fov: 54 }, { t: B('stab') - L(21), pos: [12.6, 11.3, 9.3], look: [22.3, 10, 24.6], fov: 52 }],
@@ -229,8 +236,8 @@ shot(B('windows') - 0.25, { aperture: 0, shake: [{ t: 0.2, dur: 1.0, amp: 0.3 }]
   actors: crowd([[-2, 10, PI, 'duck'], [1.8, 13, PI, 'duck'], [-1, 17, PI, 'duck']], 'duck') });
 shot(L(23), { aperture: 0, cam: [{ t: 0, pos: [-5, 17, 40], look: [10, 15, 28.5], fov: 52 }, { t: B('net') + 1.0 - L(23), pos: [-4, 17, 40], look: [7, 13, 29.5], fov: 48 }], focus: 'pip',
   actors: { ...pip(L(23)) } });
-shot(B('net') + 1.0, { cam: [{ t: 0, pos: [1, 17, 38.5], look: [7, 11.5, 29.5], fov: 44 }, { t: 1.6, pos: [1.3, 16.8, 38], look: [7.5, 11.5, 29.5], fov: 44 }], focus: 'pip',
-  actors: { ...pip(B('net') + 1.0) } });
+shot(B('net') + 0.7, { cam: [{ t: 0, pos: [1, 17, 38.5], look: [7, 11.5, 29.5], fov: 44 }, { t: 1.6, pos: [1.3, 16.8, 38], look: [7.5, 11.5, 29.5], fov: 44 }], focus: 'pip',
+  actors: { ...pip(B('net') + 0.7) } });
 shot(L(24), { aperture: 0, wide: true, cam: [{ t: 0, pos: [52, 30, -18], look: [28, 0, 21], fov: 50 }, { t: 3.6, pos: [50, 27, -14], look: [28, -2, 21], fov: 50 }],
   actors: { ...pip(L(24)) } });
 
@@ -245,7 +252,7 @@ const LIFT = [[-1.1, 13.4, 0, 'lift'], [1.1, 13.4, 0, 'lift'], [0, 12.2, 0, 'lif
 shot(L(26), { aperture: 0, cam: [{ t: 0, pos: [2, 8, 25], look: [0, 10.5, 13], fov: 50 }, { t: 2.8, pos: [2.2, 7.8, 24.4], look: [0, 11, 13], fov: 50 }],
   actors: { hero: { pos: [0, D + 5.3, 13.2], rotY: 0, faces: [[0, 'starry']], keys: [{ t: 0, LeftLeg: [-1.5, 0, 0.3], RightLeg: [-1.5, 0, -0.3], LeftArm: [-0.3, 0, 2.6], RightArm: [-0.3, 0, -2.6], Head: [-0.3, 0, 0] }],
     extra(t, p) { p.y += Math.sin(t * 5) * 0.15; p.LeftArm[2] += Math.sin(t * 6) * 0.2; p.RightArm[2] -= Math.sin(t * 6) * 0.2; } }, ...crowd(LIFT, 'cheer') } });
-shot(L(26) + 2.8, { cam: [{ t: 0, relLive: 'pip', pos: [0.4, 4.9, 4.6], look: [0, 4.4, 0], fov: 38 }, { t: 2.2, relLive: 'pip', pos: [0.35, 4.8, 4.2], look: [0, 4.4, 0], fov: 38 }], focus: 'pip',
+shot(R(26, 2.8), { cam: [{ t: 0, relLive: 'pip', pos: [0.4, 4.9, 4.6], look: [0, 4.4, 0], fov: 38 }, { t: 2.2, relLive: 'pip', pos: [0.35, 4.8, 4.2], look: [0, 4.4, 0], fov: 38 }], focus: 'pip',
   actors: { pip: { pos: [2.2, D, 22], ground: true, rotY: PI * 0.85, scale: 0.88, faces: [[0, 'laughcry']], keys: [{ t: 0, Torso: [0.15, 0, 0], LeftArm: [-1.2, 0, 0.6], RightArm: [-0.4, 0, -0.5] }],
     extra(t, p) { p.Torso[0] += Math.abs(Math.sin(t * 9)) * 0.1; p.y += Math.abs(Math.sin(t * 9)) * 0.08; } }, ...crowd([[0, 15, 0.3, 'cheer'], [-2, 14, 0.5, 'cheer']], 'cheer') } });
 
@@ -254,7 +261,7 @@ const CAP = [10.3, D, 20.2];
 shot(L(27), { cam: [{ t: 0, pos: [21, 9.6, 18.5], look: [8, 9.2, 19.5], fov: 42 }, { t: 2.4, pos: [20, 9.6, 18.7], look: [8, 9.2, 19.5], fov: 40 }], focus: 'captain', noSword: true,
   actors: { captain: { pos: CAP, ground: true, rotY: PI / 2 + 0.1, faces: [[0, 'sad']], keys: [{ t: 0, Head: [0.2, 0, 0], LeftArm: [-0.9, 0, 0.1], RightArm: [-0.9, 0, -0.1], Torso: [0.15, 0, 0] }] },
     ...crowd([[1.2, 16, 0.8, 'cheer'], [-1.4, 18.5, 1.2, 'cheer'], [0.4, 13, 0.4, 'cheer']], 'cheer') } });
-shot(L(27) + 2.4, { aperture: 0.0008, noSword: true, cam: [{ t: 0, pos: [4, 12.5, 24.5], look: [24, 2, 17], fov: 48 }, { t: 2.6, pos: [4.4, 12.3, 24.3], look: [24, 1, 17], fov: 48 }], focus: 'captain',
+shot(R(27, 2.4), { aperture: 0.0008, noSword: true, cam: [{ t: 0, pos: [4, 12.5, 24.5], look: [24, 2, 17], fov: 48 }, { t: 2.6, pos: [4.4, 12.3, 24.3], look: [24, 1, 17], fov: 48 }], focus: 'captain',
   actors: { captain: { pos: CAP, ground: true, rotY: PI / 2 + 0.1, faces: [[0, 'sad']], keys: [{ t: 0, Head: [0.25, 0, 0], LeftArm: [-0.9, 0, 0.1], RightArm: [-0.9, 0, -0.1], Torso: [0.15, 0, 0] }] } } });
 const HERO_R = [10.0, D, 23.0];
 const pairCap = { captain: { pos: CAP, ground: true, rotY: PI / 2 + 0.1, faces: [[0, 'sad']], keys: [{ t: 0, Head: [0.3, 0, 0], LeftArm: [-0.9, 0, 0.1], RightArm: [-0.9, 0, -0.1], Torso: [0.15, 0, 0] }] } };
@@ -262,7 +269,7 @@ shot(L(28), { noSword: true, cam: [{ t: 0, pos: [26, 9.6, 21.4], look: [9, 9.2, 
   actors: { ...pairCap, hero: { pos: [5.4, D, 23.2], ground: true, rotY: PI / 2, walk: { speed: 2.2, until: 2.0 }, faces: [[0, 'worried']], keys: [{ t: 0, ...idle }, { t: 2.0, ...idle }] } } });
 // the water
 shot(L(29), { aperture: 0, wide: true, cam: [{ t: 0, pos: [12, 34, 8], look: [26, 0, 24], fov: 52 }, { t: 3.4, pos: [12, 32, 9], look: [26, 0, 24], fov: 52 }], actors: {} });
-shot(L(29) + 2.6, { aperture: 0, cam: [{ t: 0, pos: [14, 13, 16], look: [26, -2, 26], fov: 48 }, { t: 2.1, pos: [14.5, 12.5, 16.5], look: [26, -2, 26], fov: 48 }], actors: {} });
+shot(R(29, 2.6), { aperture: 0, cam: [{ t: 0, pos: [14, 13, 16], look: [26, -2, 26], fov: 48 }, { t: 2.1, pos: [14.5, 12.5, 16.5], look: [26, -2, 26], fov: 48 }], actors: {} });
 shot(L(30), { noSword: true, greenBoost: 0.8, cam: [{ t: 0, relLive: 'captain', pos: [1.3, 4.5, 4.4], look: [0, 4.0, 0], fov: 38 }, { t: 2.9, relLive: 'captain', pos: [1.1, 4.4, 3.8], look: [0, 4.0, 0], fov: 38 }], focus: 'captain',
   actors: { captain: { pos: CAP, ground: true, rotY: PI / 2 + 0.1, faces: [[0, 'sad'], [1.0, 'scared']], keys: [{ t: 0, Head: [0.3, 0, 0], Torso: [0.15, 0, 0], LeftArm: [-0.9, 0, 0.1], RightArm: [-0.9, 0, -0.1] }, { t: 1.2, Head: [0.15, 0, 0], Torso: [0.1, 0, 0], LeftArm: [-0.9, 0, 0.1], RightArm: [-0.9, 0, -0.1] }] } } });
 // the face of bones

@@ -83,6 +83,7 @@ black
 blasted
 blazing
 blinked
+blinking
 blood
 blossoms
 blue
@@ -197,6 +198,7 @@ cookie
 coolest
 copied
 coral
+cord
 could
 couldn't
 covered
@@ -663,6 +665,7 @@ ninjas
 no
 nobody
 noodle
+nora
 not
 nothing
 nova
@@ -734,6 +737,7 @@ pip
 pip's
 place
 planks
+playground
 pointing
 points
 poster
@@ -788,6 +792,7 @@ ropes
 rose
 rowboat
 rowed
+ruby
 rule
 run
 running
@@ -1079,6 +1084,7 @@ umbrella
 under
 underground
 understand
+underwater
 undo
 untied
 until
@@ -1118,6 +1124,7 @@ watched
 water
 waterfalls
 waved
+waving
 way
 we
 weaker

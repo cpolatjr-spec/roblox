@@ -1,1 +1,1 @@
-kd_chronos,kd_collector,kd_ember,kd_gale,kd_noctis,kd_norman,kd_small,kd_volt,kp_dante,kp_fist,kp_mayor,kp_ollie,kp_runner,kp_theo
+kd_chronos,kd_collector,kd_ember,kd_gale,kd_noctis,kd_norman,kd_small,kd_volt,kp_dante,kp_fist,kp_mayor,kp_ollie,kp_runner,kp_theo,kq_danteA,kq_danteB,kq_fistA,kq_fistB,kq_mayorA,kq_mayorB,kq_ollieA,kq_ollieB,kq_runnerA,kq_runnerB,kq_theoA,kq_theoB

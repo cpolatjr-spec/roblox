@@ -16,13 +16,13 @@ import { Face } from './faces.js';
 import { rnd, lerp, clamp01, v3, hash, fbm, ss } from './util.js';
 import { buildFx } from './fx.js';
 const PI = Math.PI, TAU = PI * 2;
-const PEOPLE = ['theo', 'ollie', 'dante', 'runner', 'fist', 'mayor'], DEMONS = ['norman', 'ember', 'gale', 'volt', 'noctis', 'chronos', 'collector', 'small'];
+const PEOPLE = ['theo', 'ollie', 'dante', 'runner', 'fist', 'mayor'], NEW = ['theo', 'ollie', 'runner', 'fist', 'dante', 'mayor'].flatMap(n => [n + 'A', n + 'B']), DEMONS = ['norman', 'ember', 'gale', 'volt', 'noctis', 'chronos', 'collector', 'small'];
 
 export async function createFilm({ glCanvas, outCanvas, width, height, onProgress = () => {} }) {
   const R = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: false, preserveDrawingBuffer: true });
   R.setPixelRatio(1); R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 900);
-  const loader = new GLTFLoader(), G = {}; const files = [...PEOPLE.map(n => 'kp_' + n), ...DEMONS.map(n => 'kd_' + n)]; let done = 0;
+  const loader = new GLTFLoader(), G = {}; const files = [...PEOPLE.map(n => 'kp_' + n), ...NEW.map(n => 'kq_' + n), ...DEMONS.map(n => 'kd_' + n)]; let done = 0;
   const TEX = await loadTextureSets(Object.keys(KINDS), 8);
   await Promise.all(files.map(f => new Promise((ok, no) => loader.load(`./${f}.json`, g => { G[f] = g.scene; onProgress(++done / files.length); ok(); }, undefined, no))));
   const tm = (kind, color, o = {}) => { const t = TEX[kind], m = new THREE.MeshStandardMaterial({ color, map: t.map, normalMap: t.normalMap, roughnessMap: t.roughnessMap, roughness: 1, ...o }); m.normalScale.setScalar(KINDS[kind].normal); return wear(m, 'set_' + kind); };
@@ -35,10 +35,10 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
 
   // ---------- people and demons ----------
   const A = {}; const e = new THREE.Euler(), q = new THREE.Quaternion();
-  for (const n of PEOPLE) { const root = G['kp_' + n], face = new Face({ lashes: n === 'runner', stubble: n === 'mayor' }), B = {}, rest = {};
+  for (const n of [...PEOPLE, ...NEW]) { const root = G['kp_' + n] || G['kq_' + n], face = new Face({ lashes: n.startsWith('runner'), stubble: n.startsWith('mayor') }), B = {}, rest = {};
     root.traverse(o => { if (o.isBone) { B[o.name] = o; } if (!o.isMesh) return; o.frustumCulled = false; const m = o.material = o.material.clone(), name = m.name, k = name.split('_')[0], tk = kindFor(name);
       if (tk) { const t = TEX[tk]; m.map = t.map; m.normalMap = t.normalMap; m.roughnessMap = t.roughnessMap; m.normalScale.setScalar(KINDS[tk].normal); m.roughness = 1; m.metalness = 0; }
-      if (k === 'skin') m.roughness = 0.6; if (k === 'hair' || k === 'streak') m.roughness = 0.4; if (k === 'metal') { m.metalness = 1; m.roughness = 0.32; } if (k === 'cloth') m.side = THREE.DoubleSide; if (k === 'vinyl') { m.roughness = 0.34; }
+      if (k === 'skin') m.roughness = 0.6; if (k === 'hair' || k === 'streak') m.roughness = 0.4; if (k === 'metal') { m.metalness = 1; m.roughness = 0.32; } if (k === 'cloth') m.side = THREE.DoubleSide; if (k === 'glow') { m.emissive = m.color.clone(); m.color.set('#000'); m.emissiveIntensity = 2.2; } if (k === 'vinyl') { m.roughness = 0.34; }
       if (name === 'face') { Object.assign(m, { map: face.texture, transparent: true, alphaTest: 0.4, emissiveMap: face.glow, emissiveIntensity: 3, polygonOffset: true, polygonOffsetFactor: -2, roughness: 0.6 }); m.color.set('#fff'); m.emissive.set('#fff'); }
       o.castShadow = name !== 'face'; o.receiveShadow = true; wear(m, name); m.needsUpdate = true; });
     for (const b in B) rest[b] = { q: B[b].quaternion.clone(), p: B[b].position.clone() }; scene.add(root); A[n] = { root, B, rest, face, human: true }; }
@@ -145,6 +145,10 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     (S, t) => { S.town = true; rig({ hemi: 0.5, key: [-36, 74, 30], kt: [0, 50, -46], ki: 16000, kc: '#d0d4ff', ri: 0, ci: 2.2, cool: [30, 60, -80], pts: [[0, 32, -24, 620, '#ff4a1c'], [12, 44, -24, 160, '#ffa050']] }); coat.position.set(0, 0, -48); put('collector', [0, -4.5, -48], 0, 15, { Head: [0.16, 0.16, 0.03], HandL: [-0.9, -0.1, 0.1], HandR: [-0.6, 0.15, -0.1] }); A.collector.B.HandL.position.set(1.25, 1.95, 1.05); A.collector.B.HandR.position.set(-1.25, 1.80, 1.20); cam([-7, 38, 12], [0, 53, -46], 50, [0, 50, -40]); },
     // 8 what is inside the coat
     (S, t) => { rig({ kt: [0, 2, 0], ri: 220, ki: 600 }); put('small', [1.7, -0.62, 1.6], -0.34, 0.78, { Head: [-0.10, -0.25, 0.10] }); put('theo', [-1.5, 0, 1.2], 0.62, KID, { ...ST, Head: [0.02, 0.0, 0], LeftArm: [-0.9, 0, 0.0], RightArm: [-0.9, 0, 0.1], Torso: [0.10, 0, 0] }, 'sad'); const r = rnd(5); for (let k = 0; k < 46; k++) { const a = r() * TAU, d = 1.1 + 3.6 * r(), x = 0.9 + Math.cos(a) * d, z = 1.4 + Math.sin(a) * d * 0.7; thread([v3(x, 0.14, z), v3(x + r() - 0.5, 0.22 + 0.3 * r(), z + r() - 0.5), v3(x + 1.6 * (r() - 0.5), 0.16, z + 1.2 * (r() - 0.5)), v3(x + 2.2 * (r() - 0.5), 0.14, z + 1.6 * (r() - 0.5))], COAT[k % 8], 0.022, 1.3); } cam([0.1, 3.3, 17.5], [0.1, 2.3, 0], 34, [0, 2.4, 1.5]); },
+    // 9-12 the new clothes: set A, set B
+    ...['A', 'B'].flatMap(k => [['theo', 'ollie', 'runner'], ['fist', 'dante', 'mayor']].map(row => S => { rig({ hemi: 0.5, kt: [0, 2.5, 3], key: [-6, 10, 26], ki: 720, kc: '#ffeedd', ri: 200, ci: 1.1, pts: [[0, 3, -6], [-9, 3, -5], [9, 3, -5], [0, 3, -7]] });
+      const F = { theo: 'neutral', ollie: 'curious', runner: 'determined', fist: 'cocky', dante: 'fierce', mayor: 'stare' }, P = { theo: { ...ST, LeftArm: [-0.15, 0, 0.14], RightArm: [-0.15, 0, -0.14] }, ollie: { ...ST, LeftArm: [-0.1, 0, 0.2], RightArm: [-0.1, 0, -0.2] }, runner: { LeftLeg: [-0.28, 0, 0.08], RightLeg: [0.28, 0, -0.08], LeftArm: [0.35, 0, 0.16], RightArm: [-0.5, 0, -0.1], Torso: [0.06, 0, 0] }, fist: { ...ST, LeftArm: [-0.45, 0.1, 0.30], RightArm: [-0.45, -0.1, -0.30] }, dante: { ...ST, LeftArm: [-0.05, 0, 0.16], RightArm: [-0.05, 0, -0.16] }, mayor: { ...ST, LeftArm: [-0.1, 0, 0.14], RightArm: [-0.1, 0, -0.14] } };
+      row.forEach((n, i) => { const q = (n === 'dante' ? 0.92 : n === 'mayor' ? 1.0 : 0.88); put(n + k, [(i - 1) * 4.9, 0.05, 3.2 + (i === 1 ? 0.5 : 0)], (1 - i) * 0.13 + 0.10, q, P[n], F[n]); }); cam([0, 3.0, 20.5], [0, 2.6, 3], 28.5, [0, 3, 3.6]); })),
   ];
   const caseG = (() => { const g = new THREE.Group(), le = tm('leather', '#1c1618'), br = new THREE.MeshStandardMaterial({ color: '#8a7448', metalness: 1, roughness: 0.4 }); const b = new THREE.Mesh(new RoundedBoxGeometry(1.0, 1.15, 2.3, 4, 0.12), le); g.add(b); for (const s of [1, -1]) for (const y of [1, -1]) for (const z of [1, -1]) { const c = new THREE.Mesh(new RoundedBoxGeometry(0.3, 0.32, 0.32, 3, 0.08), br); c.position.set(0.42 * s, 0.46 * y, 1.04 * z); g.add(c); } for (const z of [0.6, -0.6]) { const c = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.34, 0.2), br); c.position.set(0, 0.24, z); g.add(c); } const h = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.07, 8, 20, PI), le); h.rotation.y = PI / 2; h.position.y = 0.56; g.add(h); g.traverse(o => { o.castShadow = o.receiveShadow = true; }); scene.add(g); return g; })();
   function renderAt(t) {
@@ -153,7 +157,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     if (n === 0) { caseG.visible = true; const h = at('norman', 'ForeR', [0, -1.02, 0.14]); caseG.position.set(h.x, h.y - 0.95, h.z); caseG.rotation.set(0, -0.16, 0); }
     blood.update(1.3 + lt * 4); if (S.smoke) S.trail = S.smoke.map(([x, y, z], i) => ({ f: u => [x + 0.6 * Math.sin(u * 4 + i), y + u * 2.6, z], n: 9, s: 0.55, a: 0.55, w: 0.3, col: i % 4 ? '#0a0508' : '#5a0a08' })); fx.update(1.3 + lt * 4, S);
     bok.enabled = !S.town; R.toneMappingExposure = 1.05; scene.updateMatrixWorld(true); comp.render(); R.getContext().finish();
-    out.globalCompositeOperation = 'source-over'; out.drawImage(glCanvas, 0, 0); const g = out.createRadialGradient(width / 2, height * 0.48, height * 0.28, width / 2, height * 0.48, height * 0.68); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.45)'); out.fillStyle = g; out.fillRect(0, 0, width, height);
+    out.globalCompositeOperation = 'source-over'; out.drawImage(glCanvas, 0, 0); const g = out.createRadialGradient(width / 2, height * 0.48, height * 0.28, width / 2, height * 0.48, height * 0.68); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.45)'); if (height > width) { out.fillStyle = g; out.fillRect(0, 0, width, height); }
   }
   return { renderAt, setSize, duration: SHOTS.length, dbg: { scene, camera, A } };
 }

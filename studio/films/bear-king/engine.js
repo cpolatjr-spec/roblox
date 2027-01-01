@@ -3,6 +3,7 @@
 // Post chain and GPU guards are the lighthouse film's (NaN/firefly sanitize, GPU wait + retry on the frame copy).
 import * as THREE from 'three';
 import { wear, realLight } from './look.js';
+import { SPEED } from './timeline.js';
 import { inkPass, buildBrush, MODE } from './anime.js';
 import { buildPower } from './power.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -320,7 +321,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
       a.root.position.set(...p); a.root.scale.setScalar(def.scaleF ? def.scaleF(lt) : (def.scale || 1));
       poseActor(a, def, lt); drain(a, typeof def.grey === 'function' ? def.grey(lt) : def.grey || 0);
       armour(a, def);
-      if (def.shudder) { a.root.position.x += Math.sin(t * 47) * def.shudder; }
+      if (def.shudder) { a.root.position.x += Math.sin(t * 23) * def.shudder; }
       if (def.tilt) { const q_ = typeof def.tilt === 'function' ? def.tilt(lt) : def.tilt; a.root.rotation.set(q_[0], a.root.rotation.y, q_[1], 'YXZ'); }
       a.root.updateMatrixWorld(true);
     }
@@ -355,8 +356,8 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
       tmp2.copy(base).sub(look); if (tmp2.lengthSq() < 1e-6) tmp2.set(0, 0, 1);
       tmp.copy(base).addScaledVector(tmp2.normalize(), plan.push(lt));
       for (const key of plan.hide) if (actors[key]) actors[key].root.visible = false; }
-    const shk = (S.shake || 0) * (shot.shakeCam ?? 0.35);
-    if (shk > 0) { tmp.x += Math.sin(t * 61) * shk; tmp.y += Math.cos(t * 53) * shk * 0.7; look.x += Math.sin(t * 47) * shk * 0.6; }
+    const shk = (S.shake || 0) * (shot.shakeCam ?? 0.085);
+    if (shk > 0) { tmp.x += Math.sin(t * 33) * shk; tmp.y += Math.cos(t * 27) * shk * 0.7; look.x += Math.sin(t * 23) * shk * 0.6; }
     if (shk > 0) tmp.y = Math.max(tmp.y, Math.min(base.y, .55));   // a hard kick never pushes the lens under the ground
     camera.position.copy(tmp); camera.up.set(0, 1, 0); camera.lookAt(look);
     if (shot.roll) camera.rotateZ(typeof shot.roll === 'number' ? shot.roll : lerp(shot.roll[0], shot.roll[1], ease.io(ramp(lt, 0, shot.to - shot.from))));
@@ -424,7 +425,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
   // subframes never cross a cut, and captions are drawn once on top
   const scratch = document.createElement('canvas'), sctx = scratch.getContext('2d');
   function renderAt(t, { captions = true } = {}) {
-    const shot = shotAt(t); if (shot.anime) { drawAt(Math.min(shot.to - 1e-4, shot.from + Math.floor((t - shot.from) * 12 + 1e-4) / 12 + 1e-4), { captions: false }); if (captions) drawCaption(t); out.getImageData(0, 0, 1, 1); return; }   // on twos; captions stay smooth
+    t *= SPEED; const shot = shotAt(t);          // t comes in at the final speed of the film; every frame is a new picture, in the fights too
     const plan = shot.steady === false ? null : camPlan(shot);
     const n = plan ? plan.blur(t - shot.from) : (typeof shot.blur === 'number' ? shot.blur : 1);
     if (n <= 1) return drawAt(t, { captions });
@@ -434,7 +435,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     if (captions) drawCaption(t);
     out.getImageData(0, 0, 1, 1);
   }
-  const blurAt = t => { const shot = shotAt(t); return shot.anime || shot.steady === false ? 1 : camPlan(shot).blur(t - shot.from); };
+  const blurAt = t => { t *= SPEED; const shot = shotAt(t); return shot.anime || shot.steady === false ? 1 : camPlan(shot).blur(t - shot.from); };
 
-  return { renderAt, blurAt, setSize, duration: STORY.DURATION, renderer, dbg: { scene, camera, world, actors, bloom, bokeh, gtao, renderer, grade, THREE } };
+  return { renderAt, blurAt, setSize, duration: STORY.DURATION / SPEED, renderer, dbg: { scene, camera, world, actors, bloom, bokeh, gtao, renderer, grade, THREE } };
 }

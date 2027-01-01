@@ -46,3 +46,9 @@ When the user writes "(anime)", the whole video uses this fight style plus the d
 - Mockups for a new cast are made in this style and in action, with a short silent moving test: 12 stills a second with `tools/fight_stills.mjs` (540x960), joined with `ffmpeg -framerate 12`.
 - Turn a beast's head toward the camera (`WHead`, `KHead` x about +0.2 to +0.5), or the shot shows only its chin.
 - Voice: ElevenLabs Adam `pNInz6obpgDQGcFmaJgB`, `eleven_v4`, default settings, one take. The text starts with `[very deep voice] [dark and dramatic]`, `[quietly]` goes before sad lines and `[ominous]` before threats. No pitch step. Then `python3 tools/eleven_voice/even_pauses.py raw.mp3 voice.mp3 1.12 0.2`.
+
+## Smoothness (user, 1 Jan 2027: "it's glitchy", "the vocals aren't smooth, parts are being cut")
+- Every frame is a new picture, in the fights too: no stepping at 12 drawings a second, no flickering borders (one 0.18 s pulse per impact), small camera kicks, shards keep their colour and flow.
+- Never speed a finished render up: that drops one frame in eleven. `SPEED` in `films/bear-king/sound.py` / `timeline.js` builds the 1.10x into the render, so the Mac's file is the final file.
+- Voice: `tools/eleven_voice/smooth_lines.py` (cuts only in true silence, one Rubber Band R3 stretch), never `adam_lines.py` or `even_pauses.py` for the deep voice: they cut word endings. Effects have their own limiter, so hits never push the voice down.
+- Check: draw 26 consecutive frames of the busiest shots and compare them, not only single stills.

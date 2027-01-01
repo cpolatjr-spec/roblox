@@ -68,6 +68,7 @@ believe
 believes
 bell
 belly
+belonged
 below
 bent
 best
@@ -352,6 +353,7 @@ friend
 frog
 from
 front
+frost
 frosted
 froze
 frying
@@ -376,6 +378,7 @@ glows
 glued
 go
 goat
+goblins
 gold
 goldfish
 golem
@@ -516,6 +519,7 @@ killed
 kingdom
 kite
 kitten
+kneel
 knees
 knew
 knife
@@ -544,8 +548,10 @@ left
 legs
 lemon
 lemons
+lent
 let
 lettuce
+leveling
 lid
 life
 lifted
@@ -658,6 +664,7 @@ oars
 ocean
 of
 off
+ogre
 oil
 old
 older
@@ -681,6 +688,7 @@ outside
 over
 overboard
 overtaken
+owed
 owls
 own
 packed
@@ -729,6 +737,7 @@ prince
 protector
 pulled
 pulsing
+punched
 purple
 pushed
 put
@@ -1007,6 +1016,7 @@ throw
 throwing
 thumb
 thump
+thunderstorm
 ticked
 tidal
 tilted
@@ -1073,6 +1083,7 @@ village
 vitamins
 voice
 volunteered
+voss
 waist
 waiting
 walk

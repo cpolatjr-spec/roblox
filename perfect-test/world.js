@@ -317,7 +317,7 @@ export function buildWorld({ scene, tm, std, TEX, glowTex, softTex }) {
   mesh(wbox(12, 14, 0.4), new THREE.MeshStandardMaterial({ color: '#0e0c0a' }), facade, 0, 7, -0.2, false);
   const extDoors = [];
   for (const s of [-1, 1]) { const piv = new THREE.Group(); piv.position.set(s * 6, 2, 0.4); facade.add(piv); mesh(wbox(6, 12, 0.6), MAT.woodRed, piv, -s * 3, 6, 0); for (let r = 0; r < 4; r++) mesh(wbox(5.8, 0.2, 0.7), MAT.iron, piv, -s * 3, 1.5 + r * 3, 0); extDoors.push(piv); }
-  const doorGlow = mesh(new THREE.PlaneGeometry(11, 13), new THREE.MeshBasicMaterial({ color: '#ffd89a', toneMapped: false }), facade, 0, 8.5, 0.0, false);
+  const doorGlow = mesh(new THREE.PlaneGeometry(11, 13), new THREE.MeshBasicMaterial({ color: '#ffd89a', toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), facade, 0, 8.5, 0.15, false);
   // the carved rule above the doors
   const ruleT = canvasTex(1024, 256, (g) => { g.fillStyle = '#8f897c'; g.fillRect(0, 0, 1024, 256);
     for (let k = 0; k < 400; k++) { g.fillStyle = `rgba(${R() < 0.5 ? '40,36,30' : '200,196,186'},${0.05 + R() * 0.08})`; g.fillRect(R() * 1024, R() * 256, 2 + R() * 18, 2 + R() * 6); }

@@ -1,5 +1,6 @@
 // Neon-battle look (models: blender/neon.py). See STYLE_GUIDE.md "Neon battle look".
 //   const n = dressNeon(root, { rimA: '#39c8ff', rimB: '#6a3cff' });  n.tick(t)   // materials by name: toon, lava, cape, glow, aura ...
+//   map: name => [kind, color] puts the style on any existing character, e.g. metal_e8b040 -> ['edge', '#ff8a08']
 //   const s = starburst({ color: '#3aa0ff' });  s.position.set(..); s.tick(t)      // white core, broken ring, four needles, lightning halo
 //   const b = beam({ color }); b.set(p0, p1, width); b.tick(t)                     // two hard edges with electricity in between
 import * as THREE from 'three';
@@ -10,11 +11,11 @@ vec2 cells(vec3 p){ vec3 i=floor(p), f=fract(p); float a=9., b=9.; for(int x=-1;
 const WIND = `vec3 wind(vec3 p){ float k = smoothstep(4.1, .4, p.y) * smoothstep(-.45, -.75, p.z); return vec3(.16*sin(uT*5.2+p.y*2.1), .05*sin(uT*7.+p.x*3.), .20*sin(uT*6.1+p.y*2.6+p.x*1.7)) * k; }
 vec3 flutter(vec3 p){ float k = smoothstep(.5, 3.8, abs(p.x)); return vec3(0., .20*sin(uT*8.-abs(p.x)*3.1), .22*sin(uT*7.-abs(p.x)*2.6+1.)) * k; }`;
 
-export function dressNeon(root, { rimA = '#39c8ff', rimB = '#7a3cff', dirA = [1, 0.35, -0.2], dirB = [-1, 0.2, -0.3], rim = 1.1, glow = 3.0, edge = 0.85, lava = 2.0, face = null } = {}) {
+export function dressNeon(root, { rimA = '#39c8ff', rimB = '#7a3cff', dirA = [1, 0.35, -0.2], dirB = [-1, 0.2, -0.3], rim = 1.1, glow = 3.0, edge = 0.85, lava = 2.0, face = null, map = null } = {}) {
   const u = { uT: { value: 0 }, uLava: { value: lava }, uRim: { value: rim }, uA: { value: new THREE.Color(rimA) }, uB: { value: new THREE.Color(rimB) }, uDA: { value: new THREE.Vector3(...dirA).normalize() }, uDB: { value: new THREE.Vector3(...dirB).normalize() } };
   root.traverse(o => {
     if (!o.isMesh) return;
-    const old = o.material, n = old.name, k = n.split('_')[0];
+    const old = o.material.clone(), n = old.name, to = map && map(n), k = to ? to[0] : n.split('_')[0]; if (to && to[1]) old.color.set(to[1]);
     o.frustumCulled = false; o.castShadow = !['glow', 'edge', 'capeglow', 'aura', 'face'].includes(k); o.receiveShadow = o.castShadow;
     if (k === 'aura') { o.material = new THREE.ShaderMaterial({ name: n, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide, uniforms: { ...u, uC: { value: old.color.clone() } },
       vertexShader: `uniform float uT; varying vec3 vP, vN, vV; ${NOISE} void main(){ vP=position; vec3 q=position+normal*(.16*nn(position*3.+vec3(0,-uT*6.,uT))-.04); vec4 m=modelViewMatrix*vec4(q,1.); vN=normalize(normalMatrix*normal); vV=normalize(-m.xyz); gl_Position=projectionMatrix*m; }`,

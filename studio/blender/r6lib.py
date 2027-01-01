@@ -76,7 +76,7 @@ class Builder:
         """Copy a temporary bmesh into the builder, assigning material, weight and UVs."""
         tmp.normal_update()
         mi = self._mi(m)
-        gi = self.bones.index(bone) if bone else None
+        gi = self.bones.index(bone) if bone and self.bones else None
         vmap = {}
         for v in tmp.verts:
             nv = self.bm.verts.new(v.co)

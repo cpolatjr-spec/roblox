@@ -33,6 +33,7 @@ aside
 asked
 at
 away
+axel
 baby
 back
 backed
@@ -243,6 +244,7 @@ dragged
 dragon
 dragons
 draven
+dries
 drifted
 drifts
 driftwood
@@ -251,6 +253,7 @@ drink
 drip
 dropped
 drove
+ducked
 duel
 dust
 dusty
@@ -359,6 +362,7 @@ glowed
 glowing
 glows
 go
+goat
 gold
 golem
 golems
@@ -512,6 +516,7 @@ land
 lantern
 lanterns
 last
+lasted
 laughing
 laughter
 lava
@@ -603,6 +608,7 @@ my
 mythic
 name
 named
+napkins
 narrow
 neck
 needle
@@ -624,6 +630,7 @@ nobody
 noodle
 not
 nothing
+nova
 now
 o'clock
 oars
@@ -869,6 +876,7 @@ spread
 spring
 spun
 spyglass
+squeak
 squeaked
 squeeze
 squeezed
@@ -915,6 +923,8 @@ sun
 sunglasses
 sunken
 sunlight
+sunrise
+sunset
 surface
 suspicious
 swallowed

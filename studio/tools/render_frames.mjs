@@ -29,7 +29,7 @@ try {
   page.on('pageerror', e => console.error('page error:', e.message));
   page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text().slice(0, 300)); });
   await page.setViewport({ width: 600, height: 1000 });
-  await page.evaluateOnNewDocument((w, h) => { window.__renderSize = [w, h]; }, W, H);
+  await page.evaluateOnNewDocument((w, h, f) => { window.__renderSize = [w, h]; window.__fast = f; }, W, H, process.argv.includes('--fast'));
   await page.goto(`http://localhost:${server.address().port}/`);
   await page.waitForFunction('window.app && window.app.ready', { timeout: 600000 });
   const s = Date.now();

@@ -57,6 +57,7 @@ beards
 beats
 beautiful
 because
+bedtime
 been
 before
 behind
@@ -103,9 +104,11 @@ bridge
 bridges
 bright
 brighter
+brightest
 bring
 broke
 brooms
+brushed
 bubble
 bubbles
 bubbling
@@ -115,6 +118,7 @@ built
 bumped
 burned
 burning
+burnt
 burst
 but
 by
@@ -168,12 +172,14 @@ cloth
 cloud
 clouds
 coat
+colander
 come
 comes
 coming
 compass
 continued
 conveyor
+cookie
 coolest
 copied
 coral
@@ -212,6 +218,7 @@ deep
 deepest
 demon
 demons
+detention
 did
 didn't
 direction
@@ -223,6 +230,7 @@ dome
 domes
 don't
 door
+doormat
 doors
 down
 dragged
@@ -381,6 +389,7 @@ hana
 hana's
 hand
 hands
+handwriting
 hang
 hanging
 happier
@@ -475,10 +484,12 @@ kicked
 kid
 killed
 kingdom
+kite
 knees
 knew
 knife
 knocked
+knocking
 know
 knows
 kraken
@@ -636,6 +647,8 @@ own
 packed
 pajamas
 palace
+pancake
+pancakes
 pans
 party
 passed
@@ -654,6 +667,7 @@ pieces
 pile
 piles
 pillow
+pimple
 pink
 pip
 pip's
@@ -734,6 +748,7 @@ scare
 scared
 scarf
 scissors
+scratched
 screamed
 scroll
 sea
@@ -785,6 +800,7 @@ sideways
 single
 sip
 sips
+siren
 sit
 sixty
 size
@@ -810,12 +826,14 @@ smiling
 snapped
 snapping
 sneaked
+sneezed
 sniffed
 snore
 snores
 snow
 so
 socks
+sofa
 softly
 solid
 someone
@@ -878,6 +896,7 @@ suddenly
 summoned
 summons
 sun
+sunglasses
 sunken
 sunlight
 surface
@@ -891,6 +910,7 @@ swirling
 sword
 swung
 take
+taker
 takes
 talked
 talking
@@ -903,6 +923,7 @@ teeth
 ten
 tentacle
 tenth
+tess
 than
 thank
 that
@@ -918,6 +939,7 @@ they
 thing
 think
 third
+thirteen
 this
 thought
 thousand
@@ -941,6 +963,7 @@ tiny
 tipped
 to
 toast
+toby
 today
 together
 told
@@ -979,11 +1002,13 @@ under
 underground
 understand
 undo
+untied
 until
 up
 upside
 upward
 us
+vacuums
 vanished
 village
 voice
@@ -1036,6 +1061,7 @@ whole
 whose
 why
 wide
+wildest
 will
 windmill
 window

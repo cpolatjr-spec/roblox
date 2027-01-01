@@ -117,6 +117,7 @@ bubble
 bubbles
 bubbling
 bucket
+buffet
 bugs
 built
 bumped
@@ -132,6 +133,7 @@ can
 can't
 canal
 candle
+candles
 cane
 cannon
 cannons
@@ -177,6 +179,7 @@ cloth
 cloud
 clouds
 coat
+coffin
 colander
 collector
 come
@@ -286,6 +289,7 @@ fading
 fainted
 fall
 family
+fangs
 far
 faster
 father
@@ -346,6 +350,8 @@ frosted
 froze
 frying
 full
+furious
+garlic
 gasped
 gasping
 gate
@@ -361,6 +367,7 @@ glow
 glowed
 glowing
 glows
+glued
 go
 goat
 gold
@@ -478,6 +485,7 @@ its
 itself
 jacket
 jammed
+janitor
 jar
 jaw
 jellyfish
@@ -678,6 +686,7 @@ pencil
 people
 person
 pet
+petals
 pickaxe
 pickaxes
 picked
@@ -944,6 +953,7 @@ talked
 talking
 taller
 tallest
+tan
 tapped
 teddy
 teenagers
@@ -995,6 +1005,7 @@ toby
 today
 together
 told
+tomato
 tonight
 too
 took
@@ -1038,6 +1049,8 @@ upside
 upward
 us
 vacuums
+vampire
+vampires
 vanished
 village
 vitamins

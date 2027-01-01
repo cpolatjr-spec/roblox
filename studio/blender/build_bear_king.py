@@ -213,7 +213,7 @@ def wolf():
     for sd, ln_, z_ in ((1, 2.0, 0.0), (1, 1.5, -0.22)):                                                # two torn ends of the scarf blowing back along his side
         F.sheet(b, lambda u, v: (sd * (0.80 + 0.16 * math.sin(v * 5 + z_ * 9) * v), -(1.75 - ln_ * v) - 0.03 * math.sin(u * 14), 3.30 + z_ - 0.42 * v + 0.10 * math.sin(v * 7) + (u - 0.5) * (0.46 - 0.12 * v) * (1 - 0.45 * max(0, (v - 0.8) / 0.2))), 12, 20, rd, None, th=0.05)
     ob = b.to_object("WCollar"); ob.parent = bo
-    L.export_glb(os.path.join(OUT, "bk_wolf.glb"))
+    L.export_glb(os.path.join(OUT, "bk_wolf0.glb"))
 
 
 def wolf_a():
@@ -420,7 +420,7 @@ def wolf_b():
     for sd, ln_, z_ in ((1, 2.0, 0.0), (1, 1.5, -0.22)):                                                # two torn ends of the scarf blowing back along his side
         F.sheet(b, lambda u, v: (sd * (0.80 + 0.16 * math.sin(v * 5 + z_ * 9) * v), -(1.75 - ln_ * v) - 0.03 * math.sin(u * 14), 3.30 + z_ - 0.42 * v + 0.10 * math.sin(v * 7) + (u - 0.5) * (0.46 - 0.12 * v) * (1 - 0.45 * max(0, (v - 0.8) / 0.2))), 12, 20, rd, None, th=0.05)
     ob = b.to_object("WCollar"); ob.parent = bo
-    L.export_glb(os.path.join(OUT, "bk_wolfB.glb"))
+    L.export_glb(os.path.join(OUT, "bk_wolf.glb"))
 
 
 # ---------- raven ----------
@@ -703,14 +703,14 @@ def bear():
     b.sphere((0, -2.72, 5.36), 0.12, dk, seg=14)
     Z.tube(b, [(math.cos(a) * 0.11, -2.72, 6.26 + math.sin(a) * 0.11) for a in np.linspace(0, 2 * PI, 20)], 0.035, br, seg=8)
     b.to_object("KBell").parent = bo
-    L.export_glb(os.path.join(OUT, "bk_bear.glb"))
+    L.export_glb(os.path.join(OUT, "bk_bear0.glb"))
 
 
 def bear_a():
     L.reset()
     fu, sk, no, to, ey, ic = L.mat("fur_bear", "#ffffff", 0.6), L.mat("beast_bear", "#ffffff", 0.7), L.mat("beast_nose", "#ffffff", 0.25), L.mat("tooth", "#ffffff", 0.22), L.mat("eye_king", "#7fdcff", 0.05), L.mat("beast_ice", "#ffffff", 0.08)
     HD = P(0, 2.35, 8.75)
-    E = P(0.37, 0.86, 0.17)
+    E = P(0.43, 0.88, 0.19)
     K, B, T_ = "#050608", "#0c1018", "#26303f"
     rn = np.random.default_rng(5)
 
@@ -739,8 +739,8 @@ def bear_a():
         d = S.smin(d, S.cap(q, (0, 0.65, -0.02), (0, 1.95, -0.22), 0.40, 0.24), 0.18)                          # long polar bear muzzle
         d = S.smin(d, S.cap(q, (0.20, 0.85, -0.18), (0.12, 1.92, -0.30), 0.22, 0.16), 0.09)
         d = S.smin(d, S.ell(q, (0.52, 0.10, -0.22), (0.42, 0.62, 0.48)), 0.2)
-        d = S.smin(d, S.cap(q, (0.12, 1.16, 0.25), (0.74, 0.52, 0.52), 0.15, 0.17), 0.05)                      # heavy brow
-        d = lids(d, q, E, 0.165, 0.62, 0.30)
+        d = S.smin(d, S.cap(q, (0.14, 1.10, 0.36), (0.78, 0.50, 0.60), 0.13, 0.15), 0.05)                      # heavy brow
+        d = lids(d, q, E, 0.185, 0.50, 0.44)
         for k in range(4):                                                                                    # snarl folds on the nose
             d = d + 0.028 * np.exp(-((q[..., 1] - 1.05 - 0.13 * k + 0.5 * (q[..., 0] - 0.1)) / 0.035) ** 2) * S.ss(-0.1, 0.05, q[..., 2]) * (q[..., 1] > 0.85)
         d = S.smin(d, S.ell(q, (0, 2.15, -0.15), (0.19, 0.13, 0.13)), 0.05)
@@ -775,7 +775,7 @@ def bear_a():
     teeth("KTeethU", to, he, ho, [((0.21, 1.66, -0.28) + HD, -0.46, 0.085)] + [((0.27 + 0.035 * k, 1.42 - 0.17 * k, -0.30) + HD, -0.18, 0.06) for k in range(5)] + [((0.06, 1.83, -0.28) + HD, -0.13, 0.04), ((0.14, 1.80, -0.28) + HD, -0.14, 0.04)])
     teeth("KTeethL", to, jw, JO, [((0.17, 1.62, -0.42) + HD, 0.38, 0.075)] + [((0.24 + 0.04 * k, 1.34 - 0.17 * k, -0.40) + HD, 0.15, 0.05) for k in range(4)] + [((0.06, 1.70, -0.42) + HD, 0.11, 0.035)])
     for s in (1, -1):
-        S.eyeball(f"Eye{s}", (E + HD) * P(s, 1, 1), 0.165, (0.22 * s, 1.0, -0.03), ey, parent=he)
+        S.eyeball(f"Eye{s}", (E + HD) * P(s, 1, 1), 0.185, (0.22 * s, 1.0, -0.03), ey, parent=he)
     cr = []                                                                                                   # crown of ice horns sweeping back like antlers
     for s in (1, -1):
         p, d = HD + P(0.42 * s, -0.15, 0.50), P(0.55 * s, -0.35, 1.0)
@@ -850,7 +850,7 @@ def bear_a():
     b.sphere((0, -2.72, 5.36), 0.12, dk, seg=14)
     Z.tube(b, [(math.cos(a) * 0.11, -2.72, 6.26 + math.sin(a) * 0.11) for a in np.linspace(0, 2 * PI, 20)], 0.035, br, seg=8)
     b.to_object("KBell").parent = bo
-    L.export_glb(os.path.join(OUT, "bk_bearA.glb"))
+    L.export_glb(os.path.join(OUT, "bk_bear.glb"))
 
 
 def bear_b():
@@ -1248,8 +1248,8 @@ def folk():
         person(f"bk_folk{k + 1}", lambda b, sk, rig: C.toggle_coat(b, sk, main=c, pants=p), h, hc, s)
 
 
-ALL = {"warrior": warrior, "blade": blade, "wolf": wolf, "raven": raven, "bear": bear, "wolf_a": wolf_a, "wolf_b": wolf_b, "bear_a": bear_a, "bear_b": bear_b, "icewolf": icewolf, "giant": giant, "brother": brother, "mother": mother, "old": oldking, "folk": folk}
+ALL = {"warrior": warrior, "blade": blade, "wolf": wolf_b, "raven": raven, "bear": bear_a, "wolf_old": wolf, "wolf_a": wolf_a, "bear_old": bear, "bear_b": bear_b, "icewolf": icewolf, "giant": giant, "brother": brother, "mother": mother, "old": oldking, "folk": folk}
 if __name__ == "__main__":
-    for w in sys.argv[1:] or ALL:
+    for w in sys.argv[1:] or [k for k in ALL if "_" not in k]:
         ALL[w]()
         print("bear king cast:", w)

@@ -9,7 +9,7 @@ N|But every swing has a price. Black ice grows up your arm. And when it reaches 
 N|I started walking.
 N|At sunrise, a wolf was waiting on the road, with a red scarf around his neck. He never let me walk in front.
 N|And a raven followed us. Every night, while I slept, she pulled my cloak over my shoulders.
-# CROWN: on the head of a small snowman by the last house, half under fresh snow, while the raven pulls the cloak
+# CROWN: on the head of the small snowman in the forest camp, half under fresh snow, while the raven lands on the sleeping hero
 N|On the frozen lake, a hundred ice wolves rose from the deep. My wolf tore through them like a red storm.
 N|The last ten looked at me. And they stepped back.
 N|On the mountain, the king sent a blizzard as big as the sky. The raven cut it in half.

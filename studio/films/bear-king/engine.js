@@ -357,6 +357,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
       for (const key of plan.hide) if (actors[key]) actors[key].root.visible = false; }
     const shk = (S.shake || 0) * (shot.shakeCam ?? 0.35);
     if (shk > 0) { tmp.x += Math.sin(t * 61) * shk; tmp.y += Math.cos(t * 53) * shk * 0.7; look.x += Math.sin(t * 47) * shk * 0.6; }
+    if (shk > 0) tmp.y = Math.max(tmp.y, Math.min(base.y, .55));   // a hard kick never pushes the lens under the ground
     camera.position.copy(tmp); camera.up.set(0, 1, 0); camera.lookAt(look);
     if (shot.roll) camera.rotateZ(typeof shot.roll === 'number' ? shot.roll : lerp(shot.roll[0], shot.roll[1], ease.io(ramp(lt, 0, shot.to - shot.from))));
     camera.fov = cam.fov; camera.near = shot.near ?? Math.min(2.5, Math.max(0.05, tmp.distanceTo(look) * 0.03)); camera.far = shot.far ?? 4000;

@@ -33,7 +33,7 @@ Every film keeps these. Do not redesign them without asking the user.
 - Hair must never hide both eyes, and at least one eye stays fully visible in close-ups.
 - Clothes with a visible knit, on blocky bodies.
 - One bold caption word at a time, with key words in colour.
-- The narrator's voice (Adam, as in the latest films) and the evil effect on every villain line.
+- The narrator's voice (Adam, as in the latest films) on every line, the villain's too (user, 2026-12-23: no villain voice any more).
 - Detailed beasts, doors and rooms around simple people: the contrast is part of the look.
 - Hair of main characters is always an `anime_*` style of `blender/hair.py` (user, 2026-12-21), picked or newly made to suit the character.
 - **New themed outfits in every video** (user, 2026-12-21: "outfits like this for every video and make sure it's in theme"): design the

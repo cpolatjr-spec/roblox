@@ -1,0 +1,1 @@
+al_baby,al_baker,al_collector,al_cow,al_doctor,al_folka,al_folkb,al_grandpa,al_hero,al_mom,al_sister,al_teacher

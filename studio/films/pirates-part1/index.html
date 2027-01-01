@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pirates, part 1: The Kraken</title>
+<meta name="claude:search" content="A vertical 9:16 3D animated short in a blocky, Roblox-like style: in a world where every city sits under a glass dome, an evil emperor seals another city while a hero in a red hoodie shatters his own town's dome and sets his sights on the emperor's palace. Play, pause and scrub the 30-second clip with word-by-word captions, rendered live with Three.js from models built in Blender.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Poppins;font-weight:800;src:url(./poppins-800.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#f3efe7,#15141a);--ink:light-dark(#1c1b22,#f1eee8);--line:light-dark(#d9d2c4,#2f2d36);--accent:#e0a12a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:20px;justify-items:center}
+#frame{position:relative;height:min(82vh,960px);aspect-ratio:9/16;max-width:100%;border-radius:18px;overflow:hidden;background:#1d1b2a;box-shadow:0 12px 40px #0005}
+#out{width:100%;height:100%;display:block}
+#gl{position:absolute;left:-9999px;top:0}
+#load{position:absolute;inset:auto 0 45% 0;text-align:center;color:#f1eee8;font-size:15px}
+.bar{display:flex;gap:10px;align-items:center;width:min(100%,540px)}
+button{font:600 15px system-ui,sans-serif;min-height:44px;min-width:88px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input[type=range]{flex:1;accent-color:var(--accent);min-height:44px}
+output{font-variant-numeric:tabular-nums;width:3.2em;text-align:right}
+</style>
+<main>
+  <div id="frame">
+    <canvas id="out" aria-label="Animated short: an evil emperor traps cities under glass domes and a hero breaks one"></canvas>
+    <canvas id="gl"></canvas>
+    <p id="load">Loading scene…</p>
+  </div>
+  <div class="bar">
+    <button id="play">Pause</button>
+    <input id="scrub" type="range" min="0" max="30" step="0.01" value="0" aria-label="Time">
+    <output id="time">0.0s</output>
+  </div>
+</main>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import { createFilm as createShort } from './engine.js';
+const $ = id => document.getElementById(id);
+const frame = $('frame'), out = $('out');
+const recording = location.hash === '#render';  // GPU render-to-MP4 mode
+const fixed = window.__renderSize || (recording ? [1080, 1920] : null);
+function size() {
+  if (fixed) return fixed;
+  const h = Math.round(Math.min(1920, frame.clientHeight * Math.min(devicePixelRatio, 1.5)));
+  return [Math.round(h * 9 / 16), h];
+}
+let [w, h] = size();
+await document.fonts.load('800 80px Poppins').catch(() => {});
+const app = await createShort({ glCanvas: $('gl'), outCanvas: out, width: w, height: h,
+  onProgress: p => { $('load').textContent = `Loading scene… ${Math.round(p * 100)}%`; } });
+$('load').remove();
+$('scrub').max = app.duration;
+
+let t = 0, playing = !fixed, last = performance.now();
+$('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; last = performance.now(); });
+$('scrub').addEventListener('input', e => { t = +e.target.value; if (!playing) draw(); });
+new ResizeObserver(() => { if (fixed) return; const [a, b] = size(); if (a !== w || b !== h) { w = a; h = b; app.setSize(w, h); draw(); } }).observe(frame);
+function draw() { app.renderAt(t); $('scrub').value = t; $('time').textContent = t.toFixed(1) + 's'; }
+function loop(now) {
+  requestAnimationFrame(loop);
+  if (!playing) return;
+  t = (t + Math.min(0.1, (now - last) / 1000)) % app.duration; last = now;
+  draw();
+}
+if (!fixed) requestAnimationFrame(loop);
+draw();
+window.app = { ready: true, frame: (time) => { t = time; app.renderAt(time); return out.toDataURL('image/jpeg', 0.93).split(',')[1]; } };
+if (recording) {
+  const status = document.createElement('p');
+  status.style.cssText = 'font:600 16px system-ui;text-align:center';
+  document.querySelector('main').append(status);
+  window.__render = { progress: 0, done: false };
+  try {
+    const { recordFilm } = await import('./recorder.js');
+    const blob = await recordFilm(app, out, { fps: 60, width: w, height: h, onProgress: (p, s) => {
+      window.__render.progress = p; window.__render.seconds = s;
+      status.textContent = `Rendering on this GPU… ${Math.round(p * 100)}% (${s.toFixed(0)} s)`; } });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'the-domes.mp4'; document.body.append(a); a.click();
+    window.__render.done = true; window.__render.bytes = blob.size; window.__render.url = a.href;
+    status.textContent = `Done: ${(blob.size / 1e6).toFixed(1)} MB in ${window.__render.seconds.toFixed(0)} s`;
+  } catch (err) { window.__render.error = String(err); status.textContent = 'Render failed: ' + err; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+me_hero,me_kai,me_sister,me_uncle,me_teacher,me_mayor,me_mom,me_dad,me_bather,me_hugkid,me_stranger,me_folka,me_folkb

@@ -1,0 +1,1 @@
+baker,cart,emperor2,guard,hero,kid,mask,mom,palace,street,throne

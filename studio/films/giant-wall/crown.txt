@@ -1,0 +1,2 @@
+Hidden golden crown: on the wall behind Captain Juno in the tiny town under the floor, between the thimbles and the brass buttons.
+Raw render: about 71.0-74.0 s and 76.0-78.6 s. Fast version (10% faster): about 1:05-1:07 and 1:09-1:11.

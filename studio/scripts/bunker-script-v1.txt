@@ -1,0 +1,115 @@
+SOMETHING KNOCKS ON OUR BUNKER ☢️  (script v1)
+N = narrator (Adam), every line. [Brackets] and # lines = what you see, never spoken.
+The story hangs on six clues from the first half: you get the power of whatever you were holding, Benny was holding a leash, he says goodnight through the air pipe just before eight, the lost ball came back wet, Biscuit never lets go of a ball, and the next town lost at bowling.
+Look: the normal setting, made like the arena video, with the locked look. A new place: a whole little town inside a round steel bunker. Front doors in the rock, street lamps, a bakery, washing lines, pipes, and a painted sky with a square sun. One strong light: a big warm lamp hanging from the ceiling. Outside: the empty old town under a glowing green storm, and at the end the first real sunlight in a year. Real ground with rubble, bolts, puddles and dust. Steam, dripping water and swinging lamps move in every shot.
+Outfits: patched bunker overalls, tool belts, lamps on helmets, scarves made from old curtains. Anime hair, and our own eyes.
+Benny, the hero: 10, small, messy dark blond hair, overalls that are too big, a red scarf, and an old leash tied around his waist.
+Biscuit: his dog. First small and scruffy with one ear that flops over. Later as big as a hill, with a soft green glow deep in his fur. He gets the most detail, together with the General.
+Jax: the coolest kid in town, 12, spiky red anime hair, a black jacket with gold sparks.
+General Grim: the villain. A steel coat full of medals, a mustache like two brushes, and a command tower on top of the biggest war machine.
+Kid-friendly: everybody gets into the bunker in time, and nobody gets hurt.
+Text on screen: only the normal subtitles, without full stops. Rarity names are never on screen, also not in the subtitles: the narrator says each one once.
+Benny and Biscuit can come back in a next story.
+
+[HOOK]
+[Frame 0, full brightness, first caption word already on screen: the world cut in half. Above the ground, in a green storm, a black shape as big as a mountain with two glowing eyes bends over one round steel door. Right under it, tiny and warm, a whole town sits at dinner]
+N|In this town, we got nuked. So we live in a bunker now.
+N|The next town did it. We'd beaten them at bowling.
+[A trophy, small and very ugly, on a pillow behind glass]
+N|Everybody got inside in time. But when the flash came, you got the power of whatever you were holding.
+[A green flash rolls over the town. Everything stands still for one moment. Then each power gets its own outfit, color and one big shot]
+N|Common. Mr. Pim was holding a toaster. When he sneezes, it's breakfast.
+N|Rare. Ruby was holding an umbrella. Now nothing can hit her.
+[A falling water tank bursts apart on a dome of pink light. She keeps reading her book]
+N|Epic. The plumber was holding a hose. Now he's a river.
+[He dives forward and turns into a dragon of water that races through the street]
+N|Legendary. Jax was holding a firework. It wasn't even New Year.
+[He snaps his fingers. The whole bunker fills with gold and red fire flowers]
+N|And Mythic. The professor was holding a dinosaur bone.
+[A T. rex, as high as the ceiling, very carefully puts on a tiny pair of glasses]
+N|The mayor was holding a meeting. It's still going.
+N|And me? I was holding a leash. And I got nothing.
+[He lifts the leash. The end is torn off]
+N|Everybody got inside. Except Biscuit.
+
+[THE BUNKER]
+N|That was a year ago. My uncle painted us a sky. He did it from memory. The sun is a square.
+N|We eat beans every day. On Sundays, we use a plate.
+# CROWN: in the soup kitchen, between the pans hanging on hooks above the bean pot
+N|And there's one rule. Never open the door. Because every night, at eight o'clock, something knocks.
+[1. THE KNOCK: boom, boom, boom. The steel door bends inward. Dust falls, lamps swing, every spoon in town jumps]
+N|It's bigger than the church. Jax says he's not scared of it. He says that from under the table.
+N|One day, our ball flew up the air pipe. The next morning, it was back. It was wet.
+N|The professor said, that's the rain.
+N|Biscuit loved that ball. He could catch anything. He just never, ever let go.
+[A photo by the bed: small Biscuit with the ball, and Benny hanging on the other side of it, both feet off the ground]
+N|So every night, I said goodnight to him through that pipe. Just in case.
+[The clock behind him: one minute to eight]
+
+[EIGHT O'CLOCK]
+N|Then I got a cold, and I lost my voice. So that night, I didn't say it.
+[Everybody stares at the door. The clock ticks. Eight o'clock. One minute past]
+N|Nothing knocked. Everybody cheered. The mayor called a meeting about it.
+N|But I heard something in the pipe. Something very big, crying very softly.
+[Everything goes quiet. He climbs up to the pipe, and puts his mouth against it]
+N|And I whispered, Biscuit?
+[2. The whole bunker shakes: boom, boom, boom, boom, boom, faster than ever]
+N|That was never knocking.
+N|That was a tail.
+
+[THE DOOR]
+[He runs. The whole town runs after him, screaming no. He hangs on the giant wheel with his full weight, and it turns]
+N|So I broke the only rule we had.
+[3. THE REVEAL: green light, dust, a paw as big as a bus. The camera goes up, and up, and up. The two glowing eyes. And then one ear flops over]
+N|Secret. I was holding the leash when the flash came. And the flash went down the leash.
+N|He licked me. He licked the bakery, too.
+[The tongue goes through the main street like a wave. The mayor floats past, still talking]
+N|And then I saw the ground. There were a hundred war machines, all in pieces. And all of them had tooth marks.
+N|Biscuit never wanted to get in. He was keeping somebody out.
+[Benny lays his hand on a deep scratch on the giant nose. Silence for a beat]
+
+[THE REMATCH]
+[Red lights go on in the storm. One pair, two pairs, twenty]
+N|General Grim, from the next town. He'd waited a whole year for that door to open.
+N|He brought ten war machines, as high as the clouds. In a triangle. He'd been practicing.
+[Seen from above for one second: ten giants, standing exactly like bowling pins]
+N|He yelled, rematch!
+[4. THE POWERS, one after another, fast. The machines shoot walls of red fire, and Ruby's umbrella opens over the whole town]
+N|Jax set the sky on fire. The plumber hit them like the sea. The professor bit off a leg, and said excuse me.
+N|Mr. Pim sneezed. It was only toast. But it was a lot of toast.
+[A storm of burning toast hammers on the steel. One machine has a slice stuck on its eye]
+N|And they just kept walking. Then the General dropped the big one.
+[The clouds open. Down comes a bomb as wide as the town. It is round, black and shiny, with three finger holes]
+N|Everybody looked up and saw the end of the world.
+N|Biscuit looked up, and saw a ball.
+[5. THE CATCH: slow motion, no sound. The giant dog jumps off the hill, over the whole town, ears flying, and catches it out of the air]
+N|He caught it. Good boy.
+N|And then he brought it back. To me.
+[He puts his nose down in front of Benny, very proud. In his mouth, a red light is blinking]
+N|Ten seconds. We all yelled, drop it! We all pulled. He thought that was the game.
+[The T. rex, the river, Jax and the mayor hang on the bomb. Biscuit growls happily, and shakes them around]
+N|But there was one thing he always loved more than a ball.
+[Three seconds. Benny's hand goes to his waist. He holds up the torn leash]
+N|I said, Biscuit. Want to go for a walk?
+[Complete silence. One ear goes up. The mouth falls open. The bomb rolls out, behind him]
+N|And then his tail started.
+[6. THE BEST SHOT: slow motion. The tail, as long as a street, swings around, pushes the storm aside, and hits the bomb]
+N|Boom.
+[The bomb thunders through the valley, straight at the triangle. Machines fly in every direction]
+N|Three. Seven. Nine. And the last one wobbled.
+[Nobody breathes. It wobbles left. It wobbles right. A slice of toast lands on it]
+N|Strike.
+[It falls. The bomb bounces up through the clouds, with the General hanging on to it by one finger hole]
+N|The General went up with it. And when the flash came, he was holding his teddy bear.
+
+[ENDING]
+[A ring of light opens high in the sky and blows the storm away. Gold sunlight runs over the hills, the roofs and all the faces]
+N|The storm was gone. My uncle looked at the sun, and he said, oh. It's round.
+N|The General floated down. He's very soft now. Everybody hugs him. He hates it.
+[A two meter teddy bear with a mustache and medals, squeezed by six kids]
+N|We live upstairs again. Biscuit sleeps around the town. All the way around it.
+N|And every night, just before eight, I tell him goodnight. And everybody holds on to their plates.
+[Warm windows, evening sky. Boom, boom, boom. The whole town hops up and down in time]
+N|They can hear it in the next town, too.
+N|So they live in a bunker now.
+[The world cut in half again, like the first frame: a happy black shape against the evening sky, and under the ground, tiny, the next town at dinner, staring at the ceiling. This leads straight back into the first line when the video repeats]

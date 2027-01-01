@@ -1,0 +1,59 @@
+H|In this town, you pick a mask when you turn twelve. And you get its power.
+H|The frog jumps over houses. The fox is faster than an arrow. The oni can lift a whole temple. And the dragon breathes fire.
+H|There's only one rule. Never take it off.
+H|My sister Mika picked the fox. She used to tap my forehead twice, every morning. Tap, tap. It meant, I'm here.
+H|But the longer she wore that mask, the less she was Mika. Now she doesn't even know my name.
+H|Tonight, it was my turn.
+H|I reached for the dragon. And it whispered. Pick me.
+H|Then the oni. Pick me. Then all of them. Pick me. Pick me. Pick me.
+H|Only one was silent. Plain white. No power. Nobody had ever picked it.
+H|So I did.
+H|The whole village laughed. Only the Mask Master didn't.
+H|That night, I heard something from Mika's room. Tap, tap.
+H|It came from inside her mask.
+H|So I broke the rule. The mask held on to her face like a hand. But I lifted it, just a little.
+H|My sister was fast asleep. But the mask was wide awake.
+H|It screamed. And outside, every mask in the village turned to look at our house.
+E|Bring me that white mask!
+H|I ran over the rooftops. But nobody outruns the fox.
+# CROWN: on the head of the stone frog beside the garden pond, seen below as he jumps between two roofs
+H|She jumped on me, and our masks hit. Clack.
+H|And something came out of hers. A ninja, made of red smoke. My mask was sucking him in!
+H|He screamed, no! Not back in there!
+H|Back?
+H|Mika opened her eyes. Her real eyes. And she said my name.
+H|There was a ninja trapped in every mask. And they were stealing the people who wore them.
+H|Then a giant fist came through the roof. The oni.
+H|But now I had the fox in my mask. And I was fast.
+H|I ran right up its arm. Clack. Now I had the oni too.
+H|Then the whole sky turned orange. The dragon was burning down our street.
+H|So I ripped the giant bell out of the temple, and walked straight into the fire behind it.
+H|Clack. Fox. Oni. Dragon. All mine.
+H|Then someone started clapping.
+E|Do you know why that mask was empty, boy?
+H|And then I got it. Not back in there.
+H|It wasn't the weakest mask. It was their prison. All of them came out of it.
+E|I opened it myself. But I could never break it. So I hung it where nobody would ever want it.
+H|I raised my fist. But my hand didn't move.
+H|Pick me, they whispered. Inside my own head.
+E|Three of my ninjas are in there with you. Soon, there won't be any you left.
+H|I couldn't remember my street. I couldn't remember my name.
+H|Tap, tap.
+H|I'm here.
+H|There's only one rule. Never take it off.
+H|And now I knew why he made it.
+H|The other masks hold on to your face. But mine was never holding me. So I took it off.
+H|And I put it on him.
+E|No. Not back in there!
+H|All over town, a hundred masks fell on the ground. And people looked at each other for the first time in years.
+H|Now, when you turn twelve in our town, you just get cake.
+H|And Mika taps my forehead every morning. Tap, tap.
+H|The white mask is back on the wall. Nobody is allowed to touch it.
+H|But it isn't silent anymore.
+H|Pick me.
+# 53-57: jokes added later (order: see SEQ in sound.py; line 55 replaces line 11)
+H|He's not invited to birthday parties anymore.
+H|I looked like a dinner plate.
+H|Nobody laughed. The Mask Master just stared.
+H|Mom had just fixed that roof.
+H|Even the dragon is invited again. He lights the candles.

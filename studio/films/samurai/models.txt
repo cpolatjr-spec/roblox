@@ -1,0 +1,1 @@
+outfit_ronin,outfit_hana,outfit_shogun,outfit_storm,outfit_tide,outfit_wanderer,cast_grandpa,cast_baker,cast_wife,cast_brother,cast_villa,cast_villb,oni,onihead,kanabo,dragonhead,katana_common,saya_common,katana_rare,saya_rare,katana_epic,saya_epic,katana_legendary,saya_legendary,katana_mythic,saya_mythic,katana_secret,saya_secret

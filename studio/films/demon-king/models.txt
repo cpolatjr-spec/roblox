@@ -1,0 +1,1 @@
+dk_hero,dk_kai,dk_king,dk_oldking,dk_wolfkid,dk_sharkkid,dk_birdkid,dk_folka,dk_folkb,dk_blade,dk_lightsword,dk_spear,dk_claw,grim,wolf,shark,griffin,phoenix,giant,gargoyle

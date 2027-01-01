@@ -1,7 +1,10 @@
 # Roblox-style shorts studio
 
-Blender builds the models, Three.js animates and renders them, ElevenLabs Adam narrates (villains: Kokoro with
+Blender builds the models, Three.js animates and renders them, ElevenLabs Adam narrates every line (older films: villains in Kokoro with
 effects), and the finished 1080x1920 60 fps video, with its soundtrack, is rendered on the Mac's GPU by a web page.
+
+**Start here in a new chat:** all films and where their render pages are: `FILMS.md`. Two settings (user, 27 Dec 2026): normal = copy `films/arena`;
+"(anime)" = copy `films/snow-fight` and read `ANIME_FIGHTS.md`. Scripts that are not built yet: `scripts/`.
 
 ## Layout
 - `blender/`: model builders (`r6lib.py` helpers; characters, sets, `build_pirates.py`, `build_crystal.py`).
@@ -12,11 +15,11 @@ effects), and the finished 1080x1920 60 fps video, with its soundtrack, is rende
 - `films/<name>/`: one folder per film: `script.txt` (`SPEAKER|text`), `voices.json`, `sound.py` (timeline, score,
   effects, caption colours), `story.js` (shots), `engine.js`/`world.js`/`fx.js` (sets and effects), `adam/`
   (narration.txt, raw.mp3 and transcript of the one ElevenLabs take), `gain.txt`, `models.txt`.
-  Template: `films/crystal-deep-part3`.
+  Template: `films/arena` (shots live in `src/`, joined into `story.js` by `src/up.sh`).
 
 ## Making a film
 1. `bash setup.sh` (plus `.venv/bin/python blender/build_crystal.py` etc. for the sets the film uses).
-2. Copy the template to `films/<new>`, write `script.txt`, keep `voices.json` (H = Adam, E = Kokoro villain).
+2. Copy the template to `films/<new>`, write `script.txt`, keep `voices.json` (Adam speaks every line).
 3. `python3 tools/pron_check.py <new>`: shows only words not checked before, heteronyms and say.json spellings.
    Fix, then `--accept`.
 4. `python3 tools/make.py <new> --models a,b,c`: Kokoro lines, Adam lines (asks for the one ElevenLabs take the first
@@ -25,6 +28,10 @@ effects), and the finished 1080x1920 60 fps video, with its soundtrack, is rende
    itself as `<new>-<date>-<time>.mp4`.
 6. On the Mac: `bash ~/mnt/Movies/roblox-anim/tools/final_check.sh <new>`: streams, loudness, clipping/dropouts,
    one contact sheet, and a copy to `Movies/roblox-anim/finished/<new>-final.mp4`.
+
+## Locked look (every new film)
+`python3 tools/apply_look.py <film>` puts the approved textures and light (`shared/look.js`) into the film; the ground is placed by hand.
+The rules are in `STYLE_GUIDE.md` under "Locked look". Do this before the first contact sheet.
 
 ## Detailed beasts and interiors
 - `blender/sculpt.py` + `build_beasts.py`: sculpted creatures (scales, horns, teeth, wet eyes, ember cracks). In the film: `dressBeast(root)`

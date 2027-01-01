@@ -1,0 +1,408 @@
+[
+ {
+  "i": 1,
+  "speaker": "H",
+  "text": "In this village, we all live inside an arena. And when you turn twelve, you have to battle.",
+  "dur": 4.008,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 2,
+  "speaker": "H",
+  "text": "The Stone Emperor gives everybody a mystery power. You find out what it is when the gong goes.",
+  "dur": 3.929,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 3,
+  "speaker": "H",
+  "text": "Common. Tim can talk to cheese. He was out in four seconds. They're still friends.",
+  "dur": 3.438,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 4,
+  "speaker": "H",
+  "text": "Rare. One boy got lightning. Epic. One girl got a dragon.",
+  "dur": 3.318,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 5,
+  "speaker": "H",
+  "text": "Legendary. The sun. Nobody's had that one in a hundred years.",
+  "dur": 3.16,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 6,
+  "speaker": "H",
+  "text": "And Mythic. Every power at once. Only the Emperor has that.",
+  "dur": 3.578,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 7,
+  "speaker": "H",
+  "text": "If you fall, your power's gone. You get a sandwich, and you're out.",
+  "dur": 2.819,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 8,
+  "speaker": "H",
+  "text": "Everybody else has to sit. That's the rule. Even the postman.",
+  "dur": 2.548,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 9,
+  "speaker": "H",
+  "text": "The last one standing gets a thumbs up. And a golden statue.",
+  "dur": 2.708,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 10,
+  "speaker": "H",
+  "text": "They look so real. We never see the winners again. They're probably very busy.",
+  "dur": 3.139,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 11,
+  "speaker": "H",
+  "text": "One year, a duck won. We don't talk about it.",
+  "dur": 2.092,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 12,
+  "speaker": "H",
+  "text": "My grandma lost in one second. The gong went, and she just sat down.",
+  "dur": 3.198,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 13,
+  "speaker": "H",
+  "text": "That was sixty years ago. She hasn't stood up since. We carry her to the shops.",
+  "dur": 3.178,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 14,
+  "speaker": "H",
+  "text": "She knits scarves for the statues. She says they blink. Mom says she needs new glasses.",
+  "dur": 3.818,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 15,
+  "speaker": "H",
+  "text": "The boy who won that year is called Otto. He's got sixty scarves.",
+  "dur": 2.753,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 16,
+  "speaker": "H",
+  "text": "And the Emperor never puts a foot on the sand. He says it gets everywhere.",
+  "dur": 2.917,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 17,
+  "speaker": "H",
+  "text": "Then I turned twelve. And Grandma said, Milo, when it goes wrong, sit down.",
+  "dur": 3.938,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 18,
+  "speaker": "H",
+  "text": "I said, Grandma, I'm going to win.",
+  "dur": 1.78,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 19,
+  "speaker": "H",
+  "text": "Gong.",
+  "dur": 0.831,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 20,
+  "speaker": "H",
+  "text": "Nia stamped her foot, and the whole street stood up. It was a lion.",
+  "dur": 3.073,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 21,
+  "speaker": "H",
+  "text": "Bo got giant hands. His twin brother got the ears.",
+  "dur": 2.56,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 22,
+  "speaker": "H",
+  "text": "And Rico got the sun.",
+  "dur": 1.168,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 23,
+  "speaker": "H",
+  "text": "Of course he did. People clap when Rico sneezes.",
+  "dur": 2.266,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 24,
+  "speaker": "H",
+  "text": "And me? I got nothing.",
+  "dur": 1.289,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 25,
+  "speaker": "H",
+  "text": "The lion hit me. I slid right through the bakery. Still standing. Now I had a bread.",
+  "dur": 3.787,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 26,
+  "speaker": "H",
+  "text": "Bo slapped me across the whole village. Still standing. Now I had a hat.",
+  "dur": 3.27,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 27,
+  "speaker": "H",
+  "text": "Kids were flying everywhere. Out. Out. Sandwich. Sandwich.",
+  "dur": 3.118,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 28,
+  "speaker": "H",
+  "text": "Until there were only two of us. Me, and Rico. And he dropped the sun on me.",
+  "dur": 3.337,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 29,
+  "speaker": "H",
+  "text": "When the smoke was gone, I was still standing. The bread was toast.",
+  "dur": 2.801,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 30,
+  "speaker": "H",
+  "text": "Rico said, wait. That's your power. You can't fall.",
+  "dur": 2.598,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 31,
+  "speaker": "H",
+  "text": "The Emperor's thumb went up. I'd won. And then I couldn't move my feet.",
+  "dur": 2.799,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 32,
+  "speaker": "H",
+  "text": "They were gold.",
+  "dur": 0.811,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 33,
+  "speaker": "H",
+  "text": "I looked at Otto. And Otto blinked.",
+  "dur": 1.647,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 34,
+  "speaker": "H",
+  "text": "Those weren't statues of the winners. Those were the winners. And the Emperor kept all their powers.",
+  "dur": 4.079,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 35,
+  "speaker": "H",
+  "text": "Then Rico saw my feet. And he got up. And the gold stopped.",
+  "dur": 2.716,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 36,
+  "speaker": "H",
+  "text": "You can't be the last one standing, if somebody stands next to you.",
+  "dur": 2.542,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 37,
+  "speaker": "H",
+  "text": "Nia got up. My mom got up. Even the postman.",
+  "dur": 2.35,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 38,
+  "speaker": "H",
+  "text": "The Emperor screamed, sit down! He threw the lightning. He threw the dragon. Then he used the duck's.",
+  "dur": 4.356,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 39,
+  "speaker": "H",
+  "text": "He knocked us down. We got up. He knocked us down. We got up.",
+  "dur": 2.853,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 40,
+  "speaker": "H",
+  "text": "So he got out of his chair. And he stepped on me.",
+  "dur": 1.916,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 41,
+  "speaker": "H",
+  "text": "But I don't fall. And then Grandma said, Milo. Move.",
+  "dur": 3.054,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 42,
+  "speaker": "H",
+  "text": "I took one step to the left.",
+  "dur": 1.304,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 43,
+  "speaker": "H",
+  "text": "Now he was on the sand. And on the sand, the rules are for everybody.",
+  "dur": 3.477,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 44,
+  "speaker": "H",
+  "text": "Grandma said, sixty years I've been waiting for that foot.",
+  "dur": 2.674,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 45,
+  "speaker": "H",
+  "text": "She never fell, you know. She sat down. So she still had her power.",
+  "dur": 2.855,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 46,
+  "speaker": "H",
+  "text": "And then, Grandma stood up.",
+  "dur": 1.504,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 47,
+  "speaker": "H",
+  "text": "Secret. When Grandma stands up, everybody else falls down.",
+  "dur": 2.925,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 48,
+  "speaker": "H",
+  "text": "The whole village. The towers. All the ducks. Everybody, except me.",
+  "dur": 3.516,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 49,
+  "speaker": "H",
+  "text": "The Emperor grabbed the wall. He hung there, by one thumb.",
+  "dur": 2.647,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 50,
+  "speaker": "H",
+  "text": "So I ran up his leg, over his back, and I jumped on that thumb.",
+  "dur": 2.81,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 51,
+  "speaker": "H",
+  "text": "Thumbs down.",
+  "dur": 0.924,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 52,
+  "speaker": "H",
+  "text": "And the gold cracked open. A hundred winners came out. And one duck.",
+  "dur": 3.382,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 53,
+  "speaker": "H",
+  "text": "Otto was still twelve. He looked at Grandma, and he said, you cheated.",
+  "dur": 2.958,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 54,
+  "speaker": "H",
+  "text": "The Emperor fell. So he got a sandwich, too.",
+  "dur": 2.01,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 55,
+  "speaker": "H",
+  "text": "He lives on the sand now. It's everywhere.",
+  "dur": 1.971,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 56,
+  "speaker": "H",
+  "text": "We still battle when we turn twelve. But now, the winner gets two sandwiches.",
+  "dur": 3.352,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 57,
+  "speaker": "H",
+  "text": "Grandma walks to the shops by herself. She just has to warn us first.",
+  "dur": 2.888,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 58,
+  "speaker": "H",
+  "text": "There's only one problem. This year, the duck wants to battle again.",
+  "dur": 2.808,
+  "voice": "elevenlabs-adam"
+ }
+]

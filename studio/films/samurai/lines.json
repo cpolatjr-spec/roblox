@@ -1,0 +1,331 @@
+[
+ {
+  "i": 1,
+  "speaker": "H",
+  "text": "In this town, every samurai gets a magic sword. But every time you draw it, you forget someone.",
+  "dur": 4.233,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 2,
+  "speaker": "H",
+  "text": "And the rarer the sword, the closer the person it takes.",
+  "dur": 2.454,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 3,
+  "speaker": "H",
+  "text": "Common. Grey steel. It cuts a tree in half. And you forget your neighbor.",
+  "dur": 3.209,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 4,
+  "speaker": "H",
+  "text": "Rare. Blue. It throws a tidal wave. And you forget your best friend.",
+  "dur": 3.411,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 5,
+  "speaker": "H",
+  "text": "Epic. Purple. It calls down lightning. The baker drew his once. Now he walks right past his own wife.",
+  "dur": 4.819,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 6,
+  "speaker": "H",
+  "text": "Legendary. Gold. It breathes fire like a dragon. And it takes your family. One by one.",
+  "dur": 4.547,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 7,
+  "speaker": "H",
+  "text": "And then, there's Mythic. Blood red. Only one was ever made. Draw it once, and you forget everyone.",
+  "dur": 4.933,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 8,
+  "speaker": "H",
+  "text": "But there's one tier above Mythic. Secret. Nobody alive has ever seen it.",
+  "dur": 3.561,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 9,
+  "speaker": "H",
+  "text": "The old scroll about it only has two words. Don't draw.",
+  "dur": 3.004,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 10,
+  "speaker": "H",
+  "text": "Mine is Legendary. I've drawn it once. I don't know who I lost.",
+  "dur": 3.008,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 11,
+  "speaker": "H",
+  "text": "But every night, Grandpa puts four bowls on our table. And there are only three of us. When I ask who the last one is for, he just cries.",
+  "dur": 5.7,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 12,
+  "speaker": "H",
+  "text": "Then the bells rang. The Iron Shogun was at the gates, with an army of demons.",
+  "dur": 3.507,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 13,
+  "speaker": "H",
+  "text": "One demon kicked the gate down like paper. It lifted its club right over my little sister, Hana.",
+  "dur": 3.968,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 14,
+  "speaker": "H",
+  "text": "I had no choice. I drew.",
+  "dur": 1.499,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 15,
+  "speaker": "H",
+  "text": "Golden fire. One slash. The demon burst into cherry blossoms.",
+  "dur": 3.199,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 16,
+  "speaker": "H",
+  "text": "Everyone cheered. And a strange old man hugged me, crying.",
+  "dur": 2.89,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 17,
+  "speaker": "H",
+  "text": "I asked him, sorry, do I know you?",
+  "dur": 1.789,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 18,
+  "speaker": "H",
+  "text": "Hana went white. That's Grandpa.",
+  "dur": 1.647,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 19,
+  "speaker": "H",
+  "text": "We ran for the mountain bridge. Then the clouds opened, and a dragon came down.",
+  "dur": 3.207,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 20,
+  "speaker": "H",
+  "text": "It bit the bridge in half. Hana slipped. She was hanging by one hand.",
+  "dur": 3.045,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 21,
+  "speaker": "H",
+  "text": "She screamed, don't draw it! You'll forget me!",
+  "dur": 2.292,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 22,
+  "speaker": "H",
+  "text": "So she grabbed my brush, and wrote four words on my arm.",
+  "dur": 2.624,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 23,
+  "speaker": "H",
+  "text": "I drew. The dragon split into a thousand sparks.",
+  "dur": 2.411,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 24,
+  "speaker": "H",
+  "text": "And I pulled up a little girl I had never seen before.",
+  "dur": 2.026,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 25,
+  "speaker": "H",
+  "text": "I looked at my arm. It said, she is your sister.",
+  "dur": 2.521,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 26,
+  "speaker": "H",
+  "text": "Then the Shogun landed in front of us. Black armor. Gold eyes. And a blood red blade. The Mythic.",
+  "dur": 4.662,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 27,
+  "speaker": "E",
+  "text": "This sword took everyone I ever loved. Now yours will do the same.",
+  "phonemes": "\u00f0\u026as s\u02c8\u0254\u02d0d t\u02c8\u028ak \u02c8\u025bv\u0279\u026aw\u02cc\u0252n a\u026a \u02c8\u025bv\u0259 l\u02c8\u028cvd. n\u02c8a\u028a j\u02c8\u0254\u02d0z w\u026al d\u02c8u\u02d0 \u00f0\u0259 s\u02c8e\u026am.",
+  "dur": 3.91
+ },
+ {
+  "i": 28,
+  "speaker": "H",
+  "text": "He swung. I rolled. He cut a stone tower clean in half.",
+  "dur": 2.99,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 29,
+  "speaker": "E",
+  "text": "Draw, boy! Forget them all!",
+  "phonemes": "d\u0279\u02c8\u0254\u02d0, b\u02c8\u0254\u026a! f\u0259\u0261\u02c8\u025bt \u00f0\u02cc\u025bm \u02c8\u0254\u02d0l!",
+  "dur": 1.564
+ },
+ {
+  "i": 30,
+  "speaker": "H",
+  "text": "My hand was on the sword. Then I saw it. Half of a wooden charm, tied to his belt.",
+  "dur": 3.758,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 31,
+  "speaker": "H",
+  "text": "I was wearing the other half.",
+  "dur": 1.222,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 32,
+  "speaker": "H",
+  "text": "Four bowls.",
+  "dur": 0.937,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 33,
+  "speaker": "H",
+  "text": "I let go of my sword. I said, you're my brother.",
+  "dur": 2.365,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 34,
+  "speaker": "E",
+  "text": "I have no brother!",
+  "phonemes": "a\u026a hav n\u02c8\u0259\u028a b\u0279\u02c8\u028c\u00f0\u0259!",
+  "dur": 1.033
+ },
+ {
+  "i": 35,
+  "speaker": "H",
+  "text": "He swung with everything he had. I didn't draw. I held up my sword, still in its sheath.",
+  "dur": 3.899,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 36,
+  "speaker": "H",
+  "text": "Mythic hit Legendary. And both blades shattered.",
+  "dur": 2.333,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 37,
+  "speaker": "H",
+  "text": "But the pieces didn't fall. They spun together, into one sword, with a whole galaxy inside the blade.",
+  "dur": 4.527,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 38,
+  "speaker": "H",
+  "text": "Secret.",
+  "dur": 0.661,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 39,
+  "speaker": "H",
+  "text": "Don't draw was never a warning. The Secret sword only comes to someone who would rather lose than forget.",
+  "dur": 4.495,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 40,
+  "speaker": "H",
+  "text": "I swung it once. It split the sky in half. And the whole demon army turned into cherry blossoms.",
+  "dur": 4.258,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 41,
+  "speaker": "H",
+  "text": "And this sword doesn't take memories. It gives them back.",
+  "dur": 2.554,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 42,
+  "speaker": "H",
+  "text": "Grandpa teaching me to fish. Hana's first steps. And a big brother, carrying me on his shoulders.",
+  "dur": 4.525,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 43,
+  "speaker": "H",
+  "text": "The iron mask fell off. He was crying.",
+  "dur": 2.058,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 44,
+  "speaker": "H",
+  "text": "All over town, the lights came down. The baker stopped in the street, turned around, and ran to his wife.",
+  "dur": 4.458,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 45,
+  "speaker": "H",
+  "text": "Nobody in our town carries a magic sword anymore.",
+  "dur": 2.299,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 46,
+  "speaker": "H",
+  "text": "And every night, Grandpa still puts four bowls on our table.",
+  "dur": 2.815,
+  "voice": "elevenlabs-adam"
+ },
+ {
+  "i": 47,
+  "speaker": "H",
+  "text": "Now, all four are full.",
+  "dur": 1.2,
+  "voice": "elevenlabs-adam"
+ }
+]

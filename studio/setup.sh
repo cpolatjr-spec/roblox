@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 echo "== Python env: Blender (bpy), Kokoro TTS, numpy/scipy/opencv"
-uv venv --python 3.11 .venv >/dev/null
+[ -d .venv ] || uv venv --python 3.11 .venv >/dev/null
 uv pip install --python .venv/bin/python bpy "kokoro-onnx==0.6.1" soundfile scipy scikit-image >/dev/null
 python3 -c "import numpy, scipy, cv2" 2>/dev/null || pip install --break-system-packages numpy scipy opencv-python-headless >/dev/null
 echo "== Node packages: three, puppeteer-core, fonts, mp4-muxer"
@@ -16,7 +16,10 @@ for f in kokoro-v1.0.onnx voices-v1.0.bin; do
 done
 echo "== Textures"
 python3 tools/make_textures.py >/dev/null
-echo "== Models (Blender)"
+echo "== Shop sign font (the street model needs it)"
+FD=/usr/share/fonts/truetype/google-fonts/ofl/crimsontext
+[ -s $FD/CrimsonText-Regular.ttf ] || { mkdir -p $FD && curl -sfL -o $FD/CrimsonText-Regular.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/crimsontext/CrimsonText-Regular.ttf; }
+echo "== Shared models (Blender). Each film's own model builders are listed in FILMS.md"
 for s in build_characters build_street build_palace build_sets build_crystal; do .venv/bin/python blender/$s.py 2>&1 | grep -E "exported|Error:" | grep -v numpy || true; done
 ls assets/*.glb
 echo "== Ready"

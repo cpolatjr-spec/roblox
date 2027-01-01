@@ -1,0 +1,1 @@
+nr_hero,nr_herol,nr_tess,nr_mom,nr_dad,nr_uncle,nr_teacher,nr_blake,nr_grandma,nr_mayor,nr_mayorp,nr_taker,nr_folka,nr_folkb,nr_crowd

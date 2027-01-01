@@ -37,7 +37,7 @@ function samplePose(keys, t) {
 
 // the 18 classmates: which model, hair/skin colours, size
 export const EXTRAS = [
-  ['oldkid', null, '#e8c0a0', 1.05], ['oldkid', null, '#c89878', 1.05], ['oldkid', null, '#f0c8a8', 1.05], ['oldkid', null, '#a87858', 1.05], ['oldkid', null, '#e0b090', 1.05], ['oldkid', null, '#d0a080', 1.05],
+  ['oldkid', null, '#e8c0a0', 1.22], ['oldkid', null, '#c89878', 1.22], ['oldkid', null, '#f0c8a8', 1.22], ['oldkid', null, '#a87858', 1.22], ['oldkid', null, '#e0b090', 1.22], ['oldkid', null, '#d0a080', 1.22],
   ['kid', '#1a1410', '#c88a60', 1.12], ['kid', '#d8b060', '#f0c8a0', 1.12], ['kid', '#2a1a10', '#8a5a3a', 1.12], ['kid', '#a04a20', '#f0c8a0', 0.98], ['kid', '#3a2a1a', '#e0b090', 0.98], ['kid', '#101010', '#6a4028', 1.12],
   ['maya', '#e0b850', '#f0c8a0', 0.98], ['maya', '#6a2a14', '#e8b890', 1.1], ['maya', '#1a1418', '#8a5a3a', 1.1], ['maya', '#c04030', '#f0d0b0', 0.98], ['maya', '#3a2414', '#c89070', 1.1], ['maya', '#d8d0c0', '#f0c8a0', 0.98],
 ];

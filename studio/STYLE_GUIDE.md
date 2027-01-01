@@ -33,7 +33,7 @@ Every film keeps these. Do not redesign them without asking the user.
 - Hair must never hide both eyes, and at least one eye stays fully visible in close-ups.
 - Clothes with a visible knit, on blocky bodies.
 - One bold caption word at a time, with key words in colour.
-- The narrator's voice (Adam, as in the latest films) and the evil effect on every villain line.
+- The narrator's voice (Adam, as in the latest films) on every line, the villain's too (user, 2026-12-23: no villain voice any more).
 - Detailed beasts, doors and rooms around simple people: the contrast is part of the look.
 - Hair of main characters is always an `anime_*` style of `blender/hair.py` (user, 2026-12-21), picked or newly made to suit the character.
 - **New themed outfits in every video** (user, 2026-12-21: "outfits like this for every video and make sure it's in theme"): design the
@@ -51,3 +51,43 @@ Every film keeps these. Do not redesign them without asking the user.
     never spoken or captioned. If the crown moves during production, update the note.
   - The narrator never mentions it. Check it on a still, and report the time and place to the user with the finished film, so they can
     ask "Did you find the crown?" in the comments.
+
+# Neon battle look (studied from a viral picture the user sent, 2026-12-22)
+
+**Optional, NOT the default: use it only when the user asks for it** (user, 2026-12-22: "still think samurai one was peak"). New films use the
+samurai look (`films/samurai`), including fights and power moments. Kit: `blender/neon.py` (models), `shared/neon.js` (materials, bursts, beams), stills:
+`films/neon-test`. **Style only (user, 2026-12-22: "dont copy the exact things but just copy the style its made"):** take how it is made (points 1, 7, 8: dark
+bodies, bright edges, flat light steps, coloured edge light, few real glows), never the picture's things (one giant wing plus claw arm, torn cape
+seen from behind, zigzag beam through bursts). Design the characters for the story first, then put the style on them with
+`dressNeon(root, { map })`; example with our samurai: `films/neon-samurai`. The fingerprints above (eyes, faces, crown) stay.
+
+How the picture's characters are built (building tricks to pick from, never all together)
+1. Dark plates, bright outline. Bodies are nearly black; a thin bright bar runs along the plate edges, so the outline draws the shape (`framed`).
+2. Uneven body. One huge shoulder block turned on its corner, the other arm in overlapping boards (`gem_block`, `slats`). Never mirror both sides.
+3. Torn cape in panels, big zigzag hem, bright band along hem and seams, painted brush strokes, wind (`torn_cape`). Scarf tails show the wind (`streamers`).
+4. Hair in thick flat blades with a few light ones (`anime_rift`), lit from behind.
+5. Villain: pale armour cracked into uneven pieces over a burning core, so light leaks out of the gaps (`shatter`), shards hanging in the air.
+6. Villain is half monster: one lava claw arm and ONE giant wing (`claw_arm`, `wing`). Horns, claws and spikes are stepped dark segments with a glowing tip (`horn`).
+How it is lit
+7. Background almost black, light in flat steps, coloured light on the edges from both sides (`dressNeon`: rimA, rimB).
+8. One colour per side (hero blue + gold, villain red). Only tips, gems and bursts really glow (`glow_*`); outlines are strong flat colour (`edge_*`).
+   If everything glows the shapes wash out.
+9. Power = white-hot core, broken ring, four long needles, lightning halo (`starburst`), joined by beams with two hard edges (`beam`).
+10. Camera low behind the hero, villain above.
+
+# Locked look: textures and light (user, 2026-12-27: "lock the texture in")
+
+Every new film uses `shared/look.js` as it is. Do not change its numbers without asking the user. What they approved: `look/approved-street.jpg`
+and `look/approved-close.jpg`.
+- Surfaces are worn: dirt, uneven shine, folds in the clothes. Faces, hair and glowing parts stay clean.
+- One strong light with dark shadows. Reflections and fill light come from the film's own sky, never from a grey room.
+- Floors have real relief and loose bits on them (3D stones, mud, pebbles, petals or leaves, weeds). Never a flat picture of a street.
+- Faces must stay readable: check one still per sky and per room. Too dark: raise that shot's `key` or `env`.
+- The fingerprints above (eyes, faces, crown, captions, voice) do not change.
+
+How to add it to a film
+1. `python3 tools/apply_look.py <film>` adds the surfaces and the light to `engine.js`.
+2. Build the ground where the film builds its sets: `streetGround({ parent, tm }, { half, z0, z1, stone, petals, weeds, pebbles })` for paving,
+   `litter({ parent }, { half, z0, z1, y, ... })` for other floors. Pick stone and litter colours that fit the story.
+3. Shots in a room get `indoor: true`, unless the engine turns the sun off there.
+4. The sky mesh needs `userData.sky = true` and uniforms `top`, `mid`, `hor`.

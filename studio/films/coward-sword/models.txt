@@ -1,0 +1,1 @@
+cs_hero,cs_sister,cs_baker,cs_mom,cs_grandma,cs_girl,cs_baby,cs_folka,cs_folkb,cs_giant,cs_troll,wolf

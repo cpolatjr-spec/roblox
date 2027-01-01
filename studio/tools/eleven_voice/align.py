@@ -44,7 +44,7 @@ def read_transcript(p):
 
 def main(fd, tpath):
     cfg = json.load(open(os.path.join(fd, "voices.json")))
-    lines = [l.split("|", 1) for l in open(os.path.join(fd, "script.txt")).read().strip().split("\n") if l.strip()]
+    lines = [l.split("|", 1) for l in open(os.path.join(fd, "script.txt")).read().strip().split("\n") if l.strip() and not l.lstrip().startswith("#")]
     nar = [(i, t) for i, (sp, t) in enumerate(lines, 1) if cfg.get(sp, {}).get("engine") == "elevenlabs"]
     sw = [(i, w) for i, t in nar for w in t.replace("...", "\u2026").split()]
     tw = read_transcript(tpath)

@@ -161,7 +161,11 @@ changed
 charged
 chased
 checked
+checkered
+checkpoint
+checkpoints
 cheered
+cheerful
 cheering
 chest
 chickens
@@ -187,11 +191,13 @@ clouds
 coat
 coffin
 colander
+collapsed
 collector
 come
 comes
 coming
 compass
+confetti
 continued
 conveyor
 cookie
@@ -201,6 +207,7 @@ coral
 cord
 could
 couldn't
+counted
 covered
 crab
 crabs
@@ -215,9 +222,11 @@ crates
 crew
 cried
 cries
+crooked
 crow's
 crowd
 crown
+crumbled
 crushed
 crying
 crystal
@@ -239,6 +248,7 @@ detector
 detention
 did
 didn't
+ding
 direction
 disappear
 dived
@@ -255,6 +265,7 @@ down
 dragged
 dragon
 dragons
+drained
 draven
 dries
 drifted
@@ -291,6 +302,7 @@ everywhere
 evil
 except
 exploded
+exploding
 eye
 eyes
 face
@@ -396,6 +408,7 @@ gone
 good
 got
 grabbed
+grabbing
 grandpa
 greasy
 green
@@ -408,6 +421,7 @@ grimsby
 grimsby's
 grimvale
 grimvale's
+grinning
 ground
 grow
 growing
@@ -452,6 +466,7 @@ heard
 heartbeat
 heavier
 heel
+heels
 hello
 help
 her
@@ -473,6 +488,7 @@ holds
 hole
 hollow
 home
+hoodie
 hopped
 horizon
 horse
@@ -483,6 +499,7 @@ huge
 hugged
 hugs
 hull
+humming
 hundred
 hundreds
 hunted
@@ -673,6 +690,7 @@ now
 nugget
 o'clock
 oars
+obby
 ocean
 of
 off
@@ -706,10 +724,12 @@ own
 packed
 pajamas
 palace
+paler
 pancake
 pancakes
 panicked
 pans
+parachute
 party
 passed
 past
@@ -740,6 +760,7 @@ planks
 playground
 pointing
 points
+popped
 poster
 posters
 pour
@@ -758,6 +779,7 @@ put
 pyramid
 quiet
 railing
+rainbow
 rained
 raised
 ran
@@ -767,6 +789,7 @@ reached
 real
 really
 red
+respawn
 rest
 ribbon
 ribbons
@@ -853,6 +876,7 @@ ship
 ships
 shivering
 shoebox
+shoelace
 shogun
 shook
 shore
@@ -881,6 +905,7 @@ sky
 slammed
 slash
 slice
+sliced
 slid
 slipped
 slipping
@@ -919,6 +944,7 @@ spears
 spellhollow
 spelling
 spinning
+spitting
 split
 spores
 spread
@@ -945,12 +971,14 @@ stars
 started
 starving
 statue
+statues
 stay
 steam
 steering
 step
 stepped
 stern
+sticking
 sticks
 still
 stomping
@@ -964,6 +992,7 @@ stove
 straight
 straw
 street
+stretched
 stuck
 sucking
 suddenly
@@ -1037,6 +1066,7 @@ ticked
 tidal
 tilted
 time
+timed
 times
 tin
 tiny
@@ -1079,6 +1109,7 @@ twelve
 twenty
 twenty-four
 twice
+twisting
 twitch
 umbrella
 under
@@ -1100,6 +1131,7 @@ vault
 village
 vitamins
 voice
+void
 volunteered
 voss
 waist
@@ -1152,6 +1184,7 @@ whole
 whose
 why
 wide
+width
 wildest
 will
 windmill
@@ -1178,6 +1211,7 @@ wrapped
 wrapping
 wrist
 wrong
+yanked
 years
 yelled
 yesterday

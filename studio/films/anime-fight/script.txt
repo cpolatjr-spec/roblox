@@ -1,0 +1,48 @@
+H|In this town, every samurai gets a magic sword. But every time you draw it, you forget someone.
+H|And the rarer the sword, the closer the person it takes.
+H|Common. Grey steel. It cuts a tree in half. And you forget your neighbor.
+H|Rare. Blue. It throws a tidal wave. And you forget your best friend.
+H|Epic. Purple. It calls down lightning. The baker drew his once. Now he walks right past his own wife.
+H|Legendary. Gold. It breathes fire like a dragon. And it takes your family. One by one.
+H|And then, there's Mythic. Blood red. Only one was ever made. Draw it once, and you forget everyone.
+H|But there's one tier above Mythic. Secret. Nobody alive has ever seen it.
+H|The old scroll about it only has two words. Don't draw.
+H|Mine is Legendary. I've drawn it once. I don't know who I lost.
+H|But every night, Grandpa puts four bowls on our table. And there are only three of us. When I ask who the last one is for, he just cries.
+# CROWN: on the shelf behind the dinner table, half hidden between two clay teapots
+H|Then the bells rang. The Iron Shogun was at the gates, with an army of demons.
+H|One demon kicked the gate down like paper. It lifted its club right over my little sister, Hana.
+H|I had no choice. I drew.
+H|Golden fire. One slash. The demon burst into cherry blossoms.
+H|Everyone cheered. And a strange old man hugged me, crying.
+H|I asked him, sorry, do I know you?
+H|Hana went white. That's Grandpa.
+H|We ran for the mountain bridge. Then the clouds opened, and a dragon came down.
+H|It bit the bridge in half. Hana slipped. She was hanging by one hand.
+H|She screamed, don't draw it! You'll forget me!
+H|So she grabbed my brush, and wrote four words on my arm.
+H|I drew. The dragon split into a thousand sparks.
+H|And I pulled up a little girl I had never seen before.
+H|I looked at my arm. It said, she is your sister.
+H|Then the Shogun landed in front of us. Black armor. Gold eyes. And a blood red blade. The Mythic.
+E|This sword took everyone I ever loved. Now yours will do the same.
+H|He swung. I rolled. He cut a stone tower clean in half.
+E|Draw, boy! Forget them all!
+H|My hand was on the sword. Then I saw it. Half of a wooden charm, tied to his belt.
+H|I was wearing the other half.
+H|Four bowls.
+H|I let go of my sword. I said, you're my brother.
+E|I have no brother!
+H|He swung with everything he had. I didn't draw. I held up my sword, still in its sheath.
+H|Mythic hit Legendary. And both blades shattered.
+H|But the pieces didn't fall. They spun together, into one sword, with a whole galaxy inside the blade.
+H|Secret.
+H|Don't draw was never a warning. The Secret sword only comes to someone who would rather lose than forget.
+H|I swung it once. It split the sky in half. And the whole demon army turned into cherry blossoms.
+H|And this sword doesn't take memories. It gives them back.
+H|Grandpa teaching me to fish. Hana's first steps. And a big brother, carrying me on his shoulders.
+H|The iron mask fell off. He was crying.
+H|All over town, the lights came down. The baker stopped in the street, turned around, and ran to his wife.
+H|Nobody in our town carries a magic sword anymore.
+H|And every night, Grandpa still puts four bowls on our table.
+H|Now, all four are full.

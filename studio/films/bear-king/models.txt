@@ -1,0 +1,1 @@
+bk_warrior,bk_blade,bk_wolf,bk_raven,bk_bear,bk_icewolf,bk_giant,bk_brother,bk_mother,bk_old,bk_folk1,bk_folk2,bk_folk3

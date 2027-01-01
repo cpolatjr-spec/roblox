@@ -46,12 +46,12 @@ def even(a, speech_db, tempo, cap):
     return np.concatenate(ps)
 
 
-def main(fd, raw, bounds, tempo=1.12, cap=0.1116):
-    tempo, cap = float(tempo), float(cap)
+def main(fd, raw, bounds, tempo=1.12, cap=0.1116, pitch=1.3):      # pitch 1.0 = the deep voice of "(anime)" videos
+    tempo, cap, pitch = float(tempo), float(cap), float(pitch)
     rate = int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate',
                                '-of', 'default=nw=1:nk=1', raw], capture_output=True, text=True).stdout.split()[0])
-    a = pcm(raw, f'asetrate={round(rate * 1.3)},aresample={SR}')       # chipmunk: 1.3x faster AND higher
-    b = {int(k): (v[0] / 1.3, v[1] / 1.3) for k, v in json.load(open(bounds)).items()}
+    a = pcm(raw, f'asetrate={round(rate * pitch)},aresample={SR}')       # chipmunk: 1.3x faster AND higher
+    b = {int(k): (v[0] / pitch, v[1] / pitch) for k, v in json.load(open(bounds)).items()}
     hop = int(.01 * SR); n = len(a) // hop
     env = np.sqrt((a[:n * hop].reshape(n, hop) ** 2).mean(1))
     db = 20 * np.log10(env + 1e-9); speech = np.median(db[db > -60])
@@ -68,7 +68,7 @@ def main(fd, raw, bounds, tempo=1.12, cap=0.1116):
         y = even(a[c0:c1], speech, tempo, cap)
         o, segs = 0, []                                    # raw-time -> line-time map (for word timings)
         for k0, k1 in even.keep:
-            segs.append([round((c0 + k0) / SR * 1.3, 4), round((c0 + k1) / SR * 1.3, 4), round(o / SR / tempo, 4)]); o += k1 - k0
+            segs.append([round((c0 + k0) / SR * pitch, 4), round((c0 + k1) / SR * pitch, 4), round(o / SR / tempo, 4)]); o += k1 - k0
         wmap[k] = segs
         tmp = f'{fd}/voice/_tmp.wav'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={tempo}', tmp],
@@ -88,7 +88,7 @@ def main(fd, raw, bounds, tempo=1.12, cap=0.1116):
     json.dump(meta, open(f'{fd}/lines.json', 'w'), indent=1)
     json.dump(wmap, open(f'{fd}/voice/wordmap.json', 'w'))
     tot = sum(len(c) for c in clips.values()) / SR
-    print(f'{len(clips)} narrator lines, {tot:.1f}s (raw {len(a) * 1.3 / SR:.1f}s, x{len(a) * 1.3 / SR / tot:.2f}), gain {20 * np.log10(g):+.1f} dB')
+    print(f'{len(clips)} narrator lines, {tot:.1f}s (raw {len(a) * pitch / SR:.1f}s, x{len(a) * pitch / SR / tot:.2f}), gain {20 * np.log10(g):+.1f} dB')
 
 
 if __name__ == '__main__':

@@ -238,6 +238,7 @@ detention
 did
 didn't
 direction
+disappear
 dived
 do
 doesn't
@@ -274,6 +275,7 @@ edge
 eel
 eels
 egg
+eighty
 else
 emperor
 empty
@@ -310,6 +312,8 @@ finally
 finds
 fingernails
 fingers
+finn
+finn's
 fire
 fired
 fireworks
@@ -324,6 +328,7 @@ flashing
 flashlight
 flat
 flew
+flicked
 flickered
 flickering
 flies
@@ -342,9 +347,11 @@ for
 forbidden
 forehead
 forest
+forty-five
 fought
 found
 fountain
+fourteen
 fourth
 free
 freed
@@ -468,6 +475,7 @@ hopped
 horizon
 horse
 hot
+hourglass
 houses
 huge
 hugged
@@ -634,6 +642,7 @@ my
 mythic
 name
 named
+nana
 napkins
 narrow
 neck
@@ -696,6 +705,7 @@ pajamas
 palace
 pancake
 pancakes
+panicked
 pans
 party
 passed
@@ -803,6 +813,7 @@ scissors
 scratched
 screamed
 scroll
+scythe
 sea
 seagull
 sealed
@@ -1061,6 +1072,7 @@ turtle
 turtles
 twelve
 twenty
+twenty-four
 twice
 twitch
 umbrella
@@ -1145,6 +1157,7 @@ with
 without
 wizard
 wobbly
+wolves
 wood
 word
 work

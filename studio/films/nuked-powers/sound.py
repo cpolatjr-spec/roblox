@@ -36,7 +36,10 @@ COLORS = {1: {"nuked": RE, "superpowers": GR}, 2: {"ten": YE, "thousand": YE, "r
           15: {"door": YE, "nothing": RE}, 16: {"doors": YE}, 17: {"sky": BL, "square": YE}, 18: {"fridge": YE, "school": YE}, 19: {"roof": RE}, 20: {"grim": RE}, 21: {}, 22: {"fire": RE, "leg": GR}, 23: {"sneezed": YE, "toast": OR}, 24: {"winning": YE},
           25: {"powers": GR, "green": GR}, 26: {"sandwich": OR, "last": RE, "year": RE}, 27: {"giant": GR, "moldy": GR, "mutant": GR, "zombie": GR}, 28: {"fire": RE, "river": BL, "toast": OR}, 29: {"last": RE, "again": RE}, 30: {"handle": GR}, 31: {"tired": YE},
           32: {"door": YE, "anywhere": GR}, 33: {"sea": BL}, 34: {"green": GR, "mold": GR}, 35: {"small": YE, "wet": BL}, 36: {"under": YE}, 37: {"sun": YE, "round": YE}, 38: {"over": YE}, 39: {"grim": RE, "hold": YE, "anything": YE}}
-RANKS = {10: ["common"], 11: ["rare"], 12: ["epic"], 13: ["legendary"], 14: ["mythic"], 32: ["secret"]}          # only spoken, never in the subtitles
+RANKS = {}
+# the user doesn't want the rarities spoken: the first word of these lines is cut out of the take, at the silence after it (seconds)
+CUT = {10: .39, 11: .505, 12: .465, 13: .70, 14: .55, 32: .53}
+for _i, _c in CUT.items(): META[_i] = {**META[_i], "dur": round(META[_i]["dur"] - _c, 3), "text": META[_i]["text"].split(" ", 1)[1]}
 _js = lambda p: json.load(open(p)) if os.path.exists(p) else {}
 RAWW = _js(f"{FD}/adam-words.json")
 WMAP = _js(f"{FD}/voice/wordmap.json")
@@ -60,6 +63,7 @@ for kind, v, pause in SEQ:
         w = [weight(x) for x in words]
         s, tt = sum(w), t
         starts = [rawmap(v, x) for x in RAWW[str(v)]] if str(v) in RAWW else None
+        if starts and v in CUT: starts = [x - CUT[v] for x in starts[1:]]
         for k, word in enumerate(words):
             d = m["dur"] * w[k] / s
             if starts:
@@ -709,7 +713,7 @@ drip(T("39") + .3, .2); munch(T("39:hes") + .35, 2, .14); munch(T("39:hes") + 1.
 
 
 voice = np.zeros(N, np.float32)
-takes = {i: load(f"{FD}/voice/l{i}.wav") for i in lines}
+takes = {i: load(f"{FD}/voice/l{i}.wav")[int(CUT.get(i, 0) * SR):] for i in lines}
 for i, ln in lines.items():
     place(voice, takes[i], ln["from"])
 

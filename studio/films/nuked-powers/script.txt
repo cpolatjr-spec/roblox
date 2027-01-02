@@ -7,11 +7,11 @@ H|We ran to the bunker, under the science lab. I was last, so I held the door fo
 H|And the bomb fell right on the lab.
 H|The radiation mixed with the chemicals, and leaked in through my door.
 H|It gave everybody the power of whatever they were holding.
-H|Common. Mr. Pim was holding a toaster. Now he sneezes breakfast.
-H|Rare. Ruby was holding an umbrella. Nobody wants her at dodgeball.
-H|Epic. The plumber was holding a hose. Now he's the shower.
-H|Legendary. Jax was holding a firework. We have New Year every Tuesday.
-H|Mythic. The professor was holding a dinosaur bone. He still teaches math.
+H|Mr. Pim was holding a toaster. Now he sneezes breakfast.
+H|Ruby was holding an umbrella. Nobody wants her at dodgeball.
+H|The plumber was holding a hose. Now he's the shower.
+H|Jax was holding a firework. We have New Year every Tuesday.
+H|The professor was holding a dinosaur bone. He still teaches math.
 H|And me? I was just holding the door. I got nothing.
 H|So I got the only job left. I open doors for people.
 H|We lived down there for a year. My uncle painted us a sky. The sun is a square.
@@ -30,7 +30,7 @@ H|Fire didn't work. One river wasn't enough. And he really liked the toast.
 H|We ran back to the bunker. And I was last. Again.
 H|The door was too far away. But I reached for it. And I felt a handle.
 H|I was never tired.
-H|Secret. I was holding a door. So I can open one anywhere.
+H|I was holding a door. So I can open one anywhere.
 H|So I opened the sea.
 H|It washed off the green, the mold, and the storm.
 H|And there he was. Very small, and very wet.

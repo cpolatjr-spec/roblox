@@ -25,101 +25,73 @@ BRASS, STEEL = "#d8a23c", "#9aa2aa"
 
 
 # ---------- hair: every style is made for one power ----------
+def short_back(h, line, k=1.0, cnt=7, w=0.44, ln=0.34):
+    """compact pointed tufts round the sides and the back, close to the head"""
+    for i in range(cnt):
+        az = 1.25 + (2 * PI - 2.5) * i / (cnt - 1)
+        az = az - 2 * PI if az > PI else az
+        h.spike(az, 0.58, H.rad(az, 0.05), ln * k, w, bend=(0, 0, -0.25), th=w * 0.5)
+
+
 def anime_gust(h):
-    """Benny: as if somebody just opened a door on a storm. Everything blows to one side in long blades, and one thick curl turns into a question mark."""
-    line = H.hairline(0.40, 0.02, -0.42)
-    h.cap(line, off=0.07)
-    H.sides(h, 0.14, line, w=0.36, sw=0.35)
-    for az, s0, up, ln, w in ((-1.9, 0.48, 0.35, 0.80, 0.54), (-1.3, 0.40, 0.75, 0.92, 0.56), (-0.7, 0.30, 1.05, 1.02, 0.56), (-0.1, 0.24, 1.15, 1.10, 0.56), (0.5, 0.30, 0.95, 1.16, 0.58), (1.1, 0.40, 0.62, 1.18, 0.58), (1.6, 0.50, 0.28, 1.08, 0.56),
-                              (2.2, 0.50, 0.15, 0.98, 0.56), (2.8, 0.46, 0.25, 0.92, 0.56), (-2.6, 0.46, 0.25, 0.80, 0.54), (2.4, 0.22, 0.85, 1.12, 0.58), (-2.4, 0.20, 0.95, 0.96, 0.56)):
-        h.spike(az, s0, H.rad(az, up) + [1.15, -0.25, 0], ln, w, bend=(0.55, -0.10, 0.20), th=w * 0.50)
-    h.streak(lambda: [h.spike(0.2, 0.18, [0.95, 0.35, 0.75], 1.20, 0.34, bend=(0.55, 0, 0.15), th=0.22), h.spike(1.3, 0.46, [1.2, 0.2, 0.25], 1.10, 0.28, bend=(0.4, 0, 0.35), th=0.2)])
-    t = np.linspace(0, 1, 40)                                                       # the curl
-    a = 0.4 + t * 5.2
-    r = 0.40 * (1 - 0.62 * t)
-    h.lock(np.stack([-0.18 - 0.05 + r * np.cos(a) * -1, np.full(40, 0.14), H.HH + 0.55 + r * np.sin(a) * 1.0 - 0.34 * (1 - t) ** 5], -1), 0.24, th=0.20, full=0.15, root=0.9, tip=0.25, n=44, centre=(-0.2, -2.0, 1.1), shade=0.9)
-    h.bangs(((-0.9, -0.60, 0.08, 0.34), (-0.6, -0.18, 0.18, 0.36), (-0.25, 0.26, 0.12, 0.36), (0.1, 0.68, 0.19, 0.36), (0.4, 1.06, 0.02, 0.36), (0.7, 1.42, -0.22, 0.34)), off=0.13)
+    """Benny: short messy hair, swept to one side by a draught. One green tip."""
+    line = H.hairline(0.42, 0.04, -0.36)
+    h.cap(line, off=0.06)
+    H.sides(h, 0.16, line, w=0.34, sw=0.20)
+    short_back(h, line)
+    for az, s0, ln in ((-1.2, 0.34, 0.46), (-0.3, 0.26, 0.52), (0.6, 0.26, 0.58), (1.5, 0.34, 0.58), (2.6, 0.30, 0.50), (-2.5, 0.30, 0.46)):
+        h.spike(az, s0, H.rad(az, 0.75) + [0.70, -0.10, 0], ln, 0.50, bend=(0.25, 0, -0.10), th=0.28)
+    h.streak(lambda: h.spike(0.9, 0.12, [0.80, 0.15, 0.70], 0.60, 0.34, bend=(0.25, 0, -0.05), th=0.22))
+    h.bangs(((-0.8, -0.72, 0.14, 0.34), (-0.5, -0.30, 0.20, 0.36), (-0.1, 0.16, 0.15, 0.36), (0.3, 0.60, 0.20, 0.36), (0.6, 1.02, 0.04, 0.34)))
 
 
 def anime_firework(h):
-    """Jax: a firework that just went off. Long thin needles in every direction with gold ones between them, shaved short at the sides."""
-    line = H.hairline(0.44, 0.06, -0.30)
+    """Jax: short upright spikes, red with two gold tips."""
+    line = H.hairline(0.44, 0.06, -0.34)
     h.cap(line, off=0.05)
-    H.sides(h, 0.18, line, w=0.30, sw=0.05)
-    n = 0
-    for up, cnt, s0, ln in ((0.10, 9, 0.52, 0.80), (0.60, 9, 0.42, 1.05), (1.35, 7, 0.26, 1.22), (3.2, 4, 0.10, 1.30)):
-        for i in range(cnt):
-            az = (0.55 + (2 * PI - 1.1) * i / (cnt - 1)) if up < 1 else 2 * PI * (i + 0.5) / cnt
-            az = az - 2 * PI if az > PI else az
-            n += 1
-            l_ = ln * (1.12 if n % 2 else 0.84)
-            f = lambda az=az, s0=s0, up=up, l_=l_, g=n % 3 == 0: h.spike(az, s0, H.rad(az, up), l_, 0.25 if g else 0.40, bend=(0, 0, 0.10), th=0.18 if g else 0.30)
-            h.streak(f) if n % 3 == 0 else f()
-    h.bangs(((-0.3, -0.80, 0.20, 0.28), (-0.1, -0.34, 0.27, 0.28), (0.25, 0.42, 0.26, 0.28), (0.4, 0.86, 0.16, 0.28)))
-    h.streak(lambda: h.bangs(((0.0, 0.04, 0.10, 0.24),), off=0.13))
+    H.sides(h, 0.20, line, w=0.32, sw=0.05)
+    short_back(h, line)
+    for k, (az, s0, up, ln) in enumerate(((0.0, 0.34, 1.3, 0.46), (-0.9, 0.34, 1.1, 0.46), (0.9, 0.34, 1.1, 0.46), (-1.9, 0.36, 0.95, 0.44), (1.9, 0.36, 0.95, 0.44), (3.1, 0.34, 0.95, 0.46), (0.5, 0.10, 2.6, 0.58), (-2.2, 0.10, 2.6, 0.56))):
+        f = lambda az=az, s0=s0, up=up, ln=ln: h.spike(az, s0, H.rad(az, up), ln, 0.46, th=0.30)
+        h.streak(f) if k in (1, 6) else f()
+    h.bangs(((-0.3, -0.72, 0.22, 0.30), (-0.05, -0.24, 0.26, 0.30), (0.1, 0.26, 0.24, 0.30), (0.35, 0.76, 0.18, 0.30)))
 
 
 def anime_umbrella(h):
-    """Ruby: a dome like an open umbrella: ribs from the crown to a wide rim that ends in points, and two long curled locks like umbrella handles."""
-    line = H.hairline(0.38, -0.15, -0.45)
-    h.cap(line, off=0.08)
-    t = np.linspace(0, 1, 22)
-    for i in range(18):
-        az = -PI + 2 * PI * (i + 0.5) / 18
-        k = 0.55 if abs(az) < 0.75 else 1.0
-        zt = (0.14 if abs(az) < 0.75 else -0.20)
-        p0 = np.array([0, 0, H.HH + 0.30])
-        rr = 0.10 + (1.16 * k + 0.24) * np.sin(t * PI / 2) ** 0.9
-        z = (H.HH + 0.30) - (H.HH + 0.30 - zt) * (t ** 2.1)
-        q = np.stack([np.sin(az) * rr, np.cos(az) * rr * 0.94, z], -1)
-        f = lambda q=q: h.lock(q, 0.50, th=0.13, root=0.25, full=0.72, tip=0.0, grooves=2, centre=(0, 0, -0.3))
-        h.streak(f) if i % 3 == 0 else f()
-    h.spike(0, 0.0, [0, 0, 1], 0.62, 0.17, th=0.17)
-    for s in (1, -1):                                                                # handles: down to the chest, then a hook outwards
-        u = np.linspace(0, 1, 40)
-        a = np.clip((u - 0.62) / 0.38, 0, 1) * PI * 1.15
-        x = s * (0.70 + 0.04 * np.sin(u * 6) + 0.22 * (1 - np.cos(a)))
-        zz = np.where(u < 0.62, 0.05 - 1.35 * u / 0.62, -1.30 - 0.22 * np.sin(a))
-        h.lock(np.stack([x, 0.52 + 0.30 * np.clip(u * 2, 0, 1), zz], -1), 0.28, th=0.20, full=0.15, root=0.8, tip=0.45, n=44, centre=(0, 0, -0.6))
-    H.anime_bangs(h)
+    """Ruby: a smooth bob that ends in neat points, like the edge of an umbrella."""
+    line = H.hairline(0.38, -0.20, -0.45)
+    h.cap(line, off=0.07)
+    t = np.linspace(0, 1, 20)
+    for i in range(13):
+        az = 0.95 + (2 * PI - 1.9) * i / 12
+        az = az - 2 * PI if az > PI else az
+        f = lambda az=az: h.lock(H.scalp(az, 0.10 + (H.z_to_s(-0.50) - 0.10) * t, 0.12 + 0.05 * np.sin(t * 2.6) + 0.10 * t ** 3), 0.42, th=0.16, full=0.6, tip=0.0, grooves=2)
+        h.streak(f) if i in (3, 9) else f()
+    h.bangs(((-0.35, -0.86, 0.10, 0.34), (-0.2, -0.50, 0.19, 0.34), (-0.05, -0.16, 0.20, 0.34), (0.08, 0.18, 0.20, 0.34), (0.2, 0.52, 0.19, 0.34), (0.35, 0.88, 0.10, 0.34)))
 
 
 def anime_popup(h):
-    """Mr. Pim: two thick slices of hair that pop up out of the middle parting like toast, and curls of steam over the ears."""
-    line = H.hairline(0.46, -0.05, -0.42)
+    """Mr. Pim: short neat hair with a middle parting, two small tufts that pop up."""
+    line = H.hairline(0.46, 0.0, -0.38)
     h.cap(line, off=0.05)
-    H.sides(h, 0.10, line, w=0.36, sw=0.10)
-    for y, tall, tilt in ((0.24, 1.02, 0.10), (-0.22, 1.20, -0.16)):
-        for i in range(7):                                                           # one slice = a row of square-tipped locks
-            x = (i - 3) * 0.165
-            top = tall - 0.16 * (abs(i - 3) == 3) + 0.07 * (abs(i - 3) == 2)
-            h.lock([[x * 0.86, y, 0.48], [x, y + tilt * 0.3, 0.48 + top * 0.5], [x * 1.16, y + tilt, 0.48 + top]], 0.25, th=0.25, root=0.92, full=0.3, tip=0.86, grooves=2, centre=(0, y - 3, 0.6))
-    t = np.linspace(0, 1, 40)
+    H.sides(h, 0.16, line, w=0.34, sw=0.08)
+    short_back(h, line)
     for s in (1, -1):
-        for k, (r0, zc) in enumerate(((0.30, 0.12), (0.22, -0.24))):
-            a = -0.5 + t * 6.4
-            r = r0 * (1 - 0.66 * t)
-            h.lock(np.stack([s * (0.82 + r * np.sin(a) * 0.9 + 0.04), 0.02 - 0.05 * k + r * 0.5 * np.cos(a), zc + r * np.cos(a)], -1), 0.20, th=0.18, full=0.2, root=0.8, tip=0.3, n=44, centre=(0, 0, 0))
+        h.spike(0.5 * s, 0.14, [0.35 * s, 0.10, 1.0], 0.44, 0.44, bend=(0.20 * s, 0, 0), th=0.28)
+        h.spike(2.5 * s, 0.24, H.rad(2.5 * s, 0.7), 0.40, 0.46, bend=(0, 0, -0.2), th=0.28)
+        h.bangs(((0.04 * s, 0.42 * s, 0.24, 0.36), (0.10 * s, 0.78 * s, 0.14, 0.36), (0.3 * s, 1.08 * s, -0.02, 0.32)))
 
 
 def anime_bigwave(h):
-    """The plumber: one huge wave that rises at the back, rolls over his head and breaks at the front in points of foam."""
-    line = H.hairline(0.42, 0.0, -0.40)
-    h.cap(line, off=0.06)
-    H.sides(h, 0.14, line, w=0.36, sw=0.20)
-    t = np.linspace(0, 1, 40)
-    for row, (dx, k) in enumerate(((-0.52, 0.80), (-0.35, 0.92), (-0.17, 1.02), (0.0, 1.08), (0.17, 1.02), (0.35, 0.92), (0.52, 0.80))):
-        a = -2.2 + t * 4.9                                                           # a roll: back, up, over, down, in
-        r = (0.80 - 0.50 * np.clip((t - 0.55) / 0.45, 0, 1)) * k
-        cy, cz = 0.05, 0.72
-        q = np.stack([np.full(40, dx) * (1 + 0.12 * np.sin(t * 3)), cy + r * np.sin(a) * 1.0, cz + r * np.cos(a) * 0.95], -1)
-        h.lock(q, 0.29, th=0.24, full=0.12, root=0.85, tip=0.30, n=46, centre=(dx, cy, cz))
-        if row % 2 == 0:
-            h.streak(lambda dx=dx, k=k: [h.lock([[dx + 0.05 * j, 0.70 * k + 0.05, 1.02 * k + 0.05], [dx + 0.10 * j, 0.98 * k, 1.02], [dx + 0.16 * j, 1.16 * k, 0.86 + 0.06 * j]], 0.17, th=0.13, root=0.6, full=0.3, centre=(dx, 0, 0.5)) for j in (-1, 1)])
-    for az in (2.3, 2.75, 3.14, -2.75, -2.3):
-        h.spike(az, 0.52, H.rad(az, 0.10), 0.62, 0.48, bend=(0, -0.1, -0.35), th=0.26)
-    for s in (1, -1):
-        h.over(1.1 * s, 0.25, H.z_to_s(-0.42), 0.10, 0.05, sw=0.05 * s, lift=0.05, flick=0.12, w=0.26)
+    """The plumber: a short quiff that rolls back like a small wave, one light tip."""
+    line = H.hairline(0.44, 0.0, -0.36)
+    h.cap(line, off=0.05)
+    H.sides(h, 0.14, line, w=0.34, sw=0.20)
+    short_back(h, line)
+    for k, x in enumerate((-0.42, -0.21, 0.0, 0.21, 0.42)):
+        tall = 0.44 - 0.5 * x * x
+        f = lambda x=x, tall=tall: h.lock([[x, 0.50, 0.44], [x * 1.05, 0.66, 0.60 + tall * 0.6], [x * 1.08 + 0.05, 0.40, 0.62 + tall], [x * 1.05 + 0.10, 0.0, 0.66 + tall * 0.8], [x + 0.10, -0.38, 0.62]], 0.30, th=0.22, root=0.7, full=0.3, tip=0.1, centre=(x, 0, 0.1))
+        h.streak(f) if k == 3 else f()
 
 
 def anime_dino(h):
@@ -478,9 +450,192 @@ def prof(b, skin, rig=None):
     Z.tube(b, np.stack([np.sin(t) * 0.70, -np.cos(t) * 0.70, np.full(40, 5.04)], -1), 0.06, m("leather", "#3a2418", 0.6), "Head", seg=6)
 
 
+def moustache(b, mt, k=1.0, z=4.50):
+    for s in (1, -1):
+        for j in range(5):
+            Z.tube(b, [(0.01 * s, -0.69, z - 0.02 * j), (0.20 * s, -0.79 + 0.015 * j, z - 0.01 - 0.045 * j), (0.42 * s * k, -0.74 + 0.02 * j, z - 0.07 - 0.035 * j), (0.62 * s * k, -0.56, z - 0.02 - 0.02 * j), (0.70 * s * k, -0.48, z + 0.10 - 0.02 * j)],
+                   lambda t: 0.070 * (1 - 0.75 * t) + 0.008, mt, "Head", seg=8)
+
+
+def medals(b, pts, bone="Torso"):
+    cols = ("#8a2430", "#2c4a7a", "#3a6a3a", "#a8762a")
+    for i, (x, z) in enumerate(pts):
+        b.box((x, -0.63, z), (0.15, 0.04, 0.22), m("cloth", cols[i % 4], 0.9), bone, bevel=0.01, seg=1)
+        b.cyl((x, -0.65, z - 0.20), 0.10, 0.05, metal(BRASS), bone, rot=X90, seg=18)
+        b.sphere((x, -0.68, z - 0.20), 0.05, metal("#a87828"), bone, scale=(1, 0.4, 1), seg=10)
+
+
+def zigzag(b, mt, bone, cx, hw, hd, z, ln, n, seed):
+    """a torn hem: ragged strips that hang round a box"""
+    rn = np.random.default_rng(seed)
+    P = []
+    for i in range(n):
+        u = 4 * i / n
+        q, f = int(u), u - int(u)
+        x, y = ((-hw + 2 * hw * f, -hd), (hw, -hd + 2 * hd * f), (hw - 2 * hw * f, hd), (-hw, hd - 2 * hd * f))[q]
+        P.append((x, y))
+    for i in range(n):
+        (x0, y0), (x1, y1) = P[i], P[(i + 1) % n]
+        l_, sh = ln * rn.uniform(0.35, 1.25), rn.uniform(0.25, 0.75)
+        F.sheet(b, lambda u, v, x0=x0, y0=y0, x1=x1, y1=y1, l_=l_, sh=sh: (cx + (x0 + (x1 - x0) * (u + (sh - u) * v)) * (1 + 0.03 * v), (y0 + (y1 - y0) * (u + (sh - u) * v)) * (1 + 0.03 * v), z + 0.06 - (l_ + 0.06) * v), 3, 5, mt, bone, th=0.03)
+
+
+def grim(b, skin, rig=None, zombie=False):
+    """General Grim: a long steel-grey coat, black gloves and boots, a peaked cap, rows of medals, a mustache like two brushes. As a zombie: the same coat, far too small and in rags."""
+    g0 = "#4a525e" if not zombie else "#3c4248"
+    ct, dk, bk, rd, go = m("canvas", g0, 0.95), m("canvas", "#2a2f38", 0.95), m("leather", "#16151a", 0.45), m("cloth", "#7a1e22" if not zombie else "#571a1c", 0.85), metal(BRASS if not zombie else "#9a7a3a", 0.35 if not zombie else 0.5)
+    b.box((0, 0, 3.0), (2.08, 1.12, 2.02), ct, "Torso", bevel=0.08, seg=4)
+    b.box((0, -0.575, 3.0), (0.10, 0.05, 2.0), dk, "Torso", bevel=0.01)
+    for s, arm, leg in SIDES:
+        for k in range(4):
+            if zombie and (k, s) in ((1, 1), (3, -1), (0, -1)):
+                continue
+            b.cyl((0.24 * s, -0.59, 2.44 + 0.42 * k), 0.075, 0.07, go, "Torso", rot=X90, seg=18)
+        b.box((0.34 * s, -0.55, 3.98), (0.52, 0.20, 0.30), rd, "Torso", bevel=0.05, rot=(0.15, 0.25 * s, 0))    # collar
+        x = 1.5 * s
+        if not zombie:
+            b.box((x, 0, 3.14), (1.08, 1.08, 1.76), ct, arm, bevel=0.12, seg=4)
+            b.box((x, 0, 2.44), (1.15, 1.15, 0.34), rd, arm, bevel=0.05)
+            b.box((x, 0, 2.15), (1.0, 1.0, 0.40), bk, arm, bevel=0.12, seg=4)
+            b.box((0.5 * s, 0, 1.2), (1.0, 1.02, 1.6), dk, leg, bevel=0.06)
+        b.box((x * 0.96, 0, 4.03), (1.08, 0.98, 0.11), go, arm, bevel=0.04)
+        for i in range(15):
+            a = i / 14 * PI
+            if zombie and (i * 7 + (s > 0)) % 3 == 0:
+                continue
+            Z.tube(b, [(x * 0.96 + 0.54 * s * math.sin(a), -0.50 * math.cos(a), 4.02), (x * 0.96 + 0.60 * s * math.sin(a), -0.55 * math.cos(a), 3.76)], 0.040, go, arm, seg=6)
+    medals(b, [(0.52, 3.56), (0.74, 3.56), (0.96, 3.56), (0.52, 3.10), (0.74, 3.10)] if not zombie else [(0.52, 3.56), (0.96, 3.50), (0.74, 3.08)])
+    b.box((0, 0, 2.18), (2.14, 1.20, 0.24), bk, "Torso", bevel=0.05)
+    b.box((0, -0.62, 2.18), (0.42, 0.06, 0.32), go, "Torso", bevel=0.03)
+    Z.tube(b, [(-0.95, -0.62, 2.30), (-0.20, -0.655, 3.00), (0.55, -0.60, 3.98)], 0.085, bk, "Torso", seg=8, flat=0.4)
+    if not zombie:
+        F.skirt(b, g0, 2.10, 0.66, x=0.57, y=0.58, flare=0.16, kind="canvas", gap=True)
+        C.boots(b, "#16151a", top=1.10)
+        cap(b, 0.0)
+
+
+def cap(b, tilt):
+    """the peaked officer's cap"""
+    cl, bk, go = m("canvas", "#3c434e", 0.95), m("leather", "#121116", 0.3), metal(BRASS)
+    b.cyl((0, 0, 5.16), 0.74, 0.30, m("cloth", "#7a1e22", 0.85), "Head", seg=44)
+    b.cyl((0, 0.0, 5.42), 0.98, 0.26, cl, "Head", radius2=0.90, seg=44)
+    b.sphere((0, 0, 5.52), 0.92, cl, "Head", scale=(1, 1, 0.20), seg=36)
+    b.cyl((0, 0, 5.29), 0.76, 0.06, cl, "Head", radius2=0.98, seg=44)
+    F.sheet(b, lambda u, v: (math.sin((u - 0.5) * 2.1) * (0.72 + 0.34 * v), -math.cos((u - 0.5) * 2.1) * (0.72 + 0.34 * v), 5.06 - 0.16 * v * math.cos((u - 0.5) * 1.6)), 20, 6, bk, "Head", th=0.05)
+    Z.tube(b, [(math.sin(a) * 0.76, -math.cos(a) * 0.76, 5.11) for a in np.linspace(-1.1, 1.1, 24)], 0.035, go, "Head", seg=6)
+    C.star(b, (0, -0.95, 5.42), 0.15, go, "Head")
+
+
+def zgrim(b, skin, rig=None, mutant=False):
+    """The General after the green stuff: grey-green skin, the coat torn open over his ribs and burst at the sleeves, veins that glow, mold that spreads. Serious, no blood."""
+    grim(b, skin, rig, zombie=True)
+    ct, dk = m("canvas", "#3c4248", 0.95), m("canvas", "#22262c", 0.95)
+    deep, gl, mold, fuzz = m("plain", "#3e5038", 0.8), m("glow", "#8aff3a", 0.4), m("plain", "#2c5a52", 0.95), m("plain", "#9aa890", 0.95)
+    rn = np.random.default_rng(12)
+    zigzag(b, ct, "Torso", 0, 1.05, 0.57, 2.06, 0.55, 22, 4)
+
+    def veins(bone, x0, z0, z1, y, n, wd):
+        for i in range(n):
+            t = np.linspace(0, 1, 16)
+            x = x0 + wd * ((i + 0.5) / n - 0.5) + 0.10 * np.sin(t * rn.uniform(5, 9) + i * 2) + 0.05 * np.sin(t * 17 + i)
+            e = z0 + (z1 - z0) * rn.uniform(0.65, 1.0)
+            Z.tube(b, np.stack([x, np.full(16, y), z0 + (e - z0) * t], -1), lambda u: 0.030 * (1 - 0.75 * u) + 0.006, gl, bone, seg=6)
+            k = 6
+            Z.tube(b, [(x[k], y, z0 + (e - z0) * t[k]), (x[k] + 0.12 * (-1) ** i, y, z0 + (e - z0) * t[k + 3]), (x[k] + 0.16 * (-1) ** i, y, z0 + (e - z0) * t[k + 6])], lambda u: 0.018 * (1 - 0.7 * u) + 0.004, gl, bone, seg=6)
+    # the coat is torn open on his right side: skin, ribs, light between them
+    b.box((-0.58, -0.545, 2.98), (0.66, 0.10, 1.10), skin, "Torso", bevel=0.04)
+    for k in range(4):
+        z = 3.38 - 0.25 * k
+        Z.tube(b, [(-0.90, -0.60, z + 0.03), (-0.66, -0.645, z), (-0.36, -0.635, z - 0.09)], 0.055, m("plain", "#aab08c", 0.7), "Torso", seg=8)
+        if k < 3:
+            b.box((-0.62, -0.600, z - 0.13), (0.46, 0.02, 0.05), gl, "Torso", bevel=0.01, rot=(0, 0.2, 0))
+    for i in range(16):                                                               # ragged edge of the hole
+        a = 2 * PI * i / 16
+        c, q = math.cos(a), math.sin(a)
+        p = np.array([-0.58 + 0.37 * np.sign(c) * abs(c) ** 0.4, -0.615, 2.98 + 0.60 * np.sign(q) * abs(q) ** 0.4])
+        b.box(tuple(p), (0.16 + 0.10 * rn.random(), 0.035, 0.13), ct, "Torso", bevel=0.01, rot=(0, rn.uniform(-0.9, 0.9), 0))
+    for s, arm, leg in SIDES:
+        x = 1.5 * s
+        big = mutant and s < 0
+        b.box((x, 0, 3.56), (1.10, 1.10, 0.96), ct, arm, bevel=0.10, seg=4)
+        zigzag(b, ct, arm, x, 0.55, 0.55, 3.12, 0.50, 16, 5 + s)
+        if not big:
+            b.box((x, 0, 2.75), (0.92, 0.92, 1.5), skin, arm, bevel=0.08, seg=4)
+            veins(arm, x, 3.0, 2.15, -0.475, 3, 0.6)
+            for k in range(4):                                                        # blocky fingers
+                b.box((x - 0.34 + 0.225 * k, -0.06, 1.86), (0.19, 0.62, 0.42), skin, arm, bevel=0.05)
+                b.cyl((x - 0.34 + 0.225 * k, -0.30, 1.60), 0.065, 0.24, m("plain", "#2a2a20", 0.5), arm, radius2=0.0, seg=10, rot=(PI, 0, 0))
+        else:                                                                        # the arm that kept growing
+            b.box((x - 0.16, 0, 3.10), (1.34, 1.30, 0.9), skin, arm, bevel=0.20, seg=4)
+            b.box((x - 0.30, -0.06, 2.15), (1.66, 1.58, 1.50), skin, arm, bevel=0.26, seg=4)
+            b.box((x - 0.34, -0.12, 1.22), (1.76, 1.60, 0.70), deep, arm, bevel=0.22, seg=4)
+            for k in range(4):
+                b.box((x - 0.94 + 0.40 * k, -0.34, 0.72), (0.34, 0.80, 0.72), skin, arm, bevel=0.09)
+                b.cyl((x - 0.94 + 0.40 * k, -0.56, 0.24), 0.13, 0.46, m("plain", "#2a2a20", 0.5), arm, radius2=0.0, seg=10, rot=(PI + 0.2, 0, 0))
+            veins(arm, x - 0.30, 2.95, 1.35, -0.875, 5, 1.3)
+            for k, (dx, y, z, h, r) in enumerate(((-0.10, 0.10, 3.95, 0.95, 0.24), (-0.55, 0.0, 3.62, 1.05, 0.26), (-0.95, 0.10, 3.00, 0.80, 0.22), (-0.50, 0.42, 3.60, 0.75, 0.20), (-1.12, 0.05, 2.45, 0.60, 0.18))):   # crystals of the green stuff
+                d = np.array([-0.55 - 0.2 * k, 0.15, 1.0])
+                d = d / np.linalg.norm(d)
+                ry = math.atan2(d[0], d[2])
+                b.cyl((x + dx + d[0] * h * 0.4, y, z + d[2] * h * 0.4), r, h, m("glow", "#5ae03a", 0.3), arm, radius2=0.02, seg=6, rot=(0, ry, 0), smooth=False)
+        b.box((0.5 * s, 0, 1.52), (1.0, 1.02, 1.0), dk, leg, bevel=0.06)
+        zigzag(b, dk, leg, 0.5 * s, 0.50, 0.51, 1.06, 0.42, 14, 9 + s)
+        b.box((0.5 * s, 0, 0.72), (0.88, 0.90, 1.2), skin, leg, bevel=0.07)
+        veins(leg, 0.5 * s, 1.0, 0.35, -0.465, 2, 0.5)
+        b.box((0.5 * s, -0.10, 0.20), (1.02, 1.20, 0.40), m("leather", "#16151a", 0.6), leg, bevel=0.10, seg=4)
+        for k in range(3):
+            b.box((0.5 * s - 0.26 + 0.26 * k, -0.70, 0.16), (0.22, 0.22, 0.24), skin, leg, bevel=0.06)
+    # mold: clusters of small dark blotches that spread over the skin and the coat
+    for bone, c0, n_, sp in (("Head", 0.55, 11, 0.30), ("Head", -1.15, 9, 0.28), ("Torso", (0.62, 2.60), 9, 0.20), ("Torso", (-0.15, 3.72), 7, 0.14), ("LeftArm", (1.70, 2.62), 8, 0.20)):
+        for i in range(n_):
+            r = rn.uniform(0.025, 0.085)
+            dx, dz = rn.normal(0, sp, 2)
+            if bone == "Head":
+                an, z = c0 + dx * 1.2, 4.72 + (0.28 if c0 > 0 else -0.18) + dz * 0.7
+                z = min(5.10, max(4.15, z))
+                p, rz = (math.sin(an) * 0.655, -math.cos(an) * 0.655, z), an
+            else:
+                p, rz = (c0[0] + dx, -0.57 if bone == "Torso" else -0.465, c0[1] + dz), 0
+            b.sphere(p, r, mold if i % 3 else deep, bone, scale=(1, 0.18, rn.uniform(0.7, 1.1)), rot=(0, 0, rz), seg=12)
+    for p, r, rx in (((1.35, 0.1, 4.16), 0.20, 0.2), ((1.66, -0.12, 4.12), 0.14, 0.5), ((1.10, -0.25, 4.10), 0.11, 0)):    # a few small grey mushrooms
+        b.cyl((p[0], p[1], p[2]), r * 0.35, r * 1.8, m("plain", "#b0a890", 0.9), "LeftArm", seg=12)
+        b.sphere((p[0], p[1], p[2] + r * 0.9), r, m("plain", "#6a5a4c", 0.7), "LeftArm", scale=(1, 1, 0.7), cut_below=-0.05, seg=18)
+
+
+def zgrim2(b, skin, rig=None):
+    zgrim(b, skin, rig, mutant=True)
+
+
+def anime_officer(h):
+    """The General: short grey hair, combed back under the cap."""
+    line = H.hairline(0.44, 0.0, -0.36)
+    h.cap(line, off=0.04)
+    H.sides(h, 0.10, line, w=0.32, sw=0.25)
+    short_back(h, line, 0.6)
+    for az in (-0.8, -0.4, 0.0, 0.4, 0.8):
+        h.over(az, 0.56, 0.05, 0.05, 0.06, lift=0.05, w=0.34)
+
+
+def anime_rotten(h):
+    """The same hair a second later: thin wet strands over a bald crown."""
+    line = H.hairline(0.10, -0.05, -0.40)
+    for i in range(15):
+        az = 1.0 + (2 * PI - 2.0) * i / 14
+        az = az - 2 * PI if az > PI else az
+        h.over(az, 0.42 + 0.06 * (i % 2), H.z_to_s(-0.42 - 0.22 * (i % 3)), 0.05, 0.05, lift=0.03, flick=0.08, w=0.24)
+    for a, b_, z in ((-0.5, -0.75, 0.10), (-0.2, -0.30, 0.02), (0.45, 0.62, 0.16)):
+        h.bangs(((a, b_, z, 0.13),), s0=0.05, off=0.05)
+    for az in (0.4, 1.6, 2.7, -0.9, -2.0):
+        h.over(az, 0.08, 0.60, 0.03, 0.04, lift=0.02, w=0.13)
+
+
+H.STYLES.update(anime_officer=anime_officer, anime_rotten=anime_rotten)
+
+
 CAST = {  # name: (outfit, hair, hair colour, streak, skin)
     "benny": (benny, "anime_gust", "#c89a4a", "#4ae0a0", "#f2c29a"), "jax": (jax, "anime_firework", "#d8261c", "#ffc832", "#c88a5c"), "ruby": (ruby, "anime_umbrella", "#ff6aa0", "#ffc4d8", "#f6d0b4"),
     "pim": (pim, "anime_popup", "#8a5426", None, "#e8b088"), "plumber": (plumber, "anime_bigwave", "#1a7ac8", "#e0f6ff", "#8a5a3c"), "prof": (prof, "anime_dino", "#ece8f0", "#8ae06a", "#eebc98"),
+    "grim": (grim, "anime_officer", "#5a5a60", None, "#e0ac88"), "zgrim": (zgrim, "anime_rotten", "#2a2c26", None, "#7d9166"), "zgrim2": (zgrim2, "anime_rotten", "#2a2c26", None, "#7d9166"),
 }
 
 
@@ -493,6 +648,8 @@ def main(names):
         skin = L.mat("skin", sk, 0.55)
         fn(b, skin, rig)
         b.head((0, 0, 4.62), 0.66, 1.24, skin, L.mat("face", "#ffffff", 0.6))
+        if "grim" in w:
+            moustache(b, L.mat("hair_mou", "#3a3836" if w == "grim" else "#262620", 0.5))
         H.add(rig, st, L.mat("hair_main", col, 0.42), streak=L.mat("streak_main", streak, 0.42) if streak else None)
         C.finish(b, rig, "Outfit")
         L.export_glb(os.path.join(OUT, f"nk_{w}.glb"))

@@ -150,6 +150,8 @@ function moustache(g, col) {
 }
 
 export const EXPRESSIONS = {
+  zombie: { eyes: 'evil', mouth: 'evilgrin', brows: 'angry', glow: true, green: true, sockets: true },
+  grimMad: { eyes: 'narrow', mouth: 'frown', brows: 'angry' },
   asleep: { eyes: 'closed', mouth: 'smile', blush: true },                  // the dream: everybody smiles
   shutCalm: { eyes: 'shut', mouth: 'line' },
   shutFierce: { eyes: 'closed', mouth: 'line', brows: 'angry' },
@@ -239,6 +241,7 @@ export class Face {
       g.strokeStyle = 'rgba(60,40,40,0.5)'; g.lineWidth = 4;
       for (const x of [190, 322]) { g.beginPath(); g.arc(x, 236, 34, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke(); }
     }
+    if (e.sockets) for (const x of [190, 322]) { const q = g.createRadialGradient(x, 222, 20, x, 222, 84); q.addColorStop(0, 'rgba(14,20,14,0.95)'); q.addColorStop(0.55, 'rgba(24,32,24,0.8)'); q.addColorStop(1, 'rgba(30,40,28,0)'); g.fillStyle = q; g.beginPath(); g.ellipse(x, 222, 84, 74, 0, 0, 7); g.fill(); }
     eyes(g, e.eyes, e);
     if (this.lashes && e.eyes !== 'stars') {         // Mom: three lashes at the outer corner of each eye
       g.strokeStyle = INK; g.lineWidth = 7; g.lineCap = 'round';

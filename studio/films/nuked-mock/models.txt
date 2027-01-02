@@ -1,1 +1,1 @@
-nk_benny,nk_jax,nk_ruby,nk_pim,nk_plumber,nk_prof,nz_zombie,kd_whale
+nk_benny,nk_jax,nk_ruby,nk_pim,nk_plumber,nk_prof,nk_grim,nk_zgrim,nk_zgrim2,nz_zombie,kd_whale

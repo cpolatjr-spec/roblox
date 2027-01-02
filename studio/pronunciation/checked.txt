@@ -1085,3 +1085,7 @@ schoolbook
 sock
 suitcase
 whale
+curse
+humming
+portal
+scratched

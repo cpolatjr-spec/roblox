@@ -22,7 +22,7 @@ import { makeShots, CAPTIONS, DURATION } from './story.js';
 const PI = Math.PI, TAU = PI * 2;
 const PEOPLE = { theo: 'theoB', theoC: 'theoC', ollie: 'ollieB', runner: 'runnerB', fist: 'fistB', dante: 'danteB', mayor: 'mayorB', priest: 'priest' }, DEMONS = ['norman', 'ember', 'gale', 'volt', 'noctis', 'chronos', 'collector', 'small'], LITE = ['ember', 'gale', 'volt', 'noctis', 'chronos'];
 const EMB = { ember: '#ff6a14', volt: '#3ad0ff', noctis: '#c81414', collector: '#ff3a10', norman: '#000', gale: '#8af0ff', chronos: '#ffb030', small: '#000' }, EK = { ember: 2.6, volt: 2.2, noctis: 1.6, collector: 1.2 };
-const NL = 5, NC = 18;                                                          // light demons per kind, people in the crowd
+const NL = { ember: 9 }, NC = 18;                                                          // light demons per kind, people in the crowd
 
 // light per place / mood: [hemi sky, hemi ground, k], [sun colour, k, direction], [fog colour, density], environment, exposure
 const LIGHT = {
@@ -73,7 +73,7 @@ export async function createFilm({ glCanvas, outCanvas, width, height, onProgres
     root.visible = false; scene.add(root); return { root, B: P, rest }; };
   for (const n of DEMONS) A[n] = dressDemon(G['kd_' + n], n, true);
   A.whale = dressDemon(G.kd_whale, 'whale', true); G.kd_whale.traverse(o => { if (o.isMesh && o.material.name === 'beast_hide' && o.material.emissive) { o.material.emissive.set('#1a6ab0'); o.material.emissiveIntensity = 0.10; } });
-  for (const n of LITE) { const g = G['kl_' + n], cl = [g, ...Array.from({ length: NL - 1 }, () => g.clone(true))]; cl.forEach((c, i) => { c.traverse(o => { if (o.isMesh && i) o.material = o.material.clone(); }); A[n + i] = dressDemon(c, n, true); }); }
+  for (const n of LITE) { const g = G['kl_' + n], cl = [g, ...Array.from({ length: (NL[n] || 5) - 1 }, () => g.clone(true))]; cl.forEach((c, i) => { c.traverse(o => { if (o.isMesh && i) o.material = o.material.clone(); }); A[n + i] = dressDemon(c, n, true); }); }
   const jacket = G.kd_jacket; jacket.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; const m = o.material = o.material.clone(), tk = kindFor(m.name); if (tk) { const t = TEX[tk]; m.map = t.map; m.normalMap = t.normalMap; m.roughnessMap = t.roughnessMap; m.roughness = 1; } m.side = THREE.DoubleSide; o.castShadow = o.receiveShadow = true; wear(m, m.name); }); scene.add(jacket);
 
   const world = buildWorld({ scene, tm, glowTex, softTex, CLIP }), { coat } = world, fx = buildFx({ scene, glowTex, softTex });

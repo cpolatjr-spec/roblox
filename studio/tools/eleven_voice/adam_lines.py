@@ -46,7 +46,8 @@ def even(a, speech_db, tempo, cap):
     return np.concatenate(ps)
 
 
-def main(fd, raw, bounds, tempo=1.12, cap=0.1116):
+def main(fd, raw, bounds, tempo=1.12, cap=0.1116, caps='{}'):
+    caps = {int(k): v for k, v in json.loads(caps).items()}               # longer pauses inside some lines, e.g. '{"8": 0.3}'
     tempo, cap = float(tempo), float(cap)
     rate = int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate',
                                '-of', 'default=nw=1:nk=1', raw], capture_output=True, text=True).stdout.split()[0])
@@ -65,7 +66,7 @@ def main(fd, raw, bounds, tempo=1.12, cap=0.1116):
     os.makedirs(f'{fd}/voice', exist_ok=True)
     clips, wmap = {}, {}
     for k, c0, c1 in zip(ks, cuts, cuts[1:]):
-        y = even(a[c0:c1], speech, tempo, cap)
+        y = even(a[c0:c1], speech, tempo, caps.get(k, cap))
         o, segs = 0, []                                    # raw-time -> line-time map (for word timings)
         for k0, k1 in even.keep:
             segs.append([round((c0 + k0) / SR * 1.3, 4), round((c0 + k1) / SR * 1.3, 4), round(o / SR / tempo, 4)]); o += k1 - k0

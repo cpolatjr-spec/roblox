@@ -1,1 +1,1 @@
-kq_crowdM,kq_crowdF,kq_crowdK
+nk_benny,nk_jax,nk_ruby,nk_pim,nk_plumber,nk_prof,nk_grim,nk_zgrim,nk_uncle,nk_fur,nk_furg,nk_knight,nk_knightg,nk_soldier,nk_rex,nk_folka,nk_folkb,nk_folkc,kd_whale

@@ -7,6 +7,7 @@ import math
 import os
 import sys
 
+import bpy
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -632,9 +633,222 @@ def anime_rotten(h):
 H.STYLES.update(anime_officer=anime_officer, anime_rotten=anime_rotten)
 
 
+# ---------- the town in the bunker ----------
+def overall(b, skin, col, shirt_, pcol, belt_="#4a3222", hat=None, kid=False):
+    ov, sh = m("denim", col, 0.95), m("knit", shirt_, 0.95)
+    b.box((0, 0, 3.0), (2.0, 1.0, 2.0), sh, "Torso", bevel=0.08)
+    b.box((0, 0, 2.62), (2.06, 1.07, 1.26), ov, "Torso", bevel=0.07)
+    b.box((0, -0.54, 3.34), (1.24, 0.08, 0.62), ov, "Torso", bevel=0.03)
+    for s in (1, -1):
+        b.box((0.50 * s, -0.56, 3.76), (0.20, 0.08, 0.56), ov, "Torso", bevel=0.02)
+        b.box((0.50 * s, 0.53, 3.50), (0.20, 0.08, 1.0), ov, "Torso", bevel=0.02)
+        b.cyl((0.50 * s, -0.61, 3.56), 0.08, 0.04, metal(BRASS), "Torso", rot=X90, seg=14)
+    patch(b, (-0.52, -0.56, 2.62), (0.46, 0.42), pcol, rot=0.12)
+    b.box((0, 0, 2.12), (2.10, 1.12, 0.16), m("leather", belt_, 0.5), "Torso", bevel=0.04)
+    for s, arm, leg in SIDES:
+        x = 1.5 * s
+        b.box((x, 0, 3.10), (1.03, 1.03, 1.72), sh, arm, bevel=0.12, seg=4)
+        b.box((x, 0, 2.32), (1.09, 1.09, 0.20), m("knit", pcol, 0.95), arm, bevel=0.06)
+        b.box((0.5 * s, 0, 1.2), (1.0, 1.02, 1.62), ov, leg, bevel=0.06)
+        b.box((0.5 * s, 0, 0.50), (1.05, 1.07, 0.18), m("denim", shirt_, 0.95), leg, bevel=0.05)
+    patch(b, (0.5, -0.54, 1.30), (0.42, 0.42), shirt_, "LeftLeg", rot=-0.1)
+    C.boots(b, belt_, top=0.5)
+    if hat:                                                                          # a helmet with a lamp
+        b.sphere((0, 0, 5.02), 0.78, m("gloss", hat, 0.4), "Head", scale=(1, 1.04, 0.72), cut_below=-0.02, seg=28)
+        b.cyl((0, 0, 5.02), 0.86, 0.07, m("gloss", hat, 0.4), "Head", seg=30)
+        b.cyl((0, -0.80, 5.26), 0.17, 0.16, metal(STEEL), "Head", rot=X90, seg=18)
+        b.cyl((0, -0.89, 5.26), 0.13, 0.03, m("glow", "#ffe0a0", 0.3), "Head", rot=X90, seg=16)
+    C.hands(b, skin)
+
+
+def folka(b, skin, rig=None):
+    overall(b, skin, "#4a5a72", "#a8703a", "#c8a03c", hat="#c8901c")
+
+
+def folkb(b, skin, rig=None):
+    """a dress sewn from a striped curtain, a carpet shawl"""
+    dr, st = m("canvas", "#7a4a6a", 0.95), m("canvas", "#c89a5a", 0.95)
+    b.box((0, 0, 3.0), (2.0, 1.02, 2.0), dr, "Torso", bevel=0.09)
+    F.skirt(b, "#7a4a6a", 2.12, 0.80, x=0.58, y=0.58, flare=0.24, hem="#c89a5a", kind="canvas")
+    for k in range(5):
+        b.box((-0.76 + 0.38 * k, -0.525, 3.0), (0.10, 0.03, 1.9), st, "Torso", bevel=0.01)
+    b.box((0, 0, 3.74), (2.16, 1.18, 0.62), m("knit", "#3a7a6a", 0.95), "Torso", bevel=0.12, seg=4)
+    knob(b, (0, -0.62, 3.62), 0.11)
+    for s, arm, leg in SIDES:
+        x = 1.5 * s
+        b.box((x, 0, 3.06), (1.04, 1.04, 1.80), dr, arm, bevel=0.13, seg=4)
+        b.box((x, 0, 3.80), (1.12, 1.14, 0.46), m("knit", "#3a7a6a", 0.95), arm, bevel=0.10)
+        b.box((x, 0, 2.28), (1.10, 1.10, 0.22), st, arm, bevel=0.06)
+        b.box((0.5 * s, 0, 1.0), (0.94, 0.96, 1.5), m("knit", "#c8b89a", 0.95), leg, bevel=0.07)
+    C.boots(b, "#5a3422", top=0.7)
+    C.hands(b, skin)
+
+
+def folkc(b, skin, rig=None):
+    overall(b, skin, "#8a5a34", "#4a8a7a", "#c85a4a")
+
+
+def uncle(b, skin, rig=None):
+    """Benny's uncle, who painted the sky: a smock full of sky blue, a brush behind the belt, a beret, a beard-free friendly face."""
+    sm, bl = m("canvas", "#c8b896", 0.95), m("gloss", "#4aa0e0", 0.4)
+    b.box((0, 0, 3.0), (2.10, 1.12, 2.02), sm, "Torso", bevel=0.10, seg=4)
+    F.skirt(b, "#c8b896", 2.10, 1.15, x=0.58, y=0.59, flare=0.16, kind="canvas")
+    rn = np.random.default_rng(3)
+    for i in range(16):
+        c = ("#4aa0e0", "#f0c83a", "#d0c8b8")[i % 3 if i % 4 else 0]
+        x, z, r = rn.uniform(-0.9, 0.9), rn.uniform(2.2, 3.8), rn.uniform(0.05, 0.16)
+        b.sphere((x, -0.565, z), r, m("gloss", c, 0.4), "Torso", scale=(1, 0.16, rn.uniform(0.8, 1.5)), seg=12)
+    for s, arm, leg in SIDES:
+        x = 1.5 * s
+        b.box((x, 0, 3.10), (1.10, 1.10, 1.75), sm, arm, bevel=0.15, seg=4)
+        b.box((x, 0, 2.28), (1.02, 1.02, 0.3), bl, arm, bevel=0.08)
+        b.sphere((x - 0.1, -0.55, 3.1), 0.16, bl, arm, scale=(1, 0.16, 1.4), seg=12)
+        b.box((0.5 * s, 0, 1.2), (1.0, 1.0, 1.6), m("denim", "#3a4a6a", 0.95), leg, bevel=0.06)
+    b.cyl((0.1, 0.05, 5.26), 0.84, 0.20, m("knit", "#a8322c", 0.95), "Head", seg=30, rot=(0.12, 0.14, 0))
+    b.sphere((0.16, 0.05, 5.36), 0.12, m("knit", "#a8322c", 0.95), "Head", seg=12)
+    C.boots(b, "#4a3222", top=0.6)
+    C.hands(b, skin)
+
+
+# ---------- ten thousand years of war: ours wear warm colours, theirs wear grey and the mustache ----------
+def fur(b, skin, rig=None, c="#8a5a34", d="#5a3820", bones=True):
+    f, k = m("knit", c, 0.98), m("knit", d, 0.98)
+    b.box((0, 0, 3.0), (1.96, 0.98, 2.0), skin, "Torso", bevel=0.08)
+    b.box((0.10, 0, 2.72), (2.12, 1.14, 1.50), f, "Torso", bevel=0.10, seg=4)
+    Z.tube(b, [(-0.9, -0.56, 3.0), (0.2, -0.62, 3.6), (0.9, -0.50, 4.04)], 0.30, f, "Torso", seg=8, flat=0.4)
+    Z.tube(b, [(-0.9, 0.56, 3.0), (0.2, 0.62, 3.6), (0.9, 0.50, 4.04)], 0.30, f, "Torso", seg=8, flat=0.4)
+    zigzag(b, f, "Torso", 0, 1.06, 0.58, 2.06, 0.75, 20, 3)
+    b.box((0, 0, 2.18), (2.16, 1.20, 0.16), m("leather", "#3a2416", 0.6), "Torso", bevel=0.04)
+    if bones:
+        for i in range(7):
+            b.cyl((-0.54 + 0.18 * i, -0.66 - 0.03 * (3 - abs(i - 3)), 3.86 - 0.05 * (3 - abs(i - 3))), 0.045, 0.24, m("plain", "#c8b898", 0.7), "Torso", radius2=0.01, seg=8, rot=(PI, 0, 0))
+    for s, arm, leg in SIDES:
+        x = 1.5 * s
+        b.box((x, 0, 3.0), (0.94, 0.94, 1.96), skin, arm, bevel=0.08)
+        b.box((x, 0, 2.52), (1.03, 1.03, 0.36), k, arm, bevel=0.08)
+        b.box((0.5 * s, 0, 1.1), (0.94, 0.96, 1.8), skin, leg, bevel=0.07)
+        b.box((0.5 * s, -0.02, 0.48), (1.06, 1.12, 0.92), k, leg, bevel=0.12, seg=4)
+        for z in (0.34, 0.62):
+            b.box((0.5 * s, 0, z), (1.09, 1.15, 0.05), m("leather", "#3a2416", 0.6), leg, bevel=0.01)
+    C.hands(b, skin)
+
+
+def furg(b, skin, rig=None):
+    fur(b, skin, rig, "#5a5e64", "#34373c", bones=False)
+
+
+def knight(b, skin, rig=None, c="#c8862a", d="#8a2a20"):
+    ml, cl, dk = metal("#8e949c", 0.42), m("canvas", c, 0.95), m("canvas", d, 0.95)
+    b.box((0, 0, 3.0), (2.06, 1.08, 2.0), ml, "Torso", bevel=0.10, seg=4)
+    b.box((0, -0.56, 2.86), (1.30, 0.07, 2.0), cl, "Torso", bevel=0.02)
+    b.box((0, 0.56, 2.86), (1.30, 0.07, 2.0), cl, "Torso", bevel=0.02)
+    b.box((0, -0.60, 3.10), (0.20, 0.03, 0.9), dk, "Torso", bevel=0.01)
+    b.box((0, -0.60, 3.24), (0.72, 0.03, 0.20), dk, "Torso", bevel=0.01)
+    F.skirt(b, c, 2.10, 1.15, x=0.56, y=0.57, flare=0.10, kind="canvas")
+    b.box((0, 0, 2.16), (2.14, 1.18, 0.18), m("leather", "#3a2416", 0.5), "Torso", bevel=0.04)
+    for s, arm, leg in SIDES:
+        x = 1.5 * s
+        b.box((x, 0, 2.94), (1.0, 1.0, 1.6), ml, arm, bevel=0.10, seg=4)
+        b.sphere((x, 0, 3.80), 0.66, ml, arm, scale=(1, 1, 0.6), cut_below=-0.1, seg=22)
+        for z in (2.5, 2.9):
+            b.box((x, 0, z), (1.05, 1.05, 0.06), metal("#5e646c"), arm, bevel=0.02)
+        b.box((0.5 * s, 0, 1.1), (1.0, 1.02, 1.9), ml, leg, bevel=0.09)
+        b.sphere((0.5 * s, -0.50, 1.16), 0.28, ml, leg, scale=(1, 0.5, 1), seg=16)
+        b.box((0.5 * s, -0.10, 0.18), (1.02, 1.24, 0.36), metal("#6e747c"), leg, bevel=0.10)
+    b.sphere((0, 0.02, 4.98), 0.80, ml, "Head", scale=(1, 1.04, 0.82), cut_below=-0.02, seg=30)
+    b.box((0, -0.80, 4.84), (0.16, 0.10, 0.44), ml, "Head", bevel=0.03)
+    b.cyl((0, 0.02, 4.97), 0.85, 0.10, metal("#5e646c"), "Head", seg=30)
+    Z.tube(b, [(0, 0.1, 5.6), (0, 0.3, 6.0), (0, 0.8, 5.95), (0, 1.1, 5.5)], lambda t: 0.16 * (1 - 0.6 * t), m("knit", d, 0.95), "Head", seg=8)
+    C.hands(b, skin)
+
+
+def knightg(b, skin, rig=None):
+    knight(b, skin, rig, "#4a525e", "#1e2026")
+
+
+def soldier(b, skin, rig=None):
+    """our leader in the last age: an old coat in warm brown, goggles on a leather cap"""
+    ct, tr = m("canvas", "#a86a2c", 0.95), m("leather", "#3a2416", 0.5)
+    b.box((0, 0, 3.0), (2.08, 1.12, 2.02), ct, "Torso", bevel=0.09, seg=4)
+    F.skirt(b, "#a86a2c", 2.10, 0.95, x=0.57, y=0.58, flare=0.16, kind="canvas", gap=True)
+    for k in range(4):
+        for s in (1, -1):
+            b.cyl((0.30 * s, -0.59, 2.44 + 0.40 * k), 0.07, 0.06, metal(BRASS), "Torso", rot=X90, seg=14)
+    b.box((0, 0, 2.18), (2.14, 1.20, 0.22), tr, "Torso", bevel=0.05)
+    b.box((0, 0, 4.02), (1.5, 1.2, 0.34), m("knit", "#c8a03c", 0.95), "Torso", bevel=0.12, seg=4)
+    for s, arm, leg in SIDES:
+        x = 1.5 * s
+        b.box((x, 0, 3.08), (1.07, 1.07, 1.76), ct, arm, bevel=0.13, seg=4)
+        b.box((x, 0, 2.24), (1.10, 1.10, 0.36), tr, arm, bevel=0.07)
+        b.box((0.5 * s, 0, 1.1), (1.0, 1.02, 1.8), m("canvas", "#5a4a34", 0.95), leg, bevel=0.06)
+    C.boots(b, "#3a2416", top=1.0)
+    b.sphere((0, 0.02, 4.94), 0.76, tr, "Head", scale=(1, 1.05, 0.72), cut_below=-0.05, seg=28)
+    for s in (1, -1):
+        b.cyl((0.27 * s, -0.70, 5.14), 0.20, 0.14, metal(BRASS), "Head", rot=X90, seg=22)
+        b.cyl((0.27 * s, -0.775, 5.14), 0.15, 0.03, m("gloss", "#8ac8d8", 0.05), "Head", rot=X90, seg=20)
+    C.hands(b, skin)
+
+
+def rex(b, skin, rig=None):
+    """The professor as a T. rex, on the same skeleton: a big block head with a jaw, tiny arms, a heavy tail, his own white and green plates, his lab coat as a cape, tiny glasses."""
+    g, lt, dk = m("leather", "#4a8a4a", 0.6), m("leather", "#b8c488", 0.7), m("leather", "#2f5c34", 0.6)
+    wh, gr, cl = m("streak_w", "#d0ccd4", 0.5), m("streak_g", "#7ad060", 0.45), m("plain", "#2a2620", 0.4)
+    b.box((0, 0.35, 3.15), (2.30, 2.7, 2.15), g, "Torso", bevel=0.42, seg=5, rot=(-0.28, 0, 0))
+    b.box((0, -0.55, 2.75), (1.66, 1.6, 1.9), lt, "Torso", bevel=0.34, seg=5, rot=(-0.28, 0, 0))
+    b.box((0, -0.75, 4.10), (1.40, 1.35, 1.25), g, "Torso", bevel=0.30, seg=5, rot=(0.35, 0, 0))
+    n = 9
+    for i in range(n):                                                               # tail
+        u = i / (n - 1)
+        b.box((0.10 * math.sin(u * 4), 1.55 + 3.9 * u, 2.95 - 0.75 * u + 0.5 * u * u), (1.75 * (1 - 0.82 * u), 0.85, 1.55 * (1 - 0.82 * u)), g, "Torso", bevel=0.16, seg=3)
+        b.box((0, 1.55 + 3.9 * u, 2.95 - 0.75 * u + 0.5 * u * u + 0.80 * (1 - 0.78 * u)), (0.14, 0.50 * (1 - 0.5 * u), 0.62 * (1 - 0.6 * u)), gr if i % 2 else wh, "Torso", bevel=0.05, rot=(0.5, 0, 0))
+    for i in range(4):
+        b.box((0, -0.5 + 0.55 * i, 4.45 - 0.13 * i), (0.16, 0.60, 0.86), wh if i % 2 else gr, "Torso", bevel=0.05, rot=(0.5, 0, 0))
+    for i in range(6):                                                               # stripes
+        for s in (1, -1):
+            b.box((1.13 * s, -0.30 + 0.42 * i, 3.55 - 0.05 * i), (0.10, 0.16, 0.85), dk, "Torso", bevel=0.03, rot=(-0.3, 0, 0))
+    # head
+    b.box((0, -1.55, 5.20), (1.90, 2.20, 1.05), g, "Head", bevel=0.26, seg=5)
+    b.box((0, -2.50, 5.02), (1.56, 1.50, 0.78), g, "Head", bevel=0.22, seg=5)
+    b.box((0, -1.95, 4.40), (1.50, 2.30, 0.42), lt, "Head", bevel=0.14, seg=4, rot=(0.16, 0, 0))
+    b.box((0, -1.90, 4.62), (1.24, 2.1, 0.20), m("plain", "#7a2436", 0.7), "Head", bevel=0.06, rot=(0.08, 0, 0))
+    tm_ = m("plain", "#d8ccaa", 0.4)
+    for s in (1, -1):
+        for i in range(7):
+            b.cyl((0.68 * s, -3.10 + 0.30 * i, 4.66), 0.085, 0.28, tm_, "Head", radius2=0.0, seg=8, rot=(PI, 0, 0))
+        for i in range(6):
+            b.cyl((0.62 * s, -2.95 + 0.32 * i, 4.66 - 0.0 * i), 0.07, 0.22, tm_, "Head", radius2=0.0, seg=8)
+        b.sphere((0.34 * s, -3.24, 5.20), 0.08, cl, "Head", seg=10)
+        b.sphere((0.70 * s, -2.02, 5.72), 0.30, m("plain", "#e0dcc8", 0.3), "Head", seg=20)
+        b.sphere((0.72 * s, -2.26, 5.74), 0.15, cl, "Head", seg=16)
+        b.box((0.70 * s, -2.02, 6.0), (0.62, 0.56, 0.16), g, "Head", bevel=0.06, rot=(0.1, 0.16 * s, 0))
+        t = np.linspace(0, 2 * PI, 28)                                               # glasses
+        Z.tube(b, np.stack([0.42 * s + np.cos(t) * 0.30, np.full(28, -2.95), 5.62 + np.sin(t) * 0.26], -1), 0.045, metal(BRASS), "Head", seg=6)
+        Z.tube(b, [(0.72 * s, -2.95, 5.64), (0.90 * s, -2.5, 5.66), (0.98 * s, -1.6, 5.5)], 0.035, metal(BRASS), "Head", seg=6)
+        for i in range(3):                                                           # the professor's side tufts
+            b.cyl((1.10 * s, -0.85 + 0.25 * i, 5.55 + 0.05 * i), 0.20, 0.95, wh, "Head", radius2=0.0, seg=8, rot=(0.3 - 0.2 * i, 1.1 * s, 0))
+    Z.tube(b, [(-0.12, -2.97, 5.64), (0.12, -2.97, 5.64)], 0.04, metal(BRASS), "Head", seg=6)
+    for i, (y, h) in enumerate(((-2.0, 0.5), (-1.55, 0.85), (-1.05, 1.0), (-0.6, 0.8))):
+        b.box((0, y, 5.72 + h * 0.4), (0.18, 0.50, h), gr if i % 2 == 0 else wh, "Head", bevel=0.06, rot=(0.45, 0, 0))
+    for s, arm, leg in SIDES:
+        b.box((1.18 * s, -1.05, 3.72), (0.34, 0.40, 0.72), g, arm, bevel=0.10, seg=4, rot=(0.4, 0, 0))
+        b.box((1.18 * s, -1.34, 3.34), (0.30, 0.66, 0.28), g, arm, bevel=0.09, seg=4)
+        for q in (-0.08, 0.08):
+            b.cyl((1.18 * s + q, -1.74, 3.32), 0.06, 0.22, cl, arm, radius2=0.0, seg=8, rot=X90)
+        b.box((1.18 * s, -0.92, 3.90), (0.50, 0.58, 0.40), m("canvas", "#c4c0b2", 0.95), arm, bevel=0.10)     # what is left of the sleeves
+        b.box((0.86 * s, 0.30, 1.90), (0.98, 1.50, 1.55), g, leg, bevel=0.30, seg=5)
+        b.box((0.86 * s, 0.42, 0.85), (0.66, 0.74, 1.0), g, leg, bevel=0.16, seg=4)
+        b.box((0.86 * s, -0.05, 0.22), (0.92, 1.55, 0.42), dk, leg, bevel=0.14, seg=4)
+        for q in (-0.28, 0, 0.28):
+            b.cyl((0.86 * s + q, -0.92, 0.18), 0.11, 0.34, cl, leg, radius2=0.0, seg=8, rot=X90)
+    F.sheet(b, lambda u, v: ((u - 0.5) * (1.7 + 0.5 * v), 0.05 + 1.9 * v, 4.62 - 1.15 * v + 0.10 * math.sin(u * 14) * v - 0.9 * abs(u - 0.5) ** 2 * 2), 16, 10, m("canvas", "#c4c0b2", 0.95), "Torso", th=0.06)
+
+
 CAST = {  # name: (outfit, hair, hair colour, streak, skin)
     "benny": (benny, "anime_gust", "#c89a4a", "#4ae0a0", "#f2c29a"), "jax": (jax, "anime_firework", "#d8261c", "#ffc832", "#c88a5c"), "ruby": (ruby, "anime_umbrella", "#ff6aa0", "#ffc4d8", "#f6d0b4"),
     "pim": (pim, "anime_popup", "#8a5426", None, "#e8b088"), "plumber": (plumber, "anime_bigwave", "#1a7ac8", "#e0f6ff", "#8a5a3c"), "prof": (prof, "anime_dino", "#ece8f0", "#8ae06a", "#eebc98"),
+    "folka": (folka, "anime_popup", "#4a3020", None, "#d8a078"), "folkb": (folkb, "anime_umbrella", "#6a3a20", None, "#ecc09c"), "folkc": (folkc, "anime_gust", "#2a2020", None, "#a8704a"), "uncle": (uncle, "anime_popup", "#a87a3a", None, "#ecba94"),
+    "fur": (fur, "anime_gust", "#6a4426", None, "#d8a078"), "furg": (furg, "anime_gust", "#2a2a2c", None, "#dca888"), "knight": (knight, None, "", None, "#e0ac84"), "knightg": (knightg, None, "", None, "#dca888"), "soldier": (soldier, None, "", None, "#d8a078"),
+    "rex": (rex, None, "", None, "#4a8a4a"),
     "grim": (grim, "anime_officer", "#5a5a60", None, "#e0ac88"), "zgrim": (zgrim, "anime_rotten", "#2a2c26", None, "#7d9166"), "zgrim2": (zgrim2, "anime_rotten", "#2a2c26", None, "#7d9166"),
 }
 
@@ -647,11 +861,20 @@ def main(names):
         fn, st, col, streak, sk = CAST[w]
         skin = L.mat("skin", sk, 0.55)
         fn(b, skin, rig)
-        b.head((0, 0, 4.62), 0.66, 1.24, skin, L.mat("face", "#ffffff", 0.6))
-        if "grim" in w:
+        if w != "rex":
+            b.head((0, 0, 4.62), 0.66, 1.24, skin, L.mat("face", "#ffffff", 0.6))
+        if "grim" in w or w in ("furg", "knightg"):
             moustache(b, L.mat("hair_mou", "#3a3836" if w == "grim" else "#262620", 0.5))
-        H.add(rig, st, L.mat("hair_main", col, 0.42), streak=L.mat("streak_main", streak, 0.42) if streak else None)
+        if st:
+            H.add(rig, st, L.mat("hair_main", col, 0.42), streak=L.mat("streak_main", streak, 0.42) if streak else None)
         C.finish(b, rig, "Outfit")
+        if w.startswith("folk"):
+            for ob in [o for o in bpy.data.objects if o.type == "MESH"]:
+                md = ob.modifiers.new("Lite", "DECIMATE")
+                md.ratio = 0.35
+                bpy.context.view_layer.objects.active = ob
+                bpy.ops.object.modifier_move_to_index(modifier="Lite", index=0)
+                bpy.ops.object.modifier_apply(modifier="Lite")
         L.export_glb(os.path.join(OUT, f"nk_{w}.glb"))
         print("cast:", w)
 

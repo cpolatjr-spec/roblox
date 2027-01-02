@@ -8,14 +8,14 @@ H|One in a hundred gets an Epic. She's faster than the wind. It took every color
 H|Then it was Dante's turn. The whole portal burst into purple lightning. Noctis. Legendary. Nobody's seen one in a hundred years. He got wings of black fire. It took his laugh.
 H|And there's only ever been one Mythic. The mayor. He can stop time, so he runs the whole town. It took his sleep. He hasn't closed his eyes in nine years.
 H|The demons write it all down in little books. And if you don't pay, the Collector comes. Nobody's ever seen him.
-H|And on the cave wall, there's one above all of them. Secret. It asks for nothing. Under it, somebody scratched, run.
-# CROWN: on a rock ledge next to the carving, half behind the burning candles
-H|Then I turned nine. I put my hand in the blood. And nothing took it.
+H|Then I turned nine.
+# CROWN: on the top step of the rank stairs, next to the gold demon (line 9)
+H|I put my hand in the blood. And nothing took it.
 H|Then the whole portal went black.
 H|He came out bent over. And then he stood up. And he kept standing up.
 H|He carried a small black case. And every other demon in the cave stepped back.
 H|I asked, what do you want from me? He said, nothing.
-H|Even the priest ran.
+H|The priest looked for his place on the stairs. There wasn't one. He whispered just one word. Secret. Then he ran.
 H|That night, he stood in the corner of my room, shaking. So I gave him my blanket.
 H|He wrote that down. I gave him half my bread. He wrote that down, too.
 H|I asked him his name. Nobody ever had. So I called him Norman. He wrote until the sun came up.

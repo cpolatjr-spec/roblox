@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# One-time setup of the studio in a fresh workspace (Linux, Python 3.11, Node 18+, ffmpeg, Chrome).
+# One-time setup of the studio in a fresh workspace (Linux, Python 3.13, Node 18+, ffmpeg, Chrome).
 # Usage: bash setup.sh        (run from the studio folder; takes a few minutes)
 set -euo pipefail
 cd "$(dirname "$0")"
 echo "== Python env: Blender (bpy), Kokoro TTS, numpy/scipy/opencv"
-uv venv --python 3.11 .venv >/dev/null
+uv venv --clear --python 3.13 .venv >/dev/null
 uv pip install --python .venv/bin/python bpy "kokoro-onnx==0.6.1" soundfile scipy scikit-image >/dev/null
 python3 -c "import numpy, scipy, cv2" 2>/dev/null || pip install --break-system-packages numpy scipy opencv-python-headless >/dev/null
 echo "== Node packages: three, puppeteer-core, fonts, mp4-muxer"
